@@ -1,0 +1,16 @@
+{
+  "_nota": "Edita esta lista cuando quieras. 'twitch' y 'kick' = nombre del canal; 'youtube' = handle sin @. Si un canal no existe, el script lo salta.",
+  "streamers": [
+    {"nombre": "Westcol",       "kick": "westcol",       "twitch": "westcol",       "youtube": "WestCOL"},
+    {"nombre": "Spreen",        "kick": "spreen",        "twitch": "spreen",        "youtube": "Spreen"},
+    {"nombre": "Ibai",          "twitch": "ibai",        "youtube": "IbaiLlanos"},
+    {"nombre": "ElMariana",     "twitch": "elmariana",   "kick": "elmariana",       "youtube": "ElMariana"},
+    {"nombre": "Rivers",        "twitch": "rivers_gg",   "kick": "rivers",          "youtube": "Rivers_gg"},
+    {"nombre": "DavooXeneize",  "kick": "davooxeneize",  "twitch": "davooxeneize",  "youtube": "DavooXeneize"},
+    {"nombre": "LaCobra",       "kick": "lacobraaa",     "youtube": "LACOBRAAA"},
+    {"nombre": "RDjavi",        "kick": "rdjavi",        "twitch": "rdjavi",        "youtube": "rdjavi"},
+    {"nombre": "AuronPlay",     "twitch": "auronplay",   "youtube": "AuronPlay"},
+    {"nombre": "TheGrefg",      "twitch": "thegrefg",    "youtube": "TheGrefg"},
+    {"nombre": "Rubius",        "twitch": "rubius",      "youtube": "elrubiusOMG"}
+  ]
+}
