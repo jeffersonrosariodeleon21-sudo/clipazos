@@ -728,7 +728,12 @@ def gather(args, cfg):
             cands += link_candidates(u, juego, args.por_stream)
         return cands
     hours = args.horas
-    for st in cfg.get("streamers", []):
+    lista = cfg.get("streamers", [])
+    if args.streamer:
+        lista = [st for st in lista if st["nombre"].lower() == args.streamer.lower()]
+        if not lista:
+            log(f"No encuentro a '{args.streamer}' en streamers.json")
+    for st in lista:
         name = st["nombre"]
         log(f"\n▶ {name}")
         if st.get("twitch"):
@@ -759,6 +764,7 @@ def main():
         log(f"Aviso: estas usando Python {sys.version.split()[0]}; usa Python 3.12 (los .bat ya lo hacen con 'py -3.12').")
     ap = argparse.ArgumentParser(description="Saca clips verticales de GTA 6 (no publica nada).")
     ap.add_argument("--link", action="append", help="URL de stream/VOD/clip (YouTube, Twitch, Kick). Repetible.")
+    ap.add_argument("--streamer", help="Solo este streamer de streamers.json (ej. RDjavi)")
     ap.add_argument("--max", type=int, default=5, help="Maximo de clips a sacar (default 5)")
     ap.add_argument("--por-stream", type=int, default=2, help="Maximo de momentos por stream/canal")
     ap.add_argument("--horas", type=int, default=30, help="Ventana de 'hoy' en horas (default 30)")
