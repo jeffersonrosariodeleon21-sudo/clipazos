@@ -601,7 +601,7 @@ TITULOS = {
     "choque": "🚗 El choque más absurdo de {s} en {g}",
     "robo": "💰 {s} intenta el robo perfecto en {g}",
     "reaccion": "🤯 La reacción de {s} en {g}",
-    "otro": "🔥 {s} vive su peor momento en {g}",
+    "otro": "🔥 {s} jugando {g}",
 }
 
 # Bio (descripcion de TikTok): ~100-150 caracteres, con "GTA 6" (TikTok la lee para clasificar)
@@ -621,7 +621,7 @@ BIOS = {
              "El robo de {s} en {g} salió… diferente 💸 ¿Qué nota le das?"],
     "reaccion": ["La reacción de {s} jugando {g} lo dice todo 🤯 ¿Qué hubieras dicho tú?",
                  "{s} perdió la cabeza con esto en {g} 🤯 Comenta tu reacción"],
-    "otro": ["{s} vive su peor momento en {g} 🔥 ¿Qué hubieras hecho tú?",
+    "otro": ["Mira lo que hizo {s} en {g} 🔥 ¿Qué hubieras hecho tú?",
              "Esto solo le pasa a {s} en {g} 🔥 Comenta lo que piensas"],
 }
 CIERRE = "Clips de {g} todos los días 🎮 Síguenos"
@@ -635,9 +635,34 @@ def categoria(words):
     return "otro"
 
 
-def hook_title(words, streamer, juego_tag):
+EMOJI = {"risa": "😂", "policia": "🚔", "sorpresa": "😱", "muerte": "💀", "choque": "🚗",
+         "robo": "💰", "reaccion": "🤯", "otro": "🔥"}
+GENERICOS = ["🔥 {s} jugando {g}", "😳 Mira lo que hizo {s} en {g}", "🎮 {s} en {g}",
+             "👀 {s} probando {g}", "🔥 Así juega {s} {g}"]
+TITULO_MALO = re.compile(r"^(gta ?(6|vi)|grand theft auto( vi)?|clip|stream|directo|live|[\W_\d]+)$", re.I)
+
+
+def titulo_original(t):
+    """Titulo que le puso el que hizo el clip en Twitch/Kick, limpio; '' si no sirve."""
+    t = re.sub(r"https?://\S+|#\w+|@\w+", "", t or "")
+    t = re.sub(r"\s+", " ", t).strip(" -|·:")
+    letras = re.sub(r"[^A-Za-zÁÉÍÓÚÑáéíóúñü]", "", t)
+    if len(letras) < 3 or TITULO_MALO.match(t):
+        return ""
+    if re.fullmatch(r"(?i)(ja|je|ji|xd|a)+", letras):
+        return ""
+    return t[:70]
+
+
+def hook_title(words, streamer, juego_tag, original="", idx=0):
     g = "GTA 6" if juego_tag == "gta6" else "el juego"
-    return TITULOS[categoria(words)].format(s=streamer, g=g)
+    t = titulo_original(original)
+    if t:
+        emo = EMOJI[categoria(words)]
+        if streamer.lower().replace(" ", "") not in t.lower().replace(" ", ""):
+            t = f"{t} | {streamer}"
+        return f"{emo} {t}"
+    return GENERICOS[idx % len(GENERICOS)].format(s=streamer, g=g)
 
 
 def make_bio(words, streamer, juego_tag, idx=0):
@@ -713,7 +738,7 @@ def make_clip(c, outdir, cache, idx, juego_tag, zoom):
     length = snap_end_to_words(words, e - s) if not DURACION else e - s
     e = min(total, s + length)
     words = [w for w in words if w["s"] < length]
-    hook = hook_title(words, c["streamer"], juego_tag)
+    hook = hook_title(words, c["streamer"], juego_tag, c.get("title", ""), idx)
     bio = make_bio(words, c["streamer"], juego_tag, idx)
     import unicodedata
     base = no_emoji(hook).replace(c["streamer"], "")
@@ -779,7 +804,7 @@ def main():
     ap.add_argument("--excluir", default="", help="Titulos de clips a saltar, separados por |")
     ap.add_argument("--streamer", help="Solo este streamer de streamers.json (ej. RDjavi)")
     ap.add_argument("--max", type=int, default=5, help="Maximo de clips a sacar (default 5)")
-    ap.add_argument("--por-stream", type=int, default=2, help="Maximo de momentos por stream/canal")
+    ap.add_argument("--por-stream", type=int, default=4, help="Maximo de momentos por stream/canal")
     ap.add_argument("--horas", type=int, default=30, help="Ventana de 'hoy' en horas (default 30)")
     ap.add_argument("--juego", default="gta6", choices=["gta6", "cualquiera"])
     ap.add_argument("--zoom", type=float, default=1.15, help="Zoom del video central (1.0 = sin recorte)")

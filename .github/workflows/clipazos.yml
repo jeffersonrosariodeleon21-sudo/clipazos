@@ -25,6 +25,10 @@ on:
         description: "Cuantos clips"
         required: false
         default: "5"
+      horas:
+        description: "Buscar clips de las ultimas N horas (mas de 30 = clips de la semana)"
+        required: false
+        default: "48"
       prueba:
         description: "Prueba con cualquier juego (si/no)"
         required: false
@@ -73,8 +77,9 @@ jobs:
           STREAMER: ${{ github.event.inputs.streamer }}
           DURACION: ${{ github.event.inputs.duracion }}
           EXCLUIR: ${{ github.event.inputs.excluir }}
+          HORAS: ${{ github.event.inputs.horas || '48' }}
         run: |
-          ARGS=(--max "$MAX")
+          ARGS=(--max "$MAX" --horas "$HORAS")
           if [ -n "$LINK" ]; then ARGS+=(--link "$LINK"); fi
           if [ "$PRUEBA" = "si" ]; then ARGS+=(--prueba); fi
           if [ -n "$STREAMER" ]; then ARGS+=(--streamer "$STREAMER"); fi
