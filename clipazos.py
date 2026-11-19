@@ -88,6 +88,9 @@ def ytdlp_json(url, flat=False, extra=()):
     cmd = YTDLP + ["-J" if flat else "-j", "--skip-download"] + (["--flat-playlist"] if flat else []) + list(extra) + [url]
     r = run(cmd, capture=True, check=False)
     if r.returncode != 0 or not r.stdout.strip():
+        err = (r.stderr or "").strip().splitlines()
+        if err:
+            log(f"   ! yt-dlp: {err[-1][:200]}")
         return None
     try:
         return json.loads(r.stdout.strip().splitlines()[-1] if not flat else r.stdout)
@@ -298,8 +301,9 @@ def twitch_clips(login, hours, juego, display, k):
     out = []
     for n in nodes:
         game = (n.get("game") or {}).get("name", "") if isinstance(n.get("game"), dict) else ""
-        if not game_ok(game + " " + (n.get("title") or ""), juego):
-            continue
+        if not game_ok(game if game else (n.get("title") or ""), juego):
+            continue  # con categoria: solo cuenta la categoria (evita "Just Chatting" con GTA6 en el titulo)
+        log(f"   · clip Twitch de {login} [{game or '?'}]: {(n.get('title') or '')[:50]}")
         url = n.get("url") or (f"https://clips.twitch.tv/{n['slug']}" if n.get("slug") else None)
         if not url:
             continue
@@ -327,7 +331,7 @@ def kick_clips(slug_, hours, juego, display, k):
         if ch_slug != slug_.lower():
             continue  # Kick a veces devuelve clips de otros canales: solo aceptamos los del streamer
         cat = (c.get("category") or {}).get("name", "")
-        if not game_ok(cat + " " + c.get("title", ""), juego):
+        if not game_ok(cat if cat else c.get("title", ""), juego):
             continue
         src = c.get("clip_url") or c.get("video_url")
         if not src:
