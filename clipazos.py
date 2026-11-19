@@ -443,6 +443,7 @@ def choose_window(path, total):
 
 # ---------------------------------------------------------------- transcripcion
 _WHISPER = None
+DURACION = None  # segundos fijos por clip (--duracion)
 
 
 def transcribe(path, start, end):
@@ -698,8 +699,14 @@ def make_clip(c, outdir, cache, idx, juego_tag, zoom):
         s, e, energy = 0.0, total, 0.0
     else:
         s, e, energy = choose_window(piece, total)
+    if DURACION:
+        if total <= DURACION + 2:
+            s, e = 0.0, total
+        else:
+            s = max(0.0, min(s, total - DURACION))
+            e = s + DURACION
     words = transcribe(piece, s, e)
-    length = snap_end_to_words(words, e - s)
+    length = snap_end_to_words(words, e - s) if not DURACION else e - s
     e = min(total, s + length)
     words = [w for w in words if w["s"] < length]
     hook = hook_title(words, c["streamer"], juego_tag)
@@ -764,6 +771,8 @@ def main():
         log(f"Aviso: estas usando Python {sys.version.split()[0]}; usa Python 3.12 (los .bat ya lo hacen con 'py -3.12').")
     ap = argparse.ArgumentParser(description="Saca clips verticales de GTA 6 (no publica nada).")
     ap.add_argument("--link", action="append", help="URL de stream/VOD/clip (YouTube, Twitch, Kick). Repetible.")
+    ap.add_argument("--duracion", type=float, help="Duracion fija de cada clip en segundos (ej. 30)")
+    ap.add_argument("--excluir", default="", help="Titulos de clips a saltar, separados por |")
     ap.add_argument("--streamer", help="Solo este streamer de streamers.json (ej. RDjavi)")
     ap.add_argument("--max", type=int, default=5, help="Maximo de clips a sacar (default 5)")
     ap.add_argument("--por-stream", type=int, default=2, help="Maximo de momentos por stream/canal")
@@ -775,6 +784,8 @@ def main():
     ap.add_argument("--retitular", help="Carpeta del dia: re-renderiza usando los 'hook' editados en clips.json")
     args = ap.parse_args()
     FFMPEG = find_ffmpeg()
+    global DURACION
+    DURACION = args.duracion
     if args.prueba:
         args.max, args.por_stream, args.horas = 1, 1, 24 * 7
 
@@ -804,6 +815,9 @@ def main():
     if not cands:
         log("\nNo encontré streams/clips de GTA 6 de hoy. Prueba con --link URL o --horas 48.")
         return
+    excl = [x.strip().lower() for x in args.excluir.split("|") if x.strip()]
+    if excl:
+        cands = [c for c in cands if (c["title"] or "").strip().lower() not in excl]
     cands.sort(key=lambda c: -c["score"])
     log(f"\n{len(cands)} candidatos; procesando los mejores {args.max}...")
     done = []

@@ -13,6 +13,14 @@ on:
         description: "Solo un streamer (ej. RDjavi; vacio = todos)"
         required: false
         default: ""
+      duracion:
+        description: "Duracion de cada clip en segundos (vacio = automatica)"
+        required: false
+        default: ""
+      excluir:
+        description: "Titulos de clips a saltar, separados por |"
+        required: false
+        default: ""
       max:
         description: "Cuantos clips"
         required: false
@@ -63,11 +71,15 @@ jobs:
           MAX: ${{ github.event.inputs.max || '5' }}
           PRUEBA: ${{ github.event.inputs.prueba }}
           STREAMER: ${{ github.event.inputs.streamer }}
+          DURACION: ${{ github.event.inputs.duracion }}
+          EXCLUIR: ${{ github.event.inputs.excluir }}
         run: |
           ARGS=(--max "$MAX")
           if [ -n "$LINK" ]; then ARGS+=(--link "$LINK"); fi
           if [ "$PRUEBA" = "si" ]; then ARGS+=(--prueba); fi
           if [ -n "$STREAMER" ]; then ARGS+=(--streamer "$STREAMER"); fi
+          if [ -n "$DURACION" ]; then ARGS+=(--duracion "$DURACION"); fi
+          if [ -n "$EXCLUIR" ]; then ARGS+=(--excluir "$EXCLUIR"); fi
           python clipazos.py "${ARGS[@]}" || true
           mkdir -p salida
           cp -r GTA6 PRUEBA salida/ 2>/dev/null || true
