@@ -11,6 +11,7 @@
     {"nombre": "RDjavi",        "kick": "rdjavi",        "twitch": "rdjavi",        "youtube": "rdjavi"},
     {"nombre": "AuronPlay",     "twitch": "auronplay",   "youtube": "AuronPlay"},
     {"nombre": "TheGrefg",      "twitch": "thegrefg",    "youtube": "TheGrefg"},
-    {"nombre": "Rubius",        "twitch": "rubius",      "youtube": "elrubiusOMG"}
+    {"nombre": "Rubius",        "twitch": "rubius",      "youtube": "elrubiusOMG"},
+    {"nombre": "KaiCenat",      "twitch": "kaicenat",    "youtube": "KaiCenatLive"}
   ]
 }
