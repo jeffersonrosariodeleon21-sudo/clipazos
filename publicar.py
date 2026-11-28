@@ -3,7 +3,7 @@
 publicar.py - Programa los mejores clips del dia en Buffer (TikTok, Instagram Reels, YouTube Shorts).
 
 Usa la clave BUFFER_API_KEY (secreto de GitHub). Los videos se suben a un link publico
-temporal (litterbox.catbox.moe, dura 72 h) porque Buffer solo acepta videos por link.
+publico (un "release" del repositorio en GitHub) porque Buffer solo acepta videos por link.
 
 Variables de entorno:
   BUFFER_API_KEY  clave de la API de Buffer (obligatoria)
@@ -57,20 +57,49 @@ def canales():
     return out
 
 
+RELEASE = {}
+
+
 def subir_publico(path):
-    """Sube el video a un link publico directo (https) que dura 72 h."""
-    for intento in range(3):
-        r = subprocess.run(["curl", "-sS", "-m", "600",
-                            "--form-string", "reqtype=fileupload", "--form-string", "time=72h",
-                            "-F", f"fileToUpload=@{path}",
-                            "https://litterbox.catbox.moe/resources/internals/api.php"],
+    """Sube el video como archivo de un 'release' de GitHub (link publico directo; el repo debe ser publico)."""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo:
+        raise RuntimeError("falta GITHUB_REPOSITORY (esto corre en GitHub Actions)")
+    tag = RELEASE.get("tag")
+    if not tag:
+        tag = "clips-" + dt.datetime.now(NY).strftime("%Y%m%d-%H%M")
+        r = subprocess.run(["gh", "release", "create", tag, "--repo", repo, "--title", tag,
+                            "--notes", "Clips del dia para Buffer (se borran solos despues de unos dias)."],
                            capture_output=True, text=True)
-        url = (r.stdout or "").strip()
-        if url.startswith("https://") and url.endswith(".mp4"):
-            return url
-        log(f"   ! subida fallo (intento {intento + 1}): {(r.stdout or r.stderr)[:200]}")
-        time.sleep(10)
-    raise RuntimeError("no se pudo subir el video a un link publico")
+        if r.returncode != 0:
+            raise RuntimeError("no pude crear el release: " + (r.stderr or r.stdout)[:300])
+        RELEASE["tag"] = tag
+    r = subprocess.run(["gh", "release", "upload", tag, str(path), "--repo", repo, "--clobber"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("no pude subir el video: " + (r.stderr or r.stdout)[:300])
+    url = f"https://github.com/{repo}/releases/download/{tag}/{Path(path).name}"
+    # comprobar que se ve sin iniciar sesion (si el repo es privado, Buffer no lo puede bajar)
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "clipazos/1.0"})
+        urllib.request.urlopen(req, timeout=60)
+    except Exception as ex:  # noqa
+        raise RuntimeError(f"el link no es publico ({ex}). El repositorio tiene que ser publico.")
+    return url
+
+
+def limpiar_releases(guardar=6):
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    r = subprocess.run(["gh", "release", "list", "--repo", repo, "--limit", "100", "--json", "tagName,createdAt"],
+                       capture_output=True, text=True)
+    try:
+        rels = sorted((x for x in json.loads(r.stdout or "[]") if x["tagName"].startswith("clips-")),
+                      key=lambda x: x["createdAt"], reverse=True)
+    except Exception:  # noqa
+        return
+    for x in rels[guardar:]:
+        subprocess.run(["gh", "release", "delete", x["tagName"], "--repo", repo, "--yes", "--cleanup-tag"],
+                       capture_output=True)
 
 
 def horarios(n):
@@ -170,6 +199,7 @@ def main():
                 resumen.append(f"{hora:%I:%M %p} {red}: {clip['file']}")
             except Exception as ex:  # noqa
                 log(f"   ✘ {red}: {str(ex)[:300]}")
+    limpiar_releases()
     log("\n========= BUFFER =========")
     log(("BORRADORES (revisalos en Buffer)" if borrador else "PROGRAMADOS") + f": {len(resumen)}")
     for r in resumen:
