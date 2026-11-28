@@ -39,6 +39,10 @@ on:
         description: "Modo gracioso: prioriza clips con risas (si/no)"
         required: false
         default: "si"
+      publicar:
+        description: "Subir a TikTok/Instagram/YouTube con Buffer (si / borrador / no)"
+        required: false
+        default: ""
       prueba:
         description: "Prueba con cualquier juego (si/no)"
         required: false
@@ -103,6 +107,15 @@ jobs:
           cp -r GTA6 PRUEBA salida/ 2>/dev/null || true
           cp clipazos.log salida/ 2>/dev/null || true
           find salida -name "*.json" -delete
+
+      - name: Programar en Buffer (TikTok, Instagram, YouTube)
+        if: ${{ github.event.inputs.prueba != 'si' }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PUBLICAR: ${{ github.event.inputs.publicar || vars.PUBLICAR || 'borrador' }}
+          POR_RED: ${{ vars.POR_RED || '4' }}
+        run: |
+          python publicar.py | tee -a salida/clipazos.log || true
 
       - name: Subir clips para descargar
         uses: actions/upload-artifact@v4

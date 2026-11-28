@@ -1,0 +1,184 @@
+# -*- coding: utf-8 -*-
+"""
+publicar.py - Programa los mejores clips del dia en Buffer (TikTok, Instagram Reels, YouTube Shorts).
+
+Usa la clave BUFFER_API_KEY (secreto de GitHub). Los videos se suben a un link publico
+temporal (litterbox.catbox.moe, dura 72 h) porque Buffer solo acepta videos por link.
+
+Variables de entorno:
+  BUFFER_API_KEY  clave de la API de Buffer (obligatoria)
+  PUBLICAR        "si" = programa los posts; "borrador" = los deja como borradores en Buffer
+  POR_RED         cuantos clips por red al dia (default 4)
+  HORAS_POST      horas de publicacion en New York, separadas por coma (default 12,15,18,21)
+"""
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BASE = Path(__file__).resolve().parent
+NY = ZoneInfo("America/New_York")
+API = "https://api.buffer.com"
+REDES = ("tiktok", "instagram", "youtube")
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def gql(query, variables=None):
+    body = json.dumps({"query": query, "variables": variables or {}}).encode()
+    req = urllib.request.Request(API, data=body, headers={
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}",
+        "User-Agent": "clipazos/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = json.loads(r.read().decode())
+    if data.get("errors"):
+        raise RuntimeError(json.dumps(data["errors"])[:800])
+    return data["data"]
+
+
+def canales():
+    orgs = gql("query { account { organizations { id name } } }")["account"]["organizations"]
+    out = {}
+    for o in orgs:
+        chs = gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service } }",
+                  {"o": o["id"]})["channels"]
+        for c in chs:
+            if c["service"] in REDES and c["service"] not in out:
+                out[c["service"]] = c
+    return out
+
+
+def subir_publico(path):
+    """Sube el video a un link publico directo (https) que dura 72 h."""
+    for intento in range(3):
+        r = subprocess.run(["curl", "-sS", "-m", "600",
+                            "--form-string", "reqtype=fileupload", "--form-string", "time=72h",
+                            "-F", f"fileToUpload=@{path}",
+                            "https://litterbox.catbox.moe/resources/internals/api.php"],
+                           capture_output=True, text=True)
+        url = (r.stdout or "").strip()
+        if url.startswith("https://") and url.endswith(".mp4"):
+            return url
+        log(f"   ! subida fallo (intento {intento + 1}): {(r.stdout or r.stderr)[:200]}")
+        time.sleep(10)
+    raise RuntimeError("no se pudo subir el video a un link publico")
+
+
+def horarios(n):
+    horas = [int(h) for h in os.environ.get("HORAS_POST", "12,15,18,21").split(",") if h.strip()]
+    ahora = dt.datetime.now(NY) + dt.timedelta(minutes=30)
+    out, dia = [], ahora.date()
+    while len(out) < n:
+        for h in horas:
+            t = dt.datetime.combine(dia, dt.time(h, 0), NY)
+            if t > ahora and len(out) < n:
+                out.append(t)
+        dia += dt.timedelta(days=1)
+    return out
+
+
+def limpio(s, n):
+    s = re.sub(r"[<>]", "", s or "").strip()
+    return s[:n]
+
+
+def hashtags(streamer):
+    tag = re.sub(r"[^\w]", "", streamer.lower(), flags=re.U)
+    return f"#{tag} #gta6 #gtavi #streamers #clips #gaming #parati"
+
+
+CREAR = """mutation($input: CreatePostInput!) {
+  createPost(input: $input) {
+    __typename
+    ... on PostActionSuccess { post { id status dueAt } }
+    ... on MutationError { message }
+  }
+}"""
+
+
+def crear_post(canal, clip, url, cuando, borrador):
+    red = canal["service"]
+    texto = f"{clip['bio']} | Créditos: {clip['streamer']} {hashtags(clip['streamer'])}"
+    inp = {"channelId": canal["id"], "schedulingType": "automatic", "mode": "customScheduled",
+           "dueAt": cuando.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+           "assets": [{"video": {"url": url}}], "text": texto}
+    if borrador:
+        inp["saveToDraft"] = True
+    if red == "instagram":
+        inp["metadata"] = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
+    elif red == "youtube":
+        titulo = limpio(re.sub(r"[^\w\s¡!¿?:\"'|,.()-]", "", clip["hook"], flags=re.U), 90).strip()
+        inp["text"] = limpio(texto + " #shorts", 4900)
+        inp["metadata"] = {"youtube": {"title": f"{titulo} #shorts"[:100], "categoryId": "20",
+                                       "type": "short", "madeForKids": False, "privacy": "public"}}
+    res = gql(CREAR, {"input": inp})["createPost"]
+    if res.get("__typename") != "PostActionSuccess":
+        raise RuntimeError(res.get("message") or str(res))
+    return res["post"]
+
+
+def ultima_carpeta():
+    dias = [d for d in (BASE / "GTA6").glob("*") if (d / "clips.json").exists()]
+    return max(dias, key=lambda d: (d / "clips.json").stat().st_mtime) if dias else None
+
+
+def main():
+    if not os.environ.get("BUFFER_API_KEY"):
+        log("Sin BUFFER_API_KEY: no publico nada.")
+        return
+    modo = (os.environ.get("PUBLICAR") or "borrador").strip().lower()
+    if modo in ("no", "0", ""):
+        log("PUBLICAR=no: no publico nada.")
+        return
+    borrador = modo != "si"
+    n = int(os.environ.get("POR_RED") or 4)
+    carpeta = ultima_carpeta()
+    if not carpeta:
+        log("No hay clips de hoy para publicar.")
+        return
+    clips = json.loads((carpeta / "clips.json").read_text(encoding="utf-8"))
+    clips = [c for c in clips if (carpeta / c["file"]).exists()]
+    clips.sort(key=lambda c: c["file"])  # 01 = el mejor
+    clips = clips[:n]
+    chs = canales()
+    log(f"Canales en Buffer: {', '.join(f'{k} ({v['name']})' for k, v in chs.items()) or 'ninguno'}")
+    faltan = [r for r in REDES if r not in chs]
+    if faltan:
+        log(f"Aviso: no encontre en Buffer: {', '.join(faltan)}")
+    cuando = horarios(len(clips))
+    resumen = []
+    for clip, hora in zip(clips, cuando):
+        log(f"\n▶ {clip['file']}  ->  {hora:%Y-%m-%d %I:%M %p} (New York)")
+        try:
+            url = subir_publico(carpeta / clip["file"])
+        except Exception as ex:  # noqa
+            log(f"   ✘ {ex}")
+            continue
+        for red, canal in chs.items():
+            try:
+                p = crear_post(canal, clip, url, hora, borrador)
+                log(f"   ✔ {red}: {'borrador' if borrador else 'programado'} ({p.get('status')})")
+                resumen.append(f"{hora:%I:%M %p} {red}: {clip['file']}")
+            except Exception as ex:  # noqa
+                log(f"   ✘ {red}: {str(ex)[:300]}")
+    log("\n========= BUFFER =========")
+    log(("BORRADORES (revisalos en Buffer)" if borrador else "PROGRAMADOS") + f": {len(resumen)}")
+    for r in resumen:
+        log("  · " + r)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as ex:  # noqa
+        log(f"Error con Buffer: {ex}")
+        sys.exit(0)

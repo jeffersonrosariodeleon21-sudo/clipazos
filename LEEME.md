@@ -13,3 +13,11 @@ Actions → "Clipazos GTA 6" → **Run workflow** → pega un link (opcional) �
 
 ## Cambiar streamers
 Edita `streamers.json` desde la web de GitHub (icono del lápiz).
+
+## Publicar en TikTok, Instagram y YouTube (Buffer)
+Al terminar, `publicar.py` toma los 4 mejores clips (01-04) y los programa en Buffer
+a las 12, 3, 6 y 9 PM (New York) en cada red conectada.
+- Necesita el secreto `BUFFER_API_KEY` (Settings → Secrets and variables → Actions).
+- Variable `PUBLICAR`: `borrador` (default, quedan como borradores para revisar en Buffer),
+  `si` (se publican solos) o `no` (no toca Buffer).
+- Variable `POR_RED`: cuantos clips por red al dia (default 4).
