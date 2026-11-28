@@ -32,7 +32,7 @@ on:
       fuente:
         description: "De donde sacar los clips"
         required: false
-        default: "youtube"
+        default: "todas"
         type: choice
         options: [youtube, twitch, kick, todas]
       gracioso:
@@ -88,7 +88,7 @@ jobs:
           DURACION: ${{ github.event.inputs.duracion }}
           EXCLUIR: ${{ github.event.inputs.excluir }}
           HORAS: ${{ github.event.inputs.horas || '48' }}
-          FUENTE: ${{ github.event.inputs.fuente || 'youtube' }}
+          FUENTE: ${{ github.event.inputs.fuente || 'todas' }}
           GRACIOSO: ${{ github.event.inputs.gracioso || 'si' }}
         run: |
           ARGS=(--max "$MAX" --horas "$HORAS" --fuente "$FUENTE")

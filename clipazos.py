@@ -905,8 +905,8 @@ def main():
     ap.add_argument("--zoom", type=float, default=1.15, help="Zoom del video central (1.0 = sin recorte)")
     ap.add_argument("--fecha", default=dt.date.today().isoformat())
     ap.add_argument("--prueba", action="store_true", help="Prueba: cualquier juego, 1 clip")
-    ap.add_argument("--fuente", default="youtube", choices=["youtube", "twitch", "kick", "todas"],
-                    help="De donde sacar los clips (default youtube)")
+    ap.add_argument("--fuente", default="todas", choices=["youtube", "twitch", "kick", "todas"],
+                    help="De donde sacar los clips (default todas)")
     ap.add_argument("--serio", action="store_true", help="Desactiva el modo gracioso (elige solo por vistas)")
     ap.add_argument("--retitular", help="Carpeta del dia: re-renderiza usando los 'hook' editados en clips.json")
     args = ap.parse_args()
