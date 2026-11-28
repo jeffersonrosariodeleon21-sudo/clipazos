@@ -36,6 +36,11 @@ SKIP_START = 10 * 60    # en streams largos, ignorar los primeros 10 min (charla
 SKIP_END = 3 * 60
 GAME_RE_GTA6 = re.compile(r"gta\s*-?\s*(6|vi)\b|gtavi|gta6|grand\s+theft\s+auto\s+(6|vi)\b", re.I)
 TWITCH_GQL_CLIENT = "kimne78kx3ncx6brgo4mv6wki5h1ko"
+# Modo gracioso: titulos que pone la gente al clipear y risas en lo que se dice
+RISA_TITULO = re.compile(r"ja(ja|j)+|je(je)+|jsj|xd+|lol|lmao|lmfao|kek|risa|gracios|funny|chistos|troll|bug|glitch|"
+                         r"absurd|no puede ser|bro|wtf|😂|🤣|💀|😭|loco|ridicul|payas|\bme meo\b|me muero", re.I)
+RISA_HABLA = re.compile(r"ja(ja)+|je(je)+|ha(ha)+|jsjs|\brisas?\b|me muero|me meo|qu[eé] risa|xd|lmao|"
+                        r"no mames|qu[eé] carajo|qu[eé] verga|bro what|que pendejo|est[aá] loco", re.I)
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
 
 
@@ -755,6 +760,13 @@ def make_clip(c, outdir, cache, idx, juego_tag, zoom):
                 text=" ".join(w["w"] for w in words))
 
 
+def puntos_risa(c):
+    """Cuantas señales de risa tiene un clip ya hecho (lo que se dice + titulo del clip)."""
+    habla = len(RISA_HABLA.findall(c.get("text", "")))
+    titulo = 1 if RISA_TITULO.search(c.get("title_src", "") or "") else 0
+    return min(habla, 6) * 2 + titulo * 3
+
+
 def gather(args, cfg):
     juego = "cualquiera" if args.prueba else args.juego
     cands = []
@@ -810,6 +822,7 @@ def main():
     ap.add_argument("--zoom", type=float, default=1.15, help="Zoom del video central (1.0 = sin recorte)")
     ap.add_argument("--fecha", default=dt.date.today().isoformat())
     ap.add_argument("--prueba", action="store_true", help="Prueba: cualquier juego, 1 clip")
+    ap.add_argument("--serio", action="store_true", help="Desactiva el modo gracioso (elige solo por vistas)")
     ap.add_argument("--retitular", help="Carpeta del dia: re-renderiza usando los 'hook' editados en clips.json")
     args = ap.parse_args()
     FFMPEG = find_ffmpeg()
@@ -847,11 +860,17 @@ def main():
     excl = [x.strip().lower() for x in args.excluir.split("|") if x.strip()]
     if excl:
         cands = [c for c in cands if (c["title"] or "").strip().lower() not in excl]
+    gracioso = not args.serio and not args.link
+    if gracioso:  # los titulos con risa suben en la lista
+        for c in cands:
+            if RISA_TITULO.search(c.get("title") or ""):
+                c["score"] *= 4
     cands.sort(key=lambda c: -c["score"])
-    log(f"\n{len(cands)} candidatos; procesando los mejores {args.max}...")
+    meta = args.max * 2 if gracioso else args.max  # procesa el doble y se queda con los mas graciosos
+    log(f"\n{len(cands)} candidatos; procesando {meta} (modo gracioso: {'si' if gracioso else 'no'})...")
     done = []
     for c in cands:
-        if len(done) >= args.max:
+        if len(done) >= meta:
             break
         try:
             done.append(make_clip(c, outdir, cache, len(done) + 1, "otro" if args.prueba else "gta6", args.zoom))
@@ -860,6 +879,24 @@ def main():
     if not done:
         log("No se pudo generar ningún clip.")
         return
+    if gracioso and len(done) > args.max:
+        import math
+        for c in done:
+            c["risa"] = puntos_risa(c)
+        done.sort(key=lambda c: -((1 + c["risa"]) * math.log10(c["score"] + 10)))
+        for c in done[args.max:]:  # borrar los menos graciosos
+            log(f"   - descartado (poca risa {c['risa']}): {c['file']}")
+            (outdir / c["file"]).unlink(missing_ok=True)
+            (outdir / c["file"]).with_suffix(".jpg").unlink(missing_ok=True)
+        done = done[:args.max]
+        for i, c in enumerate(done, 1):  # renumerar 01, 02... del mas gracioso al menos
+            nuevo = f"{i:02d}_" + c["file"].split("_", 1)[1]
+            for ext in (".mp4", ".jpg"):
+                a, b = (outdir / c["file"]).with_suffix(ext), (outdir / nuevo).with_suffix(ext)
+                if a.exists() and a != b:
+                    a.rename(b)
+            c["file"] = nuevo
+            log(f"   😂 {nuevo}  (risa {c['risa']})")
     (outdir / "clips.json").write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
     write_textos(outdir, done)
     best = sorted(done, key=lambda c: -c["score"])[:3]
