@@ -1,6 +1,6 @@
 # Clipazos en la nube
 
-Todos los días a las 11:30 PM (hora de New York) GitHub saca 5 clips verticales de GTA 6
+Todos los días a las 11:30 PM (hora de New York) GitHub saca 10 clips verticales de GTA 6
 de los streamers de `streamers.json`. Nada se publica: solo quedan para descargar.
 
 ## Descargar los clips

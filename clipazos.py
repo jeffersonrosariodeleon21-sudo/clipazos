@@ -898,7 +898,7 @@ def main():
     ap.add_argument("--duracion", type=float, help="Duracion fija de cada clip en segundos (ej. 30)")
     ap.add_argument("--excluir", default="", help="Titulos de clips a saltar, separados por |")
     ap.add_argument("--streamer", help="Solo este streamer de streamers.json (ej. RDjavi)")
-    ap.add_argument("--max", type=int, default=5, help="Maximo de clips a sacar (default 5)")
+    ap.add_argument("--max", type=int, default=10, help="Maximo de clips a sacar (default 10)")
     ap.add_argument("--por-stream", type=int, default=4, help="Maximo de momentos por stream/canal")
     ap.add_argument("--horas", type=int, default=30, help="Ventana de 'hoy' en horas (default 30)")
     ap.add_argument("--juego", default="gta6", choices=["gta6", "cualquiera"])
@@ -951,7 +951,7 @@ def main():
             if RISA_TITULO.search(c.get("title") or ""):
                 c["score"] *= 4
     cands.sort(key=lambda c: -c["score"])
-    meta = args.max * 2 if gracioso else args.max  # procesa el doble y se queda con los mas graciosos
+    meta = args.max + min(args.max, 5) if gracioso else args.max  # procesa 5 extra y se queda con los mas graciosos
     log(f"\n{len(cands)} candidatos; procesando {meta} (modo gracioso: {'si' if gracioso else 'no'})...")
     done = []
     for c in cands:
