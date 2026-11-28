@@ -255,16 +255,20 @@ def audio_scan_candidates(url, dur, streamer, title, views, k=3):
                  score=v * (views ** 0.5 + 1) / 10, title=title, kind="window") for t, v in peaks]
 
 
-def youtube_streams(handle, hours, juego, k):
+def youtube_streams(handle, hours, juego, k, display=None):
+    """Directos, videos y shorts recientes del canal de YouTube del streamer."""
+    display = display or handle
     cands = []
-    for tab in ("streams", "videos"):
-        pl = ytdlp_json(f"https://www.youtube.com/@{handle}/{tab}", flat=True, extra=["--playlist-items", "1-4"])
+    for tab, n in (("streams", 6), ("videos", 6), ("shorts", 10)):
+        pl = ytdlp_json(f"https://www.youtube.com/@{handle}/{tab}", flat=True, extra=["--playlist-items", f"1-{n}"])
         if not pl:
             continue
         for e in pl.get("entries") or []:
             u = e.get("url") or f"https://www.youtube.com/watch?v={e.get('id')}"
             if e.get("live_status") == "is_live":
                 continue  # en vivo: esperar al VOD (aun no hay heatmap)
+            if tab == "shorts" and not game_ok(e.get("title") or "", juego):
+                continue  # ahorra tiempo: solo shorts que digan GTA 6
             info = ytdlp_json(u)
             if not info:
                 continue
@@ -275,9 +279,19 @@ def youtube_streams(handle, hours, juego, k):
                 d = dt.datetime.strptime(info["upload_date"], "%Y%m%d")
                 if (dt.datetime.now() - d).total_seconds() > (hours + 24) * 3600:
                     continue
-            cands += youtube_candidates(u, info, handle, juego, k)
-        if cands:
-            break
+            dur = info.get("duration") or 0
+            if 0 < dur <= 90:  # short / clip corto: se usa entero
+                title = info.get("title", "")
+                if not game_ok(title + " " + (info.get("description") or "")[:300], juego):
+                    continue
+                v = info.get("view_count") or 0
+                log(f"   · short de YouTube de {display}: {title[:50]}")
+                cands.append(dict(url=u, start=None, end=None, streamer=display, source="youtube-short",
+                                  score=v * 3, title=title, kind="clip", views=v))
+                continue
+            cands += youtube_candidates(u, info, display, juego, k)
+    if not cands:
+        log(f"   - YouTube @{handle}: nada de {juego} en las ultimas {hours} h")
     return cands
 
 
@@ -659,15 +673,84 @@ def titulo_original(t):
     return t[:70]
 
 
+GANCHOS = {  # titulos de respaldo por tipo de momento (cortos, con "GTA 6" para el buscador de TikTok)
+    "risa": ["😂 {s} no aguantó la risa en {g}", "😂 Lo más gracioso de {s} en {g}",
+             "😂 {s} llorando de risa en {g}"],
+    "policia": ["🚔 {s} vs TODA la policía de {g}", "🚨 {s} huyendo de la policía en {g}",
+                "🚔 La peor persecución de {s} en {g}"],
+    "sorpresa": ["😱 {s} no se esperaba ESTO en {g}", "😳 Mira la cara de {s} en {g}",
+                 "😱 Nadie vio venir esto en {g}"],
+    "muerte": ["💀 {s} no duró ni 5 segundos en {g}", "💀 La muerte más absurda de {s} en {g}",
+               "💀 Así murió {s} en {g}"],
+    "choque": ["🚗 {s} no sabe manejar en {g}", "💥 El choque más absurdo de {s} en {g}",
+               "🚗 {s} al volante en {g} 💀"],
+    "robo": ["💰 {s} intenta el robo perfecto en {g}", "💸 El robo de {s} salió MAL en {g}",
+             "💰 {s} se hizo rico en {g}?"],
+    "reaccion": ["🤯 {s} perdió la cabeza en {g}", "🤯 La reacción de {s} lo dice todo",
+                 "😤 {s} explotó jugando {g}"],
+    "otro": ["👀 Mira lo que hizo {s} en {g}", "😳 Esto solo le pasa a {s} en {g}",
+             "🔥 {s} rompió {g}"],
+}
+BASURA = re.compile(r"amara|subt[ií]tul|gracias por ver|suscr[ií]b|like y|dale like", re.I)
+FUERTE = re.compile(r"no+ no+|noo+|qu[eé] (hiciste|es eso|pas[oó])|ay+ |dios|wtf|mierda|puta|corre|vamos|"
+                    r"me (mat|muer|cag)|ayuda|polic", re.I)
+
+
+def frase_gancho(words, max_t=20):
+    """La mejor frase corta que dice el streamer (2-7 palabras) para poner de titulo entre comillas."""
+    frases, cur = [], []
+    for i, w in enumerate(words):
+        if w["s"] > max_t:
+            break
+        cur.append(w)
+        fin = re.search(r"[.!?¡¿…]$", w["w"]) or (i + 1 < len(words) and words[i + 1]["s"] - w["e"] > 0.7)
+        if fin:
+            frases.append(cur); cur = []
+    if cur:
+        frases.append(cur)
+    best, best_p = "", 1
+    for f in frases:
+        txt = " ".join(x["w"] for x in f).strip(" ,.;:-")
+        n = len(txt.split())
+        if not (2 <= n <= 7) or not (6 <= len(txt) <= 38) or BASURA.search(txt):
+            continue
+        if len(set(t.lower() for t in txt.split())) < max(2, n // 2):
+            continue  # "no no no no" repetido -> se queda corto, pero sirve si es fuerte
+        p = 0
+        p += 3 if RISA_HABLA.search(txt) else 0
+        p += 3 if FUERTE.search(txt) else 0
+        p += 2 if re.search(r"[!?]$", txt) else 0
+        p += 1 if f[0]["s"] < 6 else 0  # que se escuche al inicio = gancho
+        if p > best_p:
+            best, best_p = txt, p
+    if not best:
+        return ""
+    best = re.sub(r"^[¡¿]+|[.,;:]+$", "", best).upper()
+    if best.endswith("?") and "¿" not in best:
+        best = "¿" + best
+    elif not best.endswith(("!", "?")):
+        best += "!"
+    if best.endswith("!") and "¡" not in best:
+        best = "¡" + best
+    return best
+
+
 def hook_title(words, streamer, juego_tag, original="", idx=0):
     g = "GTA 6" if juego_tag == "gta6" else "el juego"
+    cat = categoria(words)
+    emo = EMOJI[cat]
     t = titulo_original(original)
-    if t:
-        emo = EMOJI[categoria(words)]
+    if t and len(t.split()) >= 3:  # titulo de quien hizo el clip (suele describir bien el momento)
         if streamer.lower().replace(" ", "") not in t.lower().replace(" ", ""):
-            t = f"{t} | {streamer}"
-        return f"{emo} {t}"
-    return GENERICOS[idx % len(GENERICOS)].format(s=streamer, g=g)
+            t = f"{streamer}: {t}"
+        if juego_tag == "gta6" and not GAME_RE_GTA6.search(t):
+            t += " (GTA 6)"
+        return f"{emo} {t}"[:75]
+    q = frase_gancho(words)
+    if q:
+        return f'{emo} {streamer} en {g}: "{q}"'
+    opts = GANCHOS[cat]
+    return opts[idx % len(opts)].format(s=streamer, g=g)
 
 
 def make_bio(words, streamer, juego_tag, idx=0):
@@ -743,7 +826,7 @@ def make_clip(c, outdir, cache, idx, juego_tag, zoom):
     length = snap_end_to_words(words, e - s) if not DURACION else e - s
     e = min(total, s + length)
     words = [w for w in words if w["s"] < length]
-    hook = hook_title(words, c["streamer"], juego_tag, c.get("title", ""), idx)
+    hook = hook_title(words, c["streamer"], juego_tag, c.get("title", "") if c["kind"] == "clip" else "", idx)
     bio = make_bio(words, c["streamer"], juego_tag, idx)
     import unicodedata
     base = no_emoji(hook).replace(c["streamer"], "")
@@ -784,16 +867,16 @@ def gather(args, cfg):
     for st in lista:
         name = st["nombre"]
         log(f"\n▶ {name}")
-        if st.get("twitch"):
+        if st.get("twitch") and args.fuente in ("todas", "twitch"):
             log(f"   buscando en Twitch ({st['twitch']})...")
             cands += twitch_clips(st["twitch"], hours, juego, name, args.por_stream)
-        if st.get("kick"):
+        if st.get("kick") and args.fuente in ("todas", "kick"):
             log(f"   buscando en Kick ({st['kick']})...")
             cands += kick_clips(st["kick"], hours, juego, name, args.por_stream)
-        if st.get("youtube"):
+        if st.get("youtube") and args.fuente in ("todas", "youtube"):
             log(f"   buscando en YouTube (@{st['youtube']})...")
             try:
-                cands += youtube_streams(st["youtube"], hours, juego, args.por_stream)
+                cands += youtube_streams(st["youtube"], hours, juego, args.por_stream, name)
             except Exception as ex:  # noqa
                 log(f"   ! YouTube {st['youtube']}: {ex}")
         if args.prueba and cands:
@@ -822,6 +905,8 @@ def main():
     ap.add_argument("--zoom", type=float, default=1.15, help="Zoom del video central (1.0 = sin recorte)")
     ap.add_argument("--fecha", default=dt.date.today().isoformat())
     ap.add_argument("--prueba", action="store_true", help="Prueba: cualquier juego, 1 clip")
+    ap.add_argument("--fuente", default="youtube", choices=["youtube", "twitch", "kick", "todas"],
+                    help="De donde sacar los clips (default youtube)")
     ap.add_argument("--serio", action="store_true", help="Desactiva el modo gracioso (elige solo por vistas)")
     ap.add_argument("--retitular", help="Carpeta del dia: re-renderiza usando los 'hook' editados en clips.json")
     args = ap.parse_args()

@@ -29,6 +29,12 @@ on:
         description: "Buscar clips de las ultimas N horas (mas de 30 = clips de la semana)"
         required: false
         default: "48"
+      fuente:
+        description: "De donde sacar los clips"
+        required: false
+        default: "youtube"
+        type: choice
+        options: [youtube, twitch, kick, todas]
       gracioso:
         description: "Modo gracioso: prioriza clips con risas (si/no)"
         required: false
@@ -82,9 +88,10 @@ jobs:
           DURACION: ${{ github.event.inputs.duracion }}
           EXCLUIR: ${{ github.event.inputs.excluir }}
           HORAS: ${{ github.event.inputs.horas || '48' }}
+          FUENTE: ${{ github.event.inputs.fuente || 'youtube' }}
           GRACIOSO: ${{ github.event.inputs.gracioso || 'si' }}
         run: |
-          ARGS=(--max "$MAX" --horas "$HORAS")
+          ARGS=(--max "$MAX" --horas "$HORAS" --fuente "$FUENTE")
           if [ -n "$LINK" ]; then ARGS+=(--link "$LINK"); fi
           if [ "$PRUEBA" = "si" ]; then ARGS+=(--prueba); fi
           if [ "$GRACIOSO" = "no" ]; then ARGS+=(--serio); fi
