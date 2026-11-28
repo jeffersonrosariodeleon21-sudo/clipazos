@@ -24,7 +24,7 @@ on:
       max:
         description: "Cuantos clips"
         required: false
-        default: "10"
+        default: "15"
       horas:
         description: "Buscar clips de las ultimas N horas (mas de 30 = clips de la semana)"
         required: false
@@ -47,7 +47,7 @@ on:
 jobs:
   clips:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 330
     env:
       TZ: America/New_York
       CLIPAZOS_FONT: Arial Black
@@ -82,7 +82,7 @@ jobs:
       - name: Sacar clips
         env:
           LINK: ${{ github.event.inputs.link }}
-          MAX: ${{ github.event.inputs.max || '10' }}
+          MAX: ${{ github.event.inputs.max || '15' }}
           PRUEBA: ${{ github.event.inputs.prueba }}
           STREAMER: ${{ github.event.inputs.streamer }}
           DURACION: ${{ github.event.inputs.duracion }}

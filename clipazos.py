@@ -469,7 +469,10 @@ _WHISPER = None
 DURACION = None  # segundos fijos por clip (--duracion)
 
 
-def transcribe(path, start, end):
+IDIOMAS = {}  # nombre del streamer -> "es" / "en" (de streamers.json)
+
+
+def transcribe(path, start, end, lang="es"):
     global _WHISPER
     from faster_whisper import WhisperModel
     if _WHISPER is None:
@@ -482,7 +485,7 @@ def transcribe(path, start, end):
     audio = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
     if audio.size == 0:
         return []
-    segs, _ = _WHISPER.transcribe(audio, language="es", word_timestamps=True, vad_filter=True,
+    segs, _ = _WHISPER.transcribe(audio, language=lang, word_timestamps=True, vad_filter=True,
                                   beam_size=5, condition_on_previous_text=False)
     words = []
     for s in segs:
@@ -603,13 +606,13 @@ def render(src, start, end, ass_name, out_path, workdir, zoom=1.15):
 
 # ---------------------------------------------------------------- titulos y textos
 CATEGORIAS = [  # (clave, patron en la transcripcion)
-    ("risa", r"jaja|jeje|xd|me muero"),
-    ("policia", r"polic|patrulla|sirena|nos persig|cana|tombo"),
+    ("risa", r"jaja|jeje|xd|me muero|haha|lmao|lmfao|i'm dying"),
+    ("policia", r"polic|patrulla|sirena|nos persig|cana|tombo|cops?\b|police|chase"),
     ("sorpresa", r"no+ no+|qu[eé] hiciste|noo+"),
-    ("muerte", r"mor[ií]|me mataron|muerto|disparo|pum"),
-    ("choque", r"carro|auto|coche|choc|moto"),
-    ("robo", r"dinero|plata|millon|banco|robo|robar"),
-    ("reaccion", r"puta|mierda|wtf|qu[eé] es eso"),
+    ("muerte", r"mor[ií]|me mataron|muerto|disparo|pum|i died|killed|dead|shot"),
+    ("choque", r"carro|auto|coche|choc|moto|crash|\bcar\b"),
+    ("robo", r"dinero|plata|millon|banco|robo|robar|money|bank|rob"),
+    ("reaccion", r"puta|mierda|wtf|qu[eé] es eso|what the|bro what|no way"),
 ]
 
 TITULOS = {
@@ -746,7 +749,7 @@ def hook_title(words, streamer, juego_tag, original="", idx=0):
         if juego_tag == "gta6" and not GAME_RE_GTA6.search(t):
             t += " (GTA 6)"
         return f"{emo} {t}"[:75]
-    q = frase_gancho(words)
+    q = frase_gancho(words) if IDIOMAS.get(streamer, "es") == "es" else ""
     if q:
         return f'{emo} {streamer} en {g}: "{q}"'
     opts = GANCHOS[cat]
@@ -822,7 +825,8 @@ def make_clip(c, outdir, cache, idx, juego_tag, zoom):
         else:
             s = max(0.0, min(s, total - DURACION))
             e = s + DURACION
-    words = transcribe(piece, s, e)
+    lang = IDIOMAS.get(c["streamer"], "es")
+    words = transcribe(piece, s, e, lang)
     length = snap_end_to_words(words, e - s) if not DURACION else e - s
     e = min(total, s + length)
     words = [w for w in words if w["s"] < length]
@@ -898,7 +902,7 @@ def main():
     ap.add_argument("--duracion", type=float, help="Duracion fija de cada clip en segundos (ej. 30)")
     ap.add_argument("--excluir", default="", help="Titulos de clips a saltar, separados por |")
     ap.add_argument("--streamer", help="Solo este streamer de streamers.json (ej. RDjavi)")
-    ap.add_argument("--max", type=int, default=10, help="Maximo de clips a sacar (default 10)")
+    ap.add_argument("--max", type=int, default=15, help="Maximo de clips a sacar (default 15)")
     ap.add_argument("--por-stream", type=int, default=4, help="Maximo de momentos por stream/canal")
     ap.add_argument("--horas", type=int, default=30, help="Ventana de 'hoy' en horas (default 30)")
     ap.add_argument("--juego", default="gta6", choices=["gta6", "cualquiera"])
@@ -932,6 +936,7 @@ def main():
         return
 
     cfg = load_config()
+    IDIOMAS.update({st["nombre"]: st.get("idioma", "es") for st in cfg.get("streamers", [])})
     sub = "PRUEBA" if args.prueba else "GTA6"
     outdir = Path(os.environ.get("CLIPAZOS_OUT", BASE)) / sub / args.fecha
     outdir.mkdir(parents=True, exist_ok=True)
