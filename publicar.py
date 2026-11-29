@@ -203,7 +203,7 @@ def main():
     clips = [c for c in clips if (carpeta / c["file"]).exists()]
     clips.sort(key=lambda c: c["file"])  # 01 = el mejor
     ya = historial()
-    nuevos = [c for c in clips if c.get("url") not in ya]
+    nuevos = [c for c in clips if (c.get("clave") or c.get("url")) not in ya]
     if len(nuevos) < len(clips):
         log(f"Saltando {len(clips) - len(nuevos)} clip(s) que ya se subieron otro dia.")
     clips = nuevos[:n]
@@ -226,8 +226,9 @@ def main():
                 p = crear_post(canal, clip, url, hora, borrador)
                 log(f"   ✔ {red}: {'borrador' if borrador else 'programado'} ({p.get('status')})")
                 resumen.append(f"{hora:%I:%M %p} {red}: {clip['file']}")
-                if clip.get("url") and clip["url"] not in subidos:
-                    subidos.append(clip["url"])
+                k = clip.get("clave") or clip.get("url")
+                if k and k not in subidos:
+                    subidos.append(k)
             except Exception as ex:  # noqa
                 log(f"   ✘ {red}: {str(ex)[:300]}")
     guardar_historial(subidos)

@@ -841,7 +841,7 @@ def make_clip(c, outdir, cache, idx, juego_tag, zoom):
     render(piece, s, e, ass, outdir / fname, outdir, zoom)
     (outdir / ass).unlink(missing_ok=True)
     log(f"   ✔ {fname}  ({e - s:.0f} s)")
-    return dict(file=fname, streamer=c["streamer"], source=c["source"], url=c["url"], title_src=c["title"],
+    return dict(file=fname, streamer=c["streamer"], source=c["source"], url=c["url"], clave=clave_clip(c), title_src=c["title"],
                 piece=str(piece), start=round(s, 2), end=round(e, 2), dur=e - s, hook=hook, bio=bio,
                 score=float(c["score"]) * (1 + max(0.0, energy) / 10), words=words,
                 text=" ".join(w["w"] for w in words))
@@ -852,6 +852,11 @@ def puntos_risa(c):
     habla = len(RISA_HABLA.findall(c.get("text", "")))
     titulo = 1 if RISA_TITULO.search(c.get("title_src", "") or "") else 0
     return min(habla, 6) * 2 + titulo * 3
+
+
+def clave_clip(c):
+    """Identifica un momento: el link, y si es un directo largo, tambien el segundo donde empieza."""
+    return c["url"] if c.get("start") is None else f"{c['url']}#t={int(c['start'])}"
 
 
 def gather(args, cfg):
@@ -951,7 +956,7 @@ def main():
     if hist.exists() and not args.link:
         ya = set(hist.read_text(encoding="utf-8").split())
         antes = len(cands)
-        cands = [c for c in cands if c["url"] not in ya]
+        cands = [c for c in cands if clave_clip(c) not in ya]
         if antes - len(cands):
             log(f"Saltando {antes - len(cands)} clip(s) ya publicados otro dia.")
     excl = [x.strip().lower() for x in args.excluir.split("|") if x.strip()]
