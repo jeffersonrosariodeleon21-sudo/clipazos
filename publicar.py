@@ -155,6 +155,31 @@ def crear_post(canal, clip, url, cuando, borrador):
     return res["post"]
 
 
+HIST = BASE / "publicados.txt"  # links de origen ya subidos (para no repetir clips otro dia)
+
+
+def historial():
+    return set(HIST.read_text(encoding="utf-8").split()) if HIST.exists() else set()
+
+
+def guardar_historial(urls):
+    if not urls:
+        return
+    with open(HIST, "a", encoding="utf-8") as f:
+        for u in urls:
+            f.write(u + "\n")
+    cmds = [["git", "config", "user.name", "clipazos-bot"],
+            ["git", "config", "user.email", "clipazos-bot@users.noreply.github.com"],
+            ["git", "add", "publicados.txt"],
+            ["git", "commit", "-m", "Clips publicados " + dt.datetime.now(NY).strftime("%Y-%m-%d")],
+            ["git", "pull", "--rebase", "-q"], ["git", "push", "-q"]]
+    for c in cmds:
+        r = subprocess.run(c, cwd=BASE, capture_output=True, text=True)
+        if r.returncode != 0:
+            log(f"   ! historial: {' '.join(c[:2])}: {(r.stderr or r.stdout)[:200]}")
+            break
+
+
 def ultima_carpeta():
     dias = [d for d in (BASE / "GTA6").glob("*") if (d / "clips.json").exists()]
     return max(dias, key=lambda d: (d / "clips.json").stat().st_mtime) if dias else None
@@ -177,14 +202,18 @@ def main():
     clips = json.loads((carpeta / "clips.json").read_text(encoding="utf-8"))
     clips = [c for c in clips if (carpeta / c["file"]).exists()]
     clips.sort(key=lambda c: c["file"])  # 01 = el mejor
-    clips = clips[:n]
+    ya = historial()
+    nuevos = [c for c in clips if c.get("url") not in ya]
+    if len(nuevos) < len(clips):
+        log(f"Saltando {len(clips) - len(nuevos)} clip(s) que ya se subieron otro dia.")
+    clips = nuevos[:n]
     chs = canales()
     log(f"Canales en Buffer: {', '.join(f'{k} ({v['name']})' for k, v in chs.items()) or 'ninguno'}")
     faltan = [r for r in REDES if r not in chs]
     if faltan:
         log(f"Aviso: no encontre en Buffer: {', '.join(faltan)}")
     cuando = horarios(len(clips))
-    resumen = []
+    resumen, subidos = [], []
     for clip, hora in zip(clips, cuando):
         log(f"\n▶ {clip['file']}  ->  {hora:%Y-%m-%d %I:%M %p} (New York)")
         try:
@@ -197,8 +226,11 @@ def main():
                 p = crear_post(canal, clip, url, hora, borrador)
                 log(f"   ✔ {red}: {'borrador' if borrador else 'programado'} ({p.get('status')})")
                 resumen.append(f"{hora:%I:%M %p} {red}: {clip['file']}")
+                if clip.get("url") and clip["url"] not in subidos:
+                    subidos.append(clip["url"])
             except Exception as ex:  # noqa
                 log(f"   ✘ {red}: {str(ex)[:300]}")
+    guardar_historial(subidos)
     limpiar_releases()
     log("\n========= BUFFER =========")
     log(("BORRADORES (revisalos en Buffer)" if borrador else "PROGRAMADOS") + f": {len(resumen)}")

@@ -947,6 +947,13 @@ def main():
     if not cands:
         log("\nNo encontré streams/clips de GTA 6 de hoy. Prueba con --link URL o --horas 48.")
         return
+    hist = BASE / "publicados.txt"  # clips ya subidos a redes: no repetirlos
+    if hist.exists() and not args.link:
+        ya = set(hist.read_text(encoding="utf-8").split())
+        antes = len(cands)
+        cands = [c for c in cands if c["url"] not in ya]
+        if antes - len(cands):
+            log(f"Saltando {antes - len(cands)} clip(s) ya publicados otro dia.")
     excl = [x.strip().lower() for x in args.excluir.split("|") if x.strip()]
     if excl:
         cands = [c for c in cands if (c["title"] or "").strip().lower() not in excl]
