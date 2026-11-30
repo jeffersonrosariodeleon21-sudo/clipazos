@@ -27,10 +27,11 @@ CONFIG = BASE / "streamers.json"
 
 # ---------------------------------------------------------------- ajustes
 # Basado en el algoritmo de TikTok 2026: retencion/finalizacion manda.
-# Clips de entretenimiento rinden mejor en ~15-35 s; gancho en los 2 primeros s.
-MIN_LEN = 15.0
-TARGET_LEN = 28.0
-MAX_LEN = 60.0
+# Clips de mas de 1 minuto (TikTok solo paga/premia videos de +60 s); gancho en los 2 primeros s.
+MIN_LEN = 62.0
+TARGET_LEN = 75.0
+MAX_LEN = 100.0
+MIN_CLIP_CORTO = 45.0  # clips de Twitch/Kick mas cortos que esto se saltan (quedarian muy cortos)
 PRE_ROLL = 3.0          # segundos antes del pico (gancho: cortar justo antes del momento clave)
 SKIP_START = 10 * 60    # en streams largos, ignorar los primeros 10 min (charla/intro)
 SKIP_END = 3 * 60
@@ -191,10 +192,10 @@ def youtube_candidates(url, info, streamer, juego, k=3):
     if peaks:
         for mid, s, e, v in peaks:
             # ventana de busqueda alrededor del pico; luego se refina por audio
-            w0 = max(0, s - 20)
-            w1 = min(dur, e + 25)
-            if w1 - w0 > 200:
-                w0, w1 = mid - 100, mid + 100
+            w0 = max(0, s - 45)
+            w1 = min(dur, e + 75)
+            if w1 - w0 > 260:
+                w0, w1 = max(0, mid - 110), min(dur, mid + 150)
             out.append(dict(url=url, start=w0, end=w1, streamer=streamer, source="youtube-heatmap",
                             score=v * (views ** 0.5 + 1), title=title, kind="window"))
         log(f"   + {len(out)} picos de 'lo mas repetido' en: {title[:70]}")
@@ -203,7 +204,7 @@ def youtube_candidates(url, info, streamer, juego, k=3):
     chat = youtube_chat_peaks(url, dur, k=k)
     if chat:
         for t, c in chat:
-            out.append(dict(url=url, start=max(0, t - 60), end=min(dur, t + 30), streamer=streamer,
+            out.append(dict(url=url, start=max(0, t - 90), end=min(dur, t + 75), streamer=streamer,
                             source="youtube-chat", score=c * (views ** 0.5 + 1) / 50, title=title, kind="window"))
         log(f"   + {len(out)} picos de chat en: {title[:70]}")
         return out
@@ -251,7 +252,7 @@ def audio_scan_candidates(url, dur, streamer, title, views, k=3):
         return []
     env = energy_curve(f, sr=2000)
     peaks = energy_peaks(env, k=k, skip_long=dur > 40 * 60, total=dur)
-    return [dict(url=url, start=max(0, t - 45), end=t + 30, streamer=streamer, source="audio",
+    return [dict(url=url, start=max(0, t - 60), end=t + 90, streamer=streamer, source="audio",
                  score=v * (views ** 0.5 + 1) / 10, title=title, kind="window") for t, v in peaks]
 
 
@@ -459,8 +460,10 @@ def choose_window(path, total):
     end = k * 0.25
     if end - start < MIN_LEN:
         end = min(total, start + MIN_LEN)
-    if end - start > TARGET_LEN + 12 and quiet < 10:
-        end = start + TARGET_LEN + 12
+        if end - start < MIN_LEN:  # el pedazo se acaba: empezar antes para llegar al minuto
+            start = max(0.0, end - MIN_LEN)
+    if end - start > TARGET_LEN + 15 and quiet < 10:
+        end = start + TARGET_LEN + 15
     return start, min(end, total), float(sc[peak_i])
 
 
@@ -815,6 +818,8 @@ def make_clip(c, outdir, cache, idx, juego_tag, zoom):
     log(f"\n[{idx}] {c['streamer']} · {c['source']} · {c['title'][:60]}")
     piece = download_piece(c, cache)
     total = duration_of(piece)
+    if c["kind"] == "clip" and total < MIN_CLIP_CORTO and not DURACION and c.get("source") != "clip-link":
+        raise RuntimeError(f"clip muy corto ({total:.0f} s), busco otro mas largo")
     if c["kind"] == "clip" and total <= MIN_LEN + 8:
         s, e, energy = 0.0, total, 0.0
     else:
