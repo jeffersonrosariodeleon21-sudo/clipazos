@@ -14,7 +14,7 @@ on:
         required: false
         default: ""
       duracion:
-        description: "Duracion de cada clip en segundos (vacio = automatica, 62-100 s)"
+        description: "Duracion de cada clip en segundos (vacio = automatica, 32-75 s)"
         required: false
         default: ""
       excluir:

@@ -27,11 +27,11 @@ CONFIG = BASE / "streamers.json"
 
 # ---------------------------------------------------------------- ajustes
 # Basado en el algoritmo de TikTok 2026: retencion/finalizacion manda.
-# Clips de mas de 1 minuto (TikTok solo paga/premia videos de +60 s); gancho en los 2 primeros s.
-MIN_LEN = 62.0
-TARGET_LEN = 75.0
-MAX_LEN = 100.0
-MIN_CLIP_CORTO = 45.0  # clips de Twitch/Kick mas cortos que esto se saltan (quedarian muy cortos)
+# Clips de mas de 30 s (pedido del usuario); gancho en los 2 primeros s.
+MIN_LEN = 32.0
+TARGET_LEN = 45.0
+MAX_LEN = 75.0
+MIN_CLIP_CORTO = 31.0  # clips de Twitch/Kick de 30 s o menos se saltan
 PRE_ROLL = 3.0          # segundos antes del pico (gancho: cortar justo antes del momento clave)
 SKIP_START = 10 * 60    # en streams largos, ignorar los primeros 10 min (charla/intro)
 SKIP_END = 3 * 60
