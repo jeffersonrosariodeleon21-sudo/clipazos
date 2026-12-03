@@ -33,7 +33,6 @@ FUENTES = {
     "CNBC": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
     "CNBC Economía": "https://www.cnbc.com/id/20910258/device/rss/rss.html",
     "investingLive": "https://investinglive.com/feed/",
-    "FXStreet": "https://www.fxstreet.com/rss/news",
     "Oro (Google News)": "https://news.google.com/rss/search?q=precio+del+oro+OR+gold+price&hl=es-419&gl=US&ceid=US:es-419",
     "Tesla (Google News)": "https://news.google.com/rss/search?q=Tesla+stock+OR+acciones+Tesla&hl=es-419&gl=US&ceid=US:es-419",
 }
