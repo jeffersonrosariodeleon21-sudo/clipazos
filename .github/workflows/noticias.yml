@@ -38,7 +38,8 @@ jobs:
       - name: Leer y publicar noticias
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-          ROL_ID: ${{ vars.NOTICIAS_ROL_ID }}
+          AVISAR_USUARIOS: "806624149258502165"   # rd___rey
+          AVISAR_ROLES: "1578053299679264970"     # Noble
           MIN_NIVEL: ${{ github.event.inputs.min_nivel || vars.NOTICIAS_MIN_NIVEL || 'normal' }}
         run: python noticias/noticias.py
 

@@ -8,7 +8,8 @@ Tesla, y las publica en un canal de Discord con un webhook:
 
 Variables de entorno:
     DISCORD_WEBHOOK   webhook del canal (si falta, solo imprime: modo prueba)
-    ROL_ID            (opcional) id de un rol para avisar en las 🔴
+    AVISAR_USUARIOS   ids de usuarios a mencionar en las 🔴 (separados por coma)
+    AVISAR_ROLES      ids de roles a mencionar en las 🔴 (separados por coma)
     MIN_NIVEL         alta | media | normal  (que publicar; por defecto normal)
     MAX_POR_VUELTA    maximo de noticias por vuelta (por defecto 8)
     HORAS             solo noticias de las ultimas N horas (por defecto 3)
@@ -154,10 +155,15 @@ ICONO = {"alta": "🔴", "media": "🟡", "normal": "⚪"}
 ORDEN = {"normal": 0, "media": 1, "alta": 2}
 
 
-def publicar(webhook, n, rol):
+USUARIOS = [x for x in os.environ.get("AVISAR_USUARIOS", "").replace(",", " ").split() if x]
+ROLES = [x for x in os.environ.get("AVISAR_ROLES", "").replace(",", " ").split() if x]
+
+
+def publicar(webhook, n, rol=None):
     contenido = ""
     if n["nivel"] == "alta":
-        contenido = "🔴 **NOTICIA IMPORTANTE**" + (f" <@&{rol}>" if rol else "")
+        avisos = [f"<@{u}>" for u in USUARIOS] + [f"<@&{r}>" for r in ROLES]
+        contenido = "🔴 **NOTICIA IMPORTANTE** " + " ".join(avisos)
     embed = {
         "title": f"{ICONO[n['nivel']]} {n['titulo']}"[:256],
         "url": n["link"] or None,
@@ -166,8 +172,8 @@ def publicar(webhook, n, rol):
         "footer": {"text": f"{n['fuente']} · impacto {n['nivel']}"},
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(n["ts"])),
     }
-    datos = {"content": contenido, "embeds": [embed],
-             "allowed_mentions": {"roles": [rol] if rol else []}}
+    datos = {"content": contenido.strip(), "embeds": [embed],
+             "allowed_mentions": {"users": USUARIOS, "roles": ROLES}}
     for _ in range(3):
         r = requests.post(webhook, json=datos, timeout=20)
         if r.status_code == 429:
@@ -180,7 +186,7 @@ def publicar(webhook, n, rol):
 
 def main():
     webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
-    rol = os.environ.get("ROL_ID", "").strip()
+    rol = None
     min_nivel = os.environ.get("MIN_NIVEL", "normal").strip() or "normal"
     maximo = int(os.environ.get("MAX_POR_VUELTA", "8") or 8)
     horas = float(os.environ.get("HORAS", "3") or 3)
