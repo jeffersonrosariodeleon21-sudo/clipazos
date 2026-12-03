@@ -26,6 +26,8 @@ BASE = Path(__file__).resolve().parent
 NY = ZoneInfo("America/New_York")
 API = "https://api.buffer.com"
 REDES = ("tiktok", "instagram", "youtube")
+# Buffer deja solo 3 posts de YouTube en cualquier ventana de 24 h; con 2 al dia nunca se pasa.
+YT_HORAS = {int(h) for h in os.environ.get("YT_HORAS", "12,21").split(",") if h.strip()}
 
 
 def log(*a):
@@ -222,6 +224,10 @@ def main():
             log(f"   ✘ {ex}")
             continue
         for red, canal in chs.items():
+            # YouTube en Buffer: maximo 3 posts en 24 h moviles -> solo 2 al dia (12 PM y 9 PM)
+            if red == "youtube" and hora.hour not in YT_HORAS:
+                log(f"   · youtube: salto este (YouTube solo a las {', '.join(str(h) for h in sorted(YT_HORAS))} h)")
+                continue
             try:
                 p = crear_post(canal, clip, url, hora, borrador)
                 log(f"   ✔ {red}: {'borrador' if borrador else 'programado'} ({p.get('status')})")
