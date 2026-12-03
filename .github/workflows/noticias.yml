@@ -1,0 +1,50 @@
+name: Noticias del mercado (Discord)
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # cada 10 minutos (GitHub a veces se atrasa un poco)
+  workflow_dispatch:
+    inputs:
+      min_nivel:
+        description: "Que publicar: normal (todas), media o alta"
+        required: false
+        default: ""
+
+concurrency:
+  group: noticias
+  cancel-in-progress: false
+
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Paquetes
+        run: pip install -q feedparser requests
+
+      - name: Recordar noticias ya publicadas
+        uses: actions/cache/restore@v4
+        with:
+          path: noticias/vistas.json
+          key: noticias-vistas-${{ github.run_id }}
+          restore-keys: noticias-vistas-
+
+      - name: Leer y publicar noticias
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          ROL_ID: ${{ vars.NOTICIAS_ROL_ID }}
+          MIN_NIVEL: ${{ github.event.inputs.min_nivel || vars.NOTICIAS_MIN_NIVEL || 'normal' }}
+        run: python noticias/noticias.py
+
+      - name: Guardar noticias ya publicadas
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: noticias/vistas.json
+          key: noticias-vistas-${{ github.run_id }}
