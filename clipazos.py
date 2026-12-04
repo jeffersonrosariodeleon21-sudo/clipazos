@@ -48,6 +48,10 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 _LOGF = None
 
 
+# titulos que TikTok/YouTube castigan (contenido sexual): esos clips se saltan
+NSFW = re.compile(r"boob|naked|desnud|penis|pene\b|nsfw|porn|sexo|\bsex\b|tetas|culo|onlyfans", re.I)
+
+
 def log(*a):
     global _LOGF
     msg = " ".join(str(x) for x in a)
@@ -368,6 +372,8 @@ def twitch_clips(login, hours, juego, display, k):
     for n in nodes:
         game = (n.get("game") or {}).get("name", "") if isinstance(n.get("game"), dict) else ""
         if not game_ok(game if game else (n.get("title") or ""), juego):
+            continue
+        if NSFW.search(n.get("title") or ""):
             continue  # con categoria: solo cuenta la categoria (evita "Just Chatting" con GTA6 en el titulo)
         log(f"   · clip Twitch de {login} [{game or '?'}]: {(n.get('title') or '')[:50]}")
         url = n.get("url") or (f"https://clips.twitch.tv/{n['slug']}" if n.get("slug") else None)
@@ -398,6 +404,8 @@ def kick_clips(slug_, hours, juego, display, k):
             continue  # Kick a veces devuelve clips de otros canales: solo aceptamos los del streamer
         cat = (c.get("category") or {}).get("name", "")
         if not game_ok(cat if cat else c.get("title", ""), juego):
+            continue
+        if NSFW.search(c.get("title", "")):
             continue
         src = c.get("clip_url") or c.get("video_url")
         if not src:
