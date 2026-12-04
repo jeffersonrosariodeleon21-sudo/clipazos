@@ -154,4 +154,40 @@ dia2 = dict(name="Wick empieza de cero - Dia 2", header="WICK EMPIEZA DE CERO ·
     dict(who="W", say="¡Mañana aprendo el [[stop loss]]! ¡Síguenos para el Día 3!"),
   ])
 
-ALL = {"noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
+# ---------------- NOTICIA REAL (viernes 4 dic, con el dato ya publicado) ----------------
+noticia_real = dict(name="noticia-empleo-real-4dic", header="NOTICIA DEL DÍA",
+  pal=[(30, 60, 200), (150, 60, 220), (255, 110, 120)],
+  disclaimer="Datos: BLS vía Fox Business e IBTimes; mercados: FMP y Unusual Whales, antes de las 9:00 am ET del 4 dic. Educativo, no es consejo financiero.",
+  lines=[
+    dict(who="K", say="¡Se perdieron seis mil empleos en Estados Unidos!", cap="¡Se PERDIERON 6,000 empleos en EE. UU.!",
+         panel=dict(type="big", title="Empleo de noviembre", big="-6,000", bcol=RED, sub="Se esperaba +86,000 (consenso Dow Jones)")),
+    dict(who="W", say="¿Perdieron? ¿Y buscaron debajo del sofá?"),
+    dict(who="K", say="No, muchacho. Los expertos esperaban ochenta y seis mil empleos nuevos, y salió en negativo.",
+         cap="No, muchacho. Esperaban 86,000 empleos nuevos, y salió en negativo."),
+    dict(who="K", say="Y borraron empleos de antes: septiembre bajó de sesenta mil a solo tres mil, y octubre, de ciento sesenta y cinco mil a ciento cuarenta y cuatro mil.",
+         cap="Y revisaron: septiembre bajó de 60,000 a solo 3,000, y octubre, de 165,000 a 144,000.",
+         panel=dict(type="text", title="Revisiones", lines=["Septiembre: 60,000 → 3,000", "Octubre: 165,000 → 144,000", ("78,000 empleos menos", RED)])),
+    dict(who="W", say="¡Entonces todo está horrible!"),
+    dict(who="K", say="No todo. El desempleo bajó de cuatro punto uno a cuatro por ciento.",
+         cap="No todo. El desempleo bajó de 4.1% a 4.0%.",
+         panel=dict(type="big", title="Desempleo", big="4.0%", bcol=GREEN, sub="Antes 4.1% · se esperaba 4.1%")),
+    dict(who="K", say="Y los salarios subieron cero punto dos por ciento en el mes, menos de lo esperado. En un año, tres por ciento.",
+         cap="Y los salarios subieron 0.2% en el mes, menos de lo esperado. En un año, 3%.",
+         panel=dict(type="text", title="Salario por hora", lines=[("Mensual: +0.2% (esperado 0.3%)", RED), "Anual: +3.0% (esperado 3.0%)"])),
+    dict(who="W", say="¿Y el mercado lloró?"),
+    dict(who="K", say="Antes de las nueve, el euro subía cero punto dos por ciento: el dólar aflojó un poco. El oro rebotó, aunque seguía uno por ciento abajo en el día.",
+         cap="Antes de las 9, el euro subía 0.2%: el dólar aflojó un poco. El oro rebotó, aunque seguía 1% abajo en el día.",
+         panel=dict(type="text", title="Antes de las 9:00 am ET", lines=[("EUR/USD: 1.084 (+0.2%)", GREEN), ("Oro (futuros): 3,734 (-1%)", RED), "Mínimo del día: 3,654"])),
+    dict(who="K", say="El fondo que sigue al Nasdaq cien subió un poquito con el dato, pero seguía uno punto tres por ciento abajo. Ya venía golpeado por Open [[A I]].",
+         cap="El fondo del Nasdaq 100 (QQQ) subió un poco con el dato, pero seguía 1.3% abajo. Ya venía golpeado por OpenAI.",
+         panel=dict(type="text", title="Nasdaq 100 (QQQ)", lines=[("Con el dato: +0.3%", GREEN), ("Contra el jueves: -1.3%", RED), "Antes de la apertura"])),
+    dict(who="W", say="Entonces la Fed ya no sube las tasas, ¿verdad?"),
+    dict(who="K", say="¡No tan rápido! Minutos después, en [[Polymarket]] la subida de un cuarto de punto seguía en noventa y tres por ciento. La Fed decide el miércoles nueve.",
+         cap="¡No tan rápido! Minutos después, en Polymarket la subida de 0.25 seguía en 93%. La Fed decide el miércoles 9.",
+         panel=dict(type="big", title="Fed · miércoles 9 dic", big="93%", bcol=PURPLE, sub="Probabilidad de subida de 0.25 según Polymarket, tras el dato")),
+    dict(who="W", say="¿Noventa y tres? ¡Ojalá mis notas!", cap="¿93%? ¡Ojalá mis notas!"),
+    dict(who="K", say="¿Tú qué crees: la Fed sube o se frena? Coméntalo abajo.",
+         panel=dict(type="text", title="¿Tú qué dices?", fs=64, lines=[("¿SUBE?", GREEN), ("¿o SE FRENA?", RED), "Coméntalo abajo"])),
+  ] + CLOSE)
+
+ALL = {"noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
