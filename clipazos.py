@@ -190,51 +190,97 @@ def youtube_candidates(url, info, streamer, juego, k=3):
     out = []
     peaks = heatmap_peaks(info.get("heatmap"), dur, k=k)
     if peaks:
+        # El heatmap solo dice "en estos ~2 min" (1% del directo). El chat dice el SEGUNDO exacto.
+        per_s = youtube_chat_series(url) if dur > 20 * 60 else None
         for mid, s, e, v in peaks:
-            # ventana de busqueda alrededor del pico; luego se refina por audio
+            hint_abs, fuerza = (None, 0.0)
+            if per_s:
+                hint_abs, fuerza = chat_burst(per_s, s - 20, e + 40)
+            if hint_abs is not None and fuerza >= 1.5:
+                w0 = max(0, hint_abs - 50)
+                w1 = min(dur, hint_abs + 70)
+                out.append(dict(url=url, start=w0, end=w1, streamer=streamer, source="youtube-heatmap+chat",
+                                score=v * (views ** 0.5 + 1) * (1 + min(fuerza, 6) / 6), title=title,
+                                kind="window", hint=hint_abs - w0))
+                continue
+            # sin chat: ventana de busqueda alrededor del pico; luego se refina por audio
             w0 = max(0, s - 45)
             w1 = min(dur, e + 75)
             if w1 - w0 > 260:
                 w0, w1 = max(0, mid - 110), min(dur, mid + 150)
             out.append(dict(url=url, start=w0, end=w1, streamer=streamer, source="youtube-heatmap",
                             score=v * (views ** 0.5 + 1), title=title, kind="window"))
-        log(f"   + {len(out)} picos de 'lo mas repetido' en: {title[:70]}")
+        con_chat = sum(1 for c in out if c.get("hint") is not None)
+        log(f"   + {len(out)} picos de 'lo mas repetido' ({con_chat} ubicados al segundo con el chat) en: {title[:70]}")
         return out
     # sin heatmap -> chat replay -> audio
     chat = youtube_chat_peaks(url, dur, k=k)
     if chat:
         for t, c in chat:
-            out.append(dict(url=url, start=max(0, t - 90), end=min(dur, t + 75), streamer=streamer,
+            w0 = max(0, t - 50)
+            out.append(dict(url=url, start=w0, end=min(dur, t + 70), streamer=streamer, hint=t - w0,
                             source="youtube-chat", score=c * (views ** 0.5 + 1) / 50, title=title, kind="window"))
         log(f"   + {len(out)} picos de chat en: {title[:70]}")
         return out
     return audio_scan_candidates(url, dur, streamer, title, views, k)
 
 
-def youtube_chat_peaks(url, dur, k=3, bin_s=15):
+CHAT_LAG = 7  # el chat reacciona unos segundos DESPUES del momento
+CHAT_HYPE = re.compile(r"kekw|lul|omegalul|jaja|jeje|xd|lmao|lol|pog|omg|wtf|clip|nooo|ayy|💀|😂|🤣|😱|🔥", re.I)
+
+
+def youtube_chat_series(url):
+    """Mensajes del chat repetido por segundo (los de risa/hype cuentan triple). None si no hay chat."""
     tmp = BASE / "_cache" / "chat"
     tmp.mkdir(parents=True, exist_ok=True)
     vid = re.sub(r"\W", "", url)[-11:]
     out = tmp / vid
-    log("   ... sin heatmap, bajando el chat repetido (puede tardar)")
-    run(YTDLP + ["--skip-download", "--write-subs", "--sub-langs", "live_chat", "-o", str(out), url], check=False)
     f = next(iter(tmp.glob(vid + "*.live_chat.json")), None)
     if not f:
-        return []
-    bins = {}
+        log("   ... bajando el chat repetido para ubicar el momento exacto (puede tardar)")
+        run(YTDLP + ["--skip-download", "--write-subs", "--sub-langs", "live_chat", "-o", str(out), url], check=False)
+        f = next(iter(tmp.glob(vid + "*.live_chat.json")), None)
+    if not f:
+        return None
+    per_s = {}
     with open(f, encoding="utf-8", errors="replace") as fh:
         for line in fh:
             m = re.search(r'"videoOffsetTimeMsec"\s*:\s*"?(\d+)', line)
             if m:
-                b = int(m.group(1)) // 1000 // bin_s
-                bins[b] = bins.get(b, 0) + 1
+                sec = int(m.group(1)) // 1000
+                per_s[sec] = per_s.get(sec, 0) + (3 if CHAT_HYPE.search(line[-600:]) else 1)
+    return per_s or None
+
+
+def chat_burst(per_s, a, b, win=10):
+    """Segundo (ya restado el retraso del chat) con la rafaga mas fuerte entre a y b, y su fuerza
+    comparada con lo normal del chat alrededor."""
+    best_t, best_v = None, 0.0
+    for t in range(int(a), int(b)):
+        v = sum(per_s.get(t + i, 0) for i in range(win))
+        if v > best_v:
+            best_t, best_v = t, v
+    if best_t is None:
+        return None, 0.0
+    ctx = sum(per_s.get(t, 0) for t in range(best_t - 120, best_t + 120)) / 24.0 + 1
+    return max(0, best_t - CHAT_LAG), best_v / ctx
+
+
+def youtube_chat_peaks(url, dur, k=3, bin_s=15):
+    per_s = youtube_chat_series(url)
+    if not per_s:
+        return []
+    bins = {}
+    for sec, c in per_s.items():
+        bins[sec // bin_s] = bins.get(sec // bin_s, 0) + c
     picked = []
     for b, c in sorted(bins.items(), key=lambda x: -x[1]):
         t = b * bin_s
         if dur > 40 * 60 and (t < SKIP_START or t > dur - SKIP_END):
             continue
         if all(abs(t - p[0]) > 120 for p in picked):
-            picked.append((t, c))
+            t2, _ = chat_burst(per_s, t - 10, t + bin_s + 10)
+            picked.append((t2 if t2 is not None else t, c))
         if len(picked) >= k:
             break
     return picked
@@ -428,15 +474,21 @@ def energy_peaks(db, k=3, skip_long=False, total=0, min_gap=120):
     return picked
 
 
-def choose_window(path, total):
-    """Dentro de un pedazo descargado, ubica el momento clave (pico de reaccion) y arma la ventana."""
+def choose_window(path, total, hint=None):
+    """Dentro de un pedazo descargado, ubica el momento clave (pico de reaccion) y arma la ventana.
+    hint = segundo (dentro del pedazo) donde el chat dice que paso algo."""
     import numpy as np
     db = energy_curve(path)
     if len(db) < 20:
         return 0.0, min(total, TARGET_LEN), 0.0
     sm = np.convolve(db, np.ones(6) / 6, mode="same")
     ctx = np.convolve(db, np.ones(80) / 80, mode="same")
-    sc = sm - 0.6 * ctx
+    # reaccion = mas fuerte que lo normal Y un salto brusco (grito, risa explosiva), no solo volumen alto
+    salto = np.maximum(0, sm - np.concatenate([np.full(12, sm[0]), sm[:-12]]))
+    sc = sm - 0.6 * ctx + 0.5 * salto
+    if hint is not None:
+        t = np.arange(len(sc)) * 0.25
+        sc = sc + 8.0 * np.exp(-((t - hint) / 12.0) ** 2)  # preferir lo que marca el chat
     lo = int(PRE_ROLL * 4)
     hi = max(lo + 1, len(sc) - int(6 * 4))
     peak_i = lo + int(np.argmax(sc[lo:hi]))
@@ -823,7 +875,7 @@ def make_clip(c, outdir, cache, idx, juego_tag, zoom):
     if c["kind"] == "clip" and total <= MIN_LEN + 8:
         s, e, energy = 0.0, total, 0.0
     else:
-        s, e, energy = choose_window(piece, total)
+        s, e, energy = choose_window(piece, total, c.get("hint"))
     if DURACION:
         if total <= DURACION + 2:
             s, e = 0.0, total
