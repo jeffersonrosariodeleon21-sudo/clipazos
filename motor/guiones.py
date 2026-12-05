@@ -190,4 +190,34 @@ noticia_real = dict(name="noticia-empleo-real-4dic", header="NOTICIA DEL DÍA",
          panel=dict(type="text", title="¿Tú qué dices?", fs=64, lines=[("¿SUBE?", GREEN), ("¿o SE FRENA?", RED), "Coméntalo abajo"])),
   ] + CLOSE)
 
-ALL = {"noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
+# ---------------- RESUMEN REAL (domingo 6 dic, semana completa) ----------------
+resumen_real = dict(name="resumen-semana-real-6dic", header="RESUMEN DE LA SEMANA",
+  disclaimer="Semana 27 nov - 4 dic. Datos: FMP, BLS vía BigGo, CME FedWatch. Educativo, no es consejo financiero.",
+  lines=[
+    dict(who="K", say="¡Nvidia se hundió casi ocho por ciento esta semana!", cap="¡Nvidia se HUNDIÓ casi 8% esta semana!",
+         panel=dict(type="big", title="Nvidia · esta semana", big="-7.8%", bcol=RED, sub="cerró el viernes en $138.81")),
+    dict(who="W", say="¡Mi corona! ¿Y todo se cayó igual?"),
+    dict(who="K", say="No, muchacho. Mira la semana completa: ganó el oro, con tres por ciento, y Tesla, casi tres.",
+         cap="No, muchacho. Mira la semana completa: ganó el oro, con 3%, y Tesla, casi 3%.",
+         panel=dict(type="bars", title="Viernes a viernes", items=[("Oro", 3.1), ("Tesla", 2.7), ("Nasdaq", 0.2), ("S&P 500", 0.0), ("EUR/USD", -1.0), ("Apple", -3.5), ("Nvidia", -7.8)])),
+    dict(who="K", say="El Nasdaq subió apenas, el [[S and P]] quinientos quedó plano, el euro bajó uno por ciento y Apple, tres y medio.",
+         cap="El Nasdaq subió apenas, el S&P 500 quedó plano, el EUR/USD bajó 1% y Apple, 3.5%."),
+    dict(who="W", say="¿Plano? ¡Como mi cuenta de ahorros!"),
+    dict(who="K", say="La noticia fuerte fue el viernes: Nvidia cayó por dudas sobre la inteligencia artificial y un posible retraso en su informe trimestral.",
+         cap="La noticia fuerte fue el viernes: Nvidia cayó por dudas sobre la IA y un posible retraso en su informe trimestral.",
+         panel=dict(type="text", title="Viernes 4 dic", lines=[("Nvidia: -7.8% en un día", RED), "Dudas sobre las ventas de OpenAI", "Posible retraso del informe 10-Q", ("Nasdaq ese día: -2.4%", RED)])),
+    dict(who="K", say="Y el empleo salió feo: se perdieron seis mil puestos, cuando esperaban unos noventa mil nuevos.",
+         cap="Y el empleo salió feo: se perdieron 6,000 puestos, cuando esperaban unos 90,000 nuevos.",
+         panel=dict(type="big", title="Empleo de noviembre", big="-6,000", bcol=RED, sub="Se esperaban unos +90,000 · Desempleo: 4.0%")),
+    dict(who="W", say="¿Perdieron seis mil? ¡Yo pierdo un calcetín y lloro!", cap="¿Perdieron 6,000? ¡Yo pierdo un calcetín y lloro!"),
+    dict(who="K", say="Aun así, el desempleo bajó a cuatro por ciento.", cap="Aun así, el desempleo bajó a 4.0%."),
+    dict(who="K", say="Lo que viene: el miércoles decide la Fed, y el mercado da más de noventa y cinco por ciento de probabilidad a que suba las tasas. El jueves sale la inflación.",
+         cap="Lo que viene: el miércoles decide la Fed, y el mercado da más de 95% de probabilidad a que suba las tasas. El jueves sale la inflación.",
+         panel=dict(type="cal", title="Semana que viene", rows=[("MIÉ|9 DIC", "Fed, 2 pm ET. Subida: +95%", RED), ("JUE|10 DIC", "Inflación IPC (8:30 am ET)", PURPLE)])),
+    dict(who="W", say="¡Entonces apuesto mi mesada!"),
+    dict(who="K", say="¡Quieto! Primero aprende. En nuestro Discord, [[Candle Kingdom]], repasamos la semana. Comenta [[Discord]] y te pasamos el link.",
+         cap="¡Quieto! Primero aprende. En nuestro Discord, Candle Kingdom, repasamos la semana. Comenta DISCORD y te pasamos el link.",
+         panel=dict(type="text", title="Únete al reino", fs=58, lines=[("CANDLE KINGDOM", PURPLE), "Nuestro Discord de trading", ("Comenta: DISCORD", GREEN)])),
+  ] + CLOSE)
+
+ALL = {"resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
