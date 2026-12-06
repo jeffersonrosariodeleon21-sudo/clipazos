@@ -159,7 +159,7 @@ def panel_img(p, t_in):
         draw_candles(d, box, seq[:nshow], [m for m in p.get("marks", []) if m[0] < nshow], norm=(lo, hi))
         if p.get("note"): ctext(d, (cx, PY1 - 45), p["note"], F(40), p.get("ncol", INK))
     elif k == "cal":
-        y = ty + 25
+        y = ty + 8
         for day, txt, col in p["rows"]:
             d.rounded_rectangle([PX0 + 40, y, PX0 + 290, y + 120], 24, fill=col)
             dl = day.split("|")
@@ -168,7 +168,7 @@ def panel_img(p, t_in):
             ll = wrap(d, txt, F(40), PX1 - PX0 - 360)
             for j, l in enumerate(ll[:2]):
                 d.text((PX0 + 315, y + 60 + (j - (len(ll[:2]) - 1) / 2) * 48), l, font=F(40), fill=INK, anchor="lm")
-            y += 145
+            y += 134
     return im
 
 # ---------- main render ----------

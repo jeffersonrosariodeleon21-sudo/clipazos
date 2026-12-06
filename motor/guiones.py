@@ -220,4 +220,36 @@ resumen_real = dict(name="resumen-semana-real-6dic", header="RESUMEN DE LA SEMAN
          panel=dict(type="text", title="Únete al reino", fs=58, lines=[("CANDLE KINGDOM", PURPLE), "Nuestro Discord de trading", ("Comenta: DISCORD", GREEN)])),
   ] + CLOSE)
 
-ALL = {"resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
+# ---------------- LO QUE VIENE REAL (semana 7-11 dic, datos verificados el 6 dic) ----------------
+_cal_real = dict(type="cal", title="7-11 dic (hora ET)", rows=[("MIÉ|9 DIC", "La Fed decide: 2:00 pm", RED), ("MIÉ|9 DIC", "Broadcom y Adobe, al cierre", BLUE), ("JUE|10 DIC", "Inflación IPC: 8:30 am", PURPLE), ("JUE|10 DIC", "Costco, al cierre", GREEN)])
+viene_real = dict(name="lo-que-viene-real-7dic", header="LO QUE VIENE",
+  pal=[(20, 120, 200), (110, 70, 220), (240, 90, 160)],
+  disclaimer="Datos al 6 dic: Fed, BLS, CME FedWatch vía FXEmpire, Schwab, Stock Titan, FMP. Educativo, no es consejo financiero.",
+  lines=[
+    dict(who="K", say="¡El miércoles la Fed puede subir las tasas!", cap="¡El miércoles la Fed puede SUBIR las tasas!",
+         panel=dict(type="big", title="MIÉRCOLES 9 DIC", big="2:00 PM", bcol=RED, sub="Decisión de la Fed (hora del Este)")),
+    dict(who="W", say="¿Las tazas? ¡Pero si apenas alcanzo la mesa!"),
+    dict(who="K", say="Las tasas de interés, muchacho. Mira tu semana.", panel=_cal_real),
+    dict(who="K", say="Miércoles: decide la Fed, y Broadcom y Adobe dan resultados. Jueves: inflación, y Costco.", cap="Miércoles: la Fed, Broadcom y Adobe. Jueves: inflación y Costco."),
+    dict(who="W", say="¿Y qué espera el mercado de la Fed?"),
+    dict(who="K", say="Una subida de un cuarto de punto. El viernes, [[C M E Fed Watch]] le daba noventa y cuatro punto seis por ciento de probabilidad.",
+         cap="Una subida de 0.25 puntos. El viernes, CME FedWatch le daba 94.6% de probabilidad.",
+         panel=dict(type="big", title="Subida de 0.25 puntos", big="94.6%", bcol=PURPLE, sub="CME FedWatch al 4 dic · de 3.75-4.00% pasaría a 4.00-4.25%")),
+    dict(who="W", say="¿Aunque el viernes se perdieron empleos?"),
+    dict(who="K", say="Aun así. Se perdieron seis mil en noviembre, pero el desempleo bajó a cuatro por ciento.",
+         cap="Aun así. Se perdieron 6,000 empleos en noviembre, pero el desempleo bajó a 4.0%.",
+         panel=dict(type="text", title="Empleo de noviembre", lines=[("Empleos: -6,000", RED), ("Desempleo: 4.0%", GREEN), "Dato del viernes 4 dic"])),
+    dict(who="W", say="¿Y a mí en qué me afecta?"),
+    dict(who="K", say="Tasas altas encarecen el dinero. Eso suele ayudar al dólar y pesar sobre la bolsa y el oro.",
+         panel=dict(type="text", title="Tasas más altas", lines=[("Dinero más caro", INK), ("Dólar: suele subir", GREEN), ("Bolsa y oro: suelen sufrir", RED)])),
+    dict(who="K", say="Pero lo que más mueve es la sorpresa, y lo que digan del futuro. Ese día publican sus nuevas proyecciones.",
+         panel=dict(type="text", title="Ojo el miércoles", lines=["2:00 pm: decisión", ("Nuevas proyecciones de la Fed", PURPLE), "2:30 pm: rueda de prensa"])),
+    dict(who="K", say="Y el jueves a las ocho y media sale la inflación. Si sale alta, hay más presión para seguir subiendo.",
+         cap="Y el jueves a las 8:30 sale la inflación. Si sale alta, hay más presión para seguir subiendo.",
+         panel=dict(type="big", title="Jueves 10 dic", big="IPC", bcol=PURPLE, sub="Inflación de noviembre · 8:30 am ET")),
+    dict(who="W", say="¡Y Costco! ¿Reportan el precio del [[hot dog]]?", cap="¡Y Costco! ¿Reportan el precio del hot dog?"),
+    dict(who="K", say="Concéntrate. ¿Tú qué crees: la Fed sube o se frena? Coméntalo.",
+         panel=dict(type="text", title="¿Tú qué dices?", fs=64, lines=[("¿SUBE?", GREEN), ("¿o SE FRENA?", RED), "Coméntalo abajo"])),
+  ] + CLOSE)
+
+ALL = {"viene_real": viene_real, "resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
