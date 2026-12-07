@@ -124,7 +124,7 @@ def limpio(s, n):
 
 def hashtags(streamer):
     tag = re.sub(r"[^\w]", "", streamer.lower(), flags=re.U)
-    return f"#{tag} #gta6 #gtavi #streamers #clips #gaming #parati"
+    return f"#{tag} #gta6 #gtavi #streamers #humor"
 
 
 CREAR = """mutation($input: CreatePostInput!) {

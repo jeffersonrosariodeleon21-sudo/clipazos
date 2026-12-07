@@ -111,15 +111,15 @@ jobs:
           cp clipazos.log salida/ 2>/dev/null || true
           find salida -name "*.json" -delete
 
-      - name: Programar en Buffer (TikTok, Instagram, YouTube)
-        if: ${{ github.event.inputs.prueba != 'si' }}
+      - name: Diagnostico y prueba (sin publicar)
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GH_TOKEN: ${{ github.token }}
-          PUBLICAR: ${{ github.event.inputs.publicar || vars.PUBLICAR || 'borrador' }}
-          POR_RED: ${{ vars.POR_RED || '4' }}
         run: |
-          python publicar.py | tee -a salida/clipazos.log || true
+          python diag.py || true
+          gh release create prueba-formato --prerelease --title "Prueba de formato" --notes "prueba" --target formato-nuevo || true
+          gh release upload prueba-formato GTA6/*/*.mp4 --clobber
+          ls -la GTA6/*/
 
       - name: Subir clips para descargar
         uses: actions/upload-artifact@v4
