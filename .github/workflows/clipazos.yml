@@ -57,7 +57,7 @@ jobs:
     timeout-minutes: 330
     env:
       TZ: America/New_York
-      CLIPAZOS_FONT: Arial Black
+      CLIPAZOS_FONT: Archivo Black
     steps:
       - uses: actions/checkout@v4
 
@@ -70,11 +70,11 @@ jobs:
         with:
           deno-version: v2.x
 
-      - name: ffmpeg y fuente Arial Black
+      - name: ffmpeg y fuente de los subtitulos
         run: |
-          echo ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true | sudo debconf-set-selections
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg ttf-mscorefonts-installer fontconfig
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq ffmpeg fontconfig
+          mkdir -p ~/.fonts && cp fuentes/*.ttf ~/.fonts/
           fc-cache -f >/dev/null
 
       - name: Paquetes de Python

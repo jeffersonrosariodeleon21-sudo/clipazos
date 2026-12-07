@@ -124,7 +124,7 @@ def limpio(s, n):
 
 def hashtags(streamer):
     tag = re.sub(r"[^\w]", "", streamer.lower(), flags=re.U)
-    return f"#{tag} #gta6 #gtavi #streamers #clips #gaming #parati"
+    return f"#{tag} #gta6 #gtavi #streamers #humor"
 
 
 CREAR = """mutation($input: CreatePostInput!) {
@@ -147,7 +147,7 @@ def crear_post(canal, clip, url, cuando, borrador):
     if red == "instagram":
         inp["metadata"] = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
     elif red == "youtube":
-        titulo = limpio(re.sub(r"[^\w\s¡!¿?:\"'|,.()-]", "", clip["hook"], flags=re.U), 90).strip()
+        titulo = limpio(re.sub(r"[^\w\s¡!¿?:\"'|,.()-]", "", clip["hook"].replace("\u00a0", " "), flags=re.U), 90).strip()
         inp["text"] = limpio(texto + " #shorts", 4900)
         inp["metadata"] = {"youtube": {"title": f"{titulo} #shorts"[:100], "categoryId": "20",
                                        "type": "short", "madeForKids": False, "privacy": "public"}}

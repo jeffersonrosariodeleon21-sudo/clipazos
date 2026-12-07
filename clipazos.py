@@ -31,7 +31,12 @@ CONFIG = BASE / "streamers.json"
 MIN_LEN = 32.0
 TARGET_LEN = 45.0
 MAX_LEN = 75.0
-MIN_CLIP_CORTO = 31.0  # clips de Twitch/Kick de 30 s o menos se saltan
+# Casi todos los clips virales de Twitch/Kick duran 28-30 s: antes se botaban por cortos.
+# Ahora se aceptan desde 27.5 s y el adelanto del inicio (TEASER) los pasa de los 30 s.
+MIN_CLIP_CORTO = 27.5
+MIN_FINAL = 30.5        # lo publicado siempre dura mas de 30 s (pedido del usuario)
+TEASER = 2.5            # segundos del mejor momento que se muestran primero (gancho)
+CAM_H = 680             # alto de la camara del streamer en el formato camara arriba / juego abajo
 PRE_ROLL = 3.0          # segundos antes del pico (gancho: cortar justo antes del momento clave)
 SKIP_START = 10 * 60    # en streams largos, ignorar los primeros 10 min (charla/intro)
 SKIP_END = 3 * 60
@@ -49,7 +54,7 @@ _LOGF = None
 
 
 # titulos que TikTok/YouTube castigan (contenido sexual): esos clips se saltan
-NSFW = re.compile(r"boob|naked|desnud|penis|pene\b|nsfw|porn|sexo|\bsex\b|tetas|culo|onlyfans", re.I)
+NSFW = re.compile(r"boob|naked|desnud|penis|pene\b|nsfw|porn|sexo|\bsex\b|tetas|culo|onlyfans|duch(a|ita)|strip|tac[oó]n|lesb|hot tub|\bass\b|caliente|gore", re.I)
 
 
 def log(*a):
@@ -584,7 +589,7 @@ def no_emoji(s):
 
 
 def wrap_title(t, n=24):
-    words, lines, cur = t.split(), [], ""
+    words, lines, cur = t.split(" "), [], ""  # split(" "): no separa "GTA 6" (espacio duro)
     for w in words:
         if len(cur) + len(w) + 1 > n and cur:
             lines.append(cur); cur = w
@@ -595,7 +600,9 @@ def wrap_title(t, n=24):
     return "\\N".join(lines[:3])
 
 
-def build_ass(words, title, length, out, font=os.environ.get("CLIPAZOS_FONT", "Arial Black")):
+def build_ass(words, title, length, out, font=os.environ.get("CLIPAZOS_FONT", "Arial Black"), cam=False):
+    sub_y = 1330 if cam else 1400
+    title_y = CAM_H - 100 if cam else 170
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -606,15 +613,15 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,{font},96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,5,40,40,0,1
-Style: Title,{font},66,&H00FFFFFF,&H00FFFFFF,&H00000000,&HE6000000,1,0,0,0,100,100,0,0,3,18,0,8,70,70,250,1
+Style: Title,{font},66,&H00FFFFFF,&H00FFFFFF,&H00000000,&HE6000000,1,0,0,0,100,100,0,0,3,18,0,8,70,70,{title_y},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
     if title:
-        # Titulo-gancho arriba todo el clip (TikTok indexa el texto en pantalla). Entra con un "pop".
-        ev.append(f"Dialogue: 1,{ass_time(0)},{ass_time(length)},Title,,0,0,0,,"
+        # Titulo-gancho solo al principio: despues estorba y hace que el video se vea quieto.
+        ev.append(f"Dialogue: 1,{ass_time(0)},{ass_time(min(length, 6.5))},Title,,0,0,0,,"
                   f"{{\\fscx80\\fscy80\\t(0,180,\\fscx100\\fscy100)}}{wrap_title(ass_clean(no_emoji(title)).upper())}")
     # grupos de hasta 3 palabras; palabra actual en amarillo y mas grande
     groups, cur = [], []
@@ -644,23 +651,129 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 else:
                     parts.append(txt)
             ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(min(e, length))},Sub,,0,0,0,,"
-                      f"{{\\pos(540,1430)\\fs{fs}}}" + " ".join(parts))
+                      f"{{\\pos(540,{sub_y})\\fs{fs}}}" + " ".join(parts))
     Path(out).write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
 
-def render(src, start, end, ass_name, out_path, workdir, zoom=1.15):
-    """1080x1920: fondo = mismo video desenfocado; video original centrado; subtitulos quemados."""
-    fw = int(1080 * zoom) // 2 * 2
-    vf = (f"[0:v]fps=fps='min(source_fps,60)',split=2[a][b];"
-          f"[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-          f"gblur=sigma=28,eq=brightness=-0.10:saturation=1.15[bg];"
-          f"[b]scale={fw}:-2,crop=min(iw\\,1080):ih[fg];"
-          f"[bg][fg]overlay=(W-w)/2:(H-h)/2-40,ass={ass_name},format=yuv420p[v]")
-    cmd = [FFMPEG, "-v", "error", "-y", "-ss", f"{start:.2f}", "-to", f"{end:.2f}", "-i", str(src),
-           "-filter_complex", vf, "-map", "[v]", "-map", "0:a?",
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-profile:v", "high",
-           "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
-           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-movflags", "+faststart", str(out_path)]
+def detectar_camara(src, start, end, n=14):
+    """Busca la camara del streamer (una cara quieta en el mismo sitio y pegada a un borde).
+    Devuelve (x, y, w, h) en pixeles del video o None si no esta seguro."""
+    try:
+        import cv2
+        import numpy as np
+        cap = cv2.VideoCapture(str(src))
+        W, H = int(cap.get(3)), int(cap.get(4))
+        if W < H:
+            return None
+        esc = 1280 / W
+        cas = [cv2.CascadeClassifier(cv2.data.haarcascades + f) for f in
+               ("haarcascade_frontalface_default.xml", "haarcascade_frontalface_alt2.xml", "haarcascade_profileface.xml")]
+        caras, grises = [], []
+        for i in range(n):
+            cap.set(cv2.CAP_PROP_POS_MSEC, 1000 * (start + (end - start) * (i + 0.5) / n))
+            ok, fr = cap.read()
+            if not ok:
+                continue
+            g = cv2.cvtColor(cv2.resize(fr, (1280, int(H * esc))), cv2.COLOR_BGR2GRAY)
+            grises.append(g.astype(np.float32))
+            k = len(grises) - 1
+            for c in cas:
+                for (x, y, w, h) in c.detectMultiScale(g, 1.08, 4, minSize=(34, 34), maxSize=(330, 330)):
+                    caras.append((k, x + w / 2, y + h / 2, w))
+        cap.release()
+        if len(grises) < n // 2:
+            return None
+        alto = grises[0].shape[0]
+        mejor, votos = None, 0
+        for _, cx, cy, w in caras:
+            # el centro de la pantalla es el juego: ahi las caras son personajes
+            if 0.33 < cx / 1280 < 0.67 and 0.2 < cy / alto < 0.85:
+                continue
+            g = [f for f in caras if abs(f[1] - cx) < 0.7 * w and abs(f[2] - cy) < 0.7 * w and 0.5 < f[3] / w < 2]
+            v = len({f[0] for f in g})
+            if v > votos:
+                mejor, votos = g, v
+        if not mejor or votos < 0.45 * len(grises):
+            return None
+        cx, cy, fw = (float(np.median([f[i] for f in mejor])) for i in (1, 2, 3))
+        # bordes de la camara: lineas que no se mueven en ningun fotograma
+        gx = np.percentile([np.abs(np.diff(g, axis=1)) for g in grises], 20, axis=0)
+        gy = np.percentile([np.abs(np.diff(g, axis=0)) for g in grises], 20, axis=0)
+        y0, y1 = int(max(0, cy - fw)), int(min(alto - 1, cy + fw))
+        x0, x1 = int(max(0, cx - fw)), int(min(1279, cx + fw))
+        col, fil = gx[y0:y1].mean(axis=0), gy[:, x0:x1].mean(axis=1)
+
+        def borde(v, c, sent, tope):
+            rango = [int(c + sent * d) for d in range(int(0.75 * fw), int(3.2 * fw))]
+            rango = [i for i in rango if 0 <= i < len(v)]
+            llega = len(rango) < int(3.2 * fw) - int(0.75 * fw)
+            if rango:
+                i = max(rango, key=lambda q: v[q])
+                if v[i] > 9 and v[i] > 4 * np.median(v):
+                    return i + 2 * -sent
+            return tope if llega else int(c + sent * 1.7 * fw)
+        L, R = borde(col, cx, -1, 0), borde(col, cx, 1, 1279)
+        T, B = borde(fil, cy, -1, 0), borde(fil, cy, 1, alto - 1)
+        w, h = R - L, B - T
+        if w < 80 or h < 70:
+            return None
+        asp = 1080 / CAM_H
+        if w / h > asp:      # sobra ancho: recortar centrado en la cara
+            nw = h * asp
+            L = min(max(L, cx - nw / 2), R - nw)
+            w = nw
+        else:
+            nh = w / asp
+            T = min(max(T, cy - 0.5 * nh), B - nh)
+            h = nh
+        box = [int(v / esc) // 2 * 2 for v in (L, T, w, h)]
+        box[2], box[3] = min(box[2], W - box[0]) // 2 * 2, min(box[3], H - box[1]) // 2 * 2
+        return tuple(box)
+    except Exception as ex:  # noqa
+        log(f"   (sin deteccion de camara: {ex})")
+        return None
+
+
+def mejor_instante(path, s, e, dur):
+    """Segundo (dentro de s..e) donde empieza el momento mas fuerte, para el adelanto del inicio."""
+    import numpy as np
+    db = energy_curve(path, start=s, dur=e - s)
+    sm = np.convolve(db, np.ones(6) / 6, mode="same")
+    ctx = np.convolve(db, np.ones(60) / 60, mode="same")
+    sc = sm - 0.6 * ctx
+    lo, hi = int(8 * 4), int((e - s - dur - 0.5) * 4)
+    if hi <= lo:
+        return None
+    return max(0.0, (lo + int(np.argmax(sc[lo:hi]))) * 0.25 - 0.5)
+
+
+def render(src, start, end, ass_name, out_path, workdir, zoom=1.15, cam=None, teaser=None):
+    """1080x1920. Con camara: streamer arriba y juego abajo. Sin camara: juego grande, fondo desenfocado.
+    teaser = (inicio, duracion) del mejor momento, que se muestra antes del clip."""
+    tramos = ([(teaser[0], teaser[0] + teaser[1])] if teaser else []) + [(start, end)]
+    cmd = [FFMPEG, "-v", "error", "-y"]
+    for a, b in tramos:
+        cmd += ["-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", str(src)]
+    n = len(tramos)
+    f = "".join(f"[{i}:v]fps=30,setpts=PTS-STARTPTS,setsar=1[v{i}];"
+                f"[{i}:a]aresample=44100,asetpts=PTS-STARTPTS[a{i}];" for i in range(n))
+    f += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac];"
+    if cam:
+        x, y, w, h = cam
+        gh = 1920 - CAM_H
+        f += (f"[vc]split=2[c][g];"
+              f"[c]crop={w}:{h}:{x}:{y},scale=1080:{CAM_H}:flags=lanczos,setsar=1[cam];"
+              f"[g]scale=-2:{gh},crop=1080:{gh},setsar=1[jue];[cam][jue]vstack")
+    else:
+        f += ("[vc]split=2[a][b];"
+              "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+              "gblur=sigma=28,eq=brightness=-0.10:saturation=1.15[bg];"
+              "[b]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350[fg];"
+              "[bg][fg]overlay=0:(H-h)/2")
+    f += f",ass={ass_name},format=yuv420p[v];[ac]loudnorm=I=-14:TP=-1.5:LRA=11[au]"
+    cmd += ["-filter_complex", f, "-map", "[v]", "-map", "[au]", "-c:v", "libx264", "-preset", "veryfast",
+            "-crf", "20", "-profile:v", "high", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
+            "-movflags", "+faststart", str(out_path)]
     run(cmd, cwd=workdir)
     # miniatura para revisar rapido que sea juego y no charla
     run([FFMPEG, "-v", "error", "-y", "-ss", "2", "-i", str(out_path), "-frames:v", "1", "-vf", "scale=360:-2",
@@ -811,6 +924,7 @@ def hook_title(words, streamer, juego_tag, original="", idx=0):
             t = f"{streamer}: {t}"
         if juego_tag == "gta6" and not GAME_RE_GTA6.search(t):
             t += " (GTA 6)"
+        t = re.sub(r"(?i)\bgta (6|vi)\b", "GTA\u00a06", t)
         return f"{emo} {t}"[:75]
     q = frase_gancho(words) if IDIOMAS.get(streamer, "es") == "es" else ""
     if q:
@@ -819,15 +933,31 @@ def hook_title(words, streamer, juego_tag, original="", idx=0):
     return opts[idx % len(opts)].format(s=streamer, g=g)
 
 
-def make_bio(words, streamer, juego_tag, idx=0):
+PREGUNTAS = {
+    "risa": ["¿Te reíste o no? 😂", "Etiqueta al amigo que haría esto 😂"],
+    "policia": ["¿Tú te escapabas? 🚔", "¿Cuántas estrellas aguantas tú? 🚨"],
+    "sorpresa": ["¿Lo viste venir? 😳", "¿Qué harías tú ahí? 😱"],
+    "muerte": ["Comenta F 💀", "¿Cuánto durabas tú? 💀"],
+    "choque": ["¿Manejas mejor o peor? 🚗", "Del 1 al 10, ¿qué tan mal maneja? 💥"],
+    "robo": ["¿Le salió bien o mal? 💰", "¿Tú te quedabas con el dinero? 💸"],
+    "reaccion": ["¿Cómo reaccionabas tú? 🤯", "¿Exageró o no? 🤔"],
+    "otro": ["¿Qué hubieras hecho tú? 👇", "¿Te ha pasado en GTA 6? 👇"],
+}
+
+
+def make_bio(words, streamer, juego_tag, idx=0, hook=""):
+    """Descripcion unica por clip: lo que pasa en ESE clip + una pregunta (antes se repetia la misma plantilla)."""
+    cat = categoria(words)
+    q = PREGUNTAS[cat][idx % 2]
+    if hook:
+        return f"{hook} {q}".replace("\u00a0", " ")
     g = "GTA 6" if juego_tag == "gta6" else "el juego"
-    opts = BIOS[categoria(words)]
-    return opts[idx % len(opts)].format(s=streamer, g=g) + " • " + CIERRE.format(g=g)
+    return BIOS[cat][idx % 2].format(s=streamer, g=g) + " " + q
 
 
 def hashtags(streamer):
     tag = re.sub(r"[^\w]", "", streamer.lower(), flags=re.U)
-    return f"#{tag} #gta6 #gtavi #streamers #clips #gaming #parati"
+    return f"#{tag} #gta6 #gtavi #streamers #humor"
 
 
 def write_textos(outdir, clips):
@@ -891,24 +1021,43 @@ def make_clip(c, outdir, cache, idx, juego_tag, zoom):
             s = max(0.0, min(s, total - DURACION))
             e = s + DURACION
     lang = IDIOMAS.get(c["streamer"], "es")
-    words = transcribe(piece, s, e, lang)
+    try:
+        words = transcribe(piece, s, e, lang)
+    except Exception as ex:  # noqa  (clips sin voz: whisper falla; se publican sin subtitulos)
+        log(f"   (sin subtitulos: {str(ex)[:80]})")
+        words = []
     length = snap_end_to_words(words, e - s) if not DURACION else e - s
     e = min(total, s + length)
     words = [w for w in words if w["s"] < length]
     hook = hook_title(words, c["streamer"], juego_tag, c.get("title", "") if c["kind"] == "clip" else "", idx)
-    bio = make_bio(words, c["streamer"], juego_tag, idx)
+    bio = make_bio(words, c["streamer"], juego_tag, idx, hook)
     import unicodedata
     base = no_emoji(hook).replace(c["streamer"], "")
     base = unicodedata.normalize("NFKD", base).encode("ascii", "ignore").decode()
     fname = f"{idx:02d}_{slug(c['streamer'], 15)}_{slug(base, 30)}.mp4"
     ass = f"_sub_{idx:02d}.ass"
-    build_ass(words, hook, e - s, outdir / ass)
-    render(piece, s, e, ass, outdir / fname, outdir, zoom)
+    # titulo de plantilla ("mira lo que hizo X") = no sabemos que pasa en el clip: baja en la lista
+    generico = hook in [x.format(s=c["streamer"], g="GTA 6") for v in GANCHOS.values() for x in v]
+    cam = detectar_camara(piece, s, e)
+    teaser, tw = None, words
+    if not DURACION:
+        td = max(TEASER, MIN_FINAL + 0.5 - (e - s))
+        ti = mejor_instante(piece, s, e, td)
+        if ti is not None:
+            teaser = (s + ti, td)
+            tw = [dict(w, s=max(0.0, w["s"] - ti), e=min(td, w["e"] - ti)) for w in words if ti <= w["s"] < ti + td]
+            tw += [dict(w, s=w["s"] + td, e=w["e"] + td) for w in words]
+    largo = e - s + (teaser[1] if teaser else 0)
+    if not DURACION and c.get("source") != "clip-link" and largo < MIN_FINAL:
+        raise RuntimeError(f"queda muy corto ({largo:.0f} s)")
+    build_ass(tw, hook, largo, outdir / ass, cam=bool(cam))
+    render(piece, s, e, ass, outdir / fname, outdir, zoom, cam, teaser)
     (outdir / ass).unlink(missing_ok=True)
-    log(f"   ✔ {fname}  ({e - s:.0f} s)")
+    log(f"   ✔ {fname}  ({largo:.0f} s, {'camara arriba ' + str(cam) if cam else 'sin camara'}, "
+        f"{'con' if teaser else 'sin'} adelanto)")
     return dict(file=fname, streamer=c["streamer"], source=c["source"], url=c["url"], clave=clave_clip(c), title_src=c["title"],
-                piece=str(piece), start=round(s, 2), end=round(e, 2), dur=e - s, hook=hook, bio=bio,
-                score=float(c["score"]) * (1 + max(0.0, energy) / 10), words=words,
+                piece=str(piece), start=round(s, 2), end=round(e, 2), dur=largo, cam=cam, teaser=teaser, words_video=tw, hook=hook, bio=bio,
+                score=float(c["score"]) * (1 + max(0.0, energy) / 10) * (0.4 if generico else 1), words=words,
                 text=" ".join(w["w"] for w in words))
 
 
@@ -922,6 +1071,18 @@ def puntos_risa(c):
 def clave_clip(c):
     """Identifica un momento: el link, y si es un directo largo, tambien el segundo donde empieza."""
     return c["url"] if c.get("start") is None else f"{c['url']}#t={int(c['start'])}"
+
+
+def variar(done, primeros=4):
+    """Los que se publican hoy: streamers distintos y como mucho 1 en ingles (la cuenta es en espanol)."""
+    top, resto, usados, ingles = [], [], set(), 0
+    for c in done:
+        en = IDIOMAS.get(c["streamer"], "es") == "en"
+        if len(top) < primeros and c["streamer"] not in usados and not (en and ingles >= 1):
+            top.append(c); usados.add(c["streamer"]); ingles += en
+        else:
+            resto.append(c)
+    return top + resto
 
 
 def gather(args, cfg):
@@ -997,8 +1158,9 @@ def main():
         data = json.loads((outdir / "clips.json").read_text(encoding="utf-8"))
         for i, c in enumerate(data, 1):
             ass = f"_sub_{i:02d}.ass"
-            build_ass(c["words"], c["hook"], c["end"] - c["start"], outdir / ass)
-            render(c["piece"], c["start"], c["end"], ass, outdir / c["file"], outdir, args.zoom)
+            build_ass(c.get("words_video") or c["words"], c["hook"], c["dur"], outdir / ass, cam=bool(c.get("cam")))
+            render(c["piece"], c["start"], c["end"], ass, outdir / c["file"], outdir, args.zoom,
+                   c.get("cam"), c.get("teaser"))
             (outdir / ass).unlink(missing_ok=True)
             log(f"✔ {c['file']}")
         write_textos(outdir, data)
@@ -1050,20 +1212,28 @@ def main():
         import math
         for c in done:
             c["risa"] = puntos_risa(c)
-        done.sort(key=lambda c: -((1 + c["risa"]) * math.log10(c["score"] + 10)))
+        done.sort(key=lambda c: -((1 + 0.05 * c["risa"]) * math.log10(c["score"] + 10)))  # mandan las vistas; la risa suma
         for c in done[args.max:]:  # borrar los menos graciosos
             log(f"   - descartado (poca risa {c['risa']}): {c['file']}")
             (outdir / c["file"]).unlink(missing_ok=True)
             (outdir / c["file"]).with_suffix(".jpg").unlink(missing_ok=True)
         done = done[:args.max]
+    if not args.link and not args.prueba:
+        done = variar(done)
+        for c in done:  # nombre temporal para que al renumerar ningun archivo pise a otro
+            for ext in (".mp4", ".jpg"):
+                a = (outdir / c["file"]).with_suffix(ext)
+                if a.exists():
+                    a.rename(a.with_name("tmp_" + a.name))
+            c["file"] = "tmp_" + c["file"]
         for i, c in enumerate(done, 1):  # renumerar 01, 02... del mas gracioso al menos
-            nuevo = f"{i:02d}_" + c["file"].split("_", 1)[1]
+            nuevo = f"{i:02d}_" + c["file"].split("_", 2)[2]
             for ext in (".mp4", ".jpg"):
                 a, b = (outdir / c["file"]).with_suffix(ext), (outdir / nuevo).with_suffix(ext)
                 if a.exists() and a != b:
                     a.rename(b)
             c["file"] = nuevo
-            log(f"   😂 {nuevo}  (risa {c['risa']})")
+            log(f"   ★ {nuevo}  (risa {c.get('risa', 0)}, puntos {c['score']:.0f})")
     (outdir / "clips.json").write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
     write_textos(outdir, done)
     best = sorted(done, key=lambda c: -c["score"])[:3]
