@@ -252,4 +252,36 @@ viene_real = dict(name="lo-que-viene-real-7dic", header="LO QUE VIENE",
          panel=dict(type="text", title="¿Tú qué dices?", fs=64, lines=[("¿SUBE?", GREEN), ("¿o SE FRENA?", RED), "Coméntalo abajo"])),
   ] + CLOSE)
 
-ALL = {"viene_real": viene_real, "resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
+# ---------------- NOTICIA DEL DÍA REAL (jueves 10 dic: IPC de noviembre) ----------------
+ipc_10dic = dict(name="noticia-ipc-noviembre-10dic", header="NOTICIA DEL DÍA",
+  pal=[(200, 60, 90), (150, 60, 220), (40, 110, 220)],
+  disclaimer="Datos: BLS, informe del IPC de noviembre publicado el 10 dic 2026, 8:30 am ET. Educativo, no es consejo financiero.",
+  lines=[
+    dict(who="K", say="¡Los precios bajaron en Estados Unidos!", cap="¡Los precios BAJARON en EE. UU.!",
+         panel=dict(type="big", title="IPC de noviembre", big="-0.1%", bcol=GREEN, sub="en el mes · BLS, 8:30 am ET")),
+    dict(who="W", say="¡Papá! ¿Entonces mi mesada ahora rinde más?"),
+    dict(who="K", say="Calma, muchacho. La inflación bajó una décima en noviembre, después de subir cero punto cuatro en octubre y cero punto seis en septiembre.",
+         cap="Calma, muchacho. La inflación bajó 0.1% en noviembre, después de subir 0.4% en octubre y 0.6% en septiembre.",
+         panel=dict(type="text", title="IPC mes a mes", lines=["Septiembre: +0.6%", "Octubre: +0.4%", ("Noviembre: -0.1%", GREEN)])),
+    dict(who="W", say="¿Y quién bajó los precios? ¿Tú, con tu corona?"),
+    dict(who="K", say="La gasolina, hijo. Cayó ocho punto seis por ciento en un solo mes.",
+         cap="La gasolina, hijo. Cayó 8.6% en un solo mes.",
+         panel=dict(type="bars", title="Noviembre, en el mes", items=[("Comida", 0.5), ("Vivienda", 0.4), ("Subyacente", 0.2), ("Energía", -4.6), ("Gasolina", -8.6)])),
+    dict(who="K", say="Pero ojo: la comida subió medio por ciento y la vivienda cero punto cuatro.",
+         cap="Pero ojo: la comida subió 0.5% y la vivienda 0.4%."),
+    dict(who="W", say="¡Mis papitas! ¿Entonces no está todo barato?"),
+    dict(who="K", say="No. Contra hace un año, los precios siguen tres punto siete por ciento más altos. Y la gasolina, veintidós por ciento más cara.",
+         cap="No. Contra hace un año, los precios siguen 3.7% más altos. Y la gasolina, 22.2% más cara.",
+         panel=dict(type="big", title="Inflación anual", big="3.7%", bcol=RED, sub="Gasolina: +22.2% en un año")),
+    dict(who="K", say="Y la que más vigilan los traders es la subyacente, sin comida ni energía: subió cero punto dos en el mes y dos punto nueve en el año.",
+         cap="Y la que más vigilan los traders es la subyacente, sin comida ni energía: +0.2% en el mes y 2.9% en el año.",
+         panel=dict(type="text", title="Inflación subyacente", lines=[("Mes: +0.2%", GREEN), "Año: 2.9%", "Sin comida ni energía"])),
+    dict(who="W", say="¿Subyacente? Suena a donde escondo mis calcetines.", cap="¿Subyacente? Suena a donde escondo mis calcetines."),
+    dict(who="K", say="Casi. Es la inflación que queda debajo de los precios que saltan. Por eso la mira la Fed para decidir las tasas.",
+         panel=dict(type="text", title="¿Por qué importa?", lines=["La Fed decide tasas con esto", ("Mueve dólar, oro e índices", PURPLE), "Próximo IPC: 13 de enero"])),
+    dict(who="W", say="¿Y en diciembre siguen bajando?"),
+    dict(who="K", say="Eso pregúntaselo a ellos. ¿Tú qué crees: la inflación sigue bajando o vuelve a subir? Coméntalo.",
+         panel=dict(type="text", title="¿Tú qué dices?", fs=64, lines=[("¿SIGUE BAJANDO?", GREEN), ("¿o VUELVE A SUBIR?", RED), "Coméntalo abajo"])),
+  ] + CLOSE)
+
+ALL = {"ipc_10dic": ipc_10dic, "viene_real": viene_real, "resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
