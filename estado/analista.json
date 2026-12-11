@@ -1,52 +1,52 @@
 {
- "fecha": "2026-12-11 15:50",
+ "fecha": "2026-12-11 15:51",
  "dias": 21,
  "posts": 115,
  "vistas_promedio_por_red": {
+  "tiktok": 188,
   "instagram": 48,
-  "youtube": 1,
-  "tiktok": 188
+  "youtube": 1
  },
  "streamers": {
-  "Vegetta777": {
-   "posts": 9,
-   "puntaje": 36.6
-  },
   "Juansguarnizo": {
    "posts": 13,
-   "puntaje": 31.78
+   "puntaje": 3.54
+  },
+  "Vegetta777": {
+   "posts": 9,
+   "puntaje": 2.99
   },
   "IlloJuan": {
    "posts": 7,
-   "puntaje": 18.92
-  },
-  "AldoGeo": {
-   "posts": 5,
-   "puntaje": 18.77
+   "puntaje": 2.51
   },
   "AuronPlay": {
    "posts": 9,
-   "puntaje": 17.43
-  },
-  "Rubius": {
-   "posts": 8,
-   "puntaje": 16.48
+   "puntaje": 2.1
   },
   "RDjavi": {
    "posts": 7,
-   "puntaje": 9.62
+   "puntaje": 1.95
   },
-  "TheGrefg": {
-   "posts": 11,
-   "puntaje": 9.41
+  "Rubius": {
+   "posts": 8,
+   "puntaje": 1.9
+  },
+  "AldoGeo": {
+   "posts": 5,
+   "puntaje": 1.85
   },
   "Jynxzi": {
    "posts": 8,
-   "puntaje": 4.9
+   "puntaje": 1.18
   },
   "AdinRoss": {
    "posts": 3,
    "puntaje": 0.93
+  },
+  "TheGrefg": {
+   "posts": 11,
+   "puntaje": 0.84
   },
   "KaiCenat": {
    "posts": 18,
@@ -70,22 +70,22 @@
   {
    "streamer": "RDjavi",
    "antes": 1.0,
-   "ahora": 1.75
+   "ahora": 1.35
   },
   {
    "streamer": "AuronPlay",
    "antes": 1.0,
-   "ahora": 1.75
+   "ahora": 1.41
   },
   {
    "streamer": "TheGrefg",
    "antes": 1.0,
-   "ahora": 1.75
+   "ahora": 0.93
   },
   {
    "streamer": "Rubius",
    "antes": 1.0,
-   "ahora": 1.75
+   "ahora": 1.34
   },
   {
    "streamer": "KaiCenat",
@@ -100,17 +100,17 @@
   {
    "streamer": "AldoGeo",
    "antes": 1.0,
-   "ahora": 1.75
+   "ahora": 1.32
   },
   {
    "streamer": "IlloJuan",
    "antes": 1.0,
-   "ahora": 1.75
+   "ahora": 1.54
   },
   {
    "streamer": "Vegetta777",
    "antes": 1.0,
-   "ahora": 1.75
+   "ahora": 1.7
   },
   {
    "streamer": "xQc",
@@ -120,26 +120,26 @@
   {
    "streamer": "Jynxzi",
    "antes": 1.0,
-   "ahora": 1.75
+   "ahora": 1.07
   }
  ],
  "horas_sugeridas": [
-  1,
   12,
+  15,
   18,
   21
  ],
  "mejores": [
   {
    "red": "instagram",
-   "streamer": "AriGameplays",
-   "hora": 12,
-   "vistas": 179.0,
-   "inter": 0.0,
-   "gracioso": true,
-   "texto": "Nadie aguanta la risa con esto en GTA 6 😂 Etiqueta a tu amigo que haría lo mismo • Clips de GTA 6 todos los días 🎮 Sígue",
-   "fecha": "2026-11-30",
-   "punt": 125.3
+   "streamer": "TheGrefg",
+   "hora": 21,
+   "vistas": 139.0,
+   "inter": 10.0,
+   "gracioso": false,
+   "texto": "🤯 TheGrefg: A LA CAMA (GTA 6) ¿Exageró o no? 🤔",
+   "fecha": "2026-12-09",
+   "punt": 6.0
   },
   {
    "red": "instagram",
@@ -150,29 +150,29 @@
    "gracioso": false,
    "texto": "🔥 Vegetta777: lo que pasa cuando eres bueno (GTA 6) ¿Qué hubieras hecho tú? 👇",
    "fecha": "2026-12-09",
-   "punt": 122.1
+   "punt": 6.0
   },
   {
    "red": "instagram",
-   "streamer": "IlloJuan",
+   "streamer": "Juansguarnizo",
+   "hora": 12,
+   "vistas": 128.0,
+   "inter": 0.0,
+   "gracioso": false,
+   "texto": "🔥 Juansguarnizo: Rosa el ala con el agua 🗣️ (GTA 6) ¿Te ha pasado en GTA 6? 👇",
+   "fecha": "2026-12-09",
+   "punt": 6.0
+  },
+  {
+   "red": "instagram",
+   "streamer": "Juansguarnizo",
    "hora": 18,
-   "vistas": 168.0,
-   "inter": 11.0,
+   "vistas": 92.0,
+   "inter": 0.0,
    "gracioso": false,
-   "texto": "Esto solo le pasa a IlloJuan en GTA 6 🔥 Comenta lo que piensas • Clips de GTA 6 todos los días 🎮 Síguenos",
-   "fecha": "2026-11-30",
-   "punt": 120.89999999999999
-  },
-  {
-   "red": "instagram",
-   "streamer": "Rubius",
-   "hora": 1,
-   "vistas": 166.0,
-   "inter": 15.0,
-   "gracioso": false,
-   "texto": "🔥 🥵Lucia GTA6🔥 | Rubius",
-   "fecha": "2026-11-28",
-   "punt": 120.69999999999999
+   "texto": "🔥 Juansguarnizo: GTA 6: día de atracos PER FEC TOS 💸💰🤑💲 ¿Te ha pasado en GTA 6? 👇",
+   "fecha": "2026-12-08",
+   "punt": 6.0
   },
   {
    "red": "instagram",
@@ -183,13 +183,13 @@
    "gracioso": false,
    "texto": "🔥 AuronPlay: Actividad para anormal (GTA 6) ¿Te ha pasado en GTA 6? 👇",
    "fecha": "2026-12-08",
-   "punt": 116.99999999999999
+   "punt": 6.0
   }
  ],
  "consejos": [
-  "Más clips de Vegetta777, Juansguarnizo, IlloJuan",
+  "Más clips de Juansguarnizo, Vegetta777, IlloJuan",
   "Menos clips de xQc, Westcol",
-  "Los clips graciosos rinden más (41.79 contra 13.66)",
-  "Mejores horas para publicar: 1:00, 12:00, 18:00, 21:00"
+  "Los clips graciosos rinden más (2.03 contra 1.75)",
+  "Mejores horas para publicar: 12:00, 15:00, 18:00, 21:00"
  ]
 }

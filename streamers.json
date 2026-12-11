@@ -5,7 +5,8 @@
       "nombre": "Westcol",
       "kick": "westcol",
       "twitch": "westcol",
-      "youtube": "WestCOL"
+      "youtube": "WestCOL",
+      "peso": 0.7
     },
     {
       "nombre": "Spreen",
@@ -45,33 +46,39 @@
       "nombre": "RDjavi",
       "kick": "rdjavi",
       "twitch": "rdjavi",
-      "youtube": "rdjavi"
+      "youtube": "rdjavi",
+      "peso": 1.35
     },
     {
       "nombre": "AuronPlay",
       "twitch": "auronplay",
-      "youtube": "AuronPlay"
+      "youtube": "AuronPlay",
+      "peso": 1.41
     },
     {
       "nombre": "TheGrefg",
       "twitch": "thegrefg",
-      "youtube": "TheGrefg"
+      "youtube": "TheGrefg",
+      "peso": 0.93
     },
     {
       "nombre": "Rubius",
       "twitch": "rubius",
-      "youtube": "elrubiusOMG"
+      "youtube": "elrubiusOMG",
+      "peso": 1.34
     },
     {
       "nombre": "KaiCenat",
       "twitch": "kaicenat",
       "youtube": "KaiCenatLive",
-      "idioma": "en"
+      "idioma": "en",
+      "peso": 0.93
     },
     {
       "nombre": "Juansguarnizo",
       "twitch": "juansguarnizo",
-      "youtube": "JuansGuarnizo"
+      "youtube": "JuansGuarnizo",
+      "peso": 1.75
     },
     {
       "nombre": "Coscu",
@@ -93,12 +100,14 @@
     {
       "nombre": "AldoGeo",
       "twitch": "aldo_geo",
-      "youtube": "AldoGeo"
+      "youtube": "AldoGeo",
+      "peso": 1.32
     },
     {
       "nombre": "IlloJuan",
       "twitch": "illojuan",
-      "youtube": "IlloJuan"
+      "youtube": "IlloJuan",
+      "peso": 1.54
     },
     {
       "nombre": "Xokas",
@@ -124,7 +133,8 @@
     {
       "nombre": "Vegetta777",
       "twitch": "vegetta777",
-      "youtube": "vegetta777"
+      "youtube": "vegetta777",
+      "peso": 1.7
     },
     {
       "nombre": "Willyrex",
@@ -157,7 +167,8 @@
       "kick": "xqc",
       "twitch": "xqc",
       "youtube": "xQcOW",
-      "idioma": "en"
+      "idioma": "en",
+      "peso": 0.9
     },
     {
       "nombre": "IShowSpeed",
@@ -168,7 +179,8 @@
       "nombre": "Jynxzi",
       "twitch": "jynxzi",
       "youtube": "Jynxzi",
-      "idioma": "en"
+      "idioma": "en",
+      "peso": 1.07
     },
     {
       "nombre": "AdinRoss",
