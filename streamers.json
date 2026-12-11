@@ -6,7 +6,7 @@
       "kick": "westcol",
       "twitch": "westcol",
       "youtube": "WestCOL",
-      "peso": 0.7
+      "peso": 0.55
     },
     {
       "nombre": "Spreen",
@@ -47,13 +47,13 @@
       "kick": "rdjavi",
       "twitch": "rdjavi",
       "youtube": "rdjavi",
-      "peso": 1.35
+      "peso": 1.53
     },
     {
       "nombre": "AuronPlay",
       "twitch": "auronplay",
       "youtube": "AuronPlay",
-      "peso": 1.41
+      "peso": 1.61
     },
     {
       "nombre": "TheGrefg",
@@ -65,7 +65,7 @@
       "nombre": "Rubius",
       "twitch": "rubius",
       "youtube": "elrubiusOMG",
-      "peso": 1.34
+      "peso": 1.51
     },
     {
       "nombre": "KaiCenat",
@@ -78,7 +78,7 @@
       "nombre": "Juansguarnizo",
       "twitch": "juansguarnizo",
       "youtube": "JuansGuarnizo",
-      "peso": 1.75
+      "peso": 2.12
     },
     {
       "nombre": "Coscu",
@@ -101,13 +101,13 @@
       "nombre": "AldoGeo",
       "twitch": "aldo_geo",
       "youtube": "AldoGeo",
-      "peso": 1.32
+      "peso": 1.48
     },
     {
       "nombre": "IlloJuan",
       "twitch": "illojuan",
       "youtube": "IlloJuan",
-      "peso": 1.54
+      "peso": 1.81
     },
     {
       "nombre": "Xokas",
@@ -134,7 +134,7 @@
       "nombre": "Vegetta777",
       "twitch": "vegetta777",
       "youtube": "vegetta777",
-      "peso": 1.7
+      "peso": 2.05
     },
     {
       "nombre": "Willyrex",
@@ -168,7 +168,7 @@
       "twitch": "xqc",
       "youtube": "xQcOW",
       "idioma": "en",
-      "peso": 0.9
+      "peso": 0.85
     },
     {
       "nombre": "IShowSpeed",

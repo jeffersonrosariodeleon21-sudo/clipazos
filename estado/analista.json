@@ -1,11 +1,11 @@
 {
- "fecha": "2026-12-11 15:51",
+ "fecha": "2026-12-11 16:10",
  "dias": 21,
  "posts": 115,
  "vistas_promedio_por_red": {
-  "tiktok": 188,
   "instagram": 48,
-  "youtube": 1
+  "youtube": 1,
+  "tiktok": 188
  },
  "streamers": {
   "Juansguarnizo": {
@@ -64,63 +64,48 @@
  "cambios_peso": [
   {
    "streamer": "Westcol",
-   "antes": 1.0,
-   "ahora": 0.7
+   "antes": 0.7,
+   "ahora": 0.55
   },
   {
    "streamer": "RDjavi",
-   "antes": 1.0,
-   "ahora": 1.35
+   "antes": 1.35,
+   "ahora": 1.53
   },
   {
    "streamer": "AuronPlay",
-   "antes": 1.0,
-   "ahora": 1.41
-  },
-  {
-   "streamer": "TheGrefg",
-   "antes": 1.0,
-   "ahora": 0.93
+   "antes": 1.41,
+   "ahora": 1.61
   },
   {
    "streamer": "Rubius",
-   "antes": 1.0,
-   "ahora": 1.34
-  },
-  {
-   "streamer": "KaiCenat",
-   "antes": 1.0,
-   "ahora": 0.93
+   "antes": 1.34,
+   "ahora": 1.51
   },
   {
    "streamer": "Juansguarnizo",
-   "antes": 1.0,
-   "ahora": 1.75
+   "antes": 1.75,
+   "ahora": 2.12
   },
   {
    "streamer": "AldoGeo",
-   "antes": 1.0,
-   "ahora": 1.32
+   "antes": 1.32,
+   "ahora": 1.48
   },
   {
    "streamer": "IlloJuan",
-   "antes": 1.0,
-   "ahora": 1.54
+   "antes": 1.54,
+   "ahora": 1.81
   },
   {
    "streamer": "Vegetta777",
-   "antes": 1.0,
-   "ahora": 1.7
+   "antes": 1.7,
+   "ahora": 2.05
   },
   {
    "streamer": "xQc",
-   "antes": 1.0,
-   "ahora": 0.9
-  },
-  {
-   "streamer": "Jynxzi",
-   "antes": 1.0,
-   "ahora": 1.07
+   "antes": 0.9,
+   "ahora": 0.85
   }
  ],
  "horas_sugeridas": [
@@ -190,6 +175,58 @@
   "Más clips de Juansguarnizo, Vegetta777, IlloJuan",
   "Menos clips de xQc, Westcol",
   "Los clips graciosos rinden más (2.03 contra 1.75)",
-  "Mejores horas para publicar: 12:00, 15:00, 18:00, 21:00"
- ]
+  "Mejores horas para publicar: 12:00, 15:00, 18:00, 21:00",
+  "Títulos que pegan: título del clip original (1.32x el promedio)",
+  "Palabras que traen vistas: pasa, actividad, anormal, piensas, solo"
+ ],
+ "titulos": {
+  "categorias": {
+   "reaccion": {
+    "posts": 5,
+    "rinde": 1.05
+   },
+   "otro": {
+    "posts": 110,
+    "rinde": 1.0
+   }
+  },
+  "formatos": {
+   "original": {
+    "posts": 19,
+    "rinde": 1.32
+   },
+   "plantilla": {
+    "posts": 96,
+    "rinde": 0.94
+   }
+  },
+  "palabras_buenas": [
+   "pasa",
+   "actividad",
+   "anormal",
+   "piensas",
+   "solo",
+   "vegetta",
+   "comenta",
+   "agua",
+   "rosa",
+   "clips",
+   "días",
+   "síguenos"
+  ],
+  "palabras_malas": [
+   "argues",
+   "cenat",
+   "girlfriend",
+   "hacerse",
+   "intenta",
+   "millonario",
+   "choto",
+   "hueles",
+   "venir",
+   "mira"
+  ],
+  "formato_ganador": "original",
+  "formato_ganador_txt": "título del clip original (1.32x el promedio)"
+ }
 }
