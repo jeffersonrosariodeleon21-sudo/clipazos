@@ -1,0 +1,48 @@
+name: Analista de Cazaclips
+
+on:
+  schedule:
+    - cron: "17 15 * * 0"   # domingos 10:17 am hora de New York (15:17 UTC)
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Cuantos dias atras mirar"
+        required: false
+        default: "21"
+
+permissions:
+  contents: write   # para guardar streamers.json (pesos) y estado/analista.json
+
+concurrency:
+  group: analista
+  cancel-in-progress: false
+
+jobs:
+  analizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Analizar lo que pega
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DIAS: ${{ github.event.inputs.dias || '21' }}
+        run: python analista.py
+
+      - name: Guardar lo aprendido
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain streamers.json estado/analista.json)" ]; then
+            git config user.name "Analista de Cazaclips"
+            git config user.email "clipazos-bot@users.noreply.github.com"
+            git add streamers.json estado/analista.json
+            git commit -q -m "Analista: pesos y horas de la semana"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

@@ -1176,6 +1176,11 @@ def main():
     cache.mkdir(parents=True, exist_ok=True)
 
     cands = gather(args, cfg)
+    pesos = {st["nombre"]: float(st.get("peso", 1) or 1) for st in cfg.get("streamers", [])}
+    if any(v != 1 for v in pesos.values()):  # el Analista sube a los que pegan y baja a los que no
+        for c in cands:
+            c["score"] *= pesos.get(c["streamer"], 1)
+        log("Pesos del Analista: " + ", ".join(f"{k} x{v}" for k, v in sorted(pesos.items(), key=lambda x: -x[1]) if v != 1))
     if not cands:
         log("\nNo encontré streams/clips de GTA 6 de hoy. Prueba con --link URL o --horas 48.")
         return

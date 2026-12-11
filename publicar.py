@@ -106,6 +106,16 @@ def limpiar_releases(guardar=6):
 
 def horarios(n):
     horas = [int(h) for h in os.environ.get("HORAS_POST", "12,15,18,21").split(",") if h.strip()]
+    if not os.environ.get("HORAS_POST"):  # horas que sugiere el Analista de Cazaclips (si ya tiene datos)
+        try:
+            sug = json.loads((BASE / "estado" / "analista.json").read_text(encoding="utf-8")).get("horas_sugeridas") or []
+            if len(sug) >= 4 and all(9 <= int(h) <= 23 for h in sug):
+                horas = sorted(int(h) for h in sug)[:4]
+                if not os.environ.get("YT_HORAS"):  # YouTube: 2 al dia, la primera y la ultima hora
+                    YT_HORAS.clear()
+                    YT_HORAS.update({horas[0], horas[-1]})
+        except Exception:  # noqa
+            pass
     ahora = dt.datetime.now(NY) + dt.timedelta(minutes=30)
     out, dia = [], ahora.date()
     while len(out) < n:
