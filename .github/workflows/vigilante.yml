@@ -1,0 +1,47 @@
+name: Vigilante de los bots
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # cada hora (minuto 7)
+  workflow_dispatch:
+
+permissions:
+  actions: read     # para ver si corrieron Cazaclips y el bot de noticias
+  contents: write   # para guardar estado/vigilante.json
+
+concurrency:
+  group: vigilante
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Paquetes
+        run: pip install -q requests
+
+      - name: Revisar los bots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          AVISAR_USUARIOS: "806624149258502165"   # rd___rey
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python vigilante/vigilante.py
+
+      - name: Guardar estado
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain estado/vigilante.json)" ]; then
+            git config user.name "Claude"
+            git config user.email "noreply@anthropic.com"
+            git add estado/vigilante.json
+            git commit -q -m "Estado del vigilante"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

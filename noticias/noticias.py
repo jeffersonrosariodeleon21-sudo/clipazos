@@ -13,6 +13,10 @@ Variables de entorno:
     MIN_NIVEL         alta | media | normal  (que publicar; por defecto normal)
     MAX_POR_VUELTA    maximo de noticias por vuelta (por defecto 8)
     HORAS             solo noticias de las ultimas N horas (por defecto 3)
+    PAUSA_MIN         minutos que Trading Master no abre tras una noticia roja (por defecto 60)
+
+Ademas guarda en estado/alerta.json la ultima noticia roja. Trading Master
+(MetaTrader) lee ese archivo y no abre operaciones hasta "pausa_hasta".
 """
 import calendar
 import json
@@ -27,6 +31,7 @@ import requests
 
 AQUI = Path(__file__).parent
 ESTADO = AQUI / "vistas.json"
+ALERTA = AQUI.parent / "estado" / "alerta.json"
 UA = {"User-Agent": "Mozilla/5.0 (noticias-bot; +https://github.com)"}
 
 FUENTES = {
@@ -184,6 +189,29 @@ def publicar(webhook, n, rol=None):
         return
 
 
+def actualizar_alerta(nuevas):
+    """Guarda la noticia roja mas reciente para que Trading Master haga una pausa."""
+    pausa = int(os.environ.get("PAUSA_MIN", "60") or 60) * 60
+    ahora = time.time()
+    rojas = [n for n in nuevas if n["nivel"] == "alta" and n["ts"] + pausa > ahora]
+    if not rojas:
+        print("Alerta para Trading Master: ninguna noticia roja nueva")
+        return
+    try:
+        actual = json.loads(ALERTA.read_text())
+    except Exception:
+        actual = {"pausa_hasta": 0}
+    n = max(rojas, key=lambda x: x["ts"])
+    hasta = int(min(n["ts"], ahora) + pausa)
+    if hasta <= int(actual.get("pausa_hasta", 0)):
+        return
+    ALERTA.parent.mkdir(exist_ok=True)
+    ALERTA.write_text(json.dumps({"pausa_hasta": hasta, "motivo": n["titulo"][:140],
+                                  "fuente": n["fuente"], "actualizado": int(ahora)},
+                                 ensure_ascii=False) + "\n")
+    print(f"Alerta para Trading Master: pausa hasta {time.strftime('%H:%M UTC', time.gmtime(hasta))} por: {n['titulo'][:80]}")
+
+
 def main():
     webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
     rol = None
@@ -224,6 +252,7 @@ def main():
                 print(f"[error] no se pudo publicar: {e}")
     if not webhook:
         print("Modo prueba: falta DISCORD_WEBHOOK, no se publico nada.")
+    actualizar_alerta(nuevas)
     guardar_estado(est)
 
 

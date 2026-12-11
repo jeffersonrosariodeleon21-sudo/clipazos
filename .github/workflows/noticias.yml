@@ -2,13 +2,17 @@ name: Noticias del mercado (Discord)
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # cada 10 minutos (GitHub a veces se atrasa un poco)
+    - cron: "0 */3 * * *"   # respaldo: si el bucle se cae, GitHub lo vuelve a arrancar
   workflow_dispatch:
     inputs:
       min_nivel:
         description: "Que publicar: normal (todas), media o alta"
         required: false
         default: ""
+
+permissions:
+  contents: write   # para guardar estado/alerta.json (lo lee Trading Master)
+  actions: write    # para volver a lanzarse solo al terminar
 
 concurrency:
   group: noticias
@@ -17,7 +21,7 @@ concurrency:
 jobs:
   noticias:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
 
@@ -35,13 +39,27 @@ jobs:
           key: noticias-vistas-${{ github.run_id }}
           restore-keys: noticias-vistas-
 
-      - name: Leer y publicar noticias
+      - name: Leer y publicar noticias (sin parar casi 6 horas, cada 5 min)
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           AVISAR_USUARIOS: "806624149258502165"   # rd___rey
           AVISAR_ROLES: "1578053299679264970"     # Noble
           MIN_NIVEL: ${{ github.event.inputs.min_nivel || vars.NOTICIAS_MIN_NIVEL || 'normal' }}
-        run: python noticias/noticias.py
+        run: |
+          # GitHub casi nunca respeta un horario de cada 10 min, por eso el bot se queda
+          # trabajando ~5 h 45 min y al final se vuelve a lanzar solo.
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          fin=$((SECONDS + 20700))
+          while [ $SECONDS -lt $fin ]; do
+            python noticias/noticias.py || echo "[aviso] la vuelta fallo, sigo"
+            if [ -n "$(git status --porcelain estado/alerta.json)" ]; then
+              git add estado/alerta.json
+              git commit -q -m "Alerta de noticia roja para Trading Master"
+              for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            fi
+            sleep 300
+          done
 
       - name: Guardar noticias ya publicadas
         if: always()
@@ -49,3 +67,9 @@ jobs:
         with:
           path: noticias/vistas.json
           key: noticias-vistas-${{ github.run_id }}
+
+      - name: Volver a lanzarse
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run noticias.yml --ref "${{ github.ref_name }}" || echo "[aviso] no se pudo relanzar; correra con el horario"

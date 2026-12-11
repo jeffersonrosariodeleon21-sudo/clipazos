@@ -1,0 +1,177 @@
+"""Vigilante de los bots.
+
+Cada hora revisa:
+  - Bot de noticias (workflow noticias.yml): que haya corrido bien en la ultima hora y media.
+  - Cazaclips (workflow clipazos.yml): que su ultima corrida haya salido bien y sea de las ultimas 30 horas.
+  - Trading Master (MetaTrader): que haya mandado su "latido" a ntfy en los ultimos 75 minutos
+    mientras el mercado del oro esta abierto, y que el Algo Trading este encendido.
+
+Solo avisa cuando algo CAMBIA (se cae o se recupera), por Discord y por ntfy al celular.
+Guarda el estado en estado/vigilante.json (lo puede leer la Torre).
+
+Variables de entorno:
+    GITHUB_TOKEN, GITHUB_REPOSITORY   (las pone GitHub Actions)
+    DISCORD_WEBHOOK                   webhook de Discord para los avisos (opcional)
+    AVISAR_USUARIOS                   ids de Discord a mencionar (opcional)
+    NTFY_TOPIC                        tema secreto de ntfy (latido de Trading Master y avisos al celular)
+"""
+import json
+import os
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+
+AQUI = Path(__file__).parent
+ESTADO = AQUI.parent / "estado" / "vigilante.json"
+NY = ZoneInfo("America/New_York")
+REPO = os.environ.get("GITHUB_REPOSITORY", "jeffersonrosariodeleon21-sudo/clipazos")
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
+TEMA = os.environ.get("NTFY_TOPIC", "").strip()
+WEBHOOK = os.environ.get("DISCORD_WEBHOOK", "").strip()
+USUARIOS = [x for x in os.environ.get("AVISAR_USUARIOS", "").replace(",", " ").split() if x]
+
+
+def ultima_corrida(archivo):
+    """Devuelve (conclusion, fecha) de la ultima corrida terminada y la fecha del ultimo exito."""
+    url = f"https://api.github.com/repos/{REPO}/actions/workflows/{archivo}/runs"
+    h = {"Accept": "application/vnd.github+json"}
+    if TOKEN:
+        h["Authorization"] = f"Bearer {TOKEN}"
+    r = requests.get(url, headers=h, params={"per_page": 20, "status": "completed"}, timeout=20)
+    r.raise_for_status()
+    runs = r.json().get("workflow_runs", [])
+    if not runs:
+        return None, None, None
+    fecha = lambda x: datetime.fromisoformat(x["updated_at"].replace("Z", "+00:00"))
+    ult = runs[0]
+    exitos = [fecha(x) for x in runs if x.get("conclusion") == "success"]
+    return ult.get("conclusion"), fecha(ult), (max(exitos) if exitos else None)
+
+
+def hace(d, ahora):
+    m = int((ahora - d).total_seconds() // 60)
+    return f"hace {m} min" if m < 120 else f"hace {m // 60} h"
+
+
+def revisar_noticias(ahora):
+    # El bot de noticias trabaja en corridas largas (~6 h): si hay una en marcha, esta vivo.
+    h = {"Accept": "application/vnd.github+json"}
+    if TOKEN:
+        h["Authorization"] = f"Bearer {TOKEN}"
+    r = requests.get(f"https://api.github.com/repos/{REPO}/actions/workflows/noticias.yml/runs",
+                     headers=h, params={"per_page": 5}, timeout=20)
+    r.raise_for_status()
+    for x in r.json().get("workflow_runs", []):
+        if x.get("status") == "in_progress":
+            inicio = datetime.fromisoformat(x["run_started_at"].replace("Z", "+00:00"))
+            if ahora - inicio < timedelta(hours=6, minutes=30):
+                return "ok", f"Trabajando (empezo {hace(inicio, ahora)})"
+    concl, fecha, exito = ultima_corrida("noticias.yml")
+    if not fecha:
+        return "falla", "Nunca ha corrido"
+    if not exito or ahora - exito > timedelta(minutes=30):
+        return "falla", f"No esta trabajando (ultima corrida: {concl or 'ninguna'}, {hace(fecha, ahora)})"
+    return "ok", f"Corrio bien {hace(exito, ahora)}"
+
+
+def revisar_cazaclips(ahora):
+    concl, fecha, exito = ultima_corrida("clipazos.yml")
+    if not fecha:
+        return "falla", "Nunca ha corrido"
+    if concl != "success":
+        return "falla", f"La ultima corrida fallo ({hace(fecha, ahora)})"
+    if ahora - fecha > timedelta(hours=30):
+        return "falla", f"No corre desde {hace(fecha, ahora)}"
+    return "ok", f"Corrio bien {hace(fecha, ahora)}"
+
+
+def mercado_oro_abierto(ahora):
+    """El oro abre domingo 6 pm y cierra viernes 5 pm (NY), con pausa diaria de 5 a 6 pm."""
+    ny = ahora.astimezone(NY)
+    d, h = ny.weekday(), ny.hour  # lunes=0 ... domingo=6
+    if d == 5 or (d == 6 and h < 18) or (d == 4 and h >= 17):
+        return False
+    return h != 17
+
+
+def revisar_trading_master(ahora):
+    if not TEMA:
+        return "sin_datos", "Falta el secreto NTFY_TOPIC en GitHub"
+    r = requests.get(f"https://ntfy.sh/{TEMA}/json", params={"poll": "1", "since": "6h"}, timeout=20)
+    r.raise_for_status()
+    latidos = []
+    for linea in r.text.splitlines():
+        try:
+            ev = json.loads(linea)
+        except ValueError:
+            continue
+        if ev.get("event") == "message" and "latido" in (ev.get("tags") or []):
+            latidos.append(ev)
+    # el mercado debe llevar al menos 90 min abierto para exigir un latido
+    abierto = mercado_oro_abierto(ahora) and mercado_oro_abierto(ahora - timedelta(minutes=90))
+    if not latidos:
+        if abierto:
+            return "falla", "Sin latido en 6 h: la PC o MetaTrader parecen apagados"
+        return "pausa", "Mercado cerrado"
+    ult = max(latidos, key=lambda e: e.get("time", 0))
+    cuando = datetime.fromtimestamp(ult.get("time", 0), timezone.utc)
+    msg = ult.get("message", "")
+    if abierto and ahora - cuando > timedelta(minutes=75):
+        return "falla", f"Ultimo latido {hace(cuando, ahora)}: la PC o MetaTrader parecen apagados"
+    if "algo=OFF" in msg:
+        return "falla", "MetaTrader abierto pero el Algo Trading esta APAGADO"
+    return ("ok" if abierto else "pausa"), f"Vivo ({hace(cuando, ahora)}) · " + msg.replace("latido | ", "")[:120]
+
+
+NOMBRES = {"noticias": "Bot de noticias", "cazaclips": "Cazaclips", "trading": "Trading Master"}
+
+
+def avisar(texto, urgente):
+    print("AVISO:", texto)
+    if TEMA:
+        try:
+            requests.post(f"https://ntfy.sh/{TEMA}", data=texto.encode(),
+                          headers={"Title": "Vigilante de tus bots", "Priority": "high" if urgente else "default",
+                                   "Tags": "rotating_light" if urgente else "white_check_mark"}, timeout=20)
+        except Exception as e:
+            print("[aviso] ntfy:", e)
+    if WEBHOOK:
+        menciones = " ".join(f"<@{u}>" for u in USUARIOS) if urgente else ""
+        try:
+            requests.post(WEBHOOK, json={"content": f"{menciones} 🛡️ **Vigilante:** {texto}".strip(),
+                                         "allowed_mentions": {"users": USUARIOS}}, timeout=20)
+        except Exception as e:
+            print("[aviso] Discord:", e)
+
+
+def main():
+    ahora = datetime.now(timezone.utc)
+    try:
+        antes = json.loads(ESTADO.read_text()).get("bots", {})
+    except Exception:
+        antes = {}
+    bots = {}
+    for clave, fn in (("noticias", revisar_noticias), ("cazaclips", revisar_cazaclips), ("trading", revisar_trading_master)):
+        try:
+            estado, detalle = fn(ahora)
+        except Exception as e:
+            estado, detalle = "sin_datos", f"No se pudo revisar ({type(e).__name__})"
+        bots[clave] = {"estado": estado, "detalle": detalle}
+        print(f"{NOMBRES[clave]}: {estado} · {detalle}")
+        previo = antes.get(clave, {}).get("estado")
+        if estado == "falla" and previo != "falla":
+            avisar(f"🔴 {NOMBRES[clave]}: {detalle}", True)
+        elif estado == "ok" and previo == "falla":
+            avisar(f"🟢 {NOMBRES[clave]} volvio a funcionar", False)
+    cambio = {k: v["estado"] for k, v in bots.items()} != {k: v.get("estado") for k, v in antes.items()}
+    if cambio or not ESTADO.exists():
+        ESTADO.parent.mkdir(exist_ok=True)
+        ESTADO.write_text(json.dumps({"actualizado": int(time.time()), "bots": bots}, ensure_ascii=False, indent=1) + "\n")
+        print("Estado guardado (hubo cambios)")
+
+
+if __name__ == "__main__":
+    main()
