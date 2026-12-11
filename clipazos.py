@@ -875,6 +875,22 @@ FUERTE = re.compile(r"no+ no+|noo+|qu[eé] (hiciste|es eso|pas[oó])|ay+ |dios|w
                     r"me (mat|muer|cag)|ayuda|polic", re.I)
 
 
+APRENDIDO = {}  # lo que aprendio el Analista de los titulos (estado/analista.json)
+
+
+def cargar_aprendido():
+    try:
+        APRENDIDO.update(json.loads((BASE / "estado" / "analista.json").read_text(encoding="utf-8")).get("titulos") or {})
+    except Exception:  # noqa
+        pass
+
+
+def rinde_cat(cat):
+    """Cuanto rinde ese tipo de momento segun el Analista (1 = normal), con tope para no exagerar."""
+    v = (APRENDIDO.get("categorias") or {}).get(cat) or {}
+    return max(0.7, min(1.5, float(v.get("rinde", 1) or 1)))
+
+
 def frase_gancho(words, max_t=20):
     """La mejor frase corta que dice el streamer (2-7 palabras) para poner de titulo entre comillas."""
     frases, cur = [], []
@@ -900,6 +916,9 @@ def frase_gancho(words, max_t=20):
         p += 3 if FUERTE.search(txt) else 0
         p += 2 if re.search(r"[!?]$", txt) else 0
         p += 1 if f[0]["s"] < 6 else 0  # que se escuche al inicio = gancho
+        low = txt.lower()  # palabras que el Analista vio que traen vistas (o que no)
+        p += 2 * sum(1 for w in APRENDIDO.get("palabras_buenas", []) if w in low)
+        p -= 2 * sum(1 for w in APRENDIDO.get("palabras_malas", []) if w in low)
         if p > best_p:
             best, best_p = txt, p
     if not best:
@@ -919,6 +938,11 @@ def hook_title(words, streamer, juego_tag, original="", idx=0):
     cat = categoria(words)
     emo = EMOJI[cat]
     t = titulo_original(original)
+    fm = APRENDIDO.get("formatos") or {}
+    if APRENDIDO.get("formato_ganador") == "cita" and fm.get("cita", {}).get("rinde", 1) > 1.15 * fm.get("original", {}).get("rinde", 1):
+        q0 = frase_gancho(words) if IDIOMAS.get(streamer, "es") == "es" else ""
+        if q0:  # el Analista vio que las frases del streamer pegan mas que el titulo original
+            return f'{emo} {streamer} en {g}: "{q0}"'
     if t and len(t.split()) >= 3:  # titulo de quien hizo el clip (suele describir bien el momento)
         if streamer.lower().replace(" ", "") not in t.lower().replace(" ", ""):
             t = f"{streamer}: {t}"
@@ -1168,6 +1192,9 @@ def main():
         return
 
     cfg = load_config()
+    cargar_aprendido()
+    if APRENDIDO:
+        log("Lo que aprendio el Analista de los titulos: " + json.dumps({k: APRENDIDO.get(k) for k in ("formato_ganador", "palabras_buenas")}, ensure_ascii=False))
     IDIOMAS.update({st["nombre"]: st.get("idioma", "es") for st in cfg.get("streamers", [])})
     sub = "PRUEBA" if args.prueba else "GTA6"
     outdir = Path(os.environ.get("CLIPAZOS_OUT", BASE)) / sub / args.fecha
@@ -1217,7 +1244,9 @@ def main():
         import math
         for c in done:
             c["risa"] = puntos_risa(c)
-        done.sort(key=lambda c: -((1 + 0.05 * c["risa"]) * math.log10(c["score"] + 10)))  # mandan las vistas; la risa suma
+        for c in done:  # el tipo de momento que mas rinde en redes sube un poco (Analista)
+            c["rinde"] = rinde_cat(categoria(c.get("words") or []))
+        done.sort(key=lambda c: -((1 + 0.05 * c["risa"]) * c["rinde"] * math.log10(c["score"] + 10)))  # mandan las vistas; la risa suma
         for c in done[args.max:]:  # borrar los menos graciosos
             log(f"   - descartado (poca risa {c['risa']}): {c['file']}")
             (outdir / c["file"]).unlink(missing_ok=True)

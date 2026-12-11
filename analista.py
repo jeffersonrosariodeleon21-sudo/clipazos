@@ -169,6 +169,8 @@ def main():
     horas_ok = {h: sum(v) / len(v) for h, v in hs.items() if len(v) >= 6 and 9 <= h <= 23}  # de 9 am a 11 pm
     sugeridas = sorted(sorted(horas_ok, key=lambda h: -horas_ok[h])[:4]) if len(horas_ok) >= 4 else []
 
+    titulos = analizar_titulos(filas, nombres)
+
     gra = [f["punt"] for f in filas if f["gracioso"]]
     ser = [f["punt"] for f in filas if not f["gracioso"]]
     red_media = {r: round(sum(f["vistas"] for f in filas if f["red"] == r) / max(1, sum(1 for f in filas if f["red"] == r)))
@@ -186,6 +188,10 @@ def main():
         consejos.append(f"Los clips graciosos rinden {'más' if mg >= ms else 'menos'} ({mg:.2f} contra {ms:.2f})")
     if sugeridas:
         consejos.append("Mejores horas para publicar: " + ", ".join(f"{h}:00" for h in sugeridas))
+    if titulos.get("formato_ganador"):
+        consejos.append("Títulos que pegan: " + titulos["formato_ganador_txt"])
+    if titulos.get("palabras_buenas"):
+        consejos.append("Palabras que traen vistas: " + ", ".join(titulos["palabras_buenas"][:5]))
     if not filas:
         consejos.append("Todavía no hay vistas que analizar en Buffer")
 
@@ -193,7 +199,7 @@ def main():
         "fecha": dt.datetime.now(NY).strftime("%Y-%m-%d %H:%M"),
         "dias": DIAS, "posts": len(filas), "vistas_promedio_por_red": red_media,
         "streamers": dict(ranking), "cambios_peso": [{"streamer": a, "antes": b, "ahora": c} for a, b, c in cambios],
-        "horas_sugeridas": sugeridas, "mejores": top, "consejos": consejos,
+        "horas_sugeridas": sugeridas, "mejores": top, "consejos": consejos, "titulos": titulos,
     }
     INFORME.parent.mkdir(exist_ok=True)
     INFORME.write_text(json.dumps(informe, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
@@ -203,6 +209,43 @@ def main():
         msg += " · Ajusté: " + ", ".join(f"{a} {b}→{c}" for a, b, c in cambios[:6])
     log(msg)
     avisar(msg)
+
+
+EMOJI_CAT = {"😂": "risa", "🚔": "policia", "😱": "sorpresa", "💀": "muerte", "🚗": "choque", "💰": "robo", "🤯": "reaccion"}
+VACIAS = set("para pero como este esta esto todo todos nada cuando donde porque sobre entre desde hasta tiene tienen hace hizo "
+             "that this with what from they have your just like when gta6 shorts streamers humor creditos".split())
+FORMATOS = {"cita": "frase del streamer entre comillas", "original": "título del clip original", "plantilla": "títulos de plantilla"}
+
+
+def analizar_titulos(filas, nombres):
+    """Qué títulos funcionan: tipo de momento (por el emoji), formato y palabras."""
+    nom = {n.lower() for n in nombres}
+    if not filas:
+        return {}
+    media = sum(f["punt"] for f in filas) / len(filas) or 1
+    por_cat, por_fmt, por_pal = {}, {}, {}
+    for f in filas:
+        t = f["texto"]
+        cat = next((c for e, c in EMOJI_CAT.items() if t.startswith(e)), "otro")
+        fmt = "cita" if re.search(r'"[^"]{4,}"', t) else ("original" if re.match(r"^\S+\s+[^:]{2,30}:", t) else "plantilla")
+        por_cat.setdefault(cat, []).append(f["punt"])
+        por_fmt.setdefault(fmt, []).append(f["punt"])
+        cuerpo = re.split(r"[¿?]", t)[0]
+        for w in set(re.findall(r"[a-záéíóúñü]{4,}", cuerpo.lower())):
+            if w not in VACIAS and w not in nom:
+                por_pal.setdefault(w, []).append(f["punt"])
+    rel = lambda v: round(sum(v) / len(v) / media, 2)
+    cats = {k: {"posts": len(v), "rinde": rel(v)} for k, v in por_cat.items() if len(v) >= 3}
+    fmts = {k: {"posts": len(v), "rinde": rel(v)} for k, v in por_fmt.items() if len(v) >= 3}
+    pals = sorted(((w, rel(v)) for w, v in por_pal.items() if len(v) >= 3), key=lambda x: -x[1])
+    out = {"categorias": cats, "formatos": fmts,
+           "palabras_buenas": [w for w, r in pals if r >= 1.25][:12],
+           "palabras_malas": [w for w, r in reversed(pals) if r <= 0.7][:12]}
+    if len(fmts) >= 2:
+        g = max(fmts, key=lambda k: fmts[k]["rinde"])
+        out["formato_ganador"] = g
+        out["formato_ganador_txt"] = f'{FORMATOS[g]} ({fmts[g]["rinde"]}x el promedio)'
+    return out
 
 
 def avisar(msg):
