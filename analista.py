@@ -140,7 +140,7 @@ def main():
         med_v = statistics.median([f["vistas"] for f in fr]) or 1
         med_i = statistics.median([f["inter"] for f in fr]) or 1
         for f in fr:
-            f["punt"] = 0.7 * (f["vistas"] / med_v) + 0.3 * (f["inter"] / med_i)
+            f["punt"] = min(6.0, 0.7 * (f["vistas"] / med_v) + 0.3 * (f["inter"] / med_i))  # tope: un viral suelto no manda solo
 
     por = {}
     for f in filas:
@@ -166,7 +166,7 @@ def main():
     hs = {}
     for f in filas:
         hs.setdefault(f["hora"], []).append(f["punt"])
-    horas_ok = {h: sum(v) / len(v) for h, v in hs.items() if len(v) >= 6}
+    horas_ok = {h: sum(v) / len(v) for h, v in hs.items() if len(v) >= 6 and 9 <= h <= 23}  # de 9 am a 11 pm
     sugeridas = sorted(sorted(horas_ok, key=lambda h: -horas_ok[h])[:4]) if len(horas_ok) >= 4 else []
 
     gra = [f["punt"] for f in filas if f["gracioso"]]
