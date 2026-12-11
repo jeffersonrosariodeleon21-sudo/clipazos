@@ -1,37 +1,192 @@
 {
   "_nota": "Edita esta lista cuando quieras. 'twitch' y 'kick' = nombre del canal; 'youtube' = handle sin @. Si un canal no existe, el script lo salta. 'idioma': 'en' para streamers en ingles (si no se pone, es espanol).",
   "streamers": [
-    {"nombre": "Westcol", "kick": "westcol", "twitch": "westcol", "youtube": "WestCOL"},
-    {"nombre": "Spreen", "kick": "spreen", "twitch": "spreen", "youtube": "Spreen"},
-    {"nombre": "Ibai", "twitch": "ibai", "youtube": "IbaiLlanos"},
-    {"nombre": "ElMariana", "twitch": "elmariana", "kick": "elmariana", "youtube": "ElMariana"},
-    {"nombre": "Rivers", "twitch": "rivers_gg", "kick": "rivers", "youtube": "Rivers_gg"},
-    {"nombre": "DavooXeneize", "kick": "davooxeneize", "twitch": "davooxeneize", "youtube": "DavooXeneize"},
-    {"nombre": "LaCobra", "kick": "lacobraaa", "youtube": "LACOBRAAA"},
-    {"nombre": "RDjavi", "kick": "rdjavi", "twitch": "rdjavi", "youtube": "rdjavi"},
-    {"nombre": "AuronPlay", "twitch": "auronplay", "youtube": "AuronPlay"},
-    {"nombre": "TheGrefg", "twitch": "thegrefg", "youtube": "TheGrefg"},
-    {"nombre": "Rubius", "twitch": "rubius", "youtube": "elrubiusOMG"},
-    {"nombre": "KaiCenat", "twitch": "kaicenat", "youtube": "KaiCenatLive", "idioma": "en"},
-    {"nombre": "Juansguarnizo", "twitch": "juansguarnizo", "youtube": "JuansGuarnizo"},
-    {"nombre": "Coscu", "kick": "coscu", "twitch": "coscu", "youtube": "Coscu"},
-    {"nombre": "Robleis", "kick": "robleis", "twitch": "robleis", "youtube": "Robleis"},
-    {"nombre": "MrStivenTC", "kick": "mrstiventc", "youtube": "MrStivenTc"},
-    {"nombre": "AldoGeo", "twitch": "aldo_geo", "youtube": "AldoGeo"},
-    {"nombre": "IlloJuan", "twitch": "illojuan", "youtube": "IlloJuan"},
-    {"nombre": "Xokas", "twitch": "elxokas", "kick": "elxokas", "youtube": "elxokas"},
-    {"nombre": "Carreraaa", "twitch": "carreraaa", "youtube": "Carreraaa"},
-    {"nombre": "AriGameplays", "twitch": "arigameplays", "youtube": "AriGameplays"},
-    {"nombre": "Cristinini", "twitch": "iamcristinini", "youtube": "Cristinini"},
-    {"nombre": "Vegetta777", "twitch": "vegetta777", "youtube": "vegetta777"},
-    {"nombre": "Willyrex", "twitch": "willyrex", "youtube": "Willyrex"},
-    {"nombre": "Quackity", "twitch": "quackity", "youtube": "Quackity"},
-    {"nombre": "ElZeein", "twitch": "elzeein", "kick": "zeein", "youtube": "ElZeein"},
-    {"nombre": "Shadoune666", "twitch": "shadoune666", "youtube": "Shadoune666"},
-    {"nombre": "Mayichi", "twitch": "mayichi", "youtube": "Mayichi"},
-    {"nombre": "xQc", "kick": "xqc", "twitch": "xqc", "youtube": "xQcOW", "idioma": "en"},
-    {"nombre": "IShowSpeed", "youtube": "IShowSpeed", "idioma": "en"},
-    {"nombre": "Jynxzi", "twitch": "jynxzi", "youtube": "Jynxzi", "idioma": "en"},
-    {"nombre": "AdinRoss", "kick": "adinross", "youtube": "AdinRoss", "idioma": "en"}
+    {
+      "nombre": "Westcol",
+      "kick": "westcol",
+      "twitch": "westcol",
+      "youtube": "WestCOL",
+      "peso": 0.7
+    },
+    {
+      "nombre": "Spreen",
+      "kick": "spreen",
+      "twitch": "spreen",
+      "youtube": "Spreen"
+    },
+    {
+      "nombre": "Ibai",
+      "twitch": "ibai",
+      "youtube": "IbaiLlanos"
+    },
+    {
+      "nombre": "ElMariana",
+      "twitch": "elmariana",
+      "kick": "elmariana",
+      "youtube": "ElMariana"
+    },
+    {
+      "nombre": "Rivers",
+      "twitch": "rivers_gg",
+      "kick": "rivers",
+      "youtube": "Rivers_gg"
+    },
+    {
+      "nombre": "DavooXeneize",
+      "kick": "davooxeneize",
+      "twitch": "davooxeneize",
+      "youtube": "DavooXeneize"
+    },
+    {
+      "nombre": "LaCobra",
+      "kick": "lacobraaa",
+      "youtube": "LACOBRAAA"
+    },
+    {
+      "nombre": "RDjavi",
+      "kick": "rdjavi",
+      "twitch": "rdjavi",
+      "youtube": "rdjavi",
+      "peso": 1.75
+    },
+    {
+      "nombre": "AuronPlay",
+      "twitch": "auronplay",
+      "youtube": "AuronPlay",
+      "peso": 1.75
+    },
+    {
+      "nombre": "TheGrefg",
+      "twitch": "thegrefg",
+      "youtube": "TheGrefg",
+      "peso": 1.75
+    },
+    {
+      "nombre": "Rubius",
+      "twitch": "rubius",
+      "youtube": "elrubiusOMG",
+      "peso": 1.75
+    },
+    {
+      "nombre": "KaiCenat",
+      "twitch": "kaicenat",
+      "youtube": "KaiCenatLive",
+      "idioma": "en",
+      "peso": 0.93
+    },
+    {
+      "nombre": "Juansguarnizo",
+      "twitch": "juansguarnizo",
+      "youtube": "JuansGuarnizo",
+      "peso": 1.75
+    },
+    {
+      "nombre": "Coscu",
+      "kick": "coscu",
+      "twitch": "coscu",
+      "youtube": "Coscu"
+    },
+    {
+      "nombre": "Robleis",
+      "kick": "robleis",
+      "twitch": "robleis",
+      "youtube": "Robleis"
+    },
+    {
+      "nombre": "MrStivenTC",
+      "kick": "mrstiventc",
+      "youtube": "MrStivenTc"
+    },
+    {
+      "nombre": "AldoGeo",
+      "twitch": "aldo_geo",
+      "youtube": "AldoGeo",
+      "peso": 1.75
+    },
+    {
+      "nombre": "IlloJuan",
+      "twitch": "illojuan",
+      "youtube": "IlloJuan",
+      "peso": 1.75
+    },
+    {
+      "nombre": "Xokas",
+      "twitch": "elxokas",
+      "kick": "elxokas",
+      "youtube": "elxokas"
+    },
+    {
+      "nombre": "Carreraaa",
+      "twitch": "carreraaa",
+      "youtube": "Carreraaa"
+    },
+    {
+      "nombre": "AriGameplays",
+      "twitch": "arigameplays",
+      "youtube": "AriGameplays"
+    },
+    {
+      "nombre": "Cristinini",
+      "twitch": "iamcristinini",
+      "youtube": "Cristinini"
+    },
+    {
+      "nombre": "Vegetta777",
+      "twitch": "vegetta777",
+      "youtube": "vegetta777",
+      "peso": 1.75
+    },
+    {
+      "nombre": "Willyrex",
+      "twitch": "willyrex",
+      "youtube": "Willyrex"
+    },
+    {
+      "nombre": "Quackity",
+      "twitch": "quackity",
+      "youtube": "Quackity"
+    },
+    {
+      "nombre": "ElZeein",
+      "twitch": "elzeein",
+      "kick": "zeein",
+      "youtube": "ElZeein"
+    },
+    {
+      "nombre": "Shadoune666",
+      "twitch": "shadoune666",
+      "youtube": "Shadoune666"
+    },
+    {
+      "nombre": "Mayichi",
+      "twitch": "mayichi",
+      "youtube": "Mayichi"
+    },
+    {
+      "nombre": "xQc",
+      "kick": "xqc",
+      "twitch": "xqc",
+      "youtube": "xQcOW",
+      "idioma": "en",
+      "peso": 0.9
+    },
+    {
+      "nombre": "IShowSpeed",
+      "youtube": "IShowSpeed",
+      "idioma": "en"
+    },
+    {
+      "nombre": "Jynxzi",
+      "twitch": "jynxzi",
+      "youtube": "Jynxzi",
+      "idioma": "en",
+      "peso": 1.75
+    },
+    {
+      "nombre": "AdinRoss",
+      "kick": "adinross",
+      "youtube": "AdinRoss",
+      "idioma": "en"
+    }
   ]
 }

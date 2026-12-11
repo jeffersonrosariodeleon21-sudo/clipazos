@@ -1,0 +1,195 @@
+{
+ "fecha": "2026-12-11 15:50",
+ "dias": 21,
+ "posts": 115,
+ "vistas_promedio_por_red": {
+  "instagram": 48,
+  "youtube": 1,
+  "tiktok": 188
+ },
+ "streamers": {
+  "Vegetta777": {
+   "posts": 9,
+   "puntaje": 36.6
+  },
+  "Juansguarnizo": {
+   "posts": 13,
+   "puntaje": 31.78
+  },
+  "IlloJuan": {
+   "posts": 7,
+   "puntaje": 18.92
+  },
+  "AldoGeo": {
+   "posts": 5,
+   "puntaje": 18.77
+  },
+  "AuronPlay": {
+   "posts": 9,
+   "puntaje": 17.43
+  },
+  "Rubius": {
+   "posts": 8,
+   "puntaje": 16.48
+  },
+  "RDjavi": {
+   "posts": 7,
+   "puntaje": 9.62
+  },
+  "TheGrefg": {
+   "posts": 11,
+   "puntaje": 9.41
+  },
+  "Jynxzi": {
+   "posts": 8,
+   "puntaje": 4.9
+  },
+  "AdinRoss": {
+   "posts": 3,
+   "puntaje": 0.93
+  },
+  "KaiCenat": {
+   "posts": 18,
+   "puntaje": 0.84
+  },
+  "xQc": {
+   "posts": 3,
+   "puntaje": 0.75
+  },
+  "Westcol": {
+   "posts": 5,
+   "puntaje": 0.2
+  }
+ },
+ "cambios_peso": [
+  {
+   "streamer": "Westcol",
+   "antes": 1.0,
+   "ahora": 0.7
+  },
+  {
+   "streamer": "RDjavi",
+   "antes": 1.0,
+   "ahora": 1.75
+  },
+  {
+   "streamer": "AuronPlay",
+   "antes": 1.0,
+   "ahora": 1.75
+  },
+  {
+   "streamer": "TheGrefg",
+   "antes": 1.0,
+   "ahora": 1.75
+  },
+  {
+   "streamer": "Rubius",
+   "antes": 1.0,
+   "ahora": 1.75
+  },
+  {
+   "streamer": "KaiCenat",
+   "antes": 1.0,
+   "ahora": 0.93
+  },
+  {
+   "streamer": "Juansguarnizo",
+   "antes": 1.0,
+   "ahora": 1.75
+  },
+  {
+   "streamer": "AldoGeo",
+   "antes": 1.0,
+   "ahora": 1.75
+  },
+  {
+   "streamer": "IlloJuan",
+   "antes": 1.0,
+   "ahora": 1.75
+  },
+  {
+   "streamer": "Vegetta777",
+   "antes": 1.0,
+   "ahora": 1.75
+  },
+  {
+   "streamer": "xQc",
+   "antes": 1.0,
+   "ahora": 0.9
+  },
+  {
+   "streamer": "Jynxzi",
+   "antes": 1.0,
+   "ahora": 1.75
+  }
+ ],
+ "horas_sugeridas": [
+  1,
+  12,
+  18,
+  21
+ ],
+ "mejores": [
+  {
+   "red": "instagram",
+   "streamer": "AriGameplays",
+   "hora": 12,
+   "vistas": 179.0,
+   "inter": 0.0,
+   "gracioso": true,
+   "texto": "Nadie aguanta la risa con esto en GTA 6 😂 Etiqueta a tu amigo que haría lo mismo • Clips de GTA 6 todos los días 🎮 Sígue",
+   "fecha": "2026-11-30",
+   "punt": 125.3
+  },
+  {
+   "red": "instagram",
+   "streamer": "Vegetta777",
+   "hora": 18,
+   "vistas": 174.0,
+   "inter": 1.0,
+   "gracioso": false,
+   "texto": "🔥 Vegetta777: lo que pasa cuando eres bueno (GTA 6) ¿Qué hubieras hecho tú? 👇",
+   "fecha": "2026-12-09",
+   "punt": 122.1
+  },
+  {
+   "red": "instagram",
+   "streamer": "IlloJuan",
+   "hora": 18,
+   "vistas": 168.0,
+   "inter": 11.0,
+   "gracioso": false,
+   "texto": "Esto solo le pasa a IlloJuan en GTA 6 🔥 Comenta lo que piensas • Clips de GTA 6 todos los días 🎮 Síguenos",
+   "fecha": "2026-11-30",
+   "punt": 120.89999999999999
+  },
+  {
+   "red": "instagram",
+   "streamer": "Rubius",
+   "hora": 1,
+   "vistas": 166.0,
+   "inter": 15.0,
+   "gracioso": false,
+   "texto": "🔥 🥵Lucia GTA6🔥 | Rubius",
+   "fecha": "2026-11-28",
+   "punt": 120.69999999999999
+  },
+  {
+   "red": "instagram",
+   "streamer": "AuronPlay",
+   "hora": 12,
+   "vistas": 165.0,
+   "inter": 5.0,
+   "gracioso": false,
+   "texto": "🔥 AuronPlay: Actividad para anormal (GTA 6) ¿Te ha pasado en GTA 6? 👇",
+   "fecha": "2026-12-08",
+   "punt": 116.99999999999999
+  }
+ ],
+ "consejos": [
+  "Más clips de Vegetta777, Juansguarnizo, IlloJuan",
+  "Menos clips de xQc, Westcol",
+  "Los clips graciosos rinden más (41.79 contra 13.66)",
+  "Mejores horas para publicar: 1:00, 12:00, 18:00, 21:00"
+ ]
+}
