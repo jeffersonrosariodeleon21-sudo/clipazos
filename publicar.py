@@ -27,6 +27,9 @@ NY = ZoneInfo("America/New_York")
 API = "https://api.buffer.com"
 REDES = ("tiktok", "instagram", "youtube")
 # Buffer deja solo 3 posts de YouTube en cualquier ventana de 24 h; con 2 al dia nunca se pasa.
+# Redes donde se publican los clips de streams. YouTube quitado (dic 2026): desde el 1 oct 2026 YouTube
+# frena el alcance de los canales que resuben clips de otros; ese canal queda para contenido original.
+CLIPS_REDES = {r.strip() for r in os.environ.get("CLIPS_REDES", "tiktok,instagram").split(",") if r.strip()}
 YT_HORAS = {int(h) for h in os.environ.get("YT_HORAS", "12,21").split(",") if h.strip()}
 
 
@@ -221,7 +224,7 @@ def main():
     clips = nuevos[:n]
     chs = canales()
     log(f"Canales en Buffer: {', '.join(f'{k} ({v['name']})' for k, v in chs.items()) or 'ninguno'}")
-    faltan = [r for r in REDES if r not in chs]
+    faltan = [r for r in REDES if r in CLIPS_REDES and r not in chs]
     if faltan:
         log(f"Aviso: no encontre en Buffer: {', '.join(faltan)}")
     cuando = horarios(len(clips))
@@ -234,6 +237,8 @@ def main():
             log(f"   ✘ {ex}")
             continue
         for red, canal in chs.items():
+            if red not in CLIPS_REDES:
+                continue
             # YouTube en Buffer: maximo 3 posts en 24 h moviles -> solo 2 al dia (12 PM y 9 PM)
             if red == "youtube" and hora.hour not in YT_HORAS:
                 log(f"   · youtube: salto este (YouTube solo a las {', '.join(str(h) for h in sorted(YT_HORAS))} h)")

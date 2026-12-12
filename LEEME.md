@@ -14,9 +14,11 @@ Actions → "Clipazos GTA 6" → **Run workflow** → pega un link (opcional) �
 ## Cambiar streamers
 Edita `streamers.json` desde la web de GitHub (icono del lápiz).
 
-## Publicar en TikTok, Instagram y YouTube (Buffer)
+## Publicar en TikTok e Instagram (Buffer)
 Al terminar, `publicar.py` toma los 4 mejores clips (01-04) y los programa en Buffer
-a las 12, 3, 6 y 9 PM (New York) en cada red conectada.
+a las 12, 3, 6 y 9 PM (New York) en TikTok e Instagram.
+- YouTube ya no recibe clips de streams (desde oct 2026 YouTube frena a los canales que resuben
+  clips ajenos). Variable `CLIPS_REDES` (default `tiktok,instagram`) para cambiarlo.
 - Necesita el secreto `BUFFER_API_KEY` (Settings → Secrets and variables → Actions).
 - Variable `PUBLICAR`: `borrador` (default, quedan como borradores para revisar en Buffer),
   `si` (se publican solos) o `no` (no toca Buffer).
