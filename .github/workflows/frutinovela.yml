@@ -9,6 +9,9 @@ on:
         required: false
         default: "ep01"
 
+permissions:
+  contents: write
+
 jobs:
   capitulo:
     runs-on: ubuntu-latest
@@ -31,3 +34,10 @@ jobs:
             salida/*.mp4
             salida/textos.txt
           retention-days: 14
+      - name: Guardar copia para revisar (rama frutinovela-previa)
+        run: |
+          mkdir -p /tmp/previa && cp salida/*.mp4 salida/textos.txt /tmp/previa/
+          git config user.name "Frutinovela"; git config user.email "clipazos-bot@users.noreply.github.com"
+          git checkout -q --orphan frutinovela-previa && git rm -rqf . && rm -rf salida frutinovela
+          cp /tmp/previa/* . && git add *.mp4 textos.txt && git commit -qm "Previa ${{ inputs.episodio }}"
+          git push -qf origin frutinovela-previa
