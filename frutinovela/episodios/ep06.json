@@ -1,0 +1,149 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 6,
+ "titulo": "Robar al Ladrón",
+ "pregunta": "¿PODRÁN ROBARLE A UN POLICÍA?",
+ "descripcion": "La banda prepara el golpe más loco de la ciudad.",
+ "escenas": [
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "coco",
+     540,
+     1000,
+     1.3
+    ]
+   ],
+   "diamante": "coco",
+   "lineas": [
+    [
+     "coco",
+     "Hola, preciosura. Nadie sospecha del detective.",
+     "picara"
+    ],
+    [
+     "coco",
+     "Mañana cobro el seguro... y me voy a la playa. Je je je.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "transicion",
+   "texto_grande": "ESA NOCHE...",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Esa noche...",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "azotea",
+   "personajes": [
+    [
+     "platano",
+     175,
+     1020,
+     1.05
+    ],
+    [
+     "pina",
+     540,
+     995,
+     1.15
+    ],
+    [
+     "fresa",
+     900,
+     1030,
+     1.05
+    ]
+   ],
+   "lineas": [
+    [
+     "pina",
+     "Escuchen bien. Vamos a robar... al ladrón.",
+     "picara"
+    ],
+    [
+     "fresa",
+     "¿Entrar a una comisaría? Estás loco, Piña.",
+     "normal"
+    ],
+    [
+     "pina",
+     "Por eso me quieres.",
+     "picara"
+    ],
+    [
+     "platano",
+     "Yo me quedo en el carro. Por mi cáscara.",
+     "nervioso"
+    ],
+    [
+     "pina",
+     "No. Esta vez tú vas primero.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "azotea",
+   "personajes": [
+    [
+     "platano",
+     175,
+     1020,
+     1.05
+    ],
+    [
+     "pina",
+     540,
+     995,
+     1.15
+    ],
+    [
+     "fresa",
+     900,
+     1030,
+     1.05
+    ]
+   ],
+   "temblor": true,
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "platano",
+     "¡¿YO?!",
+     "shock"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "¿Podrán robarle a un policía? Capítulo siete, mañana.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "final_personajes": [
+  "platano",
+  "pina",
+  "fresa"
+ ]
+}

@@ -25,6 +25,9 @@ a las 12, 3, 6 y 9 PM (New York) en TikTok e Instagram.
 - Variable `POR_RED`: cuantos clips por red al dia (default 4).
 
 ## Frutinovela: "Frutas del Crimen" (GTA 6 pero con frutas)
-Serie original hecha con código (personajes dibujados, voces gratis de Edge, efectos sintetizados).
-Por ahora NO se publica sola: Actions → "Frutinovela (Frutas del Crimen)" → Run workflow → descarga
-el artifact. Guiones en `frutinovela/episodios/epNN.json`.
+Serie original hecha con código (personajes dibujados, voces gratis de Edge, efectos sintetizados). No usa Claude.
+- Todos los días a las 5:10 PM (New York) se hace el siguiente capítulo y se programa en Buffer para las
+  7 PM en TikTok, Instagram y YouTube (usa la misma variable `PUBLICAR` que Cazaclips).
+- Guiones: `frutinovela/episodios/epNN.json`. Los ya publicados quedan en `estado/frutinovela.json`.
+- Probar sin publicar: Actions → "Frutinovela (Frutas del Crimen)" → Run workflow → publicar = `no`.
+- Cuando se acaben los capítulos, la corrida lo dice en el registro: pide la siguiente temporada.

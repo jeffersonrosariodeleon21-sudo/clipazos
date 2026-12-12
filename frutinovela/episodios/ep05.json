@@ -1,0 +1,141 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 5,
+ "titulo": "La Verdad",
+ "pregunta": "¿EL DETECTIVE ES EL LADRÓN?",
+ "descripcion": "La banda descubre quién está detrás de todo.",
+ "escenas": [
+  {
+   "fondo": "escondite",
+   "personajes": [
+    [
+     "platano",
+     175,
+     1020,
+     1.05
+    ],
+    [
+     "pina",
+     540,
+     995,
+     1.15
+    ],
+    [
+     "fresa",
+     900,
+     1030,
+     1.05
+    ]
+   ],
+   "lineas": [
+    [
+     "pina",
+     "Tú. Me dejaste tirado en la playa.",
+     "enojado"
+    ],
+    [
+     "fresa",
+     "Te salvé, Piña. Coco te iba a atrapar de todos modos.",
+     "normal"
+    ],
+    [
+     "platano",
+     "¡Ya basta los dos! ¿Dónde está el diamante de verdad?",
+     "nervioso"
+    ]
+   ]
+  },
+  {
+   "fondo": "escondite",
+   "personajes": [
+    [
+     "platano",
+     175,
+     1020,
+     1.05
+    ],
+    [
+     "pina",
+     540,
+     995,
+     1.15
+    ],
+    [
+     "fresa",
+     900,
+     1030,
+     1.05
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "Piénsenlo. ¿Cómo se llama la joyería?",
+     "picara"
+    ],
+    [
+     "platano",
+     "Joyería... del Coco.",
+     "normal"
+    ],
+    [
+     "fresa",
+     "Exacto. Y el dueño es... el Detective Coco.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "escondite",
+   "personajes": [
+    [
+     "platano",
+     175,
+     1020,
+     1.05
+    ],
+    [
+     "pina",
+     540,
+     995,
+     1.15
+    ],
+    [
+     "fresa",
+     900,
+     1030,
+     1.05
+    ]
+   ],
+   "temblor": true,
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "pina",
+     "¡¿Robó su propia joyería para cobrar el seguro?!",
+     "shock"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "¿El detective es el verdadero ladrón? Capítulo seis, mañana.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "final_personajes": [
+  "pina",
+  "coco",
+  "fresa"
+ ]
+}

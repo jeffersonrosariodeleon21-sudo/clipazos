@@ -1,0 +1,155 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 8,
+ "titulo": "Gran Final",
+ "pregunta": "¿QUIERES TEMPORADA 2?",
+ "descripcion": "Gran final de temporada. ¿Quién se queda con el diamante?",
+ "escenas": [
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "lineas": [
+    [
+     "fresa",
+     "Toma, Piña. Esta vez es nuestro.",
+     "normal"
+    ],
+    [
+     "pina",
+     "Sabía que no eras tan mala.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "policia": true,
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "coco",
+     "¡Se acabó la fiesta! ¡Devuélvanme mi diamante!",
+     "enojado"
+    ],
+    [
+     "pina",
+     "¿Tu diamante, detective? ¿Y si le contamos a toda la ciudad que robaste tu propia joyería?",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "coco",
+     "...¿Qué quieren?",
+     "nervioso"
+    ],
+    [
+     "pina",
+     "Que nos dejes ir. Y que te olvides de nosotros.",
+     "normal"
+    ],
+    [
+     "coco",
+     "Váyanse. Pero esto no se acaba aquí, frutas.",
+     "enojado"
+    ]
+   ]
+  },
+  {
+   "fondo": "persecucion",
+   "personajes": [
+    [
+     "fresa",
+     320,
+     920,
+     1.25
+    ],
+    [
+     "pina",
+     760,
+     900,
+     1.3
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "¿Y ahora, jefe?",
+     "picara"
+    ],
+    [
+     "pina",
+     "Ahora... nos vamos de vacaciones.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Fin de la temporada uno. Si quieres temporada dos, escríbelo en los comentarios.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "final_personajes": [
+  "platano",
+  "pina",
+  "fresa",
+  "coco"
+ ],
+ "cierre": "FIN DE LA TEMPORADA 1"
+}

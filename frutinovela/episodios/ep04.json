@@ -1,0 +1,138 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 4,
+ "titulo": "Diamante Falso",
+ "pregunta": "¿QUIÉN CAMBIÓ EL DIAMANTE?",
+ "descripcion": "El diamante robado esconde un secreto.",
+ "escenas": [
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "platano",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "fresa",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "lineas": [
+    [
+     "platano",
+     "Viniste... ¿Me vas a explicar qué pasa?",
+     "nervioso"
+    ],
+    [
+     "fresa",
+     "Plátano, mira bien este diamante.",
+     "normal"
+    ],
+    [
+     "platano",
+     "Brilla bonito.",
+     "normal"
+    ],
+    [
+     "fresa",
+     "Es de vidrio. Es falso.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "platano",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "fresa",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "temblor": true,
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "platano",
+     "¡¿FALSO?! ¡Robamos un vaso!",
+     "shock"
+    ],
+    [
+     "fresa",
+     "Alguien lo cambió antes de que llegáramos.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "transicion",
+   "texto_grande": "MIENTRAS TANTO...",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Mientras tanto...",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "joyeria",
+   "personajes": [
+    [
+     "coco",
+     830,
+     990,
+     1.15
+    ]
+   ],
+   "lineas": [
+    [
+     "coco",
+     "Ni una huella. Ni un rasguño en la vitrina.",
+     "normal"
+    ],
+    [
+     "coco",
+     "Je je... nadie va a sospechar nada.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "¿Quién cambió el diamante? Capítulo cinco, mañana.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "final_personajes": [
+  "fresa",
+  "platano",
+  "coco"
+ ]
+}

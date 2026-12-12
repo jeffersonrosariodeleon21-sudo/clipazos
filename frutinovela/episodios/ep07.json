@@ -1,0 +1,157 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 7,
+ "titulo": "El Segundo Golpe",
+ "pregunta": "¿FRESA CONFIARÁ EN PIÑA?",
+ "descripcion": "Se meten a la comisaría... y todo sale mal.",
+ "escenas": [
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "platano",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "pina",
+     "El diamante está en el escritorio. Despacio, Plátano...",
+     "normal"
+    ],
+    [
+     "platano",
+     "Lo tengo, lo tengo... ¡uy!",
+     "nervioso"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "alarma": true,
+   "personajes": [
+    [
+     "platano",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "temblor": true,
+   "sfx": [
+    "alarma"
+   ],
+   "lineas": [
+    [
+     "platano",
+     "¡Mi cáscara otra vez!",
+     "shock"
+    ],
+    [
+     "coco",
+     "¡Manos arriba, frutas!",
+     "enojado"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "alarma": true,
+   "sfx": [
+    "alarma"
+   ],
+   "lineas": [
+    [
+     "pina",
+     "¡Fresa, ahora!",
+     "enojado"
+    ],
+    [
+     "fresa",
+     "¡Agárrense, que esto se pone feo!",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "persecucion",
+   "personajes": [
+    [
+     "fresa",
+     320,
+     920,
+     1.25
+    ],
+    [
+     "pina",
+     760,
+     900,
+     1.3
+    ]
+   ],
+   "policia": true,
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "pina",
+     "Fresa... ¿esta vez confías en mí?",
+     "normal"
+    ],
+    [
+     "fresa",
+     "Eso depende de lo que hagas con el diamante.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Mañana, el gran final de temporada.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "final_personajes": [
+  "fresa",
+  "pina",
+  "coco"
+ ],
+ "cierre": "MAÑANA: GRAN FINAL"
+}

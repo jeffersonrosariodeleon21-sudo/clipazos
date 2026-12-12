@@ -1,0 +1,164 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 2,
+ "titulo": "La Huida",
+ "pregunta": "¿FRESA ES POLICÍA?",
+ "descripcion": "¿De qué lado está la Fresa de verdad?",
+ "escenas": [
+  {
+   "fondo": "persecucion",
+   "personajes": [
+    [
+     "fresa",
+     540,
+     910,
+     1.3
+    ]
+   ],
+   "diamante": "fresa",
+   "sfx": [
+    "sirena"
+   ],
+   "policia": true,
+   "lineas": [
+    [
+     "fresa",
+     "¡Adiós, Piña! ¡El diamante y yo nos vamos de vacaciones!",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "policia": true,
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "coco",
+     "¡Quieto ahí, cabeza de corona! ¡Estás arrestado!",
+     "enojado"
+    ],
+    [
+     "pina",
+     "¡Detective Coco! Esto es un malentendido...",
+     "nervioso"
+    ]
+   ]
+  },
+  {
+   "fondo": "transicion",
+   "texto_grande": "COMISARÍA · 2 AM",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Dos de la mañana.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "coco",
+     "¿Dónde está el diamante, Piña?",
+     "enojado"
+    ],
+    [
+     "pina",
+     "Pregúntale a la Fresa. Esa traidora se lo llevó.",
+     "enojado"
+    ],
+    [
+     "coco",
+     "¿La Fresa? Qué raro...",
+     "picara"
+    ],
+    [
+     "coco",
+     "Fue ella la que me llamó para decirme dónde encontrarte.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "temblor": true,
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "pina",
+     "¡¿QUÉ?! ¡¿Ella me entregó?!",
+     "shock"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "¿La Fresa trabaja para la policía? Capítulo tres, mañana.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "final_personajes": [
+  "pina",
+  "coco",
+  "fresa"
+ ]
+}

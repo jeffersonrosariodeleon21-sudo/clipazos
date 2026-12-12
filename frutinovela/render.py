@@ -36,16 +36,21 @@ VOCES = {  # voz, velocidad, tono
     "pina": ("es-MX-JorgeNeural", "-4%", "-10Hz"),
     "fresa": ("es-MX-DaliaNeural", "+6%", "+4Hz"),
     "platano": ("es-CO-GonzaloNeural", "+14%", "+28Hz"),
+    "coco": ("es-AR-TomasNeural", "-6%", "-16Hz"),
     "narrador": ("es-US-AlonsoNeural", "-12%", "-12Hz"),
 }
-NOMBRES = {"pina": "PIÑA", "fresa": "FRESA", "platano": "PLÁTANO", "narrador": ""}
-COLOR = {"pina": (1, .78, .1), "fresa": (1, .3, .4), "platano": (1, .95, .3), "narrador": (1, 1, 1)}
+# cuanto cambia la voz segun la emocion (velocidad %, tono Hz, volumen %)
+EMOCION = {"enojado": (10, 8, 15), "shock": (12, 18, 20), "nervioso": (12, 10, 0),
+           "picara": (-8, -6, -5), "triste": (-14, -10, -10), "normal": (0, 0, 0)}
+NOMBRES = {"pina": "PIÑA", "fresa": "FRESA", "platano": "PLÁTANO", "coco": "DETECTIVE COCO", "narrador": ""}
+COLOR = {"pina": (1, .78, .1), "fresa": (1, .3, .4), "platano": (1, .95, .3), "coco": (.55, .8, 1),
+         "narrador": (1, 1, 1)}
 
 
 # ------------------------------------------------------------------ voces
-async def _tts(texto, voz, rate, pitch, mp3):
+async def _tts(texto, voz, rate, pitch, mp3, volume="+0%"):
     import edge_tts
-    com = edge_tts.Communicate(texto, voz, rate=rate, pitch=pitch, boundary="WordBoundary")
+    com = edge_tts.Communicate(texto, voz, rate=rate, pitch=pitch, volume=volume, boundary="WordBoundary")
     palabras = []
     with open(mp3, "wb") as f:
         async for ch in com.stream():
@@ -62,15 +67,39 @@ def leer_wav(path):
     return a
 
 
-def voz_linea(quien, texto, tmp, i):
+def _num(s):
+    return int(re.sub(r"[^-+\d]", "", s) or 0)
+
+
+def norm(w):
+    return re.sub(r"[^\w]", "", w.lower(), flags=re.U)
+
+
+def alinear(palabras, texto):
+    """Pone la puntuacion del guion en las palabras de edge-tts (que llegan sin ella)."""
+    toks, j, out = texto.split(), 0, []
+    for a, b, w in palabras:
+        nw = norm(w)
+        for k in range(j, min(j + 4, len(toks))):
+            if norm(toks[k]) == nw or (nw and norm(toks[k]).startswith(nw)):
+                w = toks[k]; j = k + 1; break
+        out.append((a, b, w))
+    return out
+
+
+def voz_linea(quien, texto, tmp, i, expr="normal"):
     voz, rate, pitch = VOCES[quien]
+    dr, dp, dv = EMOCION.get(expr, (0, 0, 0))
+    if texto.count("!") >= 2 and expr == "normal":
+        dr, dp, dv = 6, 6, 10
+    rate = f"{_num(rate) + dr:+d}%"; pitch = f"{_num(pitch) + dp:+d}Hz"; volume = f"{dv:+d}%"
     mp3, wav = tmp / f"l{i:02d}.mp3", tmp / f"l{i:02d}.wav"
     try:
         try:
-            palabras = asyncio.run(_tts(texto, voz, rate, pitch, mp3))
+            palabras = asyncio.run(_tts(texto, voz, rate, pitch, mp3, volume))
         except Exception:  # noqa  voz no disponible -> otra mexicana
             palabras = asyncio.run(_tts(texto, "es-MX-JorgeNeural" if quien != "fresa" else "es-MX-DaliaNeural",
-                                        rate, pitch, mp3))
+                                        rate, pitch, mp3, volume))
         subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(mp3), "-ac", "1", "-ar", str(SR), str(wav)], check=True)
         audio = leer_wav(wav)
         # recorta silencio inicial/final
@@ -78,7 +107,7 @@ def voz_linea(quien, texto, tmp, i):
         ini = max(0, idx[0] - int(0.03 * SR)) if len(idx) else 0
         fin = min(len(audio), idx[-1] + int(0.08 * SR)) if len(idx) else len(audio)
         audio = audio[ini:fin]
-        palabras = [(a - ini / SR, b - ini / SR, t) for a, b, t in palabras]
+        palabras = alinear([(a - ini / SR, b - ini / SR, t) for a, b, t in palabras], texto)
     except Exception as ex:  # noqa  sin internet: silencio con duracion estimada
         print(f"   (sin voz para la linea {i}: {str(ex)[:80]})", flush=True)
         dur = max(1.2, 0.068 * len(texto))
@@ -283,6 +312,42 @@ def fondo_estatico(nombre):
             ctx.arc(rnd.uniform(0, W), rnd.uniform(0, 700), rnd.uniform(1, 2.6), 0, 7); ctx.fill()
         ctx.set_source_rgba(1, .95, .8, .9); ctx.arc(860, 260, 70, 0, 7); ctx.fill()
         ciudad(ctx, 1000, hexc("12082a"), (1, .8, .5), 21, (200, 520))
+    elif nombre == "comisaria":
+        ctx.set_source(grad_v(ctx, 0, 0, 0, H, [(0, hexc("1d2b2b")), (.7, hexc("314444")), (1, hexc("0f1515"))])); ctx.paint()
+        ctx.set_source_rgba(0, 0, 0, .35); rrect(ctx, 90, 380, 900, 420, 20); ctx.fill()  # espejo
+        ctx.set_source_rgba(.6, .8, .9, .08); rrect(ctx, 110, 400, 860, 380, 16); ctx.fill()
+        texto(ctx, "POLICÍA", 540, 330, 70, (.75, .85, .9), 6, sombra=False)
+        g = cairo.RadialGradient(540, 560, 20, 540, 1100, 760)
+        g.add_color_stop_rgba(0, 1, .95, .7, .35); g.add_color_stop_rgba(1, 1, .95, .7, 0)
+        ctx.set_source(g); ctx.move_to(470, 200); ctx.line_to(610, 200); ctx.line_to(1080, 1300); ctx.line_to(0, 1300)
+        ctx.close_path(); ctx.fill()
+        ctx.set_source_rgb(.1, .1, .1); ctx.rectangle(536, 0, 8, 190); ctx.fill()
+        ctx.set_source_rgb(.25, .28, .3); ctx.move_to(470, 230); ctx.line_to(610, 230); ctx.line_to(580, 185); ctx.line_to(500, 185)
+        ctx.close_path(); ctx.fill()
+        ctx.set_source(grad_v(ctx, 0, 1250, 0, 1420, [(0, hexc("6b4a2f")), (1, hexc("3b2716"))]))
+        rrect(ctx, 30, 1250, 1020, 170, 14); ctx.fill()
+    elif nombre == "escondite":
+        ctx.set_source_rgb(*hexc("3a1410")); ctx.paint()
+        for r in range(0, 1300, 46):
+            off = 0 if (r // 46) % 2 == 0 else 55
+            for c in range(-1, 11):
+                ctx.set_source_rgba(.55, .2, .14, .9); rrect(ctx, c * 110 + off + 4, r + 4, 102, 38, 4); ctx.fill()
+        ctx.set_source_rgba(.95, .9, .75, .9); rrect(ctx, 600, 330, 360, 250, 8); ctx.fill()  # mapa
+        ctx.set_source_rgba(.4, .6, .5, .6)
+        for k in range(6):
+            ctx.rectangle(620 + k * 55, 350, 40, 210); ctx.fill()
+        ctx.set_source_rgb(.85, .1, .1); ctx.set_line_width(4)
+        ctx.move_to(650, 380); ctx.line_to(800, 500); ctx.line_to(920, 400); ctx.stroke()
+        for x, y in ((650, 380), (800, 500), (920, 400)):
+            ctx.arc(x, y, 9, 0, 7); ctx.fill()
+        for a, wl in ((.15, 30), (1, 6)):
+            ctx.set_source_rgba(.3, 1, .6, a); ctx.set_line_width(wl); rrect(ctx, 110, 330, 380, 130, 30); ctx.stroke()
+        texto(ctx, "EL ESCONDITE", 300, 415, 48, (.6, 1, .75), 6, sombra=False)
+        ctx.set_source(grad_v(ctx, 0, 1250, 0, H, [(0, hexc("4a4a4f")), (1, hexc("1a1a1e"))]))
+        ctx.rectangle(0, 1250, W, H - 1250); ctx.fill()
+        g = cairo.RadialGradient(540, 120, 10, 540, 120, 700)
+        g.add_color_stop_rgba(0, 1, .9, .6, .35); g.add_color_stop_rgba(1, 1, .9, .6, 0)
+        ctx.set_source(g); ctx.paint()
     elif nombre in ("transicion", "final"):
         ctx.set_source(grad_v(ctx, 0, 0, 0, H, [(0, hexc("0b0614")), (1, hexc("2a0b2e"))])); ctx.paint()
     return surf
@@ -508,7 +573,36 @@ def platano(ctx, boca, parp, expr, mira, t):
     ctx.restore()
 
 
-DIBUJO = {"pina": pina, "fresa": fresa, "platano": platano}
+def coco(ctx, boca, parp, expr, mira, t):
+    """Detective Coco: coco peludo con gorra de policia y bigote."""
+    ctx.arc(0, 10, 175, 0, 7)
+    ctx.set_source(grad_v(ctx, 0, -170, 0, 190, [(0, hexc("8d5a34")), (1, hexc("4a2a14"))])); ctx.fill_preserve()
+    ctx.save(); ctx.clip()
+    rnd = random.Random(4)
+    ctx.set_line_width(3)
+    for _ in range(160):
+        x, y = rnd.uniform(-180, 180), rnd.uniform(-170, 190)
+        a = rnd.uniform(-.6, .6)
+        ctx.set_source_rgba(.25, .13, .05, .55)
+        ctx.move_to(x, y); ctx.line_to(x + math.cos(a) * 22, y + math.sin(a) * 22 + 6); ctx.stroke()
+    ctx.restore()
+    ctx.set_source_rgb(.2, .1, .03); ctx.set_line_width(7); ctx.arc(0, 10, 175, 0, 7); ctx.stroke()
+    # gorra
+    ctx.set_source_rgb(*hexc("1c2a5a"))
+    ctx.move_to(-150, -95); ctx.curve_to(-140, -230, 140, -230, 150, -95); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgb(*hexc("0d1433")); rrect(ctx, -175, -110, 350, 40, 18); ctx.fill()
+    ctx.set_source_rgb(1, .8, .2)
+    ctx.move_to(0, -200); ctx.line_to(26, -168); ctx.line_to(14, -130); ctx.line_to(-14, -130); ctx.line_to(-26, -168)
+    ctx.close_path(); ctx.fill()
+    cara(ctx, "coco", boca, parp, expr, mira, ex=58, ey=-25, er=30, my=85)
+    # bigote
+    ctx.set_source_rgb(.12, .06, .02)
+    for sgn in (-1, 1):
+        ctx.move_to(0, 45); ctx.curve_to(sgn * 40, 25, sgn * 95, 40, sgn * 105, 70)
+        ctx.curve_to(sgn * 70, 60, sgn * 30, 75, 0, 62); ctx.close_path(); ctx.fill()
+
+
+DIBUJO = {"pina": pina, "fresa": fresa, "platano": platano, "coco": coco}
 
 
 def diamante(ctx, x, y, t, s=1.0):
@@ -537,7 +631,8 @@ def subtitulo(ctx, linea, t):
     grupos, cur = [], []
     for i, p in enumerate(palabras):
         cur.append(p)
-        if len(cur) >= 3 or re.search(r"[.,!?¡¿…]$", p[2]) or i == len(palabras) - 1:
+        sig = palabras[i + 1][2] if i + 1 < len(palabras) else ""
+        if len(cur) >= 3 or re.search(r"[.,!?…:;]$", p[2]) or sig[:1] in "¡¿" or i == len(palabras) - 1:
             grupos.append(cur); cur = []
     g_act = None
     for g in grupos:
@@ -551,7 +646,7 @@ def subtitulo(ctx, linea, t):
         e = medir(ctx, NOMBRES[quien])
         rrect(ctx, 540 - e.width / 2 - 26, 1335, e.width + 52, 66, 33); ctx.fill()
         ctx.set_source_rgb(0, 0, 0); ctx.move_to(540 - e.width / 2 - e.x_bearing, 1384); ctx.show_text(NOMBRES[quien])
-    partes = [re.sub(r"[.,]$", "", p[2]).upper() for p in g_act]
+    partes = [re.sub(r"[.,;:]$", "", p[2]).upper() for p in g_act]
     total = " ".join(partes)
     ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(100)
     espacio = medir(ctx, "M").x_advance * 0.45
@@ -568,6 +663,12 @@ def subtitulo(ctx, linea, t):
         x += a
 
 
+def texto_post(ep):
+    return (f"{ep['serie']} · Capítulo {ep['capitulo']}: {ep['titulo']} 🍍🍓🍌 "
+            f"GTA 6... pero con frutas. {ep.get('descripcion', '')} 👇 "
+            "#gta6 #frutinovelas #frutas #gta #serie")
+
+
 # ------------------------------------------------------------------ armado
 def construir(ep, tmp):
     lineas, escenas, t, i = [], [], 0.0, 0
@@ -575,7 +676,7 @@ def construir(ep, tmp):
         ini = t
         t += 0.25
         for quien, txt, expr in esc["lineas"]:
-            audio, palabras = voz_linea(quien, txt, tmp, i); i += 1
+            audio, palabras = voz_linea(quien, txt, tmp, i, expr); i += 1
             dur = len(audio) / SR
             lineas.append(dict(quien=quien, texto=txt, expr=expr, ini=t, fin=t + dur, audio=audio, palabras=palabras,
                                escena=len(escenas)))
@@ -597,9 +698,8 @@ def amplitud(linea):
     return np.clip(env_ / mx * 1.4, 0, 1)
 
 
-def main():
-    ep_path = Path(sys.argv[1])
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("frutinovela/salida")
+def hacer(ep_path, out):
+    ep_path, out = Path(ep_path), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     tmp = out / "_tmp"; tmp.mkdir(exist_ok=True)
     ep = json.loads(ep_path.read_text(encoding="utf-8"))
@@ -692,6 +792,12 @@ def main():
             ctx.restore()
             if e.get("diamante") == nombre_p:
                 diamante(ctx, px + 185, py + 120, t, 0.7)
+        if e.get("telefono"):
+            px, py = e["telefono"]
+            ctx.save(); ctx.translate(px, py + math.sin(t * 30) * 3)
+            ctx.set_source_rgb(.1, .1, .12); rrect(ctx, -45, -80, 90, 160, 16); ctx.fill()
+            ctx.set_source_rgb(.4, .8, 1); rrect(ctx, -36, -66, 72, 120, 8); ctx.fill()
+            ctx.restore()
         if fn == "persecucion":
             carro(ctx, t)
         ctx.restore()
@@ -711,13 +817,17 @@ def main():
             texto(ctx, "◀◀", 540, 760, 90, (1, 1, 1), 8)
         if fn == "final":
             texto(ctx, ep["serie"], 540, 520, 80, (1, .3, .45), 14)
-            texto(ctx, "¿AMOR... O DINERO?", 540, 720, 78, (1, 1, 1), 12)
-            for k, (nm, x) in enumerate((("platano", 230), ("pina", 540), ("fresa", 850))):
-                ctx.save(); ctx.translate(x, 1080 + math.sin(t * 2 + k) * 8); ctx.scale(.85, .85)
-                DIBUJO[nm](ctx, 0, False, "picara" if nm == "fresa" else "shock" if nm == "pina" else "nervioso", 0, t)
+            texto(ctx, ep.get("pregunta", "¿QUÉ PASARÁ?"), 540, 720, 70, (1, 1, 1), 12)
+            fin_p = ep.get("final_personajes", ["platano", "pina", "fresa"])
+            xs = [540] if len(fin_p) == 1 else [180 + k * 720 / (len(fin_p) - 1) for k in range(len(fin_p))]
+            for k, (nm, x) in enumerate(zip(fin_p, xs)):
+                ctx.save(); ctx.translate(x, 1080 + math.sin(t * 2 + k) * 8); ctx.scale(.85 if len(fin_p) < 4 else .7, .85 if len(fin_p) < 4 else .7)
+                DIBUJO[nm](ctx, 0, False, {"fresa": "picara", "pina": "shock", "coco": "enojado"}.get(nm, "nervioso"), 0, t)
                 ctx.restore()
             if te > 1.0:
-                texto(ctx, f"CAPÍTULO {ep['capitulo'] + 1} · MAÑANA", 540, 1700, 62, (1, .85, .2), 10)
+                abajo = ep.get("cierre") or f"CAPÍTULO {ep['capitulo'] + 1} · MAÑANA"
+                texto(ctx, abajo, 540, 1700, 58, (1, .85, .2), 10)
+                texto(ctx, "SÍGUEME PARA NO PERDÉRTELO", 540, 1790, 40, (1, 1, 1), 8)
         # cabecera de serie (gancho de busqueda)
         if t < 3.5 or fn == "final":
             ctx.set_source_rgba(0, 0, 0, .55); rrect(ctx, 170, 120, 740, 120, 30); ctx.fill()
@@ -737,11 +847,10 @@ def main():
         destino.unlink(missing_ok=True)
     # texto para publicar
     (out / "textos.txt").write_text(
-        f"{ep['serie']} · Capítulo {ep['capitulo']}: {ep['titulo']} 🍍🍓🍌\n"
-        "GTA 6... pero con frutas. ¿Fresa lo traicionó por amor o por dinero? 👇\n"
-        "#gta6 #frutinovelas #frutas #gta #serie\n", encoding="utf-8")
+        texto_post(ep) + "\n", encoding="utf-8")
     print(f"Listo: {destino}", flush=True)
+    return destino, ep
 
 
 if __name__ == "__main__":
-    main()
+    hacer(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "frutinovela/salida")
