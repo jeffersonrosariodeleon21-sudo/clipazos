@@ -6,6 +6,7 @@ Variables:
   EPISODIO   forzar un capitulo (ej. ep03). Vacio = el siguiente que no se ha publicado.
   PUBLICAR   "si" = programa los posts; "borrador" = borradores en Buffer; "no" = solo hace el video.
   HORA       hora de New York para publicar (default 19 = 7 PM).
+  REDES      solo estas redes (ej. youtube). Vacio = todas.
 """
 import datetime as dt
 import json
@@ -123,6 +124,9 @@ def main():
     url = publicar.subir_publico(video)
     cuando = hora_post()
     chs = publicar.canales()
+    solo = {r.strip() for r in (os.environ.get("REDES") or "").split(",") if r.strip()}
+    if solo:
+        chs = {k: v for k, v in chs.items() if k in solo}
     log(f"Canales: {', '.join(chs)} · publica {cuando:%Y-%m-%d %I:%M %p} (New York)")
     ok = 0
     for red, canal in chs.items():

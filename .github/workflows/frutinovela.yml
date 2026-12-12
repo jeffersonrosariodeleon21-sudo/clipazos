@@ -17,6 +17,10 @@ on:
         default: "auto"
         type: choice
         options: [auto, "no", borrador, si]
+      redes:
+        description: "Solo estas redes (ej. youtube). Vacio = todas"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -42,6 +46,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           EPISODIO: ${{ github.event.inputs.episodio }}
+          REDES: ${{ github.event.inputs.redes }}
           PUBLICAR: ${{ (github.event.inputs.publicar && github.event.inputs.publicar != 'auto') && github.event.inputs.publicar || vars.PUBLICAR || 'borrador' }}
         run: python frutinovela/diario.py
       - uses: actions/upload-artifact@v4
