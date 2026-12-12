@@ -284,4 +284,39 @@ ipc_10dic = dict(name="noticia-ipc-noviembre-10dic", header="NOTICIA DEL DÍA",
          panel=dict(type="text", title="¿Tú qué dices?", fs=64, lines=[("¿SIGUE BAJANDO?", GREEN), ("¿o VUELVE A SUBIR?", RED), "Coméntalo abajo"])),
   ] + CLOSE)
 
-ALL = {"ipc_10dic": ipc_10dic, "viene_real": viene_real, "resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
+# ---------------- RESUMEN SEMANAL (domingo 13 dic, semana 4-11 dic) ----------------
+resumen_13 = dict(name="resumen-semana-13dic", header="RESUMEN DE LA SEMANA",
+  disclaimer="Cierres 4 dic vs 11 dic: FMP (oro: futuros). Fed: federalreserve.gov. Calendario: FXBrokerTrust y FXStreet. Educativo, no es consejo financiero.",
+  lines=[
+    dict(who="K", say="¡Tesla se hundió quince por ciento en una semana!", cap="¡Tesla se HUNDIÓ 15% en una semana!",
+         panel=dict(type="big", title="Tesla · esta semana", big="-15%", bcol=RED, sub="de $410.65 a $349.17")),
+    dict(who="W", say="¡Mi póster de Elon! ¿Qué le pasó?"),
+    dict(who="K", say="El lunes cayó más de diez por ciento: se rompieron las conversaciones para fusionarse con [[Space X]].",
+         cap="El lunes cayó más de 10%: se rompieron las conversaciones para fusionarse con SpaceX.",
+         panel=dict(type="big", title="Lunes 7 dic", big="-10.4%", bcol=RED, sub="Fin de las pláticas Tesla - SpaceX")),
+    dict(who="W", say="¿Y los demás me salvaron la semana?"),
+    dict(who="K", say="Ni uno, muchacho. Todo lo que revisamos cerró en rojo.",
+         panel=dict(type="bars", title="Viernes a viernes", items=[("Oro", -1.1), ("EUR/USD", -0.3), ("Apple", -2.1), ("Nasdaq", -2.5), ("S&P 500", -3.2), ("Nvidia", -8.1), ("Tesla", -15.0)])),
+    dict(who="K", say="Nvidia bajó ocho por ciento, el [[S and P]] quinientos, tres, y el Nasdaq, dos y medio. Apple, dos. El oro, uno. Y el euro, apenas un poquito.",
+         cap="Nvidia bajó 8%, el S&P 500, 3.2%, y el Nasdaq, 2.5%. Apple, 2%. El oro, 1%. Y el EUR/USD, 0.3%."),
+    dict(who="W", say="¡Más rojo que mi boleta de matemáticas!"),
+    dict(who="K", say="La noticia más fuerte: el miércoles, la Fed subió las tasas un cuarto de punto. Y los doce votaron a favor.",
+         cap="La noticia más fuerte: el miércoles, la Fed subió las tasas 0.25 puntos. Voto: 12 a 0.",
+         panel=dict(type="big", title="La Fed subió tasas", big="4-4.25%", bcol=PURPLE, sub="+0.25 puntos · voto 12 a 0 · 9 dic")),
+    dict(who="K", say="Y el jueves fue el golpazo: el [[S and P]] cayó casi tres por ciento en un solo día.",
+         cap="Y el jueves fue el golpazo: el S&P cayó casi 3% en un solo día.",
+         panel=dict(type="big", title="Jueves 10 dic", big="-2.9%", bcol=RED, sub="S&P 500 en un día · Nasdaq: -3.0%")),
+    dict(who="W", say="¿Y el dato de la semana?"),
+    dict(who="K", say="La inflación. En noviembre los precios bajaron una décima, pero en un año siguen tres punto siete por ciento arriba.",
+         cap="La inflación. En noviembre los precios bajaron 0.1%, pero en un año siguen 3.7% arriba.",
+         panel=dict(type="text", title="Inflación (IPC)", fs=58, lines=[("En el mes: -0.1%", GREEN), ("En el año: 3.7%", RED)])),
+    dict(who="K", say="Lo que viene: miércoles, ventas en tiendas. Jueves, los bancos centrales de Europa e Inglaterra. Y el viernes, Japón.",
+         cap="Lo que viene: miércoles, ventas minoristas. Jueves, los bancos centrales de Europa e Inglaterra. Y el viernes, Japón.",
+         panel=dict(type="cal", title="Semana que viene", rows=[("MIÉ|16 DIC", "Ventas minoristas EE. UU.", BLUE), ("JUE|17 DIC", "Banco de Inglaterra", PURPLE), ("JUE|17 DIC", "Banco Central Europeo", PURPLE), ("VIE|18 DIC", "Banco de Japón", RED)])),
+    dict(who="W", say="¿Tantos bancos? ¡Y yo sin alcancía!"),
+    dict(who="K", say="Aprende primero, hijo. En nuestro Discord, [[Candle Kingdom]], repasamos la semana. Comenta [[Discord]] y te pasamos el link.",
+         cap="Aprende primero, hijo. En nuestro Discord, Candle Kingdom, repasamos la semana. Comenta DISCORD y te pasamos el link.",
+         panel=dict(type="text", title="Únete al reino", fs=58, lines=[("CANDLE KINGDOM", PURPLE), "Nuestro Discord de trading", ("Comenta: DISCORD", GREEN)])),
+  ] + CLOSE)
+
+ALL = {"resumen_13": resumen_13, "ipc_10dic": ipc_10dic, "viene_real": viene_real, "resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
