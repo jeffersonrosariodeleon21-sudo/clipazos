@@ -1,0 +1,12 @@
+{
+ "nombre": "ArthurTV - GTA Clips",
+ "activa": true,
+ "playlist": "https://www.youtube.com/playlist?list=PLV__4Y8TzIQ8",
+ "pagina": "https://contentrewards.com/c/campaigns/6e9ca548-f36c-42c2-abc0-61f89b4b53ba",
+ "redes": ["tiktok"],
+ "mencion": "@arthurtvlive",
+ "hashtags": "#gta #gtaonline #gaming #arthurtv",
+ "por_dia": 2,
+ "minutos_entre_posts": 10,
+ "reglas": "Etiquetar @arthurtvlive en TikTok; solo material de sus videos de YouTube; sin video, narracion ni escenas hechas con IA (subtitulos si); clips con principio, medio y final; sin duplicados."
+}

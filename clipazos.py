@@ -1044,7 +1044,9 @@ def make_clip(c, outdir, cache, idx, juego_tag, zoom):
         else:
             s = max(0.0, min(s, total - DURACION))
             e = s + DURACION
-    lang = IDIOMAS.get(c["streamer"], "es")
+    lang = os.environ.get("CLIPAZOS_IDIOMA") or IDIOMAS.get(c["streamer"], "es")
+    if lang == "auto":  # campanas de streamers en otros idiomas: whisper lo detecta solo
+        lang = None
     try:
         words = transcribe(piece, s, e, lang)
     except Exception as ex:  # noqa  (clips sin voz: whisper falla; se publican sin subtitulos)
@@ -1234,7 +1236,8 @@ def main():
         if len(done) >= meta:
             break
         try:
-            done.append(make_clip(c, outdir, cache, len(done) + 1, "otro" if args.prueba else "gta6", args.zoom))
+            tag = os.environ.get("CLIPAZOS_JUEGO_TAG") or ("otro" if args.prueba else "gta6")
+            done.append(make_clip(c, outdir, cache, len(done) + 1, tag, args.zoom))
         except Exception as ex:  # noqa
             log(f"   ✘ fallo este momento: {str(ex)[:2000]}")
     if not done:

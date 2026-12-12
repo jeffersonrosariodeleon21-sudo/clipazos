@@ -1,0 +1,76 @@
+name: Campanas pagadas (Content Rewards)
+
+# Todos los dias: clips de la campana listos antes de las 8 PM (New York), se publican en TikTok
+# a las 8:00 y 8:10 PM y llega aviso al telefono para enviar el link en Content Rewards.
+on:
+  schedule:
+    - cron: "15 0 * * *"   # 7:15 PM New York (00:15 UTC en invierno)
+  workflow_dispatch:
+    inputs:
+      campana:
+        description: "Archivo en campanas/ (ej. arthurtv)"
+        required: false
+        default: "arthurtv"
+      publicar:
+        description: "auto = como siempre; no = solo hacer los clips para revisarlos"
+        required: false
+        default: "auto"
+        type: choice
+        options: [auto, "no", borrador, si]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: campanas
+
+jobs:
+  campana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      CLIPAZOS_FONT: Archivo Black
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: ffmpeg y fuente
+        run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq ffmpeg fontconfig
+          mkdir -p ~/.fonts && cp fuentes/*.ttf ~/.fonts/
+          fc-cache -f >/dev/null
+      - run: pip install -U -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Clips de la campana
+        env:
+          CAMPANA: ${{ github.event.inputs.campana || 'arthurtv' }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+          PUBLICAR: ${{ (github.event.inputs.publicar && github.event.inputs.publicar != 'auto') && github.event.inputs.publicar || vars.PUBLICAR || 'borrador' }}
+          HORA: "20"
+        run: python campana.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campana-${{ github.run_number }}
+          path: salida_campana/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Copia para revisar (solo en pruebas)
+        if: ${{ github.event.inputs.publicar == 'no' }}
+        run: |
+          mkdir -p /tmp/r && find salida_campana -name "*.mp4" -exec cp {} /tmp/r/ \; ; find salida_campana -name "textos.txt" -exec cp {} /tmp/r/ \; || true
+          git config user.name "Campanas"; git config user.email "clipazos-bot@users.noreply.github.com"
+          git checkout -q --orphan campana-previa && git rm -rqf . && rm -rf salida_campana _cache
+          cp /tmp/r/* . 2>/dev/null || echo vacio > vacio.txt
+          git add -A && git commit -qm "Previa campana" && git push -qf origin campana-previa
