@@ -3,7 +3,7 @@
  "capitulo": 5,
  "titulo": "La Verdad",
  "pregunta": "¿EL DETECTIVE ES EL LADRÓN?",
- "descripcion": "La banda descubre quién está detrás de todo.",
+ "descripcion": "¿Te imaginabas quién era el verdadero ladrón?",
  "escenas": [
   {
    "fondo": "escondite",
@@ -42,6 +42,20 @@
      "platano",
      "¡Ya basta los dos! ¿Dónde está el diamante de verdad?",
      "nervioso"
+    ]
+   ]
+  },
+  {
+   "fondo": "transicion",
+   "texto_grande": "ANTES EN FRUTAS DEL CRIMEN...",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Antes en Frutas del Crimen: el diamante robado era falso... y alguien lo cambió antes del golpe.",
+     "normal"
     ]
    ]
   },
@@ -86,6 +100,40 @@
    ]
   },
   {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "coco",
+     "Tus veinticuatro horas empiezan ahora, cabeza de corona.",
+     "enojado"
+    ],
+    [
+     "pina",
+     "Tranquilo, detective. Mañana tendrás a la Fresa en tu escritorio.",
+     "picara"
+    ],
+    [
+     "coco",
+     "Más te vale. Yo nunca pierdo.",
+     "enojado"
+    ]
+   ]
+  },
+  {
    "fondo": "escondite",
    "personajes": [
     [
@@ -116,6 +164,51 @@
      "pina",
      "¡¿Robó su propia joyería para cobrar el seguro?!",
      "shock"
+    ]
+   ]
+  },
+  {
+   "fondo": "escondite",
+   "personajes": [
+    [
+     "platano",
+     175,
+     1020,
+     1.05
+    ],
+    [
+     "pina",
+     540,
+     995,
+     1.15
+    ],
+    [
+     "fresa",
+     900,
+     1030,
+     1.05
+    ]
+   ],
+   "lineas": [
+    [
+     "platano",
+     "¿Y ahora qué hacemos? ¡Es la policía!",
+     "nervioso"
+    ],
+    [
+     "fresa",
+     "Ahora... jugamos con sus propias reglas.",
+     "picara"
+    ],
+    [
+     "pina",
+     "Esta vez, Fresa, trabajamos juntos. Sin traiciones.",
+     "normal"
+    ],
+    [
+     "fresa",
+     "Sin traiciones. Lo prometo.",
+     "normal"
     ]
    ]
   },

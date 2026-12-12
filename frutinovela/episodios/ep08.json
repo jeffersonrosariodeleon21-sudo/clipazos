@@ -3,7 +3,7 @@
  "capitulo": 8,
  "titulo": "Gran Final",
  "pregunta": "¿QUIERES TEMPORADA 2?",
- "descripcion": "Gran final de temporada. ¿Quién se queda con el diamante?",
+ "descripcion": "¿Quieres temporada 2? ¿Quién fue tu personaje favorito?",
  "escenas": [
   {
    "fondo": "playa",
@@ -32,6 +32,20 @@
      "pina",
      "Sabía que no eras tan mala.",
      "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "transicion",
+   "texto_grande": "ANTES EN FRUTAS DEL CRIMEN...",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Antes en Frutas del Crimen: la banda escapó de la comisaría con el diamante verdadero.",
+     "normal"
     ]
    ]
   },
@@ -65,6 +79,41 @@
      "pina",
      "¿Tu diamante, detective? ¿Y si le contamos a toda la ciudad que robaste tu propia joyería?",
      "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "lineas": [
+    [
+     "pina",
+     "¿Por qué me entregaste aquella noche, Fresa?",
+     "triste"
+    ],
+    [
+     "fresa",
+     "Porque Coco te iba a atrapar igual. Preferí que te arrestara... a que te hiciera algo peor.",
+     "triste"
+    ],
+    [
+     "pina",
+     "Entonces... ¿todo este tiempo me estabas cuidando?",
+     "normal"
     ]
    ]
   },
@@ -127,6 +176,51 @@
     [
      "pina",
      "Ahora... nos vamos de vacaciones.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "platano",
+     175,
+     1020,
+     1.05
+    ],
+    [
+     "pina",
+     540,
+     995,
+     1.15
+    ],
+    [
+     "fresa",
+     900,
+     1030,
+     1.05
+    ]
+   ],
+   "lineas": [
+    [
+     "platano",
+     "¿Y yo qué? ¿Nadie me va a dar las gracias?",
+     "triste"
+    ],
+    [
+     "pina",
+     "Gracias, Plátano. Sin tu cáscara nada de esto habría pasado.",
+     "picara"
+    ],
+    [
+     "platano",
+     "¿Eso es bueno o malo?",
+     "nervioso"
+    ],
+    [
+     "fresa",
+     "Las dos cosas.",
      "picara"
     ]
    ]

@@ -122,6 +122,10 @@ def main():
     # solo posts con al menos 24 h (las vistas ya se asentaron)
     posts = [p for p in posts if ahora - p["cuando"] >= dt.timedelta(hours=24)]
     log(f"Posts de los ultimos {DIAS} dias con mas de 24 h: {len(posts)}")
+    # la frutinovela se mide aparte (no mezclar con los clips de streamers)
+    fruti = [p for p in posts if "FRUTAS DEL CRIMEN" in (p.get("text") or "")]
+    posts = [p for p in posts if p not in fruti]
+    serie = analizar_serie(fruti)
 
     filas = []
     for p in posts:
@@ -194,12 +198,15 @@ def main():
         consejos.append("Palabras que traen vistas: " + ", ".join(titulos["palabras_buenas"][:5]))
     if not filas:
         consejos.append("Todavía no hay vistas que analizar en Buffer")
+    if serie.get("consejo"):
+        consejos.append(serie["consejo"])
 
     informe = {
         "fecha": dt.datetime.now(NY).strftime("%Y-%m-%d %H:%M"),
         "dias": DIAS, "posts": len(filas), "vistas_promedio_por_red": red_media,
         "streamers": dict(ranking), "cambios_peso": [{"streamer": a, "antes": b, "ahora": c} for a, b, c in cambios],
         "horas_sugeridas": sugeridas, "mejores": top, "consejos": consejos, "titulos": titulos,
+        "frutinovela": serie,
     }
     INFORME.parent.mkdir(exist_ok=True)
     INFORME.write_text(json.dumps(informe, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
@@ -209,6 +216,32 @@ def main():
         msg += " · Ajusté: " + ", ".join(f"{a} {b}→{c}" for a, b, c in cambios[:6])
     log(msg)
     avisar(msg)
+
+
+def analizar_serie(posts):
+    """Vistas e interaccion de Frutas del Crimen por capitulo y por red."""
+    caps = {}
+    for p in posts:
+        m = re.search(r"Cap[ií]tulo (\d+)", p.get("text") or "")
+        if not m:
+            continue
+        n = int(m.group(1))
+        v = metrica(p, "views", "impressions", "reach")
+        i = metrica(p, "reactions", "likes") + 3 * metrica(p, "comments") + 5 * metrica(p, "shares", "reposts") \
+            + 3 * metrica(p, "saves")
+        c = caps.setdefault(n, {"vistas": 0, "interaccion": 0, "por_red": {}})
+        c["vistas"] += v; c["interaccion"] += i
+        c["por_red"][p["red"]] = {"vistas": v, "interaccion": i}
+    if not caps:
+        return {"capitulos": {}, "consejo": ""}
+    orden = sorted(caps, key=lambda n: -caps[n]["vistas"])
+    mejor = orden[0]
+    consejo = f"Frutinovela: el capítulo que más pega es el {mejor} ({int(caps[mejor]['vistas'])} vistas en total)"
+    seguidos = sorted(caps)
+    if len(seguidos) >= 3:
+        ini, fin = caps[seguidos[0]]["vistas"], caps[seguidos[-1]]["vistas"]
+        consejo += " · la serie va " + ("subiendo" if fin >= ini else "bajando") + f" ({int(ini)} → {int(fin)} vistas)"
+    return {"capitulos": {str(k): caps[k] for k in seguidos}, "mejor": mejor, "consejo": consejo}
 
 
 EMOJI_CAT = {"😂": "risa", "🚔": "policia", "😱": "sorpresa", "💀": "muerte", "🚗": "choque", "💰": "robo", "🤯": "reaccion"}

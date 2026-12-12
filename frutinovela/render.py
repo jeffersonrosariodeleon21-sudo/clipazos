@@ -664,8 +664,11 @@ def subtitulo(ctx, linea, t):
 
 
 def texto_post(ep):
-    return (f"{ep['serie']} · Capítulo {ep['capitulo']}: {ep['titulo']} 🍍🍓🍌 "
-            f"GTA 6... pero con frutas. {ep.get('descripcion', '')} 👇 "
+    # la pregunta va primero: es lo que se lee sin abrir el texto y lo que invita a comentar
+    pregunta = ep.get("descripcion") or ep.get("pregunta", "").capitalize()
+    return (f"{pregunta} Te leo en los comentarios 👇 "
+            f"{ep['serie']} · Capítulo {ep['capitulo']}: {ep['titulo']} 🍍🍓🍌 GTA 6... pero con frutas. "
+            "Sígueme para no perderte el próximo capítulo. "
             "#gta6 #frutinovelas #frutas #gta #serie")
 
 
@@ -686,6 +689,11 @@ def construir(ep, tmp):
         if esc["fondo"] == "final":
             t += 2.0
         escenas.append(dict(esc, ini=ini, fin=t))
+    # TikTok solo paga videos de mas de 1 minuto: si falta, se alarga la tarjeta final
+    minimo_total = float(os.environ.get("DURACION_MIN", "62"))
+    if t < minimo_total:
+        escenas[-1]["fin"] += minimo_total - t
+        t = minimo_total
     return lineas, escenas, t
 
 

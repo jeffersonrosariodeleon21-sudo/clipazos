@@ -3,7 +3,7 @@
  "capitulo": 3,
  "titulo": "El Trato",
  "pregunta": "¿PIÑA TRAICIONARÁ A SUS AMIGOS?",
- "descripcion": "Piña hace un trato peligroso con el Detective Coco.",
+ "descripcion": "¿Piña traicionará a sus amigos para salir libre?",
  "escenas": [
   {
    "fondo": "escondite",
@@ -39,6 +39,20 @@
      "fresa",
      "Piña está preso... por tu culpa.",
      "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "transicion",
+   "texto_grande": "ANTES EN FRUTAS DEL CRIMEN...",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Antes en Frutas del Crimen: Coco arrestó a Piña... y dijo que fue la Fresa quien lo entregó.",
+     "normal"
     ]
    ]
   },
@@ -112,6 +126,57 @@
     [
      "narrador",
      "¿Piña traicionará a sus amigos? Capítulo cuatro, mañana.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "escondite",
+   "personajes": [
+    [
+     "platano",
+     540,
+     1000,
+     1.3
+    ]
+   ],
+   "lineas": [
+    [
+     "platano",
+     "Muy bien. Voy a ir a la playa. Solo. De noche.",
+     "nervioso"
+    ],
+    [
+     "platano",
+     "Si no vuelvo, díganle a mi mamá que fui un plátano valiente.",
+     "triste"
+    ],
+    [
+     "platano",
+     "Bueno, más o menos valiente.",
+     "nervioso"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     540,
+     1000,
+     1.3
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "Perdóname, Piña. Algún día vas a entender por qué lo hice.",
+     "triste"
+    ],
+    [
+     "fresa",
+     "Pero primero... tengo que averiguar quién nos tendió la trampa.",
      "normal"
     ]
    ]

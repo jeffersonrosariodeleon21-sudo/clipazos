@@ -29,6 +29,20 @@
    ]
   },
   {
+   "fondo": "transicion",
+   "texto_grande": "ANTES EN FRUTAS DEL CRIMEN...",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Antes en Frutas del Crimen: robaron el diamante... y la Fresa traicionó a Piña en la playa.",
+     "normal"
+    ]
+   ]
+  },
+  {
    "fondo": "playa",
    "personajes": [
     [
@@ -115,6 +129,34 @@
    ]
   },
   {
+   "fondo": "escondite",
+   "personajes": [
+    [
+     "platano",
+     540,
+     1000,
+     1.3
+    ]
+   ],
+   "lineas": [
+    [
+     "platano",
+     "¿Jefe? ¿Fresa? ¿Hay alguien?",
+     "nervioso"
+    ],
+    [
+     "platano",
+     "Me dejaron solo... con la cuenta de la luz del escondite.",
+     "triste"
+    ],
+    [
+     "platano",
+     "Tranquilo, Plátano. Eres un profesional. Un profesional del crimen.",
+     "nervioso"
+    ]
+   ]
+  },
+  {
    "fondo": "comisaria",
    "personajes": [
     [
@@ -139,6 +181,40 @@
      "pina",
      "¡¿QUÉ?! ¡¿Ella me entregó?!",
      "shock"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "pina",
+     "No puede ser. La Fresa... mi Fresa... me vendió.",
+     "triste"
+    ],
+    [
+     "coco",
+     "En este negocio no hay amigos, Piña. Solo socios... hasta que dejan de serlo.",
+     "picara"
+    ],
+    [
+     "pina",
+     "Cuando salga de aquí, la voy a encontrar. Y me va a explicar todo.",
+     "enojado"
     ]
    ]
   },

@@ -3,7 +3,7 @@
  "capitulo": 4,
  "titulo": "Diamante Falso",
  "pregunta": "¿QUIÉN CAMBIÓ EL DIAMANTE?",
- "descripcion": "El diamante robado esconde un secreto.",
+ "descripcion": "¿Quién cambió el diamante antes del robo?",
  "escenas": [
   {
    "fondo": "playa",
@@ -41,6 +41,20 @@
     [
      "fresa",
      "Es de vidrio. Es falso.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "transicion",
+   "texto_grande": "ANTES EN FRUTAS DEL CRIMEN...",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Antes en Frutas del Crimen: Piña hizo un trato con Coco, y la Fresa citó al Plátano en la playa.",
      "normal"
     ]
    ]
@@ -94,6 +108,41 @@
    ]
   },
   {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "platano",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "fresa",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "lineas": [
+    [
+     "platano",
+     "Entonces... ¿todo el robo fue para nada?",
+     "triste"
+    ],
+    [
+     "fresa",
+     "No. Alguien sabía que íbamos a entrar. Alguien con llave de la vitrina.",
+     "normal"
+    ],
+    [
+     "platano",
+     "¿Y quién tiene llave de una vitrina sin romperla?",
+     "nervioso"
+    ]
+   ]
+  },
+  {
    "fondo": "joyeria",
    "personajes": [
     [
@@ -112,6 +161,29 @@
     [
      "coco",
      "Je je... nadie va a sospechar nada.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "joyeria",
+   "personajes": [
+    [
+     "coco",
+     830,
+     990,
+     1.15
+    ]
+   ],
+   "lineas": [
+    [
+     "coco",
+     "El seguro me paga un millón por ese diamante.",
+     "picara"
+    ],
+    [
+     "coco",
+     "Y la culpa la tienen tres frutas tontas. Plan perfecto.",
      "picara"
     ]
    ]

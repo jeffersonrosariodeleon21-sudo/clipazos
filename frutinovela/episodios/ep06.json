@@ -3,7 +3,7 @@
  "capitulo": 6,
  "titulo": "Robar al Ladrón",
  "pregunta": "¿PODRÁN ROBARLE A UN POLICÍA?",
- "descripcion": "La banda prepara el golpe más loco de la ciudad.",
+ "descripcion": "¿Se puede robar a un policía? ¿Qué harías tú?",
  "escenas": [
   {
    "fondo": "comisaria",
@@ -26,6 +26,20 @@
      "coco",
      "Mañana cobro el seguro... y me voy a la playa. Je je je.",
      "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "transicion",
+   "texto_grande": "ANTES EN FRUTAS DEL CRIMEN...",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Antes en Frutas del Crimen: la banda descubrió que el Detective Coco robó su propia joyería.",
+     "normal"
     ]
    ]
   },
@@ -94,6 +108,46 @@
    ]
   },
   {
+   "fondo": "escondite",
+   "personajes": [
+    [
+     "platano",
+     175,
+     1020,
+     1.05
+    ],
+    [
+     "pina",
+     540,
+     995,
+     1.15
+    ],
+    [
+     "fresa",
+     900,
+     1030,
+     1.05
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "Coco guarda el diamante en la comisaría. En su escritorio.",
+     "normal"
+    ],
+    [
+     "platano",
+     "¿En la comisaría? ¿Rodeado de policías?",
+     "shock"
+    ],
+    [
+     "pina",
+     "Exacto. El último lugar donde alguien buscaría a un ladrón.",
+     "picara"
+    ]
+   ]
+  },
+  {
    "fondo": "azotea",
    "personajes": [
     [
@@ -124,6 +178,51 @@
      "platano",
      "¡¿YO?!",
      "shock"
+    ]
+   ]
+  },
+  {
+   "fondo": "azotea",
+   "personajes": [
+    [
+     "platano",
+     175,
+     1020,
+     1.05
+    ],
+    [
+     "pina",
+     540,
+     995,
+     1.15
+    ],
+    [
+     "fresa",
+     900,
+     1030,
+     1.05
+    ]
+   ],
+   "lineas": [
+    [
+     "pina",
+     "Plátano entra por la ventila. Fresa espera en el carro con el motor encendido.",
+     "normal"
+    ],
+    [
+     "fresa",
+     "¿Y tú qué haces, jefe?",
+     "picara"
+    ],
+    [
+     "pina",
+     "Yo distraigo al detective. Con mi encanto natural.",
+     "picara"
+    ],
+    [
+     "platano",
+     "Estamos perdidos.",
+     "triste"
     ]
    ]
   },
