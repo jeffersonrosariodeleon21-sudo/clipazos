@@ -1,0 +1,33 @@
+name: Frutinovela (Frutas del Crimen)
+
+# Solo a mano por ahora: genera el capitulo y lo deja para descargar. NO publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      episodio:
+        description: "Archivo del capitulo en frutinovela/episodios (ej. ep01)"
+        required: false
+        default: "ep01"
+
+jobs:
+  capitulo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fonts-dejavu-core > /dev/null
+          pip install -q cairocffi edge-tts numpy
+      - name: Hacer el capitulo
+        run: python frutinovela/render.py frutinovela/episodios/${{ inputs.episodio }}.json salida
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frutinovela-${{ inputs.episodio }}
+          path: |
+            salida/*.mp4
+            salida/textos.txt
+          retention-days: 14

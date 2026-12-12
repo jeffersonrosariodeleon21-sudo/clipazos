@@ -23,3 +23,8 @@ a las 12, 3, 6 y 9 PM (New York) en TikTok e Instagram.
 - Variable `PUBLICAR`: `borrador` (default, quedan como borradores para revisar en Buffer),
   `si` (se publican solos) o `no` (no toca Buffer).
 - Variable `POR_RED`: cuantos clips por red al dia (default 4).
+
+## Frutinovela: "Frutas del Crimen" (GTA 6 pero con frutas)
+Serie original hecha con código (personajes dibujados, voces gratis de Edge, efectos sintetizados).
+Por ahora NO se publica sola: Actions → "Frutinovela (Frutas del Crimen)" → Run workflow → descarga
+el artifact. Guiones en `frutinovela/episodios/epNN.json`.
