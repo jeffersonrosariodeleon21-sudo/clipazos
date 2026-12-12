@@ -13,8 +13,9 @@ def k(*a):
     print("$ kaggle", *a, "\n", (r.stdout + r.stderr).strip()[-1500:], flush=True)
     return r
 
-if k("kernels", "push", "-p", str(carpeta)).returncode != 0:
-    sys.exit("No pude subir el notebook a Kaggle")
+r = k("kernels", "push", "-p", str(carpeta))
+if r.returncode != 0 or "error" in (r.stdout + r.stderr).lower():
+    sys.exit("No pude subir el notebook a Kaggle: " + (r.stdout + r.stderr).strip()[-300:])
 inicio, estado = time.time(), ""
 while time.time() - inicio < maximo * 60:
     time.sleep(60)
