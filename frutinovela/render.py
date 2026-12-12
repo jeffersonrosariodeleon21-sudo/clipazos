@@ -553,14 +553,18 @@ def subtitulo(ctx, linea, t):
         ctx.set_source_rgb(0, 0, 0); ctx.move_to(540 - e.width / 2 - e.x_bearing, 1384); ctx.show_text(NOMBRES[quien])
     partes = [re.sub(r"[.,]$", "", p[2]).upper() for p in g_act]
     total = " ".join(partes)
-    size = max(64, min(104, int(1650 / max(len(total), 1))))
-    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
-    anchos = [medir(ctx, p + " ").x_advance for p in partes]
-    x = 540 - sum(anchos) / 2
+    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(100)
+    espacio = medir(ctx, "M").x_advance * 0.45
+    base = sum(medir(ctx, p).x_advance for p in partes) + espacio * (len(partes) - 1)
+    size = max(48, min(104, 100 * 940 / max(base, 1)))
+    ctx.set_font_size(size)
+    anchos = [medir(ctx, p).x_advance + espacio * size / 100 for p in partes]
+    total_w = sum(anchos) - espacio * size / 100
+    x = 540 - total_w / 2
     for p, a, w in zip(partes, anchos, g_act):
         activo = w[0] <= tl < w[1] + 0.05
         c = COLOR[quien] if activo and quien != "narrador" else ((1, .9, .2) if activo else (1, 1, 1))
-        texto(ctx, p, x, 1530, size * (1.08 if activo else 1), c, 12, centro=False)
+        texto(ctx, p, x, 1530, size, c, 12, centro=False)
         x += a
 
 
