@@ -200,10 +200,14 @@ def rrect(ctx, x, y, w, h, r):
     ctx.close_path()
 
 
-def texto(ctx, s, x, y, size, color=(1, 1, 1), borde=10, centro=True, sombra=True):
+def texto(ctx, s, x, y, size, color=(1, 1, 1), borde=10, centro=True, sombra=True, maxw=1000):
     ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     ctx.set_font_size(size)
     ext = medir(ctx, s)
+    if centro and ext.width > maxw:  # que nunca se salga de la pantalla
+        size = size * maxw / ext.width
+        ctx.set_font_size(size)
+        ext = medir(ctx, s)
     xx = x - (ext.width / 2 + ext.x_bearing) if centro else x
     if sombra:
         ctx.move_to(xx + 6, y + 8); ctx.text_path(s)

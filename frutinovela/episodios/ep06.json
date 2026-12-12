@@ -223,6 +223,21 @@
      "platano",
      "Estamos perdidos.",
      "triste"
+    ],
+    [
+     "fresa",
+     "Tranquilo, Plátano. Si todo sale mal, nos vemos en la playa.",
+     "picara"
+    ],
+    [
+     "platano",
+     "¿Y si todo sale bien?",
+     "nervioso"
+    ],
+    [
+     "pina",
+     "También en la playa.",
+     "picara"
     ]
    ]
   },
