@@ -94,6 +94,11 @@ def crear(canal, url, cuando, borrador, ep):
 
 def main():
     est = leer_estado()
+    hoy = dt.datetime.now(NY).strftime("%Y-%m-%d")
+    if est.get("ultimo_dia") == hoy and not (os.environ.get("EPISODIO") or "").strip() \
+            and (os.environ.get("PUBLICAR") or "").lower() not in ("no", ""):
+        log(f"Hoy ({hoy}) ya se programo un capitulo. Nada que hacer.")
+        return
     ep_path = siguiente(est)
     if not ep_path or not ep_path.exists():
         log("SE ACABARON LOS CAPITULOS: pide a Claude la siguiente temporada (frutinovela/episodios).")
@@ -128,6 +133,7 @@ def main():
             log(f"   ✘ {red}: {str(ex)[:300]}")
     if ok:
         est["publicados"] = sorted(set(est["publicados"]) | {ep["capitulo"]})
+        est["ultimo_dia"] = cuando.strftime("%Y-%m-%d")
         guardar_estado(est, f"Frutinovela: capitulo {ep['capitulo']} programado")
     else:
         sys.exit(1)
