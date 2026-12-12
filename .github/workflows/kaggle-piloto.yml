@@ -1,0 +1,28 @@
+name: Kaggle piloto (Frutas realistas)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  piloto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "kaggle>=1.8"
+      - name: Correr en la GPU de Kaggle
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+        run: python frutinovela/kaggle/correr.py frutinovela/kaggle/piloto salida 330
+      - name: Guardar resultado para revisar (rama kaggle-previa)
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r salida/* /tmp/r/ 2>/dev/null || true
+          git config user.name "Frutinovela"; git config user.email "clipazos-bot@users.noreply.github.com"
+          git checkout -q --orphan kaggle-previa && git rm -rqf . && rm -rf salida
+          cp -r /tmp/r/* . 2>/dev/null || echo "sin archivos" > vacio.txt
+          git add -A && git commit -qm "Piloto Kaggle" && git push -qf origin kaggle-previa
