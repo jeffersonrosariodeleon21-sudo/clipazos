@@ -860,44 +860,8 @@ def hacer(ep_path, out):
     # texto para publicar
     (out / "textos.txt").write_text(
         texto_post(ep) + "\n", encoding="utf-8")
-    if solo is None and (ep.get("toma_inicio") or ep.get("toma_final")):
-        poner_tomas(destino, ep, tmp)
     print(f"Listo: {destino}", flush=True)
     return destino, ep
-
-
-REAL = Path(__file__).resolve().parent / "realistas"
-
-
-def poner_tomas(destino, ep, tmp):
-    """Pega tomas realistas (hechas en Kaggle) al inicio y/o al final del capitulo.
-    Cada toma se lleva a 1080x1920, va 1.5x mas lenta (efecto camara lenta) y suena con un golpe grave."""
-    partes = []
-    for clave in ("toma_inicio", None, "toma_final"):
-        if clave is None:
-            partes.append(("ep", destino))
-        elif ep.get(clave) and (REAL / Path(ep[clave]).name).exists():
-            partes.append(("toma", REAL / Path(ep[clave]).name))
-    if len(partes) == 1:
-        return
-    args, filtros, etiquetas = [FFMPEG, "-v", "error", "-y"], [], []
-    for i, (tipo, ruta) in enumerate(partes):
-        args += ["-i", str(ruta)]
-        if tipo == "toma":
-            filtros.append(f"[{i}:v]scale={W}:{H}:flags=lanczos,setpts=1.5*PTS,fps={FPS},setsar=1,format=yuv420p[v{i}]")
-            filtros.append(f"aevalsrc='0.55*sin(2*PI*(55+70*exp(-5*t))*t)*exp(-2.2*t)':d=3.06:s=48000,"
-                           f"aformat=channel_layouts=stereo[a{i}]")
-        else:
-            filtros.append(f"[{i}:v]fps={FPS},setsar=1,format=yuv420p[v{i}]")
-            filtros.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo[a{i}]")
-        etiquetas.append(f"[v{i}][a{i}]")
-    filtros.append("".join(etiquetas) + f"concat=n={len(partes)}:v=1:a=1[v][a]")
-    final = tmp / "con_tomas.mp4"
-    subprocess.run(args + ["-filter_complex", ";".join(filtros), "-map", "[v]", "-map", "[a]",
-                           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
-                           "-movflags", "+faststart", str(final)], check=True)
-    final.replace(destino)
-    print(f"Tomas realistas agregadas ({len(partes) - 1})", flush=True)
 
 
 if __name__ == "__main__":
