@@ -1,0 +1,234 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 1,
+ "titulo": "El Golpe",
+ "escenas": [
+  {
+   "fondo": "persecucion",
+   "personajes": [
+    [
+     "fresa",
+     320,
+     920,
+     1.25
+    ],
+    [
+     "pina",
+     760,
+     900,
+     1.3
+    ]
+   ],
+   "policia": true,
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "pina",
+     "¡Fresa, acelera! ¡Nos están comiendo vivos!",
+     "enojado"
+    ],
+    [
+     "fresa",
+     "¡Voy a fondo, Piña! ¡Agárrate la corona!",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "transicion",
+   "texto_grande": "6 HORAS ANTES...",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Seis horas antes...",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "azotea",
+   "personajes": [
+    [
+     "platano",
+     175,
+     1020,
+     1.05
+    ],
+    [
+     "pina",
+     540,
+     995,
+     1.15
+    ],
+    [
+     "fresa",
+     900,
+     1030,
+     1.05
+    ]
+   ],
+   "lineas": [
+    [
+     "pina",
+     "Esta noche robamos el diamante más grande de la ciudad.",
+     "normal"
+    ],
+    [
+     "platano",
+     "¿Y si sale mal, jefe?",
+     "nervioso"
+    ],
+    [
+     "pina",
+     "Conmigo nunca sale nada mal.",
+     "normal"
+    ],
+    [
+     "fresa",
+     "Eso dijiste la última vez...",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "joyeria",
+   "personajes": [
+    [
+     "platano",
+     200,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     870,
+     980,
+     1.25
+    ]
+   ],
+   "lineas": [
+    [
+     "platano",
+     "Ya casi lo tengo... ¡uy!",
+     "nervioso"
+    ]
+   ]
+  },
+  {
+   "fondo": "joyeria",
+   "alarma": true,
+   "personajes": [
+    [
+     "platano",
+     200,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     870,
+     980,
+     1.25
+    ]
+   ],
+   "sfx": [
+    "alarma"
+   ],
+   "temblor": true,
+   "lineas": [
+    [
+     "pina",
+     "¡¿Qué hiciste, Plátano?!",
+     "enojado"
+    ],
+    [
+     "platano",
+     "¡Me resbalé con mi propia cáscara!",
+     "nervioso"
+    ]
+   ]
+  },
+  {
+   "fondo": "persecucion",
+   "personajes": [
+    [
+     "fresa",
+     320,
+     920,
+     1.25
+    ],
+    [
+     "pina",
+     760,
+     900,
+     1.3
+    ]
+   ],
+   "policia": true,
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "pina",
+     "¡Por la playa, Fresa! ¡Por la playa!",
+     "enojado"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     290,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     810,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "sfx": [
+    "frenazo"
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "Lo siento, Piña. El diamante... es mío.",
+     "picara"
+    ],
+    [
+     "pina",
+     "¡¿Qué?! ¡FRESAAAA!",
+     "shock"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "¿Lo traicionó por amor... o por dinero? Capítulo dos, mañana.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "pregunta": "¿AMOR... O DINERO?",
+ "descripcion": "¿Fresa lo traicionó por amor o por dinero?",
+ "toma_inicio": "realistas/pina_entrada.mp4"
+}
