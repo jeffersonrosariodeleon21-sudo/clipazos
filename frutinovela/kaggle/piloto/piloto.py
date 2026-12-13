@@ -1,5 +1,6 @@
 # Prueba en la GPU gratis de Kaggle: 1 imagen 3D de la Pina + 1 clip imagen-a-video.
-import json, os, subprocess, sys, time, traceback
+import gc, json, os, subprocess, sys, time, traceback
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 T0 = time.time()
 OUT = "/kaggle/working"
 log = open(f"{OUT}/registro.txt", "w")
@@ -24,7 +25,7 @@ try:
     img = pipe(prompt, negative_prompt="blurry, deformed, text, watermark, human",
                height=1344, width=768, num_inference_steps=28, guidance_scale=6.5).images[0]
     img.save(f"{OUT}/pina.png"); p("imagen lista")
-    del pipe; torch.cuda.empty_cache()
+    del pipe; gc.collect(); torch.cuda.empty_cache()
 except Exception:
     p("ERROR imagen:", traceback.format_exc()); raise
 
@@ -35,7 +36,13 @@ try:
     mid = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
     vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
     vp = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.float16)
-    vp.enable_model_cpu_offload()
+    # La T4 tiene 15 GB: se carga una capa a la vez para no quedarse sin memoria.
+    vp.enable_sequential_cpu_offload()
+    try:
+        vp.vae.enable_tiling()
+    except Exception:
+        pass
+    p("memoria GPU libre (GB):", round(torch.cuda.mem_get_info()[0]/1e9, 1))
     p("Wan cargado")
     im = img.resize((480, 832))
     t = time.time()

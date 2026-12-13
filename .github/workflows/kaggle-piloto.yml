@@ -30,7 +30,7 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
         run: python frutinovela/kaggle/correr.py frutinovela/kaggle/piloto salida 330
       - name: Marcar que ya funciono
-        if: steps.correr.outcome == 'success'
+        if: steps.correr.outcome == 'success' && hashFiles('salida/clip.mp4') != ''
         run: |
           mkdir -p estado && echo '{"ok": true, "fecha": "'$(date -u +%FT%TZ)'"}' > estado/kaggle.json
           git config user.name "Frutinovela"; git config user.email "clipazos-bot@users.noreply.github.com"
