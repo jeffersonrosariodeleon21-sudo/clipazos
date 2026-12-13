@@ -319,4 +319,32 @@ resumen_13 = dict(name="resumen-semana-13dic", header="RESUMEN DE LA SEMANA",
          panel=dict(type="text", title="Únete al reino", fs=58, lines=[("CANDLE KINGDOM", PURPLE), "Nuestro Discord de trading", ("Comenta: DISCORD", GREEN)])),
   ] + CLOSE)
 
-ALL = {"resumen_13": resumen_13, "ipc_10dic": ipc_10dic, "viene_real": viene_real, "resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
+# ---------------- LO QUE VIENE (lunes 14 dic) ----------------
+_cal_14 = dict(type="cal", title="14-18 dic (hora ET)", rows=[("LUN|14 DIC", "Oracle, al cierre", BLUE), ("MIÉ|16 DIC", "Ventas en tiendas 8:30", GREEN), ("JUE|17 DIC", "Inglaterra y Europa", PURPLE), ("JUE|17 DIC", "Micron, al cierre", RED)])
+viene_14 = dict(name="lo-que-viene-14dic", header="LO QUE VIENE",
+  pal=[(20, 140, 160), (90, 70, 210), (220, 80, 130)],
+  disclaimer="Datos al 13 dic: Oracle, Micron, Census, BLS, InvestingLive, FXEmpire, Yardeni, Newsquawk. Educativo, no es consejo financiero.",
+  lines=[
+    dict(who="K", say="¡Tres bancos centrales pueden sacudir tu semana!", cap="¡3 bancos centrales pueden SACUDIR tu semana!",
+         panel=dict(type="big", title="Semana 14-18 dic", big="3 BANCOS", bcol=RED, sub="Guarda este video")),
+    dict(who="W", say="¿Tres bancos? ¡Y a mí no me presta ninguno!"),
+    dict(who="K", say="Citas del mercado, muchacho. Míralas.", panel=_cal_14),
+    dict(who="K", say="Hoy, después del cierre, Oracle presenta resultados.", cap="Hoy, después del cierre, Oracle presenta resultados."),
+    dict(who="K", say="Mañana a las ocho y media, inflación de productores. Y el miércoles, a la misma hora, ventas en tiendas. Para las ventas, el mercado espera cero: ni suben ni bajan.",
+         cap="Mañana 8:30, inflación de productores (PPI). Miércoles 8:30, ventas minoristas. Para las ventas esperan 0.0%: ni suben ni bajan.",
+         panel=dict(type="big", title="Ventas minoristas · mié 16", big="0.0%", bcol=GREEN, sub="Lo esperado · mes anterior: +0.2%")),
+    dict(who="W", say="¿Cero? ¡Como mis ahorros!"),
+    dict(who="K", say="El jueves deciden Inglaterra y Europa. De Europa se espera una subida de un cuarto de punto. Con Inglaterra hay más dudas.",
+         panel=dict(type="text", title="Jueves 17 dic (ET)", fs=50, lines=[("7:00 Banco de Inglaterra", PURPLE), ("8:15 Banco Central Europeo", PURPLE), ("BCE: esperan +0.25", GREEN)])),
+    dict(who="K", say="Al cierre, Micron, que fabrica memorias para la inteligencia artificial. Y en la noche, Japón: también esperan que suba.",
+         panel=dict(type="text", title="Jueves en la tarde y noche", fs=52, lines=[("Micron: al cierre", RED), ("Banco de Japón: de noche", PURPLE), "Japón: esperan subida"])),
+    dict(who="W", say="¿Y la Fed? ¿Se fue de vacaciones?"),
+    dict(who="K", say="No se reúne esta semana. Acaba de subir las tasas, y ahora el mercado escucha lo que digan sus miembros.",
+         panel=dict(type="text", title="La Fed", fs=56, lines=["Sin reunión esta semana", ("Tasa: 4.00-4.25%", PURPLE), "Ojo a sus discursos"])),
+    dict(who="K", say="Lo que mueve el precio es la sorpresa, no solo la fecha.", cap="Lo que mueve el precio es la SORPRESA, no solo la fecha."),
+    dict(who="W", say="¡Entonces yo soy un movimiento de mercado!"),
+    dict(who="K", say="Tú eres un susto, hijo. ¿Cuál fecha vas a vigilar? Coméntalo.",
+         panel=dict(type="text", title="¿Cuál vigilas?", fs=56, lines=[("Oracle · Ventas", BLUE), ("Bancos · Micron", RED), "Coméntalo abajo"])),
+  ] + CLOSE)
+
+ALL = {"viene_14": viene_14, "resumen_13": resumen_13, "ipc_10dic": ipc_10dic, "viene_real": viene_real, "resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
