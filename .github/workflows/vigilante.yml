@@ -39,10 +39,10 @@ jobs:
       - name: Guardar estado
         if: always()
         run: |
-          if [ -n "$(git status --porcelain estado/vigilante.json)" ]; then
+          if [ -n "$(git status --porcelain estado/vigilante.json estado/jefe_aviso.json)" ]; then
             git config user.name "Claude"
             git config user.email "noreply@anthropic.com"
-            git add estado/vigilante.json
+            git add estado/vigilante.json estado/jefe_aviso.json 2>/dev/null || git add estado/vigilante.json
             git commit -q -m "Estado del vigilante"
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi

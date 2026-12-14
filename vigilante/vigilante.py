@@ -147,6 +147,30 @@ def avisar(texto, urgente):
             print("[aviso] Discord:", e)
 
 
+def jefe_fuera(bots):
+    """Si Jeff no entra a la Torre en 2 días, le manda un resumen al teléfono (una sola vez por ausencia)."""
+    try:
+        visita = json.loads((AQUI.parent / "estado" / "visita.json").read_text()).get("visita", 0)
+    except Exception:
+        return
+    aviso_f = AQUI.parent / "estado" / "jefe_aviso.json"
+    try:
+        ya = json.loads(aviso_f.read_text()).get("visita")
+    except Exception:
+        ya = None
+    if not visita or time.time() - visita < 48 * 3600 or ya == visita or not TEMA:
+        return
+    dias = int((time.time() - visita) // 86400)
+    lineas = [f"{NOMBRES[k]}: {'bien' if v['estado'] == 'ok' else v['estado']} · {v['detalle']}" for k, v in bots.items()]
+    try:
+        requests.post(f"https://ntfy.sh/{TEMA}", data=("Hace %d días que no entras a la Torre. Así van tus bots:\n" % dias + "\n".join(lineas)).encode(),
+                      headers={"Title": "Jefe fuera: resumen de tus bots", "Tags": "office", "Click": "https://torre-jr.pages.dev"}, timeout=20)
+        aviso_f.write_text(json.dumps({"visita": visita, "avisado": int(time.time())}) + "\n")
+        print("Jefe fuera: resumen enviado")
+    except Exception as e:
+        print("[aviso] jefe fuera:", e)
+
+
 def main():
     ahora = datetime.now(timezone.utc)
     try:
@@ -176,6 +200,7 @@ def main():
         elif estado == "ok" and previo == "falla":
             avisar(f"🟢 {NOMBRES[clave]} volvio a funcionar", False)
     cambio = {k: v["estado"] for k, v in bots.items()} != {k: v.get("estado") for k, v in antes.items()}
+    jefe_fuera(bots)
     # Reporte "vivo": se escribe en CADA corrida (la Torre lo lee de la rama estado-vivo).
     vivo = os.environ.get("ESTADO_VIVO")
     if vivo:
