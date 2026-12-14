@@ -1,17 +1,17 @@
 {
- "actualizado": 1797061137,
+ "actualizado": 1797224357,
  "bots": {
   "noticias": {
    "estado": "ok",
-   "detalle": "Trabajando (empezo hace 16 min)"
+   "detalle": "Trabajando (empezo hace 5 h)"
   },
   "cazaclips": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 10 h"
+   "detalle": "Corrio bien hace 9 h"
   },
   "trading": {
-   "estado": "pausa",
-   "detalle": "Vivo (hace 2 min) · saldo $10000.00 | equity $10000.00 | abiertas 0 | algo=ON | panico=OFF"
+   "estado": "falla",
+   "detalle": "Sin latido en 6 h: la PC o MetaTrader parecen apagados"
   }
  }
 }
