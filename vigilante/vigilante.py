@@ -154,7 +154,16 @@ def main():
     except Exception:
         antes = {}
     bots = {}
+    try:
+        en_pausa = bool(json.loads((AQUI.parent / "estado" / "pausa.json").read_text()).get("pausa"))
+    except Exception:
+        en_pausa = False
     for clave, fn in (("noticias", revisar_noticias), ("cazaclips", revisar_cazaclips), ("trading", revisar_trading_master)):
+        if en_pausa and clave != "trading":
+            # Botón de pánico de la Torre: los robots de GitHub no corren a propósito.
+            bots[clave] = {"estado": "pausa", "detalle": "En pausa desde la Torre (botón de pánico)"}
+            print(f"{NOMBRES[clave]}: pausa (botón de pánico)")
+            continue
         try:
             estado, detalle = fn(ahora)
         except Exception as e:

@@ -52,7 +52,22 @@ permissions:
   contents: write   # para crear los releases con los videos que baja Buffer
 
 jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+          [ "$v" = true ] && echo "⏸ La Torre tiene activado el botón de pánico: este robot no corre." || true
+
   clips:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
