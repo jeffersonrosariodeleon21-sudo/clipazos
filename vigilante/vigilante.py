@@ -126,6 +126,51 @@ def revisar_trading_master(ahora):
     return ("ok" if abierto else "pausa"), f"Vivo ({hace(cuando, ahora)}) · " + msg.replace("latido | ", "")[:120]
 
 
+# Trabajos reales de las ultimas 24 h (para el Cerebro de la Torre)
+TRABAJOS_WF = {
+    "noticias.yml": ("noticias", "Leyó las noticias del mercado"),
+    "clipazos.yml": ("clips", "Buscó y cortó clips de GTA 6"),
+    "campanas.yml": ("clips", "Hizo clips para las campañas"),
+    "frutinovela.yml": ("clips", "Hizo un episodio de Frutinovela"),
+    "analista.yml": ("clips", "Analizó las vistas de los clips"),
+    "vigilante.yml": ("vigilante", "Revisó a todos los bots"),
+}
+
+
+def trabajos_24h(ahora):
+    desde = (ahora - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    h = {"Accept": "application/vnd.github+json"}
+    if TOKEN:
+        h["Authorization"] = f"Bearer {TOKEN}"
+    out = []
+    for wf, (bot, txt) in TRABAJOS_WF.items():
+        try:
+            r = requests.get(f"https://api.github.com/repos/{REPO}/actions/workflows/{wf}/runs", headers=h,
+                             params={"per_page": 100, "created": f">={desde}", "status": "success"}, timeout=20)
+            r.raise_for_status()
+            for x in r.json().get("workflow_runs", []):
+                t = datetime.fromisoformat(x["updated_at"].replace("Z", "+00:00"))
+                out.append({"t": int(t.timestamp()), "bot": bot, "txt": txt})
+        except Exception as e:
+            print(f"[aviso] trabajos {wf}:", type(e).__name__)
+    if TEMA:
+        try:
+            r = requests.get(f"https://ntfy.sh/{TEMA}/json", params={"poll": "1", "since": "24h"}, timeout=20)
+            for linea in r.text.splitlines():
+                try:
+                    ev = json.loads(linea)
+                except ValueError:
+                    continue
+                if ev.get("event") == "message" and "latido" in (ev.get("tags") or []):
+                    m = ev.get("message", "")
+                    abiertas = m.split("abiertas")[1].split("|")[0].strip() if "abiertas" in m else "?"
+                    out.append({"t": int(ev.get("time", 0)), "bot": "trading", "txt": f"Revisó el oro · {abiertas} operación(es) abierta(s)"})
+        except Exception as e:
+            print("[aviso] latidos 24h:", type(e).__name__)
+    out.sort(key=lambda x: x["t"])
+    return out[-400:]
+
+
 NOMBRES = {"noticias": "Bot de noticias", "cazaclips": "Cazaclips", "trading": "Trading Master"}
 
 
@@ -205,7 +250,7 @@ def main():
     vivo = os.environ.get("ESTADO_VIVO")
     if vivo:
         Path(vivo).parent.mkdir(parents=True, exist_ok=True)
-        Path(vivo).write_text(json.dumps({"actualizado": int(time.time()), "bots": bots}, ensure_ascii=False, indent=1) + "\n")
+        Path(vivo).write_text(json.dumps({"actualizado": int(time.time()), "bots": bots, "trabajos": trabajos_24h(ahora)}, ensure_ascii=False, indent=1) + "\n")
     if cambio or not ESTADO.exists():
         ESTADO.parent.mkdir(exist_ok=True)
         ESTADO.write_text(json.dumps({"actualizado": int(time.time()), "bots": bots}, ensure_ascii=False, indent=1) + "\n")
