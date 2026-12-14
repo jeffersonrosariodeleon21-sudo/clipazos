@@ -16,6 +16,7 @@ Variables de entorno:
     NTFY_TOPIC                        tema secreto de ntfy (latido de Trading Master y avisos al celular)
 """
 import json
+import re
 import os
 import time
 from datetime import datetime, timedelta, timezone
@@ -192,6 +193,71 @@ def avisar(texto, urgente):
             print("[aviso] Discord:", e)
 
 
+# Diario de Trading Master: guarda cada apertura y cierre que el robot anuncia en ntfy
+DIARIO = AQUI.parent / "estado" / "operaciones.json"
+RE_ABRE = re.compile(r"^(\S+) (COMPRA LIMITE|VENTA LIMITE|COMPRA|VENTA) \[([^\]]*)\] lotes ([\d.]+) entrada ([\d.]+) SL ([\d.]+) TP ([\d.]+) riesgo \$([\d.]+)")
+RE_CIERRA = re.compile(r"^(\S+) CERRADA \(([^)]*)\): ([+-])\$([\d.]+) \| saldo \$([\d.]+)")
+
+
+def diario_trading(ahora):
+    try:
+        diario = json.loads(DIARIO.read_text())
+    except Exception:
+        diario = {"ops": [], "resumen_semana": ""}
+    if not TEMA:
+        return diario, False
+    vistos = {o["id"] for o in diario["ops"]}
+    nuevos = 0
+    r = requests.get(f"https://ntfy.sh/{TEMA}/json", params={"poll": "1", "since": "12h"}, timeout=20)
+    for linea in r.text.splitlines():
+        try:
+            ev = json.loads(linea)
+        except ValueError:
+            continue
+        if ev.get("event") != "message" or ev.get("id") in vistos or ev.get("title") != "Trading Master":
+            continue
+        msg, t = ev.get("message", ""), int(ev.get("time", 0))
+        m = RE_ABRE.match(msg)
+        if m:
+            diario["ops"].append({"id": ev["id"], "t": t, "tipo": "abre", "simbolo": m[1], "lado": m[2], "estrategia": m[3].strip(),
+                                  "lotes": float(m[4]), "entrada": float(m[5]), "sl": float(m[6]), "tp": float(m[7]), "riesgo": float(m[8])})
+            nuevos += 1
+            continue
+        m = RE_CIERRA.match(msg)
+        if m:
+            diario["ops"].append({"id": ev["id"], "t": t, "tipo": "cierra", "simbolo": m[1], "estrategia": m[2].replace("Bot ", "").strip(),
+                                  "resultado": round(float(m[4]) * (1 if m[3] == "+" else -1), 2), "saldo": float(m[5])})
+            nuevos += 1
+    diario["ops"] = sorted(diario["ops"], key=lambda o: o["t"])[-300:]
+    # Resumen de la semana: viernes despues de las 5 pm (NY), una sola vez
+    ny = ahora.astimezone(NY)
+    semana = ny.strftime("%G-W%V")
+    cambio = nuevos > 0
+    if ny.weekday() == 4 and ny.hour >= 17 and diario.get("resumen_semana") != semana:
+        lunes = (ny - timedelta(days=ny.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+        cierres = [o for o in diario["ops"] if o["tipo"] == "cierra" and o["t"] >= lunes.timestamp()]
+        neto = sum(o["resultado"] for o in cierres)
+        ganadas = sum(1 for o in cierres if o["resultado"] > 0)
+        por = {}
+        for o in cierres:
+            por[o["estrategia"]] = por.get(o["estrategia"], 0) + o["resultado"]
+        mejor = max(por.items(), key=lambda kv: kv[1]) if por else None
+        if cierres:
+            texto = (f"📊 Semana de Trading Master: {len(cierres)} operaciones, {ganadas} ganadas, neto "
+                     f"{'+' if neto >= 0 else '-'}${abs(neto):.2f}" + (f". Mejor estrategia: {mejor[0]} ({'+' if mejor[1] >= 0 else '-'}${abs(mejor[1]):.2f})" if mejor else "")
+                     + f". Saldo ${cierres[-1]['saldo']:.2f}")
+        else:
+            texto = "📊 Semana de Trading Master: no cerró operaciones esta semana."
+        avisar(texto, False)
+        diario["resumen_semana"] = semana
+        cambio = True
+    if cambio or not DIARIO.exists():
+        DIARIO.parent.mkdir(exist_ok=True)
+        DIARIO.write_text(json.dumps(diario, ensure_ascii=False, indent=1) + "\n")
+    print(f"Diario de trading: {nuevos} nuevas, {len(diario['ops'])} guardadas")
+    return diario, cambio
+
+
 def jefe_fuera(bots):
     """Si Jeff no entra a la Torre en 2 días, le manda un resumen al teléfono (una sola vez por ausencia)."""
     try:
@@ -246,6 +312,10 @@ def main():
             avisar(f"🟢 {NOMBRES[clave]} volvio a funcionar", False)
     cambio = {k: v["estado"] for k, v in bots.items()} != {k: v.get("estado") for k, v in antes.items()}
     jefe_fuera(bots)
+    try:
+        diario_trading(ahora)
+    except Exception as e:
+        print("[aviso] diario de trading:", type(e).__name__, e)
     # Reporte "vivo": se escribe en CADA corrida (la Torre lo lee de la rama estado-vivo).
     vivo = os.environ.get("ESTADO_VIVO")
     if vivo:
