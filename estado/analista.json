@@ -1,111 +1,120 @@
 {
- "fecha": "2026-12-11 16:10",
+ "fecha": "2026-12-14 00:43",
  "dias": 21,
- "posts": 115,
+ "posts": 126,
  "vistas_promedio_por_red": {
-  "instagram": 48,
   "youtube": 1,
-  "tiktok": 188
+  "instagram": 57,
+  "tiktok": 189
  },
  "streamers": {
   "Juansguarnizo": {
-   "posts": 13,
+   "posts": 17,
    "puntaje": 3.54
   },
+  "Mayichi": {
+   "posts": 4,
+   "puntaje": 3.38
+  },
   "Vegetta777": {
-   "posts": 9,
-   "puntaje": 2.99
+   "posts": 12,
+   "puntaje": 2.88
   },
   "IlloJuan": {
+   "posts": 9,
+   "puntaje": 2.76
+  },
+  "AldoGeo": {
    "posts": 7,
-   "puntaje": 2.51
+   "puntaje": 2.37
   },
   "AuronPlay": {
    "posts": 9,
-   "puntaje": 2.1
+   "puntaje": 2.07
   },
   "RDjavi": {
-   "posts": 7,
-   "puntaje": 1.95
-  },
-  "Rubius": {
-   "posts": 8,
+   "posts": 9,
    "puntaje": 1.9
   },
-  "AldoGeo": {
+  "Rubius": {
    "posts": 5,
-   "puntaje": 1.85
+   "puntaje": 1.35
   },
   "Jynxzi": {
    "posts": 8,
-   "puntaje": 1.18
+   "puntaje": 1.15
   },
   "AdinRoss": {
    "posts": 3,
-   "puntaje": 0.93
+   "puntaje": 0.9
   },
   "TheGrefg": {
    "posts": 11,
-   "puntaje": 0.84
-  },
-  "KaiCenat": {
-   "posts": 18,
-   "puntaje": 0.84
+   "puntaje": 0.88
   },
   "xQc": {
    "posts": 3,
-   "puntaje": 0.75
+   "puntaje": 0.74
+  },
+  "KaiCenat": {
+   "posts": 20,
+   "puntaje": 0.7
   },
   "Westcol": {
    "posts": 5,
-   "puntaje": 0.2
+   "puntaje": 0.25
   }
  },
  "cambios_peso": [
   {
    "streamer": "Westcol",
-   "antes": 0.7,
-   "ahora": 0.55
+   "antes": 0.55,
+   "ahora": 0.48
   },
   {
    "streamer": "RDjavi",
-   "antes": 1.35,
-   "ahora": 1.53
+   "antes": 1.53,
+   "ahora": 1.6
   },
   {
    "streamer": "AuronPlay",
-   "antes": 1.41,
-   "ahora": 1.61
+   "antes": 1.61,
+   "ahora": 1.7
   },
   {
    "streamer": "Rubius",
-   "antes": 1.34,
-   "ahora": 1.51
+   "antes": 1.51,
+   "ahora": 1.39
+  },
+  {
+   "streamer": "KaiCenat",
+   "antes": 0.93,
+   "ahora": 0.84
   },
   {
    "streamer": "Juansguarnizo",
-   "antes": 1.75,
-   "ahora": 2.12
+   "antes": 2.12,
+   "ahora": 2.31
   },
   {
    "streamer": "AldoGeo",
-   "antes": 1.32,
-   "ahora": 1.48
+   "antes": 1.48,
+   "ahora": 1.74
   },
   {
    "streamer": "IlloJuan",
-   "antes": 1.54,
-   "ahora": 1.81
+   "antes": 1.81,
+   "ahora": 2.03
   },
   {
    "streamer": "Vegetta777",
-   "antes": 1.7,
-   "ahora": 2.05
+   "antes": 2.05,
+   "ahora": 2.19
   },
   {
-   "streamer": "xQc",
-   "antes": 0.9,
-   "ahora": 0.85
+   "streamer": "Mayichi",
+   "antes": 1.0,
+   "ahora": 1.75
   }
  ],
  "horas_sugeridas": [
@@ -117,116 +126,136 @@
  "mejores": [
   {
    "red": "instagram",
-   "streamer": "TheGrefg",
+   "streamer": "Vegetta777",
    "hora": 21,
-   "vistas": 139.0,
-   "inter": 10.0,
+   "vistas": 151.0,
+   "inter": 3.0,
    "gracioso": false,
-   "texto": "🤯 TheGrefg: A LA CAMA (GTA 6) ¿Exageró o no? 🤔",
-   "fecha": "2026-12-09",
+   "texto": "🔥 Vegetta777 rompió GTA 6 ¿Qué hubieras hecho tú? 👇",
+   "fecha": "2026-12-12",
    "punt": 6.0
   },
   {
    "red": "instagram",
-   "streamer": "Vegetta777",
+   "streamer": "Juansguarnizo",
    "hora": 18,
-   "vistas": 174.0,
+   "vistas": 135.0,
+   "inter": 0.0,
+   "gracioso": false,
+   "texto": "🤯 La reacción de Juansguarnizo lo dice todo ¿Exageró o no? 🤔",
+   "fecha": "2026-12-12",
+   "punt": 6.0
+  },
+  {
+   "red": "instagram",
+   "streamer": "RDjavi",
+   "hora": 15,
+   "vistas": 118.0,
    "inter": 1.0,
    "gracioso": false,
-   "texto": "🔥 Vegetta777: lo que pasa cuando eres bueno (GTA 6) ¿Qué hubieras hecho tú? 👇",
-   "fecha": "2026-12-09",
-   "punt": 6.0
-  },
-  {
-   "red": "instagram",
-   "streamer": "Juansguarnizo",
-   "hora": 12,
-   "vistas": 128.0,
-   "inter": 0.0,
-   "gracioso": false,
-   "texto": "🔥 Juansguarnizo: Rosa el ala con el agua 🗣️ (GTA 6) ¿Te ha pasado en GTA 6? 👇",
-   "fecha": "2026-12-09",
+   "texto": "🔥 RDjavi en GTA 6: \"¿DÓNDE VAN A TRABAJAR?\" ¿Qué hubieras hecho tú? 👇",
+   "fecha": "2026-12-12",
    "punt": 6.0
   },
   {
    "red": "instagram",
    "streamer": "Juansguarnizo",
    "hora": 18,
-   "vistas": 92.0,
-   "inter": 0.0,
+   "vistas": 143.0,
+   "inter": 3.0,
    "gracioso": false,
-   "texto": "🔥 Juansguarnizo: GTA 6: día de atracos PER FEC TOS 💸💰🤑💲 ¿Te ha pasado en GTA 6? 👇",
-   "fecha": "2026-12-08",
+   "texto": "😳 Esto solo le pasa a Juansguarnizo en GTA 6 ¿Te ha pasado en GTA 6? 👇",
+   "fecha": "2026-12-11",
    "punt": 6.0
   },
   {
    "red": "instagram",
-   "streamer": "AuronPlay",
-   "hora": 12,
-   "vistas": 165.0,
-   "inter": 5.0,
-   "gracioso": false,
-   "texto": "🔥 AuronPlay: Actividad para anormal (GTA 6) ¿Te ha pasado en GTA 6? 👇",
-   "fecha": "2026-12-08",
+   "streamer": "Mayichi",
+   "hora": 15,
+   "vistas": 118.0,
+   "inter": 6.0,
+   "gracioso": true,
+   "texto": "🔥 Mayichi: Mono pajillero xDDD (GTA 6) ¿Qué hubieras hecho tú? 👇",
+   "fecha": "2026-12-11",
    "punt": 6.0
   }
  ],
  "consejos": [
-  "Más clips de Juansguarnizo, Vegetta777, IlloJuan",
-  "Menos clips de xQc, Westcol",
-  "Los clips graciosos rinden más (2.03 contra 1.75)",
+  "Más clips de Juansguarnizo, Mayichi, Vegetta777",
+  "Menos clips de KaiCenat, Westcol",
+  "Los clips graciosos rinden más (3.15 contra 1.85)",
   "Mejores horas para publicar: 12:00, 15:00, 18:00, 21:00",
-  "Títulos que pegan: título del clip original (1.32x el promedio)",
-  "Palabras que traen vistas: pasa, actividad, anormal, piensas, solo"
+  "Títulos que pegan: frase del streamer entre comillas (1.92x el promedio)",
+  "Palabras que traen vistas: actividad, anormal, piensas, vegetta, pasa",
+  "Frutinovela: el capítulo que más pega es el 1 (130 vistas en total)"
  ],
  "titulos": {
   "categorias": {
-   "reaccion": {
-    "posts": 5,
-    "rinde": 1.05
-   },
    "otro": {
-    "posts": 110,
-    "rinde": 1.0
+    "posts": 119,
+    "rinde": 0.96
+   },
+   "reaccion": {
+    "posts": 7,
+    "rinde": 1.64
    }
   },
   "formatos": {
-   "original": {
-    "posts": 19,
-    "rinde": 1.32
-   },
    "plantilla": {
-    "posts": 96,
-    "rinde": 0.94
+    "posts": 99,
+    "rinde": 0.89
+   },
+   "cita": {
+    "posts": 6,
+    "rinde": 1.92
+   },
+   "original": {
+    "posts": 21,
+    "rinde": 1.25
    }
   },
   "palabras_buenas": [
-   "pasa",
    "actividad",
    "anormal",
    "piensas",
-   "solo",
    "vegetta",
+   "pasa",
    "comenta",
    "agua",
    "rosa",
+   "solo",
    "clips",
    "días",
    "síguenos"
   ],
   "palabras_malas": [
-   "argues",
-   "cenat",
-   "girlfriend",
+   "millonario",
    "hacerse",
    "intenta",
-   "millonario",
-   "choto",
-   "hueles",
    "venir",
    "mira"
   ],
-  "formato_ganador": "original",
-  "formato_ganador_txt": "título del clip original (1.32x el promedio)"
+  "formato_ganador": "cita",
+  "formato_ganador_txt": "frase del streamer entre comillas (1.92x el promedio)"
+ },
+ "frutinovela": {
+  "capitulos": {
+   "1": {
+    "vistas": 130.0,
+    "interaccion": 3.0,
+    "por_red": {
+     "instagram": {
+      "vistas": 11.0,
+      "interaccion": 0.0
+     },
+     "tiktok": {
+      "vistas": 119.0,
+      "interaccion": 3.0
+     }
+    }
+   }
+  },
+  "mejor": 1,
+  "consejo": "Frutinovela: el capítulo que más pega es el 1 (130 vistas en total)"
  }
 }
