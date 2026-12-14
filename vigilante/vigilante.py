@@ -167,6 +167,11 @@ def main():
         elif estado == "ok" and previo == "falla":
             avisar(f"🟢 {NOMBRES[clave]} volvio a funcionar", False)
     cambio = {k: v["estado"] for k, v in bots.items()} != {k: v.get("estado") for k, v in antes.items()}
+    # Reporte "vivo": se escribe en CADA corrida (la Torre lo lee de la rama estado-vivo).
+    vivo = os.environ.get("ESTADO_VIVO")
+    if vivo:
+        Path(vivo).parent.mkdir(parents=True, exist_ok=True)
+        Path(vivo).write_text(json.dumps({"actualizado": int(time.time()), "bots": bots}, ensure_ascii=False, indent=1) + "\n")
     if cambio or not ESTADO.exists():
         ESTADO.parent.mkdir(exist_ok=True)
         ESTADO.write_text(json.dumps({"actualizado": int(time.time()), "bots": bots}, ensure_ascii=False, indent=1) + "\n")

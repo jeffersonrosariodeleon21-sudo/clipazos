@@ -33,6 +33,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           AVISAR_USUARIOS: "806624149258502165"   # rd___rey
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ESTADO_VIVO: /tmp/vivo/vigilante.json
         run: python vigilante/vigilante.py
 
       - name: Guardar estado
@@ -45,3 +46,21 @@ jobs:
             git commit -q -m "Estado del vigilante"
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
+
+      # La Torre lee el estado de aquí. Es una rama de un solo commit que se reemplaza
+      # cada hora, para no llenar main de cambios.
+      - name: Publicar estado vivo (rama estado-vivo)
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/vivo
+          for f in estado/*.json; do [ "$(basename $f)" = vigilante.json ] || cp "$f" /tmp/vivo/; done
+          [ -f /tmp/vivo/vigilante.json ] || cp estado/vigilante.json /tmp/vivo/
+          cd /tmp/vivo
+          git init -q -b estado-vivo
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add -A
+          git commit -q -m "Estado vivo $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" estado-vivo
