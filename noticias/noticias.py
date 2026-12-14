@@ -189,11 +189,29 @@ def publicar(webhook, n, rol=None):
         return
 
 
+# Solo estas pausan a Trading Master (no basta con que la noticia sea roja en Discord)
+PAUSA_DATOS = ["fomc", "rate decision", "decision de tasas", "decision de tipos", "cpi", "ipc", "nonfarm", "non-farm",
+               "nfp", "payrolls", "nominas no agricolas", "pce", "powell", "jobs report", "informe de empleo", "gdp", "pib"]
+PAUSA_CRISIS = ["war", "guerra", "invasion", "missile", "misil", "attack", "ataque", "strike", "bombardeo", "offensive", "ofensiva"]
+ORO = ["gold", "oro", "xau", "xauusd", "bullion"]
+NO_PAUSA = ["bitcoin", "btc", "crypto", "cripto", "ethereum", "zcash", "solana", "xrp", "la bolsa hoy", "wrap", "resumen",
+            "week ahead", "semana que viene", "preview", "what to watch", "que vigilar", "rebotan", "en foco"]
+
+
+def pausa_trading(n):
+    t = limpio(n["titulo"])
+    if tiene(t, NO_PAUSA):
+        return False
+    if tiene(t, PAUSA_DATOS):
+        return True
+    return bool(tiene(t, PAUSA_CRISIS) and tiene(t, ORO))
+
+
 def actualizar_alerta(nuevas):
     """Guarda la noticia roja mas reciente para que Trading Master haga una pausa."""
     pausa = int(os.environ.get("PAUSA_MIN", "60") or 60) * 60
     ahora = time.time()
-    rojas = [n for n in nuevas if n["nivel"] == "alta" and n["ts"] + pausa > ahora]
+    rojas = [n for n in nuevas if n["nivel"] == "alta" and pausa_trading(n) and n["ts"] + pausa > ahora]
     if not rojas:
         print("Alerta para Trading Master: ninguna noticia roja nueva")
         return
