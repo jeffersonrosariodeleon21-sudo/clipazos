@@ -60,13 +60,20 @@ jobs:
           AVISAR_USUARIOS: "806624149258502165"   # rd___rey
           AVISAR_ROLES: "1578053299679264970"     # Noble
           MIN_NIVEL: ${{ github.event.inputs.min_nivel || vars.NOTICIAS_MIN_NIVEL || 'normal' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           # GitHub casi nunca respeta un horario de cada 10 min, por eso el bot se queda
           # trabajando ~5 h 45 min y al final se vuelve a lanzar solo.
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
           fin=$((SECONDS + 20700))
+          # GitHub se salta muchas horas del horario del Vigilante; este bucle lo despierta cada hora
+          proxVig=$((SECONDS + 600))
           while [ $SECONDS -lt $fin ]; do
+            if [ $SECONDS -ge $proxVig ]; then
+              gh workflow run vigilante.yml --ref main >/dev/null 2>&1 && echo "Desperté al Vigilante" || echo "[aviso] no pude despertar al Vigilante"
+              proxVig=$((SECONDS + 3600))
+            fi
             python noticias/noticias.py || echo "[aviso] la vuelta fallo, sigo"
             if [ -n "$(git status --porcelain estado/alerta.json)" ]; then
               git add estado/alerta.json
