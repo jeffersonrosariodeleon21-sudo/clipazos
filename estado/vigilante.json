@@ -1,17 +1,17 @@
 {
- "actualizado": 1797370848,
+ "actualizado": 1797373596,
  "bots": {
   "noticias": {
    "estado": "ok",
-   "detalle": "Trabajando (empezo hace 5 h)"
+   "detalle": "Trabajando (empezo hace 10 min)"
   },
   "cazaclips": {
    "estado": "ok",
    "detalle": "Corrio bien hace 24 h"
   },
   "trading": {
-   "estado": "ok",
-   "detalle": "Vivo (hace 7 min) · saldo $10000.00 | equity $10000.00 | abiertas 0 | algo=ON | panico=OFF"
+   "estado": "pausa",
+   "detalle": "Vivo (hace 14 min) · saldo $10000.00 | equity $10000.00 | abiertas 0 | algo=ON | panico=OFF"
   }
  }
 }
