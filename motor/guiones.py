@@ -347,4 +347,31 @@ viene_14 = dict(name="lo-que-viene-14dic", header="LO QUE VIENE",
          panel=dict(type="text", title="¿Cuál vigilas?", fs=56, lines=[("Oracle · Ventas", BLUE), ("Bancos · Micron", RED), "Coméntalo abajo"])),
   ] + CLOSE)
 
-ALL = {"viene_14": viene_14, "resumen_13": resumen_13, "ipc_10dic": ipc_10dic, "viene_real": viene_real, "resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
+# ---------------- WICK METIÓ LA PATA (miércoles 16 dic: promediar a la baja) ----------------
+_caida = series([-0.02, -0.11, -0.10, 0.04, -0.12, -0.11, 0.03, -0.12, -0.10], start=0.95, seed=11)
+pata_16 = dict(name="wick-metio-la-pata-16dic", header="WICK METIÓ LA PATA",
+  pal=[(210, 50, 90), (130, 50, 210), (255, 140, 40)],
+  lines=[
+    dict(who="W", say="¡Papá, voy perdiendo, así que compré más!",
+         panel=dict(type="big", title="Mi operación va perdiendo...", big="¡COMPRÉ MÁS!", bfs=100, bcol=RED, sub="El plan genial de Wick")),
+    dict(who="K", say="¿Más? Muchacho, se quema la cocina y tú le echas aceite."),
+    dict(who="W", say="No, no. ¡Es que ahora está en oferta!"),
+    dict(who="K", say="Eso se llama promediar a la baja: compras más mientras el precio cae, para que tu precio promedio se vea mejor.",
+         panel=dict(type="candles", title="Promediar a la baja", tcol=RED, seq=_caida, marks=[(1, "1", BLUE, False), (4, "2", BLUE, False), (7, "¡Más!", RED, False)], note="Compras, cae, compras más... y cae")),
+    dict(who="W", say="¿Ves? ¡Mejor precio! Soy un genio."),
+    dict(who="K", say="Genio, mira tu riesgo. Tenías una parte y ahora tienes cuatro. Cada caída te duele cuatro veces más.",
+         panel=dict(type="text", title="Tu riesgo creció", fs=56, lines=[("1 parte: dolor x1", INK), ("4 partes: dolor x4", RED), "Mejor promedio, mayor golpe"])),
+    dict(who="W", say="Pero en algún momento tiene que subir, ¿no?"),
+    dict(who="K", say="No tiene que hacer nada, hijo. El mercado no sabe que compraste. Puede caer más de lo que tu cuenta aguanta.",
+         panel=dict(type="text", title="El mercado no te debe nada", lines=[("No tiene que rebotar", RED), "No sabe a qué precio compraste", ("Tu cuenta sí tiene un límite", PURPLE)])),
+    dict(who="W", say="¿Ni aunque le ponga cara de perrito?"),
+    dict(who="K", say="Ni así. Antes de entrar, decide cuánto puedes perder y en qué punto tu idea ya no sirve. Si llega ahí, aceptas y sales.",
+         panel=dict(type="text", title="Regla del Rey", lines=[("1. Decide antes cuánto puedes perder", GREEN), ("2. Marca dónde tu idea ya no sirve", GREEN), ("3. Si llega ahí, sales", GREEN)])),
+    dict(who="K", say="Ojo: repartir compras con un plan hecho antes es otra cosa. Lo tuyo fue desesperación.",
+         panel=dict(type="text", title="No es lo mismo", fs=54, lines=[("Plan hecho ANTES", GREEN), ("vs.", INK), ("Comprar por DESESPERACIÓN", RED)])),
+    dict(who="W", say="¿Y si compro solo un poquitito más?"),
+    dict(who="K", say="Así empiezan todos. ¿Tú también lo has hecho? Confiesa en los comentarios.",
+         panel=dict(type="text", title="¿Te ha pasado?", fs=64, lines=[("¿Compraste más", RED), ("para \"arreglarlo\"?", RED), "Confiesa abajo"])),
+  ] + CLOSE)
+
+ALL = {"pata_16": pata_16, "viene_14": viene_14, "resumen_13": resumen_13, "ipc_10dic": ipc_10dic, "viene_real": viene_real, "resumen_real": resumen_real, "noticia_real": noticia_real, "noticia": noticia, "resumen": resumen, "viene": viene, "pata": pata, "dia2": dia2}
