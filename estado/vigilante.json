@@ -1,17 +1,17 @@
 {
- "actualizado": 1797367218,
+ "actualizado": 1797370848,
  "bots": {
   "noticias": {
    "estado": "ok",
-   "detalle": "Trabajando (empezo hace 4 h)"
+   "detalle": "Trabajando (empezo hace 5 h)"
   },
   "cazaclips": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 23 h"
+   "detalle": "Corrio bien hace 24 h"
   },
   "trading": {
-   "estado": "falla",
-   "detalle": "MetaTrader abierto pero el Algo Trading esta APAGADO"
+   "estado": "ok",
+   "detalle": "Vivo (hace 7 min) · saldo $10000.00 | equity $10000.00 | abiertas 0 | algo=ON | panico=OFF"
   }
  }
 }
