@@ -270,6 +270,8 @@ def diario_trading(ahora):
         if abiertas_latido is not None:
             abiertas_diario = 0
             for o in diario["ops"]:
+                if o["t"] > t_lat:
+                    continue  # solo lo que ya habia pasado cuando llego ese latido
                 if o["tipo"] == "abre":
                     abiertas_diario += 1
                 elif o["tipo"] == "cierra" and not o.get("parcial"):
