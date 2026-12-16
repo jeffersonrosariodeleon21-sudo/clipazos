@@ -12,6 +12,15 @@
    "sl": 3713.587,
    "tp": 3562.638,
    "riesgo": 151.0
+  },
+  {
+   "id": "scoxec40BnNh",
+   "t": 1797426612,
+   "tipo": "cierra",
+   "simbolo": "XAUUSD.sim",
+   "estrategia": "A",
+   "resultado": 72.67,
+   "saldo": 10072.57
   }
  ],
  "resumen_semana": ""
