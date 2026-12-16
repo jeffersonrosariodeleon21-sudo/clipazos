@@ -237,6 +237,11 @@ def diario_trading(ahora):
                                   "simbolo": m2[1] if m2 else "", "lado": m2[2] if m2 else "", "texto": msg[:300]})
             print("[diario] mensaje con formato nuevo guardado:", msg[:200])
             nuevos += 1
+    # Cierres parciales: un "CERRADA" que llega junto a un aviso de "parcial" no cierra la operacion entera
+    parciales = [o["t"] for o in diario["ops"] if o["tipo"] == "aviso" and "parcial" in o.get("texto", "").lower()]
+    for o in diario["ops"]:
+        if o["tipo"] == "cierra" and any(abs(o["t"] - tp) <= 120 for tp in parciales):
+            o["parcial"] = True
     # Red de seguridad: si el latido dice que hay mas operaciones abiertas de las que el diario conoce, se anota
     try:
         abiertas_latido = None
@@ -254,7 +259,7 @@ def diario_trading(ahora):
             for o in diario["ops"]:
                 if o["tipo"] == "abre":
                     abiertas_diario += 1
-                elif o["tipo"] == "cierra":
+                elif o["tipo"] == "cierra" and not o.get("parcial"):
                     abiertas_diario = max(0, abiertas_diario - 1)
             if abiertas_latido > abiertas_diario:
                 diario["ops"].append({"id": f"latido-{t_lat}", "t": t_lat, "tipo": "abre", "simbolo": "XAUUSD.sim",
