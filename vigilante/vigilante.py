@@ -347,7 +347,7 @@ def main():
     except Exception:
         en_pausa = False
     for clave, fn in (("noticias", revisar_noticias), ("cazaclips", revisar_cazaclips), ("trading", revisar_trading_master),
-                      ("campanas", revisar_workflow("campanas.yml", 30)), ("frutinovela", revisar_workflow("frutinovela.yml", 30))):
+                      ("frutinovela", revisar_workflow("frutinovela.yml", 30))):
         if en_pausa and clave != "trading":
             # Botón de pánico de la Torre: los robots de GitHub no corren a propósito.
             bots[clave] = {"estado": "pausa", "detalle": "En pausa desde la Torre (botón de pánico)"}
