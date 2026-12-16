@@ -30,6 +30,23 @@
    "simbolo": "",
    "lado": "",
    "texto": "XAUUSD.sim: parcial tomada (0.02 lotes) a 1.0R"
+  },
+  {
+   "id": "latido-1797453029",
+   "t": 1797453029,
+   "tipo": "abre",
+   "simbolo": "XAUUSD.sim",
+   "lado": "?",
+   "texto": "Operacion detectada por el latido (1 abierta(s)); el aviso de apertura no llego al diario"
+  },
+  {
+   "id": "7EIU6OMSvKWf",
+   "t": 1797454259,
+   "tipo": "cierra",
+   "simbolo": "XAUUSD.sim",
+   "estrategia": "A",
+   "resultado": 39.51,
+   "saldo": 10112.08
   }
  ],
  "resumen_semana": ""
