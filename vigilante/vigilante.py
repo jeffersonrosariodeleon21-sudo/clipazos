@@ -89,6 +89,19 @@ def revisar_cazaclips(ahora):
     return "ok", f"Corrio bien {hace(fecha, ahora)}"
 
 
+def revisar_workflow(archivo, horas):
+    def fn(ahora):
+        concl, fecha, exito = ultima_corrida(archivo)
+        if not fecha:
+            return "falla", "Nunca ha corrido"
+        if concl != "success":
+            return "falla", f"La ultima corrida fallo ({hace(fecha, ahora)})"
+        if ahora - fecha > timedelta(hours=horas):
+            return "falla", f"No corre desde {hace(fecha, ahora)}"
+        return "ok", f"Corrio bien {hace(fecha, ahora)}"
+    return fn
+
+
 def mercado_oro_abierto(ahora):
     """El oro abre domingo 6 pm y cierra viernes 5 pm (NY), con pausa diaria de 5 a 6 pm."""
     ny = ahora.astimezone(NY)
@@ -172,7 +185,7 @@ def trabajos_24h(ahora):
     return out[-400:]
 
 
-NOMBRES = {"noticias": "Bot de noticias", "cazaclips": "Cazaclips", "trading": "Trading Master"}
+NOMBRES = {"noticias": "Bot de noticias", "cazaclips": "Cazaclips", "trading": "Trading Master", "campanas": "Campañas pagadas", "frutinovela": "Frutinovela"}
 
 
 def avisar(texto, urgente):
@@ -333,7 +346,8 @@ def main():
         en_pausa = bool(json.loads((AQUI.parent / "estado" / "pausa.json").read_text()).get("pausa"))
     except Exception:
         en_pausa = False
-    for clave, fn in (("noticias", revisar_noticias), ("cazaclips", revisar_cazaclips), ("trading", revisar_trading_master)):
+    for clave, fn in (("noticias", revisar_noticias), ("cazaclips", revisar_cazaclips), ("trading", revisar_trading_master),
+                      ("campanas", revisar_workflow("campanas.yml", 30)), ("frutinovela", revisar_workflow("frutinovela.yml", 30))):
         if en_pausa and clave != "trading":
             # Botón de pánico de la Torre: los robots de GitHub no corren a propósito.
             bots[clave] = {"estado": "pausa", "detalle": "En pausa desde la Torre (botón de pánico)"}
