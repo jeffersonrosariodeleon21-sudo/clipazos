@@ -1,4 +1,18 @@
 {
- "ops": [],
+ "ops": [
+  {
+   "id": "HgQTr8pRQBQA",
+   "t": 1797408000,
+   "tipo": "abre",
+   "simbolo": "XAUUSD.sim",
+   "lado": "VENTA",
+   "estrategia": "A",
+   "lotes": 0.04,
+   "entrada": 3675.85,
+   "sl": 3713.587,
+   "tp": 3562.638,
+   "riesgo": 151.0
+  }
+ ],
  "resumen_semana": ""
 }
