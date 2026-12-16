@@ -1,17 +1,17 @@
 {
- "actualizado": 1797384461,
+ "actualizado": 1797440483,
  "bots": {
   "noticias": {
    "estado": "ok",
-   "detalle": "Trabajando (empezo hace 3 h)"
+   "detalle": "Trabajando (empezo hace 80 min)"
   },
   "cazaclips": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 29 min"
+   "detalle": "Corrio bien hace 24 min"
   },
   "trading": {
-   "estado": "ok",
-   "detalle": "Vivo (hace 27 min) · saldo $10000.00 | equity $10000.00 | abiertas 0 | algo=ON | panico=OFF"
+   "estado": "sin_datos",
+   "detalle": "No se pudo revisar (ConnectionError)"
   }
  }
 }
