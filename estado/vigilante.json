@@ -1,17 +1,25 @@
 {
- "actualizado": 1797440483,
+ "actualizado": 1797441156,
  "bots": {
   "noticias": {
    "estado": "ok",
-   "detalle": "Trabajando (empezo hace 80 min)"
+   "detalle": "Trabajando (empezo hace 94 min)"
   },
   "cazaclips": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 24 min"
+   "detalle": "Corrio bien hace 38 min"
   },
   "trading": {
-   "estado": "sin_datos",
-   "detalle": "No se pudo revisar (ConnectionError)"
+   "estado": "ok",
+   "detalle": "Vivo (hace 12 min) · saldo $10072.57 | equity $10174.81 | abiertas 1 | algo=ON | panico=OFF"
+  },
+  "campanas": {
+   "estado": "falla",
+   "detalle": "La ultima corrida fallo (hace 5 h)"
+  },
+  "frutinovela": {
+   "estado": "ok",
+   "detalle": "Corrio bien hace 7 h"
   }
  }
 }
