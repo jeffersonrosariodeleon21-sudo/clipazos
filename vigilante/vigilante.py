@@ -196,6 +196,7 @@ def avisar(texto, urgente):
 # Diario de Trading Master: guarda cada apertura y cierre que el robot anuncia en ntfy
 DIARIO = AQUI.parent / "estado" / "operaciones.json"
 RE_ABRE = re.compile(r"^(\S+) (COMPRA LIMITE|VENTA LIMITE|COMPRA|VENTA) \[([^\]]*)\] lotes ([\d.]+) entrada ([\d.]+) SL ([\d.]+) TP ([\d.]+) riesgo \$([\d.]+)")
+RE_ABRE_SUELTA = re.compile(r"(\S+)\s+(COMPRA LIMITE|VENTA LIMITE|COMPRA|VENTA|BUY|SELL)\b", re.I)
 RE_CIERRA = re.compile(r"^(\S+) CERRADA \(([^)]*)\): ([+-])\$([\d.]+) \| saldo \$([\d.]+)")
 
 
@@ -208,7 +209,7 @@ def diario_trading(ahora):
         return diario, False
     vistos = {o["id"] for o in diario["ops"]}
     nuevos = 0
-    r = requests.get(f"https://ntfy.sh/{TEMA}/json", params={"poll": "1", "since": "12h"}, timeout=20)
+    r = requests.get(f"https://ntfy.sh/{TEMA}/json", params={"poll": "1", "since": "24h"}, timeout=20)
     for linea in r.text.splitlines():
         try:
             ev = json.loads(linea)
@@ -228,6 +229,40 @@ def diario_trading(ahora):
             diario["ops"].append({"id": ev["id"], "t": t, "tipo": "cierra", "simbolo": m[1], "estrategia": m[2].replace("Bot ", "").strip(),
                                   "resultado": round(float(m[4]) * (1 if m[3] == "+" else -1), 2), "saldo": float(m[5])})
             nuevos += 1
+            continue
+        # Formato que no reconocemos: se guarda igual para no perder ninguna operacion
+        if "latido" not in (ev.get("tags") or []) and not msg.startswith("latido"):
+            m2 = RE_ABRE_SUELTA.search(msg)
+            diario["ops"].append({"id": ev["id"], "t": t, "tipo": "abre" if m2 else "aviso",
+                                  "simbolo": m2[1] if m2 else "", "lado": m2[2] if m2 else "", "texto": msg[:300]})
+            print("[diario] mensaje con formato nuevo guardado:", msg[:200])
+            nuevos += 1
+    # Red de seguridad: si el latido dice que hay mas operaciones abiertas de las que el diario conoce, se anota
+    try:
+        abiertas_latido = None
+        for linea in reversed(r.text.splitlines()):
+            try:
+                ev = json.loads(linea)
+            except ValueError:
+                continue
+            mm = re.search(r"abiertas (\d+)", ev.get("message", ""))
+            if ev.get("event") == "message" and mm:
+                abiertas_latido, t_lat = int(mm[1]), int(ev.get("time", 0))
+                break
+        if abiertas_latido is not None:
+            abiertas_diario = 0
+            for o in diario["ops"]:
+                if o["tipo"] == "abre":
+                    abiertas_diario += 1
+                elif o["tipo"] == "cierra":
+                    abiertas_diario = max(0, abiertas_diario - 1)
+            if abiertas_latido > abiertas_diario:
+                diario["ops"].append({"id": f"latido-{t_lat}", "t": t_lat, "tipo": "abre", "simbolo": "XAUUSD.sim",
+                                      "lado": "?", "texto": f"Operacion detectada por el latido ({abiertas_latido} abierta(s)); el aviso de apertura no llego al diario"})
+                print("[diario] operacion abierta detectada por el latido")
+                nuevos += 1
+    except Exception as e:
+        print("[aviso] revision por latido:", type(e).__name__)
     diario["ops"] = sorted(diario["ops"], key=lambda o: o["t"])[-300:]
     # Resumen de la semana: viernes despues de las 5 pm (NY), una sola vez
     ny = ahora.astimezone(NY)
