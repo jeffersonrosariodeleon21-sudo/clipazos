@@ -496,6 +496,20 @@ def texto_post(g):
     return publicar.limpio(f"{g.get('descripcion', '')}{extra}\n📚 Contenido educativo. No es consejo financiero.\n{tags}", 2000)
 
 
+def limpiar_releases(guardar=25):
+    """Borra los videos viejos de trading en GitHub (los de TikTok ya están publicados)."""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    r = subprocess.run(["gh", "release", "list", "--repo", repo, "--limit", "200", "--json", "tagName,createdAt"],
+                       capture_output=True, text=True)
+    try:
+        rels = sorted((x for x in json.loads(r.stdout or "[]") if x["tagName"].startswith("trading-")),
+                      key=lambda x: x["createdAt"], reverse=True)
+    except Exception:  # noqa
+        return
+    for x in rels[guardar:]:
+        subprocess.run(["gh", "release", "delete", x["tagName"], "--repo", repo, "--yes", "--cleanup-tag"], capture_output=True)
+
+
 def main():
     est = leer_estado()
     ahora = dt.datetime.now(NY)
@@ -508,6 +522,15 @@ def main():
     hoy = ahora.strftime("%Y-%m-%d")
     if est.get("ultimo_dia") == hoy and modo != "no" and not os.environ.get("TIPO"):
         log("Hoy ya se programó el video de trading."); return
+    if os.environ.get("BUFFER_API_KEY"):
+        try:
+            import lentes
+            lentes.medir(est)
+        except Exception as ex:  # noqa  (medir nunca debe impedir el video)
+            log(f"   lentes no pudo medir: {ex}")
+    if not os.environ.get("TIPO") and tipo in est.get("reemplazo", {}):
+        log(f"   Lentes cambió '{tipo}' por '{est['reemplazo'][tipo]}' (funciona mejor)")
+        tipo = est["reemplazo"][tipo]
     if tipo == "educativo":
         tipo = "concepto"
     global TIPO_HOY
@@ -551,6 +574,10 @@ def main():
     if res.get("__typename") != "PostActionSuccess":
         fallo("Buffer no aceptó el video: " + str(res.get("message") or res)[:200])
     est["ultimo_dia"] = hoy
+    est["posts"] = (est.get("posts", []) + [{"id": res["post"]["id"], "tipo": tipo, "fecha": hoy, "titulo": g.get("titulo")}])[-150:]
+    est["ultimo_video"] = {"url": url, "titulo": g.get("titulo"), "tipo": tipo, "fecha": hoy,
+                           "sale": cuando.isoformat(), "borrador": modo == "borrador"}
+    limpiar_releases()
     if tipo in EDUCATIVOS and g.get("tema"):
         est["temas"] = (est.get("temas", []) + [g["tema"]])[-60:]
     guardar_estado(est, f"Trading: {tipo} programado")

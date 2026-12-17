@@ -61,7 +61,7 @@ def leer_posts():
     for o in orgs:
         chs = publicar.gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service } }",
                            {"o": o["id"]})["channels"]
-        redes = {c["id"]: c["service"] for c in chs if c["service"] in publicar.REDES}
+        redes = {c["id"]: c["service"] for c in chs if c["service"] in publicar.REDES and not publicar.es_trading(c)}
         if not redes:
             continue
         after, paginas = None, 0
