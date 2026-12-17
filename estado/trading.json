@@ -2,5 +2,31 @@
  "temas": [
   "Qué es el Stop Loss"
  ],
- "ultimo_dia": "2026-12-16"
+ "ultimo_dia": "2026-12-17",
+ "lentes": {
+  "fecha": "2026-12-17 13:39",
+  "videos": 0,
+  "por_tipo": {},
+  "por_hora": {},
+  "mejor": null,
+  "por_gancho": {}
+ },
+ "posts": [
+  {
+   "id": "6b242fc2311b9dd075de6176",
+   "tipo": "noticia",
+   "fecha": "2026-12-17",
+   "titulo": "OpenAI abre la puerta a minoristas para su IPO",
+   "gancho": "pregunta",
+   "hora": 14
+  }
+ ],
+ "ultimo_video": {
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-noticia-20261217-1339/trading-noticia-20261217.mp4",
+  "titulo": "OpenAI abre la puerta a minoristas para su IPO",
+  "tipo": "noticia",
+  "fecha": "2026-12-17",
+  "sale": "2026-12-17T14:08:53.222254-05:00",
+  "borrador": false
+ }
 }
