@@ -59,6 +59,10 @@ CIERRE = "Síguenos para más, que el mercado no espera."
 TIPO_HOY = ""
 
 
+class SinDatos(Exception):
+    pass
+
+
 def log(*a):
     print(*a, flush=True)
 
@@ -149,6 +153,72 @@ def velas_reales(nombre):
     vmax = float(df["Volume"].max() or 1)
     return [[float(r.Open), float(r.High), float(r.Low), float(r.Close),
              (float(r.Volume)/vmax if vmax else .5)] for r in df.itertuples()]
+
+
+# ---------------- noticias y calendario gratis (sin búsqueda de pago) ----------------
+RSS = [("CNBC", "https://www.cnbc.com/id/100003114/device/rss/rss.html"),
+       ("CNBC Mercados", "https://www.cnbc.com/id/15839069/device/rss/rss.html"),
+       ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex"),
+       ("Google News", "https://news.google.com/rss/search?q=stock+market+OR+fed+OR+inflation+when:{dias}d&hl=en-US&gl=US&ceid=US:en")]
+
+
+def _get(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (clipazos trading bot)"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def titulares(dias=1, maximo=25):
+    """Titulares reales de las últimas `dias` jornadas, de medios serios, por RSS (gratis)."""
+    import email.utils
+    import xml.etree.ElementTree as ET
+    limite = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=dias, hours=6)
+    out, vistos = [], set()
+    for medio, url in RSS:
+        try:
+            root = ET.fromstring(_get(url.format(dias=dias)))
+        except Exception as ex:  # noqa
+            log(f"   rss {medio}: {ex}")
+            continue
+        for it in root.iter("item"):
+            t = (it.findtext("title") or "").strip()
+            f = it.findtext("pubDate") or ""
+            fuente = (it.findtext("source") or medio).strip()
+            try:
+                cuando = email.utils.parsedate_to_datetime(f)
+                if cuando.tzinfo is None:
+                    cuando = cuando.replace(tzinfo=dt.timezone.utc)
+            except Exception:  # noqa
+                continue
+            if not t or cuando < limite or t.lower() in vistos:
+                continue
+            vistos.add(t.lower())
+            out.append((cuando, f"- [{cuando.astimezone(NY):%a %d %b %I:%M %p}] {t} ({fuente})", fuente))
+    out.sort(key=lambda x: x[0], reverse=True)
+    log(f"   titulares: {len(out)}")
+    return [o[1] for o in out[:maximo]], sorted({o[2] for o in out[:maximo]})
+
+
+def agenda_semana():
+    """Calendario económico de EE. UU. de esta semana (Forex Factory, público y gratis)."""
+    out = []
+    try:
+        datos = json.loads(_get("https://nfs.faireconomy.media/ff_calendar_thisweek.json"))
+    except Exception as ex:  # noqa
+        log(f"   calendario: {ex}")
+        return out
+    for ev in datos:
+        if ev.get("country") != "USD" or ev.get("impact") not in ("High", "Medium"):
+            continue
+        try:
+            cuando = dt.datetime.fromisoformat(ev["date"]).astimezone(NY)
+        except Exception:  # noqa
+            continue
+        out.append(f"- {cuando:%a %d %b %I:%M %p} ET · {ev.get('title')} · impacto {ev.get('impact')}"
+                   f"{' · previsión ' + ev['forecast'] if ev.get('forecast') else ''}"
+                   f"{' · anterior ' + ev['previous'] if ev.get('previous') else ''}")
+    log(f"   eventos de la semana: {len(out)}")
+    return out
 
 
 # ---------------- Gemini (gratis) ----------------
@@ -260,33 +330,30 @@ Varía los visuales; no repitas el mismo dos veces seguidas."""
 
 def guion_resumen(datos):
     tabla = "\n".join(f"- {k}: {v['cambio']:+.1f}% en la semana (cierre {v['cierre']}, {v['fecha']})" for k, v in datos.items())
-    hechos, fuentes = gemini(
-        "Busca en Google y resume en español, con fechas, lo más importante que pasó esta última semana en los "
-        "mercados de EE. UU. (noticia más fuerte, dato económico clave con su cifra, y qué viene la próxima semana). "
-        "Solo hechos confirmados, con el nombre del medio de cada uno. Máximo 12 líneas.", buscar=True)
+    tit, fuentes = titulares(dias=6)
     return REGLAS + f"""
 
-TIPO DE VIDEO: ASÍ CERRÓ LA SEMANA (60-70 s, hoy viernes tras el cierre). Usa una escena "barras" con estos activos y los demás datos.
+TIPO DE VIDEO: ASÍ CERRÓ LA SEMANA (60-70 s, hoy viernes tras el cierre). Usa una escena "barras" con estos activos.
 DATOS EXACTOS DE LA SEMANA (no uses otras cifras de precios):
 {tabla}
-NOTICIAS DE LA SEMANA (de Google):
-{hechos}
-Menciona la noticia más fuerte (un "titular"), el dato clave y algo breve de lo que viene. Invita al Discord:
-"Comenta DISCORD y te pasamos el link de nuestra comunidad Candle Kingdom".""", fuentes
+TITULARES REALES DE LA SEMANA (elige 1-2 que expliquen el movimiento; no inventes nada que no esté aquí):
+{chr(10).join(tit) or "(sin titulares hoy: habla solo de los números)"}
+Invita al Discord: "Comenta DISCORD y te pasamos el link de nuestra comunidad Candle Kingdom".""", fuentes
 
 
 def guion_viene():
-    hechos, fuentes = gemini(
-        f"Hoy es {dt.datetime.now(NY):%A %d de %B de %Y}. Busca en Google la agenda REAL de esta semana para los mercados "
-        "de EE. UU.: datos económicos (IPC, empleo, PIB, etc.) con día y hora de Nueva York, reunión o discursos de la Fed, "
-        "y resultados de empresas grandes. Usa fuentes oficiales (BLS, Fed, BEA) o medios serios. "
-        "Lista cada evento con día, hora ET y fuente. Si algo no está confirmado, no lo pongas.", buscar=True)
+    ag = agenda_semana()
+    if len(ag) < 2:
+        raise SinDatos("no conseguí el calendario de la semana")
+    tit, fuentes = titulares(dias=2, maximo=12)
     return REGLAS + f"""
 
 TIPO DE VIDEO: LO QUE VIENE ESTA SEMANA (50-65 s). Usa UNA escena "calendario" con los 3-4 eventos más
-importantes y explica por qué importan, sin predecir precios.
-AGENDA CONFIRMADA (de Google; usa SOLO esto):
-{hechos}""", fuentes
+importantes (días y horas tal cual) y explica en palabras simples por qué importan, sin predecir precios.
+CALENDARIO OFICIAL DE LA SEMANA (Forex Factory; usa SOLO estos eventos, días y horas):
+{chr(10).join(ag)}
+TITULARES RECIENTES (contexto, opcional):
+{chr(10).join(tit)}""", ["Forex Factory"] + fuentes
 
 
 def guion_educativo(est, tipo):
@@ -298,16 +365,15 @@ guarden y lo compartan. No uses fechas, precios actuales ni noticias. TEMAS YA H
 
 
 def guion_noticia():
-    hechos, fuentes = gemini(
-        f"Hoy es {dt.datetime.now(NY):%A %d de %B de %Y}. Busca en Google la noticia o dato económico MÁS importante "
-        "de HOY para los mercados de EE. UU. (si hoy salió un dato a las 8:30 am, como solicitudes de desempleo o IPC, "
-        "dame la cifra real y lo que se esperaba). Dime cómo reaccionan los futuros o activos, con cifras y el medio "
-        "de cada dato. Solo hechos ya publicados hoy. Máximo 10 líneas.", buscar=True)
+    tit, fuentes = titulares(dias=1)
+    if len(tit) < 3:
+        raise SinDatos("no conseguí titulares de hoy")
     return REGLAS + f"""
 
-TIPO DE VIDEO: NOTICIA DEL DÍA (55-70 s). Explica la noticia, por qué importa y a quién afecta.
-Usa una escena "titular". HECHOS DE HOY (de Google; usa SOLO estas cifras):
-{hechos}""", fuentes
+TIPO DE VIDEO: NOTICIA DEL DÍA (55-70 s). Elige la noticia MÁS importante de hoy para los mercados de EE. UU.
+y explica qué pasó, por qué importa y a quién afecta. Usa una escena "titular" con el medio como "fuente".
+TITULARES REALES DE LAS ÚLTIMAS 24 HORAS (usa SOLO esta información y sus cifras; no inventes datos):
+{chr(10).join(tit)}""", fuentes
 
 
 def revisar(g, tipo, datos):
@@ -361,12 +427,18 @@ def hacer_guion(tipo, est):
         if len(datos) < 5:
             fallo(f"Solo conseguí datos de {len(datos)} activos en Yahoo Finance; no publico un resumen incompleto.")
         prompt, fuentes = guion_resumen(datos)
-    elif tipo == "viene":
-        prompt, fuentes = guion_viene()
-    elif tipo == "noticia":
-        prompt, fuentes = guion_noticia()
     else:
-        prompt, fuentes = guion_educativo(est, tipo)
+        try:
+            if tipo == "viene":
+                prompt, fuentes = guion_viene()
+            elif tipo == "noticia":
+                prompt, fuentes = guion_noticia()
+            else:
+                prompt, fuentes = guion_educativo(est, tipo)
+        except SinDatos as ex:  # sin datos fiables: mejor un educativo que un video con datos dudosos
+            log(f"   {ex}: hoy sale un educativo")
+            tipo = "concepto"
+            prompt, fuentes = guion_educativo(est, tipo)
     error = ""
     for intento in range(3):
         texto, _ = gemini(prompt + (f"\n\nTU INTENTO ANTERIOR FALLÓ POR: {error}. Corrígelo." if error else ""),
@@ -376,6 +448,7 @@ def hacer_guion(tipo, est):
             revisar(g, tipo, datos)
             completar(g, tipo, datos)
             g["fuentes"] = fuentes[:8]
+            g["tipo"] = tipo
             return g
         except Exception as ex:  # noqa
             error = str(ex)[:200]
@@ -416,6 +489,7 @@ def main():
     log(f"Video de hoy: {tipo}")
 
     g = hacer_guion(tipo, est)
+    tipo = g.get("tipo", tipo)
     SALIDA.mkdir(exist_ok=True)
     (SALIDA / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
     video = SALIDA / f"trading-{tipo}-{ahora:%Y%m%d}.mp4"
