@@ -159,14 +159,14 @@ def o_monitor(e):
 def o_orden(e):
     s, c = capa(480, 350); ventana_orden(c, 10, 10, e, e.get("brillo")); return s, 0
 
-def o_tarjeta(quien, accion, col):
+def o_tarjeta(quien, accion, col, pie=""):
     s, c = capa(300, 360)
     rrect(c, 0, 0, 300, 360, 16); c.set_source_rgba(*[v*.25 for v in col], .95); c.fill()
     rrect(c, 1, 1, 298, 358, 16); c.set_source_rgba(*col, .9); c.set_line_width(2); c.stroke()
     txt(c, quien, 150, 120, 44, (1, 1, 1), True, "c")
     rrect(c, 30, 160, 240, 2, 1); c.set_source_rgba(1, 1, 1, .15); c.fill()
     txt(c, accion, 150, 205, 22, col, True, "c")
-    txt(c, "0.10 lotes · EURUSD", 150, 300, 14, (.7, .72, .78), False, "c")
+    if pie: txt(c, pie, 150, 300, 14, (.7, .72, .78), False, "c")
     return s
 
 def o_servidor(e):

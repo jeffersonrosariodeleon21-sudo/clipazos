@@ -300,7 +300,10 @@ def extraer_json(t):
 
 
 # ---------------- guion ----------------
-REGLAS = f"""Eres el guionista de @themarketrecap0, un TikTok de trading en español latino (estilo oscuro, serio,
+REGLAS = f"""REGLA DE ORO: nunca afirmes un dato concreto que no esté en la información que te doy; copia quién hizo
+qué tal cual (Cámara no es Senado, "propone" no es "aprobó"). Si dudas, explica sin el dato.
+
+Eres el guionista de @themarketrecap0, un TikTok de trading en español latino (estilo oscuro, serio,
 cinematográfico, tipo explicador). Un narrador habla; no hay personajes.
 Devuelve SOLO un JSON así:
 {{"titulo": "título corto para TikTok (máx. 60 letras)",
@@ -420,6 +423,27 @@ def completar(g, tipo, datos):
     g["cabecera"] = CABECERA[tipo]
 
 
+def verificar(g, hechos):
+    """Segunda pasada: cada afirmación del guion tiene que estar en los hechos dados (titulares, calendario o datos)."""
+    textos = "\n".join(f"{i+1}. {e['texto']}" + (f" [en pantalla: {e.get('titular') or e.get('grande') or ''} {e.get('sub') or ''}]"
+                                                    if e.get('titular') or e.get('grande') else "")
+                       for i, e in enumerate(g["escenas"]))
+    t, _ = gemini(f"""Eres un verificador de datos muy estricto. HECHOS PERMITIDOS:
+{hechos}
+
+GUION:
+{textos}
+
+Revisa cada frase. Marca como problema cualquier dato concreto (quién hizo qué, institución, fecha, cifra, lugar,
+resultado de una votación, nombre de empresa) que NO esté exactamente respaldado por los hechos permitidos, o que
+los contradiga (p. ej. decir "el Senado aprobó" si el hecho dice "la Cámara aprobó"). Las explicaciones generales
+sin datos concretos están bien. Responde SOLO JSON: {{"ok": true/false, "problemas": ["frase N: qué está mal y qué dice el hecho"]}}""",
+                  json_mode=True)
+    r = extraer_json(t)
+    if not r.get("ok") and r.get("problemas"):
+        raise ValueError("datos no respaldados: " + " | ".join(r["problemas"])[:400])
+
+
 def hacer_guion(tipo, est):
     datos = {}
     if tipo == "resumen":
@@ -440,12 +464,14 @@ def hacer_guion(tipo, est):
             tipo = "concepto"
             prompt, fuentes = guion_educativo(est, tipo)
     error = ""
-    for intento in range(3):
+    for intento in range(4):
         texto, _ = gemini(prompt + (f"\n\nTU INTENTO ANTERIOR FALLÓ POR: {error}. Corrígelo." if error else ""),
                           json_mode=True)
         try:
             g = extraer_json(texto)
             revisar(g, tipo, datos)
+            if tipo in ("noticia", "viene", "resumen"):
+                verificar(g, prompt.split("TIPO DE VIDEO:", 1)[-1])
             completar(g, tipo, datos)
             g["fuentes"] = fuentes[:8]
             g["tipo"] = tipo
