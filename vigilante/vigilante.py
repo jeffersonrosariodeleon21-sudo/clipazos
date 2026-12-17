@@ -148,6 +148,7 @@ TRABAJOS_WF = {
     "frutinovela.yml": ("clips", "Hizo un episodio de Frutinovela"),
     "analista.yml": ("clips", "Analizó las vistas de los clips"),
     "vigilante.yml": ("vigilante", "Revisó a todos los bots"),
+    "trading.yml": ("videos", "Hizo un video de trading"),
 }
 
 
@@ -185,7 +186,8 @@ def trabajos_24h(ahora):
     return out[-400:]
 
 
-NOMBRES = {"noticias": "Bot de noticias", "cazaclips": "Cazaclips", "trading": "Trading Master", "campanas": "Campañas pagadas", "frutinovela": "Frutinovela"}
+NOMBRES = {"noticias": "Bot de noticias", "cazaclips": "Cazaclips", "trading": "Trading Master", "campanas": "Campañas pagadas",
+           "frutinovela": "Frutinovela", "videos": "Estudio TikTok (videos de trading)", "analista": "Analista de Cazaclips"}
 
 
 def avisar(texto, urgente):
@@ -349,7 +351,9 @@ def main():
     except Exception:
         en_pausa = False
     for clave, fn in (("noticias", revisar_noticias), ("cazaclips", revisar_cazaclips), ("trading", revisar_trading_master),
-                      ("frutinovela", revisar_workflow("frutinovela.yml", 30))):
+                      ("frutinovela", revisar_workflow("frutinovela.yml", 30)),
+                      ("videos", revisar_workflow("trading.yml", 36)),
+                      ("analista", revisar_workflow("analista.yml", 8 * 24))):
         if en_pausa and clave != "trading":
             # Botón de pánico de la Torre: los robots de GitHub no corren a propósito.
             bots[clave] = {"estado": "pausa", "detalle": "En pausa desde la Torre (botón de pánico)"}
