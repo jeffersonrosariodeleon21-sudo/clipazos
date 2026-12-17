@@ -77,7 +77,8 @@ def medir(est):
         log("   lentes: no encuentro el TikTok de trading en Buffer")
         return
     tipo_de = {p["id"]: p["tipo"] for p in est.get("posts", []) if p.get("id")}
-    por_tipo, por_hora, filas = {}, {}, []
+    gancho_de = {p["id"]: p.get("gancho") for p in est.get("posts", []) if p.get("id")}
+    por_tipo, por_hora, por_gancho, filas = {}, {}, {}, []
     for n in _posts_enviados(canal):
         tipo = tipo_de.get(n["id"])
         if not tipo:
@@ -85,13 +86,16 @@ def medir(est):
         v = _metrica(n, "views", "impressions", "reach")
         inter = _metrica(n, "likes", "reactions") + 2 * _metrica(n, "comments") + 3 * _metrica(n, "shares")
         por_tipo.setdefault(tipo, []).append(v)
+        if gancho_de.get(n["id"]):
+            por_gancho.setdefault(gancho_de[n["id"]], []).append(v)
         por_hora.setdefault(n["cuando"].astimezone(NY).hour, []).append(v)
         filas.append({"tipo": tipo, "vistas": int(v), "inter": int(inter), "fecha": n["cuando"].astimezone(NY).strftime("%Y-%m-%d")})
     resumen = {t: {"videos": len(vs), "vistas": int(statistics.median(vs))} for t, vs in por_tipo.items()}
     horas = {str(h): int(statistics.median(vs)) for h, vs in por_hora.items() if len(vs) >= 2}
     mejor_video = max(filas, key=lambda f: f["vistas"], default=None)
     est["lentes"] = {"fecha": dt.datetime.now(NY).strftime("%Y-%m-%d %H:%M"), "videos": len(filas),
-                     "por_tipo": resumen, "por_hora": horas, "mejor": mejor_video}
+                     "por_tipo": resumen, "por_hora": horas, "mejor": mejor_video,
+                     "por_gancho": {g: {"videos": len(vs), "vistas": int(statistics.median(vs))} for g, vs in por_gancho.items()}}
     con_datos = {t: r["vistas"] for t, r in resumen.items() if t in EDU and r["videos"] >= MIN_POR_TIPO}
     if len(con_datos) >= 3:
         mejor = max(con_datos, key=con_datos.get)

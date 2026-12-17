@@ -15,7 +15,7 @@ on:
         required: false
         default: "auto"
         type: choice
-        options: [auto, viene, concepto, mito, error, noticia, resumen, guarda]
+        options: [auto, viene, concepto, mito, error, noticia, resumen, guarda, serie]
       publicar:
         description: "si = se publica solo; borrador = queda en Buffer para revisar; no = solo hacer el video"
         required: false

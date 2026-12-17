@@ -37,11 +37,11 @@ ACTIVOS = {"S&P 500": "^GSPC", "Nasdaq": "^IXIC", "Tesla": "TSLA", "Nvidia": "NV
            "DoorDash": "DASH", "Oro": "GC=F", "EUR/USD": "EURUSD=X"}
 # dia (0 = lunes) -> tipo de video; hora de publicacion en New York (segun estudios de TikTok 2026)
 TIPOS = {6: "viene", 0: "concepto", 1: "mito", 2: "error", 3: "noticia", 4: "resumen", 5: "guarda"}
-HORAS = {"viene": "09:07", "concepto": "13:07", "mito": "18:07", "error": "18:07", "noticia": "13:07",
+HORAS = {"serie": "13:07", "viene": "09:07", "concepto": "13:07", "mito": "18:07", "error": "18:07", "noticia": "13:07",
          "resumen": "18:07", "guarda": "11:07"}
 CABECERA = {"resumen": "ASÍ CERRÓ LA SEMANA", "viene": "LO QUE VIENE", "concepto": "CONCEPTO EN 60 SEGUNDOS",
             "mito": "MITO VS REALIDAD", "error": "ERROR DE NOVATO", "guarda": "GUARDA ESTO",
-            "noticia": "NOTICIA DEL DÍA"}
+            "noticia": "NOTICIA DEL DÍA", "serie": "APRENDE TRADING DESDE CERO"}
 EDUCATIVOS = {
     "concepto": "CONCEPTO EN 60 SEGUNDOS: explica UN concepto de trading (qué es y un ejemplo con números simples "
                 "inventados y redondos). Di el nombre del concepto en voz en la primera frase (lo que la gente busca).",
@@ -56,6 +56,29 @@ EDUCATIVOS = {
 }
 VISUALES = {"monitor", "tunel", "versus", "servidor", "orden", "grande", "barras", "calendario", "titular"}
 CIERRE = "Síguenos para más, que el mercado no espera."
+# Estilos de gancho que Lentes compara (prueba A/B por turnos)
+GANCHOS = {
+    "pregunta": "Empieza con una pregunta directa que el espectador quiera responder.",
+    "error": "Empieza señalando un error que comete casi todo el mundo (p. ej. 'Si haces esto, estás perdiendo dinero').",
+    "promesa": "Empieza prometiendo lo que va a entender en segundos (p. ej. 'En 30 segundos vas a entender…').",
+    "dato": "Empieza con un dato o un ejemplo con números que sorprenda (en educativos, ejemplo inventado y redondo, dicho como ejemplo).",
+}
+# Serie ordenada "Aprende trading desde cero" (lunes y miércoles hasta terminar)
+SERIE = ["Qué es el trading y en qué se diferencia de invertir", "Qué es un mercado: acciones, Forex, índices y oro",
+         "Por qué se mueve un precio: compradores y vendedores", "Las velas japonesas: cuerpo y mechas",
+         "Las temporalidades: 1 minuto, 1 hora, 1 día", "Tendencia alcista, bajista y lateral", "Soporte y resistencia",
+         "Qué es un bróker y cómo gana dinero", "El spread y las comisiones", "Orden de mercado y orden límite",
+         "Comprar (en largo) y vender en corto", "Qué es un pip y qué es un lote", "El stop loss", "El take profit",
+         "La relación riesgo/beneficio", "Cuánto arriesgar por operación: la regla del 1%", "Apalancamiento y margen",
+         "Qué es el volumen", "Las medias móviles", "El RSI: sobrecompra y sobreventa", "Rupturas y falsas rupturas",
+         "Las sesiones: Asia, Londres y Nueva York", "Las noticias que mueven el mercado (IPC, empleo, la Fed)",
+         "Cómo leer el calendario económico", "Psicología: el miedo y la codicia", "El diario de trading",
+         "Backtesting: probar antes de arriesgar", "Cuentas demo y cuentas de fondeo", "Los errores que vacían cuentas",
+         "Tu primer plan de trading"]
+HORAS_PRUEBA = [10, 12, 15, 17, 19, 20, 21]
+GANCHO_HOY = ""
+HORA_ELEGIDA = None
+SERIE_N = 0
 TIPO_HOY = ""
 
 
@@ -359,6 +382,17 @@ TITULARES RECIENTES (contexto, opcional):
 {chr(10).join(tit)}""", ["Forex Factory"] + fuentes
 
 
+def guion_serie(n):
+    sig = f'Antes del cierre di: "En el próximo video, día {n + 1}: {SERIE[n]}."' if n < len(SERIE) else 'Antes del cierre di que la serie terminó y que sigan para más.'
+    return REGLAS + f"""
+
+TIPO DE VIDEO: SERIE "APRENDE TRADING DESDE CERO", DÍA {n} DE {len(SERIE)} (50-75 s).
+El tema de hoy es EXACTAMENTE: "{SERIE[n - 1]}". La primera frase dice "Día {n} de {len(SERIE)}".
+Explícalo para alguien que no sabe nada, con un ejemplo de números inventados y redondos. Si el día anterior
+existe ({SERIE[n - 2] if n > 1 else "es el primero"}), menciónalo en una frase para conectar. {sig}
+No uses fechas, precios actuales ni noticias.""", []
+
+
 def guion_educativo(est, tipo):
     usados = ", ".join(est.get("temas", [])[-60:]) or "ninguno"
     return REGLAS + f"""
@@ -420,7 +454,7 @@ def completar(g, tipo, datos):
         for k in ("brillo", "spread"):
             if e.get(k) in ("null", "", "None"):
                 e[k] = None
-    g["cabecera"] = CABECERA[tipo]
+    g["cabecera"] = f"DÍA {SERIE_N} DE {len(SERIE)}" if tipo == "serie" else CABECERA[tipo]
 
 
 def verificar(g, hechos):
@@ -457,12 +491,16 @@ def hacer_guion(tipo, est):
                 prompt, fuentes = guion_viene()
             elif tipo == "noticia":
                 prompt, fuentes = guion_noticia()
+            elif tipo == "serie":
+                prompt, fuentes = guion_serie(SERIE_N)
             else:
                 prompt, fuentes = guion_educativo(est, tipo)
         except SinDatos as ex:  # sin datos fiables: mejor un educativo que un video con datos dudosos
             log(f"   {ex}: hoy sale un educativo")
             tipo = "concepto"
             prompt, fuentes = guion_educativo(est, tipo)
+    if GANCHO_HOY:
+        prompt += f"\n\nESTILO DEL GANCHO (escena 1): {GANCHOS[GANCHO_HOY]}"
     error = ""
     for intento in range(4):
         texto, _ = gemini(prompt + (f"\n\nTU INTENTO ANTERIOR FALLÓ POR: {error}. Corrígelo." if error else ""),
@@ -485,7 +523,7 @@ def hacer_guion(tipo, est):
 # ---------------- publicar ----------------
 def hora_post():
     ahora = dt.datetime.now(NY)
-    hh, mm = (os.environ.get("HORA") or HORAS.get(TIPO_HOY, "13:07")).split(":")
+    hh, mm = (os.environ.get("HORA") or (f"{HORA_ELEGIDA}:07" if HORA_ELEGIDA is not None else HORAS.get(TIPO_HOY, "13:07"))).split(":")
     cuando = ahora.replace(hour=int(hh), minute=int(mm), second=0, microsecond=0)
     return max(cuando, ahora + dt.timedelta(minutes=15))
 
@@ -494,6 +532,31 @@ def texto_post(g):
     tags = " ".join(t if t.startswith("#") else "#" + t for t in (g.get("hashtags") or [])[:10])
     extra = "\nComenta DISCORD y te pasamos el link de Candle Kingdom 👇" if g["cabecera"] == CABECERA["resumen"] else ""
     return publicar.limpio(f"{g.get('descripcion', '')}{extra}\n📚 Contenido educativo. No es consejo financiero.\n{tags}", 2000)
+
+
+def elegir_gancho(est):
+    """A/B por turnos: primero prueba cada estilo 3 veces; después usa el mejor 3 de cada 4 veces."""
+    import random
+    stats = (est.get("lentes") or {}).get("por_gancho", {})
+    usados = {g: sum(1 for p in est.get("posts", []) if p.get("gancho") == g) for g in GANCHOS}
+    pocos = [g for g in GANCHOS if usados[g] < 3]
+    if pocos:
+        return min(pocos, key=lambda g: usados[g])
+    con = {g: s["vistas"] for g, s in stats.items() if g in GANCHOS and s.get("videos", 0) >= 3}
+    if con and random.random() < 0.75:
+        return max(con, key=con.get)
+    return random.choice(list(GANCHOS))
+
+
+def elegir_hora(est):
+    """Usa la hora con más vistas; 1 de cada 4 veces prueba otra hora para seguir aprendiendo."""
+    import random
+    horas = {int(h): v for h, v in ((est.get("lentes") or {}).get("por_hora") or {}).items()}
+    if len(horas) >= 3 and random.random() < 0.75:
+        return max(horas, key=horas.get)
+    if random.random() < 0.25 or len(horas) >= 3:
+        return random.choice([h for h in HORAS_PRUEBA if h not in horas] or HORAS_PRUEBA)
+    return None
 
 
 def limpiar_releases(guardar=25):
@@ -528,9 +591,16 @@ def main():
             lentes.medir(est)
         except Exception as ex:  # noqa  (medir nunca debe impedir el video)
             log(f"   lentes no pudo medir: {ex}")
-    if not os.environ.get("TIPO") and tipo in est.get("reemplazo", {}):
+    global GANCHO_HOY, HORA_ELEGIDA, SERIE_N
+    if (os.environ.get("TIPO") in (None, "", "auto") and tipo in ("concepto", "error") and est.get("serie_dia", 1) <= len(SERIE)) \
+            or os.environ.get("TIPO") == "serie":
+        tipo, SERIE_N = "serie", min(est.get("serie_dia", 1), len(SERIE))
+        log(f"   Serie: día {SERIE_N} — {SERIE[SERIE_N - 1]}")
+    elif os.environ.get("TIPO") in (None, "", "auto") and tipo in est.get("reemplazo", {}):
         log(f"   Lentes cambió '{tipo}' por '{est['reemplazo'][tipo]}' (funciona mejor)")
         tipo = est["reemplazo"][tipo]
+    GANCHO_HOY, HORA_ELEGIDA = elegir_gancho(est), (elegir_hora(est) if tipo in EDUCATIVOS or tipo == "serie" else None)
+    log(f"   Gancho: {GANCHO_HOY} · hora: {HORA_ELEGIDA if HORA_ELEGIDA is not None else 'la de siempre'}")
     if tipo == "educativo":
         tipo = "concepto"
     global TIPO_HOY
@@ -574,7 +644,10 @@ def main():
     if res.get("__typename") != "PostActionSuccess":
         fallo("Buffer no aceptó el video: " + str(res.get("message") or res)[:200])
     est["ultimo_dia"] = hoy
-    est["posts"] = (est.get("posts", []) + [{"id": res["post"]["id"], "tipo": tipo, "fecha": hoy, "titulo": g.get("titulo")}])[-150:]
+    est["posts"] = (est.get("posts", []) + [{"id": res["post"]["id"], "tipo": tipo, "fecha": hoy, "titulo": g.get("titulo"),
+                                              "gancho": GANCHO_HOY, "hora": cuando.hour}])[-150:]
+    if tipo == "serie" and modo == "si":
+        est["serie_dia"] = SERIE_N + 1
     est["ultimo_video"] = {"url": url, "titulo": g.get("titulo"), "tipo": tipo, "fecha": hoy,
                            "sale": cuando.isoformat(), "borrador": modo == "borrador"}
     limpiar_releases()

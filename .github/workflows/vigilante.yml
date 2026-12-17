@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read     # para ver si corrieron Cazaclips y el bot de noticias
+  actions: write    # ver si corrieron los robots y que Tuercas pueda reintentar una corrida fallida
   contents: write   # para guardar estado/vigilante.json
 
 concurrency:

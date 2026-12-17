@@ -52,6 +52,39 @@ def ultima_corrida(archivo):
     return ult.get("conclusion"), fecha(ult), (max(exitos) if exitos else None)
 
 
+# Tuercas (el mecánico): si un robot falló, vuelve a lanzar su corrida UNA vez (sin Claude).
+TUERCAS_WF = {"noticias.yml": "Radar (noticias)", "clipazos.yml": "Cazaclips", "frutinovela.yml": "Mango (Frutinovela)",
+              "trading.yml": "Director (videos de trading)", "analista.yml": "Lentes (analista)"}
+
+
+def tuercas(ahora):
+    if not TOKEN:
+        return []
+    h = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {TOKEN}"}
+    hechos = []
+    for wf, nombre in TUERCAS_WF.items():
+        try:
+            r = requests.get(f"https://api.github.com/repos/{REPO}/actions/workflows/{wf}/runs", headers=h,
+                             params={"per_page": 1, "status": "completed"}, timeout=20)
+            runs = r.json().get("workflow_runs", [])
+            if not runs:
+                continue
+            x = runs[0]
+            cuando = datetime.fromisoformat(x["updated_at"].replace("Z", "+00:00"))
+            if x.get("conclusion") != "failure" or x.get("run_attempt", 1) > 1 or ahora - cuando > timedelta(hours=12):
+                continue
+            rr = requests.post(f"https://api.github.com/repos/{REPO}/actions/runs/{x['id']}/rerun-failed-jobs", headers=h, timeout=20)
+            ok = rr.status_code in (201, 204)
+            print(f"Tuercas: {'reintenté' if ok else 'no pude reintentar'} {nombre} (corrida {x['id']}, HTTP {rr.status_code})")
+            if ok:
+                hechos.append(nombre)
+        except Exception as e:  # noqa
+            print(f"Tuercas: error revisando {wf}: {type(e).__name__}")
+    if hechos:
+        avisar("🔧 Tuercas volvió a lanzar: " + ", ".join(hechos) + ". Si falla otra vez, te aviso.", False)
+    return hechos
+
+
 def hace(d, ahora):
     m = int((ahora - d).total_seconds() // 60)
     return f"hace {m} min" if m < 120 else f"hace {m // 60} h"
@@ -370,6 +403,11 @@ def main():
             avisar(f"🔴 {NOMBRES[clave]}: {detalle}", True)
         elif estado == "ok" and previo == "falla":
             avisar(f"🟢 {NOMBRES[clave]} volvio a funcionar", False)
+    if not en_pausa:
+        try:
+            tuercas(ahora)
+        except Exception as e:  # noqa
+            print("Tuercas:", type(e).__name__)
     cambio = {k: v["estado"] for k, v in bots.items()} != {k: v.get("estado") for k, v in antes.items()}
     jefe_fuera(bots)
     try:
