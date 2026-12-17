@@ -1,0 +1,415 @@
+# -*- coding: utf-8 -*-
+"""
+trading/diario.py - Video de trading del dia para @themarketrecap0. No usa Claude.
+
+1. Busca datos reales gratis (Yahoo Finance) y, si hace falta, noticias con Gemini + Google.
+2. Gemini (gratis) escribe el guion. 3. plantilla3d.py hace el video 3D.
+4. Lo programa en Buffer (TikTok de trading) a las 10:07 am New York y avisa al celular.
+
+Dias (New York): domingo = resumen de la semana, lunes = lo que viene,
+miercoles = educativo, jueves = noticia del dia.
+
+Variables: GEMINI_API_KEY (obligatoria), BUFFER_API_KEY, NTFY_TOPIC, TIPO (auto/resumen/viene/educativo/noticia),
+PUBLICAR (si / borrador / no), HORA (default 10:07), GEMINI_MODELO.
+"""
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+AQUI = Path(__file__).resolve().parent
+BASE = AQUI.parent
+sys.path.insert(0, str(BASE))
+import publicar  # noqa: E402  (Buffer y releases, compartido con Cazaclips)
+
+NY = ZoneInfo("America/New_York")
+ESTADO = BASE / "estado" / "trading.json"
+SALIDA = BASE / "salida"
+MODELOS = [m for m in [os.environ.get("GEMINI_MODELO", "").strip(), "gemini-2.5-flash", "gemini-flash-latest",
+                       "gemini-2.0-flash"] if m]
+# nombre en pantalla -> simbolo de Yahoo
+ACTIVOS = {"S&P 500": "^GSPC", "Nasdaq": "^IXIC", "Tesla": "TSLA", "Nvidia": "NVDA", "Apple": "AAPL",
+           "DoorDash": "DASH", "Oro": "GC=F", "EUR/USD": "EURUSD=X"}
+TIPOS = {6: "resumen", 0: "viene", 2: "educativo", 3: "noticia"}
+CABECERA = {"resumen": "RESUMEN DE LA SEMANA", "viene": "LO QUE VIENE", "educativo": "APRENDE TRADING",
+            "noticia": "NOTICIA DEL DÍA"}
+VISUALES = {"monitor", "tunel", "versus", "servidor", "orden", "grande", "barras", "calendario", "titular"}
+CIERRE = "Síguenos para más, que el mercado no espera."
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+# ---------------- avisos y estado ----------------
+def avisar(titulo, msg, link=None):
+    tema = os.environ.get("NTFY_TOPIC", "").strip()
+    log(f"AVISO: {titulo} · {msg}")
+    if not tema:
+        return
+    h = {"Title": titulo.encode("latin-1", "ignore").decode("latin-1").strip(), "Tags": "chart_with_upwards_trend"}
+    if link:
+        h["Click"] = link
+    try:
+        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/" + tema, data=msg.encode("utf-8"), headers=h),
+                               timeout=20)
+    except Exception as ex:  # noqa
+        log("ntfy:", ex)
+
+
+def fallo(msg):
+    avisar("Video de trading: no salió", msg)
+    sys.exit(1)
+
+
+def leer_estado():
+    try:
+        return json.loads(ESTADO.read_text(encoding="utf-8"))
+    except Exception:  # noqa
+        return {"temas": [], "ultimo_dia": ""}
+
+
+def guardar_estado(est, msg):
+    ESTADO.parent.mkdir(exist_ok=True)
+    ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
+    for c in (["git", "config", "user.name", "Robot de trading"],
+              ["git", "config", "user.email", "clipazos-bot@users.noreply.github.com"],
+              ["git", "add", str(ESTADO)], ["git", "commit", "-qm", msg]):
+        subprocess.run(c, cwd=BASE, capture_output=True)
+    for _ in range(3):
+        if subprocess.run(["git", "pull", "-q", "--rebase"], cwd=BASE).returncode == 0 and \
+                subprocess.run(["git", "push", "-q"], cwd=BASE).returncode == 0:
+            return
+        time.sleep(5)
+    log("   ! no pude guardar el estado en GitHub")
+
+
+# ---------------- datos reales (Yahoo Finance, gratis) ----------------
+def historial(simbolo, periodo="6mo"):
+    import yfinance as yf
+    for intento in range(3):
+        try:
+            df = yf.Ticker(simbolo).history(period=periodo, interval="1d", auto_adjust=False)
+            if len(df) > 5:
+                return df
+        except Exception as ex:  # noqa
+            log(f"   yahoo {simbolo}: {ex}")
+        time.sleep(4 + 4*intento)
+    return None
+
+
+def cambios_semana():
+    """% de la ultima semana cerrada: ultimo cierre vs ultimo cierre de la semana anterior."""
+    out = {}
+    for nombre, sim in ACTIVOS.items():
+        df = historial(sim, "2mo")
+        if df is None:
+            log(f"   sin datos de {nombre}")
+            continue
+        df = df.dropna(subset=["Close"])
+        sem = df.index.tz_convert(NY).isocalendar().week if df.index.tz is not None else df.index.isocalendar().week
+        ultima = sem.iloc[-1]
+        prev = df[sem != ultima]
+        if prev.empty:
+            continue
+        a, b = float(prev["Close"].iloc[-1]), float(df["Close"].iloc[-1])
+        out[nombre] = {"cambio": round((b/a - 1)*100, 1), "cierre": round(b, 4 if b < 10 else 2),
+                       "fecha": str(df.index[-1].date())}
+    return out
+
+
+def velas_reales(nombre):
+    sim = ACTIVOS.get(nombre)
+    df = historial(sim, "6mo") if sim else None
+    if df is None:
+        return None
+    df = df.dropna().tail(60)
+    vmax = float(df["Volume"].max() or 1)
+    return [[float(r.Open), float(r.High), float(r.Low), float(r.Close),
+             (float(r.Volume)/vmax if vmax else .5)] for r in df.itertuples()]
+
+
+# ---------------- Gemini (gratis) ----------------
+def gemini(prompt, buscar=False, json_mode=False):
+    clave = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not clave:
+        fallo("Falta la clave GEMINI_API_KEY en los Secrets del repositorio.")
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.8}}
+    if buscar:
+        body["tools"] = [{"google_search": {}}]
+    if json_mode:
+        body["generationConfig"]["responseMimeType"] = "application/json"
+    ultimo = ""
+    for m in MODELOS:
+        for intento in range(3):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={clave}"
+            try:
+                req = urllib.request.Request(url, data=json.dumps(body).encode(),
+                                             headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    d = json.loads(r.read().decode())
+                partes = d["candidates"][0]["content"]["parts"]
+                texto = "".join(p.get("text", "") for p in partes).strip()
+                fuentes = []
+                for ch in (d["candidates"][0].get("groundingMetadata") or {}).get("groundingChunks", []) or []:
+                    w = ch.get("web") or {}
+                    if w.get("title"):
+                        fuentes.append(w["title"])
+                if texto:
+                    log(f"   gemini {m}: ok ({len(texto)} letras)")
+                    return texto, fuentes
+            except urllib.error.HTTPError as ex:
+                ultimo = f"{m}: HTTP {ex.code} {ex.read().decode()[:200]}"
+                log("   " + ultimo)
+                if ex.code in (400, 404):
+                    break  # modelo no existe o no acepta esto: probar el siguiente
+            except Exception as ex:  # noqa
+                ultimo = f"{m}: {ex}"
+                log("   " + ultimo)
+            time.sleep(10 * (intento + 1))
+    fallo("Gemini no respondió: " + ultimo[:200])
+
+
+def extraer_json(t):
+    t = t.strip()
+    t = re.sub(r"^```(?:json)?|```$", "", t, flags=re.M).strip()
+    i, j = t.find("{"), t.rfind("}")
+    return json.loads(t[i:j+1])
+
+
+# ---------------- guion ----------------
+REGLAS = f"""Eres el guionista de @themarketrecap0, un TikTok de trading en español latino (estilo oscuro, serio,
+cinematográfico, tipo explicador). Un narrador habla; no hay personajes.
+Devuelve SOLO un JSON así:
+{{"titulo": "título corto para TikTok (máx. 60 letras)",
+  "descripcion": "1-2 frases con gancho y una pregunta para comentar",
+  "hashtags": ["#trading", "#fyp", ... 8 a 10 en total],
+  "tema": "tema en 3-6 palabras",
+  "escenas": [{{"visual": "...", "texto": "lo que dice el narrador", ...campos del visual}}]}}
+
+Escenas: entre 7 y 11. Cada "texto" de 8 a 22 palabras, frases cortas y naturales para leer en voz alta.
+Marca 1 o 2 palabras clave por escena entre asteriscos, p. ej. "el *spread* te cuesta".
+La escena 1 es un gancho fuerte (pregunta o dato que sorprenda). La última escena termina con: "{CIERRE}"
+Video total de 45 a 70 segundos. No des consejos de compra o venta ni digas "no es consejo financiero" en voz.
+Escribe los números como cifras ("2,4%"), sin símbolos raros.
+
+Visuales permitidos (campo "visual"):
+- "monitor": gráfico de velas en un monitor 3D. Campo "simbolo": uno de {list(ACTIVOS)}.
+- "titular": titular de noticia. Campos "titular" (máx. 14 palabras), "fuente" (medio) y "etiqueta" (p. ej. "ÚLTIMA HORA").
+- "calendario": agenda. Campos "titulo" y "filas": máx. 4 [{{"dia": "Mar", "hora": "8:30 am", "evento": "máx. 6 palabras"}}].
+- "grande": palabra o cifra gigante. Campos "grande" (máx. 10 letras) y "sub" (máx. 6 palabras).
+- "orden": ventana de orden de compra/venta. Campos "simbolo" (p. ej. "EURUSD"), "brillo" ("Comprar"/"Vender"/null), "spread" (texto corto o null).
+- "versus": dos tarjetas enfrentadas. Campos "izq", "izq2", "der", "der2" (máx. 2 palabras cada uno).
+- "tunel": una orden viajando por una carretera oscura (para "tu orden viaja", "el dinero se mueve"...).
+- "servidor": un rack de servidores (bróker, bancos, sistemas). Campo "etiqueta".
+- "barras": SOLO en el resumen semanal. Campos "titulo" y "nombres" (lista de activos de arriba); los números los pone el sistema.
+Varía los visuales; no repitas el mismo dos veces seguidas."""
+
+
+def guion_resumen(datos):
+    tabla = "\n".join(f"- {k}: {v['cambio']:+.1f}% en la semana (cierre {v['cierre']}, {v['fecha']})" for k, v in datos.items())
+    hechos, fuentes = gemini(
+        "Busca en Google y resume en español, con fechas, lo más importante que pasó esta última semana en los "
+        "mercados de EE. UU. (noticia más fuerte, dato económico clave con su cifra, y qué viene la próxima semana). "
+        "Solo hechos confirmados, con el nombre del medio de cada uno. Máximo 12 líneas.", buscar=True)
+    return REGLAS + f"""
+
+TIPO DE VIDEO: RESUMEN DE LA SEMANA (60-70 s). Usa una escena "barras" con estos activos y los demás datos.
+DATOS EXACTOS DE LA SEMANA (no uses otras cifras de precios):
+{tabla}
+NOTICIAS DE LA SEMANA (de Google):
+{hechos}
+Menciona la noticia más fuerte (un "titular"), el dato clave y algo breve de lo que viene. Invita al Discord:
+"Comenta DISCORD y te pasamos el link de nuestra comunidad Candle Kingdom".""", fuentes
+
+
+def guion_viene():
+    hechos, fuentes = gemini(
+        f"Hoy es {dt.datetime.now(NY):%A %d de %B de %Y}. Busca en Google la agenda REAL de esta semana para los mercados "
+        "de EE. UU.: datos económicos (IPC, empleo, PIB, etc.) con día y hora de Nueva York, reunión o discursos de la Fed, "
+        "y resultados de empresas grandes. Usa fuentes oficiales (BLS, Fed, BEA) o medios serios. "
+        "Lista cada evento con día, hora ET y fuente. Si algo no está confirmado, no lo pongas.", buscar=True)
+    return REGLAS + f"""
+
+TIPO DE VIDEO: LO QUE VIENE ESTA SEMANA (50-65 s). Usa UNA escena "calendario" con los 3-4 eventos más
+importantes y explica por qué importan, sin predecir precios.
+AGENDA CONFIRMADA (de Google; usa SOLO esto):
+{hechos}""", fuentes
+
+
+def guion_educativo(est):
+    usados = ", ".join(est.get("temas", [])[-40:]) or "ninguno"
+    return REGLAS + f"""
+
+TIPO DE VIDEO: EDUCATIVO (45-60 s). Explica UN concepto de trading de forma clara y con un ejemplo
+(p. ej. qué es el spread, stop loss, apalancamiento, velas japonesas, soporte y resistencia, interés compuesto,
+qué mueve al oro, sesiones de Forex, errores de novato...). Que enganche y se entienda sin saber nada.
+No uses fechas, precios actuales ni noticias. TEMAS YA HECHOS (no los repitas): {usados}""", []
+
+
+def guion_noticia():
+    hechos, fuentes = gemini(
+        f"Hoy es {dt.datetime.now(NY):%A %d de %B de %Y}. Busca en Google la noticia o dato económico MÁS importante "
+        "de HOY para los mercados de EE. UU. (si hoy salió un dato a las 8:30 am, como solicitudes de desempleo o IPC, "
+        "dame la cifra real y lo que se esperaba). Dime cómo reaccionan los futuros o activos, con cifras y el medio "
+        "de cada dato. Solo hechos ya publicados hoy. Máximo 10 líneas.", buscar=True)
+    return REGLAS + f"""
+
+TIPO DE VIDEO: NOTICIA DEL DÍA (55-70 s). Explica la noticia, por qué importa y a quién afecta.
+Usa una escena "titular". HECHOS DE HOY (de Google; usa SOLO estas cifras):
+{hechos}""", fuentes
+
+
+def revisar(g, tipo, datos):
+    esc = g.get("escenas") or []
+    if not 6 <= len(esc) <= 12:
+        raise ValueError(f"{len(esc)} escenas")
+    for e in esc:
+        if e.get("visual") not in VISUALES:
+            raise ValueError(f"visual raro: {e.get('visual')}")
+        if not e.get("texto") or len(e["texto"].split()) > 32:
+            raise ValueError("texto vacío o muy largo")
+        if e["visual"] == "barras" and tipo != "resumen":
+            raise ValueError("barras fuera del resumen")
+        if e["visual"] == "calendario" and not e.get("filas"):
+            raise ValueError("calendario sin filas")
+        if e["visual"] == "titular" and not e.get("titular"):
+            raise ValueError("titular vacío")
+    if tipo == "resumen":  # cada porcentaje dicho tiene que salir de los datos reales
+        reales = [abs(v["cambio"]) for v in datos.values()]
+        for e in esc:
+            for n in re.findall(r"(\d+[.,]\d+|\d+)\s*%", e["texto"]):
+                x = float(n.replace(",", "."))
+                if not any(abs(x - r) <= 0.15 for r in reales):
+                    raise ValueError(f"cifra {x}% que no está en los datos")
+    if CIERRE.lower()[:20] not in esc[-1]["texto"].lower():
+        esc[-1]["texto"] = esc[-1]["texto"].rstrip() + " " + CIERRE
+
+
+def completar(g, tipo, datos):
+    """Pone los datos reales en los visuales (los números nunca los inventa Gemini)."""
+    for e in g["escenas"]:
+        if e["visual"] == "barras":
+            nombres = [n for n in (e.get("nombres") or list(datos)) if n in datos] or list(datos)
+            e["barras"] = [{"nombre": n, "cambio": datos[n]["cambio"]} for n in nombres[:7]]
+        if e["visual"] == "monitor":
+            n = e.get("simbolo") if e.get("simbolo") in ACTIVOS else "S&P 500"
+            e["ohlc"] = velas_reales(n)
+            e["simbolo"] = n.upper()
+            if e["ohlc"]:
+                e["precio"] = f"{e['ohlc'][-1][3]:.4f}" if e["ohlc"][-1][3] < 10 else f"{e['ohlc'][-1][3]:.2f}"
+        for k in ("brillo", "spread"):
+            if e.get(k) in ("null", "", "None"):
+                e[k] = None
+    g["cabecera"] = CABECERA[tipo]
+
+
+def hacer_guion(tipo, est):
+    datos = {}
+    if tipo == "resumen":
+        datos = cambios_semana()
+        if len(datos) < 5:
+            fallo(f"Solo conseguí datos de {len(datos)} activos en Yahoo Finance; no publico un resumen incompleto.")
+        prompt, fuentes = guion_resumen(datos)
+    elif tipo == "viene":
+        prompt, fuentes = guion_viene()
+    elif tipo == "noticia":
+        prompt, fuentes = guion_noticia()
+    else:
+        prompt, fuentes = guion_educativo(est)
+    error = ""
+    for intento in range(3):
+        texto, _ = gemini(prompt + (f"\n\nTU INTENTO ANTERIOR FALLÓ POR: {error}. Corrígelo." if error else ""),
+                          json_mode=True)
+        try:
+            g = extraer_json(texto)
+            revisar(g, tipo, datos)
+            completar(g, tipo, datos)
+            g["fuentes"] = fuentes[:8]
+            return g
+        except Exception as ex:  # noqa
+            error = str(ex)[:200]
+            log(f"   guion no válido ({error}), reintento")
+    fallo("Gemini no logró un guion válido: " + error)
+
+
+# ---------------- publicar ----------------
+def hora_post():
+    ahora = dt.datetime.now(NY)
+    hh, mm = (os.environ.get("HORA") or "10:07").split(":")
+    cuando = ahora.replace(hour=int(hh), minute=int(mm), second=0, microsecond=0)
+    return max(cuando, ahora + dt.timedelta(minutes=15))
+
+
+def texto_post(g):
+    tags = " ".join(t if t.startswith("#") else "#" + t for t in (g.get("hashtags") or [])[:10])
+    extra = "\nComenta DISCORD y te pasamos el link de Candle Kingdom 👇" if g["cabecera"] == "RESUMEN DE LA SEMANA" else ""
+    return publicar.limpio(f"{g.get('descripcion', '')}{extra}\n📚 Contenido educativo. No es consejo financiero.\n{tags}", 2000)
+
+
+def main():
+    est = leer_estado()
+    ahora = dt.datetime.now(NY)
+    tipo = (os.environ.get("TIPO") or "auto").strip().lower()
+    if tipo in ("", "auto"):
+        tipo = TIPOS.get(ahora.weekday())
+        if not tipo:
+            log("Hoy no toca video de trading."); return
+    modo = (os.environ.get("PUBLICAR") or "si").strip().lower()
+    hoy = ahora.strftime("%Y-%m-%d")
+    if est.get("ultimo_dia") == hoy and modo != "no" and not os.environ.get("TIPO"):
+        log("Hoy ya se programó el video de trading."); return
+    log(f"Video de hoy: {tipo}")
+
+    g = hacer_guion(tipo, est)
+    SALIDA.mkdir(exist_ok=True)
+    (SALIDA / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
+    video = SALIDA / f"trading-{tipo}-{ahora:%Y%m%d}.mp4"
+    sys.path.insert(0, str(AQUI))
+    import plantilla3d
+    plantilla3d.main(str(SALIDA / "guion.json"), str(video))
+    if not video.exists() or video.stat().st_size < 200_000:
+        fallo("El video no se generó bien.")
+    (SALIDA / "textos.txt").write_text(f"{g.get('titulo')}\n\n{texto_post(g)}\n\nFuentes: {', '.join(g['fuentes'])}",
+                                       encoding="utf-8")
+    log(f"Video listo: {video.name} · tema: {g.get('tema')}")
+
+    if modo in ("no", "0") or not os.environ.get("BUFFER_API_KEY"):
+        log("No publico (PUBLICAR=no o sin BUFFER_API_KEY). El video queda en Artifacts.")
+        return
+    canal = publicar.canal_trading()
+    if not canal:
+        fallo("No encuentro el TikTok @themarketrecap0 en Buffer. Conéctalo en Buffer (sin él no se puede publicar).")
+    tag = f"trading-{tipo}-{ahora:%Y%m%d-%H%M}"
+    r = subprocess.run(["gh", "release", "create", tag, "--repo", os.environ["GITHUB_REPOSITORY"], "--title", tag,
+                        "--notes", "Video de trading para Buffer."], capture_output=True, text=True)
+    if r.returncode != 0:
+        fallo("No pude crear el release: " + (r.stderr or r.stdout)[:200])
+    publicar.RELEASE["tag"] = tag
+    url = publicar.subir_publico(video)
+    cuando = hora_post()
+    inp = {"channelId": canal["id"], "schedulingType": "automatic", "mode": "customScheduled",
+           "dueAt": cuando.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+           "assets": [{"video": {"url": url}}], "text": texto_post(g)}
+    if modo == "borrador":
+        inp["saveToDraft"] = True
+    res = publicar.gql(publicar.CREAR, {"input": inp})["createPost"]
+    if res.get("__typename") != "PostActionSuccess":
+        fallo("Buffer no aceptó el video: " + str(res.get("message") or res)[:200])
+    est["ultimo_dia"] = hoy
+    if tipo == "educativo" and g.get("tema"):
+        est["temas"] = (est.get("temas", []) + [g["tema"]])[-60:]
+    guardar_estado(est, f"Trading: {tipo} programado")
+    avisar(f"Video de trading listo ({CABECERA[tipo].title()})",
+           f"{g.get('titulo')} · sale {cuando:%I:%M %p} en TikTok{' (borrador)' if modo == 'borrador' else ''}.", url)
+
+
+if __name__ == "__main__":
+    main()

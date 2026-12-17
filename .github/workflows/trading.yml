@@ -1,0 +1,86 @@
+name: Videos de trading (@themarketrecap0)
+
+# Domingo = resumen de la semana, lunes = lo que viene, miércoles = educativo, jueves = noticia del día.
+# Corre a las 8:45 am New York (13:45 UTC en invierno), hace el video 3D y lo programa en Buffer
+# para las 10:07 am en el TikTok de trading. No usa Claude: el guion lo escribe Gemini (gratis).
+on:
+  schedule:
+    - cron: "45 13 * * 0,1,3,4"
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: "Qué video hacer"
+        required: false
+        default: "auto"
+        type: choice
+        options: [auto, resumen, viene, educativo, noticia]
+      publicar:
+        description: "si = se publica solo; borrador = queda en Buffer para revisar; no = solo hacer el video"
+        required: false
+        default: "no"
+        type: choice
+        options: ["no", borrador, si]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trading
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  video:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fonts-inter > /dev/null
+          pip install -q cairocffi kokoro-onnx soundfile opencv-python-headless numpy yfinance
+      - name: Voz gratis (Kokoro)
+        uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0-int8
+      - name: Bajar la voz si no está
+        run: |
+          mkdir -p ~/kokoro && cd ~/kokoro
+          [ -s kokoro.onnx ] || curl -fsSL -o kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
+          [ -s voices.bin ] || curl -fsSL -o voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Hacer el video y programarlo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+          KOKORO_DIR: /home/runner/kokoro
+          TIPO: ${{ github.event.inputs.tipo }}
+          PUBLICAR: ${{ github.event.inputs.publicar || vars.TRADING_PUBLICAR || 'si' }}
+        run: python trading/diario.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trading-${{ github.run_number }}
+          path: |
+            salida/*.mp4
+            salida/textos.txt
+            salida/guion.json
+          retention-days: 14
+          if-no-files-found: ignore

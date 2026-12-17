@@ -31,3 +31,12 @@ Serie original hecha con código (personajes dibujados, voces gratis de Edge, ef
 - Guiones: `frutinovela/episodios/epNN.json`. Los ya publicados quedan en `estado/frutinovela.json`.
 - Probar sin publicar: Actions → "Frutinovela (Frutas del Crimen)" → Run workflow → publicar = `no`.
 - Cuando se acaben los capítulos, la corrida lo dice en el registro: pide la siguiente temporada.
+
+## Videos de trading (@themarketrecap0)
+Robot `trading/diario.py` (workflow "Videos de trading"). No usa Claude: los datos salen de Yahoo Finance,
+las noticias y el guion los hace Gemini (gratis) y el video lo hace `trading/plantilla3d.py` (estilo 3D oscuro).
+- Domingo: resumen de la semana · Lunes: lo que viene · Miércoles: educativo · Jueves: noticia del día.
+- Corre a las 8:45 am (New York) y lo programa en Buffer para las 10:07 am en el TikTok de trading.
+- Necesita el secreto `GEMINI_API_KEY` y el TikTok @themarketrecap0 conectado en Buffer.
+- Probar sin publicar: Actions → "Videos de trading" → Run workflow → publicar = `no` (el video queda en Artifacts).
+- Variable `TRADING_PUBLICAR`: `si` (default), `borrador` o `no`.

@@ -50,6 +50,25 @@ def gql(query, variables=None):
     return data["data"]
 
 
+TRADING_CANAL = os.environ.get("TRADING_CANAL", "themarketrecap0").lower().lstrip("@")
+
+
+def es_trading(c):
+    return TRADING_CANAL in (c.get("name") or "").lower().replace("@", "")
+
+
+def canal_trading():
+    """El TikTok de trading (@themarketrecap0) conectado en Buffer, o None."""
+    orgs = gql("query { account { organizations { id name } } }")["account"]["organizations"]
+    for o in orgs:
+        chs = gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service } }",
+                  {"o": o["id"]})["channels"]
+        for c in chs:
+            if c["service"] == "tiktok" and es_trading(c):
+                return c
+    return None
+
+
 def canales():
     orgs = gql("query { account { organizations { id name } } }")["account"]["organizations"]
     out = {}
@@ -57,6 +76,8 @@ def canales():
         chs = gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service } }",
                   {"o": o["id"]})["channels"]
         for c in chs:
+            if es_trading(c):
+                continue  # el TikTok de trading lo usa solo el robot de trading
             if c["service"] in REDES and c["service"] not in out:
                 out[c["service"]] = c
     return out
