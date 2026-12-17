@@ -63,6 +63,19 @@
    "simbolo": "",
    "lado": "",
    "texto": "Resumen Trading Master 2026.12.16 | saldo $10112.08 (equity $10112.08) | reto +1.12% de 10% | entradas hoy: 0 | abiertas: 0 | Activas: A B C D E F G H J K L N O P Q R S T V | ultima pausa: New Zealand Q3 GDP grows just 0.3%, half the RBNZ's estimate, as Q2 is revised to zero"
+  },
+  {
+   "id": "lViObok0IMMs",
+   "t": 1797469200,
+   "tipo": "abre",
+   "simbolo": "XAUUSD.sim",
+   "lado": "VENTA",
+   "estrategia": "A",
+   "lotes": 0.06,
+   "entrada": 3656.7,
+   "sl": 3683.178,
+   "tp": 3577.267,
+   "riesgo": 159.0
   }
  ],
  "resumen_semana": ""
