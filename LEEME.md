@@ -35,8 +35,9 @@ Serie original hecha con código (personajes dibujados, voces gratis de Edge, ef
 ## Videos de trading (@themarketrecap0)
 Robot `trading/diario.py` (workflow "Videos de trading"). No usa Claude: los datos salen de Yahoo Finance,
 las noticias y el guion los hace Gemini (gratis) y el video lo hace `trading/plantilla3d.py` (estilo 3D oscuro).
-- Domingo: resumen de la semana · Lunes: lo que viene · Miércoles: educativo · Jueves: noticia del día.
-- Corre a las 8:45 am (New York) y lo programa en Buffer para las 10:07 am en el TikTok de trading.
+- 7 por semana: dom lo que viene (9 am) · lun concepto en 60 s (1 pm) · mar mito vs realidad (6 pm) ·
+  mié error de novato (6 pm) · jue noticia del día (1 pm) · vie así cerró la semana (6 pm) · sáb guarda esto (11 am).
+- Corre a las 8:45 am (viernes 4:30 pm) y lo programa en Buffer en el TikTok de trading.
 - Necesita el secreto `GEMINI_API_KEY` y el TikTok @themarketrecap0 conectado en Buffer.
 - Probar sin publicar: Actions → "Videos de trading" → Run workflow → publicar = `no` (el video queda en Artifacts).
 - Variable `TRADING_PUBLICAR`: `si` (default), `borrador` o `no`.

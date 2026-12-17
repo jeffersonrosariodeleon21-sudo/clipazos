@@ -1,11 +1,13 @@
 name: Videos de trading (@themarketrecap0)
 
-# Domingo = resumen de la semana, lunes = lo que viene, miércoles = educativo, jueves = noticia del día.
-# Corre a las 8:45 am New York (13:45 UTC en invierno), hace el video 3D y lo programa en Buffer
-# para las 10:07 am en el TikTok de trading. No usa Claude: el guion lo escribe Gemini (gratis).
+# 7 videos por semana: dom lo que viene (9 am), lun concepto (1 pm), mar mito vs realidad (6 pm),
+# mie error de novato (6 pm), jue noticia del dia (1 pm), vie asi cerro la semana (6 pm), sab guarda esto (11 am).
+# Corre a las 8:45 am New York (viernes 4:30 pm, tras el cierre), hace el video 3D y lo programa en Buffer.
+# No usa Claude: el guion lo escribe Gemini (gratis).
 on:
   schedule:
-    - cron: "45 13 * * 0,1,3,4"
+    - cron: "45 13 * * 0,1,2,3,4,6"
+    - cron: "30 21 * * 5"
   workflow_dispatch:
     inputs:
       tipo:
@@ -13,7 +15,7 @@ on:
         required: false
         default: "auto"
         type: choice
-        options: [auto, resumen, viene, educativo, noticia]
+        options: [auto, viene, concepto, mito, error, noticia, resumen, guarda]
       publicar:
         description: "si = se publica solo; borrador = queda en Buffer para revisar; no = solo hacer el video"
         required: false

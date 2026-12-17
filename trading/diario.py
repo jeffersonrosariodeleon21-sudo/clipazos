@@ -36,11 +36,28 @@ MODELOS = [m for m in [os.environ.get("GEMINI_MODELO", "").strip(), "gemini-2.5-
 # nombre en pantalla -> simbolo de Yahoo
 ACTIVOS = {"S&P 500": "^GSPC", "Nasdaq": "^IXIC", "Tesla": "TSLA", "Nvidia": "NVDA", "Apple": "AAPL",
            "DoorDash": "DASH", "Oro": "GC=F", "EUR/USD": "EURUSD=X"}
-TIPOS = {6: "resumen", 0: "viene", 2: "educativo", 3: "noticia"}
-CABECERA = {"resumen": "RESUMEN DE LA SEMANA", "viene": "LO QUE VIENE", "educativo": "APRENDE TRADING",
+# dia (0 = lunes) -> tipo de video; hora de publicacion en New York (segun estudios de TikTok 2026)
+TIPOS = {6: "viene", 0: "concepto", 1: "mito", 2: "error", 3: "noticia", 4: "resumen", 5: "guarda"}
+HORAS = {"viene": "09:07", "concepto": "13:07", "mito": "18:07", "error": "18:07", "noticia": "13:07",
+         "resumen": "18:07", "guarda": "11:07"}
+CABECERA = {"resumen": "ASÍ CERRÓ LA SEMANA", "viene": "LO QUE VIENE", "concepto": "CONCEPTO EN 60 SEGUNDOS",
+            "mito": "MITO VS REALIDAD", "error": "ERROR DE NOVATO", "guarda": "GUARDA ESTO",
             "noticia": "NOTICIA DEL DÍA"}
+EDUCATIVOS = {
+    "concepto": "CONCEPTO EN 60 SEGUNDOS: explica UN concepto de trading (qué es y un ejemplo con números simples "
+                "inventados y redondos). Di el nombre del concepto en voz en la primera frase (lo que la gente busca).",
+    "mito": "MITO VS REALIDAD: toma una creencia popular sobre el trading o invertir (p. ej. 'se puede vivir del "
+            "trading con 100 dólares', 'el stop loss es para cobardes') y desmóntala con lógica y un ejemplo. "
+            "Usa una escena 'versus' (MITO vs REALIDAD).",
+    "error": "ERROR DE NOVATO: cuenta como una mini historia un error típico que vacía cuentas (sobreapalancarse, "
+             "operar sin stop, vengarse del mercado...) y cómo evitarlo.",
+    "guarda": "GUARDA ESTO: una lista práctica para guardar (checklist antes de entrar a una operación, 5 reglas de "
+              "riesgo, 4 señales de...). Empieza diciendo 'Guarda este video'. Usa una escena 'calendario' como "
+              "lista: 'filas' con 'dia' = número (1, 2, 3, 4), 'hora' = '' y 'evento' = el punto.",
+}
 VISUALES = {"monitor", "tunel", "versus", "servidor", "orden", "grande", "barras", "calendario", "titular"}
 CIERRE = "Síguenos para más, que el mercado no espera."
+TIPO_HOY = ""
 
 
 def log(*a):
@@ -221,7 +238,7 @@ def guion_resumen(datos):
         "Solo hechos confirmados, con el nombre del medio de cada uno. Máximo 12 líneas.", buscar=True)
     return REGLAS + f"""
 
-TIPO DE VIDEO: RESUMEN DE LA SEMANA (60-70 s). Usa una escena "barras" con estos activos y los demás datos.
+TIPO DE VIDEO: ASÍ CERRÓ LA SEMANA (60-70 s, hoy viernes tras el cierre). Usa una escena "barras" con estos activos y los demás datos.
 DATOS EXACTOS DE LA SEMANA (no uses otras cifras de precios):
 {tabla}
 NOTICIAS DE LA SEMANA (de Google):
@@ -244,14 +261,12 @@ AGENDA CONFIRMADA (de Google; usa SOLO esto):
 {hechos}""", fuentes
 
 
-def guion_educativo(est):
-    usados = ", ".join(est.get("temas", [])[-40:]) or "ninguno"
+def guion_educativo(est, tipo):
+    usados = ", ".join(est.get("temas", [])[-60:]) or "ninguno"
     return REGLAS + f"""
 
-TIPO DE VIDEO: EDUCATIVO (45-60 s). Explica UN concepto de trading de forma clara y con un ejemplo
-(p. ej. qué es el spread, stop loss, apalancamiento, velas japonesas, soporte y resistencia, interés compuesto,
-qué mueve al oro, sesiones de Forex, errores de novato...). Que enganche y se entienda sin saber nada.
-No uses fechas, precios actuales ni noticias. TEMAS YA HECHOS (no los repitas): {usados}""", []
+TIPO DE VIDEO: {EDUCATIVOS[tipo]} (45-75 s). Que enganche y se entienda sin saber nada; pensado para que lo
+guarden y lo compartan. No uses fechas, precios actuales ni noticias. TEMAS YA HECHOS (no los repitas): {usados}""", []
 
 
 def guion_noticia():
@@ -323,7 +338,7 @@ def hacer_guion(tipo, est):
     elif tipo == "noticia":
         prompt, fuentes = guion_noticia()
     else:
-        prompt, fuentes = guion_educativo(est)
+        prompt, fuentes = guion_educativo(est, tipo)
     error = ""
     for intento in range(3):
         texto, _ = gemini(prompt + (f"\n\nTU INTENTO ANTERIOR FALLÓ POR: {error}. Corrígelo." if error else ""),
@@ -343,14 +358,14 @@ def hacer_guion(tipo, est):
 # ---------------- publicar ----------------
 def hora_post():
     ahora = dt.datetime.now(NY)
-    hh, mm = (os.environ.get("HORA") or "10:07").split(":")
+    hh, mm = (os.environ.get("HORA") or HORAS.get(TIPO_HOY, "13:07")).split(":")
     cuando = ahora.replace(hour=int(hh), minute=int(mm), second=0, microsecond=0)
     return max(cuando, ahora + dt.timedelta(minutes=15))
 
 
 def texto_post(g):
     tags = " ".join(t if t.startswith("#") else "#" + t for t in (g.get("hashtags") or [])[:10])
-    extra = "\nComenta DISCORD y te pasamos el link de Candle Kingdom 👇" if g["cabecera"] == "RESUMEN DE LA SEMANA" else ""
+    extra = "\nComenta DISCORD y te pasamos el link de Candle Kingdom 👇" if g["cabecera"] == CABECERA["resumen"] else ""
     return publicar.limpio(f"{g.get('descripcion', '')}{extra}\n📚 Contenido educativo. No es consejo financiero.\n{tags}", 2000)
 
 
@@ -366,6 +381,10 @@ def main():
     hoy = ahora.strftime("%Y-%m-%d")
     if est.get("ultimo_dia") == hoy and modo != "no" and not os.environ.get("TIPO"):
         log("Hoy ya se programó el video de trading."); return
+    if tipo == "educativo":
+        tipo = "concepto"
+    global TIPO_HOY
+    TIPO_HOY = tipo
     log(f"Video de hoy: {tipo}")
 
     g = hacer_guion(tipo, est)
@@ -404,7 +423,7 @@ def main():
     if res.get("__typename") != "PostActionSuccess":
         fallo("Buffer no aceptó el video: " + str(res.get("message") or res)[:200])
     est["ultimo_dia"] = hoy
-    if tipo == "educativo" and g.get("tema"):
+    if tipo in EDUCATIVOS and g.get("tema"):
         est["temas"] = (est.get("temas", []) + [g["tema"]])[-60:]
     guardar_estado(est, f"Trading: {tipo} programado")
     avisar(f"Video de trading listo ({CABECERA[tipo].title()})",
