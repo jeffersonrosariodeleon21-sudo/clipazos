@@ -76,6 +76,15 @@
    "sl": 3683.178,
    "tp": 3577.267,
    "riesgo": 159.0
+  },
+  {
+   "id": "l5mOwlaN6Rjf",
+   "t": 1797473575,
+   "tipo": "cierra",
+   "simbolo": "XAUUSD.sim",
+   "estrategia": "A",
+   "resultado": -159.03,
+   "saldo": 9952.9
   }
  ],
  "resumen_semana": ""
