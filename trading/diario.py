@@ -31,8 +31,7 @@ import publicar  # noqa: E402  (Buffer y releases, compartido con Cazaclips)
 NY = ZoneInfo("America/New_York")
 ESTADO = BASE / "estado" / "trading.json"
 SALIDA = BASE / "salida"
-MODELOS = [m for m in [os.environ.get("GEMINI_MODELO", "").strip(), "gemini-2.5-flash", "gemini-flash-latest",
-                       "gemini-2.0-flash"] if m]
+MODELOS = []  # se llena solo con los modelos "flash" que Google tenga disponibles hoy (ver modelos())
 # nombre en pantalla -> simbolo de Yahoo
 ACTIVOS = {"S&P 500": "^GSPC", "Nasdaq": "^IXIC", "Tesla": "TSLA", "Nvidia": "NVDA", "Apple": "AAPL",
            "DoorDash": "DASH", "Oro": "GC=F", "EUR/USD": "EURUSD=X"}
@@ -153,6 +152,35 @@ def velas_reales(nombre):
 
 
 # ---------------- Gemini (gratis) ----------------
+def _version(nombre):
+    n = re.findall(r"(\d+(?:\.\d+)?)", nombre)
+    return float(n[0]) if n else 0.0
+
+
+def modelos(clave):
+    """Pregunta a Google qué modelos hay y ordena los 'flash' de texto: el más nuevo primero, los 'lite' después."""
+    if MODELOS:
+        return MODELOS
+    fijo = os.environ.get("GEMINI_MODELO", "").strip()
+    hay = []
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key={clave}"
+        with urllib.request.urlopen(url, timeout=60) as r:
+            for m in json.loads(r.read().decode()).get("models", []):
+                nom = m["name"].split("/")[-1]
+                if "generateContent" not in m.get("supportedGenerationMethods", []):
+                    continue
+                if "flash" not in nom or re.search(r"image|tts|audio|live|embed|thinking|exp|preview", nom):
+                    continue
+                hay.append(nom)
+    except Exception as ex:  # noqa
+        log(f"   no pude listar modelos: {ex}")
+    hay.sort(key=lambda n: ("lite" in n, "latest" in n, -_version(n)))
+    MODELOS.extend(([fijo] if fijo else []) + hay + ["gemini-flash-latest", "gemini-flash-lite-latest"])
+    log("   modelos a probar: " + ", ".join(MODELOS[:6]))
+    return MODELOS
+
+
 def gemini(prompt, buscar=False, json_mode=False):
     clave = os.environ.get("GEMINI_API_KEY", "").strip()
     if not clave:
@@ -164,8 +192,8 @@ def gemini(prompt, buscar=False, json_mode=False):
     if json_mode:
         body["generationConfig"]["responseMimeType"] = "application/json"
     ultimo = ""
-    for m in MODELOS:
-        for intento in range(3):
+    for m in modelos(clave)[:5]:
+        for intento in range(2):
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={clave}"
             try:
                 req = urllib.request.Request(url, data=json.dumps(body).encode(),
@@ -185,7 +213,7 @@ def gemini(prompt, buscar=False, json_mode=False):
             except urllib.error.HTTPError as ex:
                 ultimo = f"{m}: HTTP {ex.code} {ex.read().decode()[:200]}"
                 log("   " + ultimo)
-                if ex.code in (400, 404):
+                if ex.code in (400, 403, 404):
                     break  # modelo no existe o no acepta esto: probar el siguiente
             except Exception as ex:  # noqa
                 ultimo = f"{m}: {ex}"
