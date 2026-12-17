@@ -86,3 +86,11 @@ jobs:
             salida/guion.json
           retention-days: 14
           if-no-files-found: ignore
+      - name: Copia para revisar (solo en pruebas)
+        if: ${{ github.event.inputs.publicar == 'no' }}
+        run: |
+          mkdir -p /tmp/previa && cp salida/*.mp4 salida/textos.txt salida/guion.json /tmp/previa/
+          git config user.name "Robot de trading"; git config user.email "clipazos-bot@users.noreply.github.com"
+          git checkout -q --orphan trading-previa && git rm -rqf . && rm -rf salida
+          cp /tmp/previa/* . && git add *.mp4 textos.txt guion.json && git commit -qm "Previa"
+          git push -qf origin trading-previa
