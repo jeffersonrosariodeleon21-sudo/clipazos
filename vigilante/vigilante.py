@@ -225,6 +225,32 @@ NOMBRES = {"noticias": "Bot de noticias", "cazaclips": "Cazaclips", "trading": "
            "frutinovela": "Frutinovela", "videos": "Estudio TikTok (videos de trading)", "analista": "Analista de Cazaclips"}
 
 
+def guardar_respuestas_general():
+    """Guarda los botones Sí/No que Jeff toca en las preguntas del General (ntfy solo los guarda ~12 h)."""
+    if not TEMA:
+        return
+    ruta = AQUI.parent / "estado" / "general_respuestas.json"
+    try:
+        resp = json.loads(ruta.read_text())
+    except Exception:
+        resp = {}
+    antes = dict(resp)
+    try:
+        r = requests.get(f"https://ntfy.sh/{TEMA}/json", params={"poll": "1", "since": "12h"}, timeout=20)
+        for linea in r.text.splitlines():
+            try:
+                ev = json.loads(linea)
+            except ValueError:
+                continue
+            m = re.match(r"general-(si|no)\s+(\S+)", (ev.get("message") or "").strip())
+            if ev.get("event") == "message" and m:
+                resp[m[2]] = m[1]
+    except Exception as e:
+        print("[aviso] respuestas del General:", type(e).__name__)
+    if resp != antes:
+        ruta.write_text(json.dumps(dict(list(resp.items())[-200:]), indent=1))
+
+
 def avisar(texto, urgente):
     print("AVISO:", texto)
     if TEMA:
@@ -376,6 +402,10 @@ def jefe_fuera(bots):
 
 def main():
     ahora = datetime.now(timezone.utc)
+    try:
+        guardar_respuestas_general()
+    except Exception as e:  # noqa
+        print("[aviso] respuestas del General:", e)
     try:
         antes = json.loads(ESTADO.read_text()).get("bots", {})
     except Exception:

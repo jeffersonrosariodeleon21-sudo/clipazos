@@ -96,7 +96,7 @@ class Cerebro:
 
     def pensar(self, prompt, grande=False):
         ultimo = ""
-        for m in self.modelos[:4]:
+        for m in self.modelos[:6]:
             for intento in range(2):
                 try:
                     t = self._llamar(m, prompt)
@@ -106,7 +106,7 @@ class Cerebro:
                 except urllib.error.HTTPError as e:
                     cuerpo = e.read().decode("utf-8", "replace")[:300]
                     ultimo = f"{m}: HTTP {e.code} {cuerpo}"
-                    if e.code == 429 and intento == 0:
+                    if e.code == 429 and intento == 0 and "quota" not in cuerpo.lower():
                         time.sleep(20)
                         continue
                 except Exception as e:  # noqa
@@ -141,10 +141,12 @@ def cerebro_gemini():
     except Exception as e:  # noqa
         log("   no pude listar modelos de Gemini:", e)
     # El más listo primero ("pro"), luego los "flash"
-    hay = sorted(hay, key=lambda n: (0 if "pro" in n else 1 if "flash" in n and "lite" not in n else 2,
+    hay = [n for n in hay if "customtools" not in n]
+    # Con la clave gratis los "flash" tienen cuota; los "pro" casi nunca. Flash primero, pro de reserva.
+    hay = sorted(hay, key=lambda n: (0 if "flash" in n and "lite" not in n else 1 if "pro" in n else 2,
                                       "preview" in n or "exp" in n, [-int(x) for x in re.findall(r"\d+", n)][:2]))
     modelos = ([os.environ["GENERAL_GEMINI"]] if os.environ.get("GENERAL_GEMINI") else []) + hay + [
-        "gemini-pro-latest", "gemini-flash-latest"]
+        "gemini-flash-latest", "gemini-flash-lite-latest"]
 
     def llamar(m, prompt):
         t = http(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={clave}",
@@ -252,12 +254,15 @@ def preguntar_a_jeff(p):
 
 
 def respuestas_de_jeff():
-    """Lee en ntfy los botones Sí/No que tocó Jeff."""
-    if not TEMA:
-        return {}
-    out = {}
+    """Botones Sí/No que tocó Jeff: los que guardó el Vigilante + los que sigan en ntfy (12 h)."""
     try:
-        t = http(f"https://ntfy.sh/{TEMA}/json?poll=1&since=14d", timeout=30)
+        out = json.loads((RAIZ / "estado" / "general_respuestas.json").read_text())
+    except Exception:
+        out = {}
+    if not TEMA:
+        return out
+    try:
+        t = http(f"https://ntfy.sh/{TEMA}/json?poll=1&since=12h", timeout=30)
     except Exception as e:  # noqa
         log("[aviso] no pude leer respuestas:", e)
         return {}
