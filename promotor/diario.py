@@ -141,7 +141,7 @@ ESTILOS = {
 def guion_gemini(nicho, lang, hechos):
     tipo = nicho[lang][0]
     usados = "; ".join(h.get("gancho", "") for h in hechos[-15:])
-    p = f"""Escribe el guion de un reel de Instagram de 30-38 segundos para JR Web Studio, un negocio de New Jersey que
+    p = f"""Escribe el guion de un reel de Instagram de 28-35 segundos para JR Web Studio, un negocio de New Jersey que
 hace páginas web modernas para negocios locales. Este video le habla a dueños de un/una {tipo}.
 Idioma: SOLO {'español' if lang == 'es' else 'inglés'} ({ESTILOS[lang]}). No mezcles idiomas.
 Estructura FIJA de 6 escenas, en este orden de "tipo": gancho, antes, construye, telefono, lista, cta.
@@ -151,7 +151,7 @@ Estructura FIJA de 6 escenas, en este orden de "tipo": gancho, antes, construye,
 - telefono: el cliente reserva/pide desde el celular a cualquier hora.
 - lista: exactamente 4 "items" cortos (máx 4 palabras cada uno) de lo que incluye.
 - cta: "Somos JR Web Studio, en New Jersey" + que escriban por mensaje directo (DM) para un ejemplo gratis. "pantalla" vacío.
-Reglas: "pantalla" máx 7 palabras; marca 1 palabra clave con *asteriscos*. "voz" de 12 a 28 palabras, frases cortas
+Reglas: "pantalla" máx 7 palabras; marca 1 palabra clave con *asteriscos*. "voz" de 10 a 20 palabras, frases cortas
 y fáciles de pronunciar, sin emojis, sin símbolos raros. NO inventes precios, porcentajes, estadísticas ni promesas
 garantizadas. NO menciones otras marcas fuera de Google, Instagram y WhatsApp.
 Además: "caption" (2-3 frases + llamado a escribir por DM, en el mismo idioma) y "hashtags" (8 hashtags locales y de negocio).
@@ -167,7 +167,7 @@ Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "..
         return None
     for e in j["escenas"]:
         e["voz"] = re.sub(r"[^\w\s¿?¡!.,'’:;@/-]", "", e.get("voz", ""), flags=re.U).strip()
-        if not (6 <= len(e["voz"].split()) <= 40):
+        if not (5 <= len(e["voz"].split()) <= 26):
             log("voz demasiado corta o larga:", e["voz"])
             return None
     if len(j["escenas"][4].get("items", [])) < 3:
@@ -206,10 +206,15 @@ def revisar_voz(video, g, lang):
         from faster_whisper import WhisperModel
     except Exception:
         return None, "no está faster-whisper"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-ac", "1", "-ar", "16000", "/tmp/promo_voz.wav"], check=True)
-    m = WhisperModel(os.environ.get("WHISPER", "small"), device="cpu", compute_type="int8")
-    segs, _ = m.transcribe("/tmp/promo_voz.wav", language=lang, vad_filter=True)
-    oido = " ".join(s.text for s in segs)
+    try:
+        import soundfile as sf
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-ac", "1", "-ar", "16000", "/tmp/promo_voz.wav"], check=True)
+        audio, _ = sf.read("/tmp/promo_voz.wav", dtype="float32")
+        m = WhisperModel(os.environ.get("WHISPER", "small"), device="cpu", compute_type="int8")
+        segs, _ = m.transcribe(audio, language=lang, vad_filter=True)
+        oido = " ".join(s.text for s in segs)
+    except Exception as e:  # noqa
+        return None, f"error al revisar: {type(e).__name__} {str(e)[:120]}"
     norm = lambda s: re.sub(r"[^\w\s]", " ", s.lower()).split()
     esperado = " ".join(e["voz"] for e in g["escenas"])
     parecido = difflib.SequenceMatcher(None, norm(esperado), norm(oido)).ratio()
