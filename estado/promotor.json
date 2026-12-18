@@ -8,7 +8,16 @@
    "gancho": "¿Tu taller mecánico no tiene *web*?",
    "voz": 0.97,
    "video": null
+  },
+  {
+   "fecha": "2026-12-18",
+   "nicho": "panaderia",
+   "idioma": "en",
+   "modo": "no",
+   "gancho": "Is your *bakery* missing online orders?",
+   "voz": 0.9902912621359223,
+   "video": null
   }
  ],
- "ultimo_idioma": "es"
+ "ultimo_idioma": "en"
 }
