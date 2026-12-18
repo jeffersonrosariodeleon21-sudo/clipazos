@@ -1,0 +1,14 @@
+{
+ "hechos": [
+  {
+   "fecha": "2026-12-18",
+   "nicho": "taller",
+   "idioma": "es",
+   "modo": "no",
+   "gancho": "¿Tu taller mecánico no tiene *web*?",
+   "voz": 0.97,
+   "video": null
+  }
+ ],
+ "ultimo_idioma": "es"
+}
