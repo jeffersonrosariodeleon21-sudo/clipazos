@@ -165,7 +165,15 @@
    "estrategia": "A",
    "resultado": 47.42,
    "saldo": 10043.6
+  },
+  {
+   "id": "WJjgKaGMKfqK",
+   "t": 1797631201,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Resumen Trading Master 2026.12.18 | saldo $10043.60 (equity $10043.60) | reto +0.44% de 10% | entradas hoy: 1 | abiertas: 0 | Activas: A B C D E F G H J K L N O P Q R S T V | ultima pausa: La inflación del IPC de Malasia se mantiene en el 1,9% en noviembre"
   }
  ],
- "resumen_semana": ""
+ "resumen_semana": "2026-W51"
 }

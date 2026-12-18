@@ -1,29 +1,29 @@
 {
- "actualizado": 1797554900,
+ "actualizado": 1797634727,
  "bots": {
   "noticias": {
    "estado": "ok",
-   "detalle": "Trabajando (empezo hace 4 h)"
+   "detalle": "Trabajando (empezo hace 3 h)"
   },
   "cazaclips": {
    "estado": "ok",
    "detalle": "Corrio bien hace 12 h"
   },
   "trading": {
-   "estado": "ok",
-   "detalle": "Vivo (hace 23 min) · saldo $9952.90 | equity $9952.90 | abiertas 0 | algo=ON | panico=OFF"
+   "estado": "pausa",
+   "detalle": "Vivo (hace 3 min) · saldo $10043.60 | equity $10043.60 | abiertas 0 | algo=ON | panico=OFF"
   },
   "frutinovela": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 22 h"
+   "detalle": "Corrio bien hace 21 h"
   },
   "videos": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 5 h"
+   "detalle": "Corrio bien hace 28 h"
   },
   "analista": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 91 h"
+   "detalle": "Corrio bien hace 113 h"
   }
  }
 }
