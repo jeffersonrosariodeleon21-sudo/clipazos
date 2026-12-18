@@ -148,6 +148,23 @@
    "resultado": 43.36,
    "saldo": 9996.18,
    "parcial": true
+  },
+  {
+   "id": "4tyC1OYiz6yj",
+   "t": 1797616799,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "XAUUSD.sim: cerrada antes del fin de semana"
+  },
+  {
+   "id": "guh5QWoOvt0F",
+   "t": 1797616799,
+   "tipo": "cierra",
+   "simbolo": "XAUUSD.sim",
+   "estrategia": "A",
+   "resultado": 47.42,
+   "saldo": 10043.6
   }
  ],
  "resumen_semana": ""
