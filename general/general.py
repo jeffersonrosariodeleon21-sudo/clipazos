@@ -48,6 +48,7 @@ BOTS = {
     "Centinela y Tuercas (vigilante)": {"wf": "vigilante.yml", "archivos": ["vigilante/vigilante.py"]},
     "Campañas pagadas": {"wf": "campanas.yml", "archivos": ["campana.py"]},
     "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py"]},
+    "Promotor (videos de JR Web Studio)": {"wf": "promotor.yml", "archivos": ["promotor/diario.py", "promotor/video.py"]},
 }
 # Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
 FUERA = {

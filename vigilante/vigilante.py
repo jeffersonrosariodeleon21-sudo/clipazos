@@ -55,7 +55,8 @@ def ultima_corrida(archivo):
 # Tuercas (el mecánico): si un robot falló, vuelve a lanzar su corrida UNA vez (sin Claude).
 TUERCAS_WF = {"noticias.yml": "Radar (noticias)", "clipazos.yml": "Cazaclips", "frutinovela.yml": "Mango (Frutinovela)",
               "trading.yml": "Director (videos de trading)", "analista.yml": "Lentes (analista)",
-              "general.yml": "El General", "socio.yml": "Socio (clientes)"}
+              "general.yml": "El General", "socio.yml": "Socio (clientes)",
+              "promotor.yml": "Promotor (videos JR)"}
 
 
 def tuercas(ahora):
@@ -185,6 +186,7 @@ TRABAJOS_WF = {
     "trading.yml": ("videos", "Hizo un video de trading"),
     "general.yml": ("general", "El General revisó y mejoró a los bots"),
     "socio.yml": ("socio", "Buscó clientes sin web para JR Web Studio"),
+    "promotor.yml": ("promotor", "Hizo un video para el Instagram de JR Web Studio"),
 }
 
 
