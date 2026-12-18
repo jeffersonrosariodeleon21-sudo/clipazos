@@ -684,6 +684,8 @@ def main():
     estado["historial"].append({"fecha": f"{AHORA.astimezone(NY):%Y-%m-%d %H:%M}", "resumen": reporte[:1500],
                                 "pensó": quien_planeo, "consejo": [c.nombre for c in cerebros]})
     estado["ultimo"] = {"t": int(AHORA.timestamp()), "reporte": reporte}
+    if SOLO_INFORME:
+        return  # en prueba no guarda nada: mañana el General de verdad empieza limpio
     guardar_estado(estado)
 
 
