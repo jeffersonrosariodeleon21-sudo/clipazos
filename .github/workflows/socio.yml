@@ -1,0 +1,59 @@
+name: Socio (clientes para JR Web Studio)
+
+# De lunes a viernes a las 9:13 AM (New York) busca negocios de North Jersey sin página web,
+# te prepara el mensaje y te avisa al teléfono. Nunca escribe a nadie por ti. No usa Claude.
+on:
+  schedule:
+    - cron: "13 14 * * 1-5"   # 9:13 AM New York (14:13 UTC en invierno)
+  workflow_dispatch:
+    inputs:
+      por_dia:
+        description: "Cuántos clientes buscar"
+        required: false
+        default: "8"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: socio
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  buscar:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscar clientes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          POR_DIA: ${{ github.event.inputs.por_dia || vars.SOCIO_POR_DIA || '8' }}
+        run: python socio/buscador.py
+      - name: Guardar la lista
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain estado/clientes.json clientes)" ]; then
+            git config user.name "Socio"
+            git config user.email "clipazos-bot@users.noreply.github.com"
+            git add estado/clientes.json clientes
+            git commit -q -m "Socio: clientes del día"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

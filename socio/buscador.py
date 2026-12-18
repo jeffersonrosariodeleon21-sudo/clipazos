@@ -1,0 +1,294 @@
+"""Socio - buscador de clientes para JR Web Studio.
+
+Cada día de semana:
+  1. Busca en OpenStreetMap (gratis) negocios locales de North Jersey que NO tienen página web.
+  2. Con Gemini + Google (gratis) confirma que de verdad no tienen web (solo Facebook/Instagram cuenta como "sin web").
+  3. Escribe un mensaje corto para cada uno (uno en inglés y otro en español, sin mezclar).
+  4. Te manda al teléfono los mejores del día y deja la lista completa en clientes/HOY.md.
+Nunca escribe a nadie por ti: tú decides a quién le mandas el mensaje.
+
+Variables: GEMINI_API_KEY, NTFY_TOPIC, POR_DIA (default 8), CONDADOS (default Essex,Passaic,Hudson,Union,Bergen).
+"""
+import json
+import os
+import re
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+RAIZ = Path(__file__).resolve().parent.parent
+ESTADO = RAIZ / "estado" / "clientes.json"
+HOY_MD = RAIZ / "clientes" / "HOY.md"
+NY = ZoneInfo("America/New_York")
+TEMA = os.environ.get("NTFY_TOPIC", "").strip()
+CLAVE = os.environ.get("GEMINI_API_KEY", "").strip()
+POR_DIA = int(os.environ.get("POR_DIA", "8") or 8)
+CONDADOS = [c.strip() for c in os.environ.get("CONDADOS", "Essex,Passaic,Hudson,Union,Bergen").split(",") if c.strip()]
+REPO = os.environ.get("GITHUB_REPOSITORY", "jeffersonrosariodeleon21-sudo/clipazos")
+
+# Qué negocios buscar y cuánto valen (más puntos = mejor cliente para una web)
+TIPOS = {
+    "shop": {"hairdresser": 5, "beauty": 5, "barber": 5, "nails": 4, "tattoo": 3, "bakery": 3, "florist": 3,
+             "car_repair": 4, "tyres": 3, "tailor": 2, "laundry": 2, "dry_cleaning": 2, "pet_grooming": 3,
+             "clothes": 2, "furniture": 2, "cosmetics": 2, "deli": 2, "butcher": 2, "car": 3},
+    "amenity": {"restaurant": 4, "cafe": 3, "fast_food": 3, "dentist": 4, "car_wash": 3, "driving_school": 3,
+                "veterinary": 3, "ice_cream": 2},
+    "craft": {"electrician": 4, "plumber": 4, "hvac": 4, "carpenter": 3, "painter": 3, "roofer": 4,
+              "photographer": 3, "caterer": 3, "cleaning": 4},
+    "office": {"insurance": 3, "accountant": 4, "tax_advisor": 4, "lawyer": 3, "estate_agent": 3},
+}
+NOMBRE_TIPO = {"hairdresser": "peluquería", "beauty": "salón de belleza", "barber": "barbería", "nails": "uñas",
+               "car_repair": "taller mecánico", "restaurant": "restaurante", "cafe": "cafetería", "fast_food": "comida rápida",
+               "dentist": "dentista", "bakery": "panadería", "florist": "floristería", "tax_advisor": "impuestos",
+               "accountant": "contador", "insurance": "seguros", "plumber": "plomero", "electrician": "electricista",
+               "cleaning": "limpieza", "car_wash": "lavado de autos", "deli": "deli", "lawyer": "abogado"}
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def http(url, data=None, headers=None, timeout=180):
+    h = {"User-Agent": "jr-web-studio-socio/1.0"}
+    h.update(headers or {})
+    if isinstance(data, (dict, list)):
+        data = json.dumps(data).encode()
+        h["Content-Type"] = "application/json"
+    elif isinstance(data, str):
+        data = data.encode()
+    with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def leer_estado():
+    try:
+        e = json.loads(ESTADO.read_text())
+    except Exception:
+        e = {}
+    e.setdefault("vistos", {})
+    e.setdefault("dias", [])
+    return e
+
+
+# ---------------------------------------------------------------- 1) OpenStreetMap
+def buscar_osm():
+    regex = "|".join(CONDADOS)
+    partes = []
+    for clave, vals in TIPOS.items():
+        v = "|".join(vals)
+        partes.append(f'nwr(area.c)["name"]["{clave}"~"^({v})$"][!"website"][!"contact:website"][!"brand"][!"brand:wikidata"];')
+    q = f"""[out:json][timeout:150];
+area["ISO3166-2"="US-NJ"]->.nj;
+rel["boundary"="administrative"]["admin_level"="6"]["name"~"^({regex}) County$"](area.nj);
+map_to_area->.c;
+({chr(10).join(partes)});
+out center tags;"""
+    for servidor in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+                     "https://maps.mail.ru/osm/tools/overpass/api/interpreter"):
+        try:
+            t = http(servidor, data="data=" + urllib.parse.quote(q),
+                     headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=200)
+            el = json.loads(t).get("elements", [])
+            log(f"OpenStreetMap ({servidor.split('/')[2]}): {len(el)} negocios sin web")
+            return el
+        except Exception as e:  # noqa
+            log(f"[aviso] {servidor}: {type(e).__name__} {str(e)[:150]}")
+            time.sleep(5)
+    return []
+
+
+def ficha(el):
+    t = el.get("tags", {})
+    tipo, puntos = "otro", 1
+    for clave, vals in TIPOS.items():
+        if t.get(clave) in vals:
+            tipo, puntos = t[clave], vals[t[clave]]
+            break
+    tel = t.get("phone") or t.get("contact:phone") or ""
+    pueblo = t.get("addr:city") or t.get("addr:town") or ""
+    calle = " ".join(x for x in (t.get("addr:housenumber"), t.get("addr:street")) if x)
+    redes = t.get("contact:facebook") or t.get("facebook") or t.get("contact:instagram") or t.get("instagram") or ""
+    if tel:
+        puntos += 3
+    if calle:
+        puntos += 1
+    if redes:
+        puntos += 1  # ya se mueve en internet: más fácil de convencer
+    return {"id": f"{el['type'][0]}{el['id']}", "nombre": t.get("name", "").strip(), "tipo": tipo,
+            "tipo_es": NOMBRE_TIPO.get(tipo, tipo.replace("_", " ")), "telefono": tel, "direccion": calle,
+            "pueblo": pueblo, "redes": redes, "puntos": puntos}
+
+
+# ---------------------------------------------------------------- 2) Gemini
+MODELOS = []
+
+
+def modelos():
+    if MODELOS:
+        return MODELOS
+    hay = []
+    try:
+        t = http(f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key={CLAVE}", timeout=30)
+        hay = [m["name"].replace("models/", "") for m in json.loads(t).get("models", [])
+               if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in m["name"]
+               and not any(x in m["name"] for x in ("image", "tts", "audio", "live"))]
+    except Exception as e:  # noqa
+        log("[aviso] modelos:", e)
+    hay.sort(key=lambda n: ("lite" in n, "preview" in n or "exp" in n, [-int(x) for x in re.findall(r"\d+", n)][:2]))
+    MODELOS.extend(hay + ["gemini-flash-latest", "gemini-flash-lite-latest"])
+    return MODELOS
+
+
+def gemini(prompt, buscar=False):
+    if not CLAVE:
+        return None
+    cuerpo = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.4}}
+    if buscar:
+        cuerpo["tools"] = [{"google_search": {}}]
+    else:
+        cuerpo["generationConfig"]["responseMimeType"] = "application/json"
+    for m in modelos()[:4]:
+        try:
+            t = http(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={CLAVE}",
+                     data=cuerpo, timeout=120)
+            partes = json.loads(t)["candidates"][0]["content"]["parts"]
+            return "".join(p.get("text", "") for p in partes)
+        except Exception as e:  # noqa
+            log(f"[aviso] gemini {m}: {str(e)[:120]}")
+    return None
+
+
+def sacar_json(t):
+    if not t:
+        return None
+    a, b = t.find("{"), t.rfind("}")
+    try:
+        return json.loads(t[a:b + 1]) if a >= 0 else None
+    except ValueError:
+        return None
+
+
+REDES_SOCIALES = re.compile(r"(facebook|instagram|yelp|google\.|tiktok|linktr|doordash|ubereats|grubhub|seamless|"
+                            r"mapquest|yellowpages|bbb\.org|nextdoor|tripadvisor|booksy|vagaro|styleseat|square\.site)", re.I)
+
+
+def confirmar(c):
+    """¿Tiene web propia? Pregunta a Gemini con búsqueda de Google."""
+    t = gemini(f"""Busca en Google si este negocio tiene PÁGINA WEB PROPIA (su propio dominio):
+Negocio: {c['nombre']} ({c['tipo'].replace('_', ' ')})
+Lugar: {c['direccion']} {c['pueblo']}, New Jersey
+Responde SOLO con JSON: {{"web": "url de su web propia o null", "abierto": true/false,
+"telefono": "teléfono si lo ves o null", "redes": "url de su Facebook/Instagram si lo ves o null",
+"dato": "un detalle real del negocio para personalizar un mensaje (máximo 15 palabras) o null"}}
+Facebook, Instagram, Yelp, Google Maps, Booksy, etc. NO cuentan como web propia.""", buscar=True)
+    j = sacar_json(t)
+    if not j:
+        return c, None  # no se pudo confirmar: se queda como posible
+    web = j.get("web")
+    if web and isinstance(web, str) and web.lower() not in ("null", "none", "") and not REDES_SOCIALES.search(web):
+        return c, False
+    if j.get("abierto") is False:
+        return c, False
+    for k in ("telefono", "redes", "dato"):
+        v = j.get(k)
+        if v and isinstance(v, str) and v.lower() != "null":
+            if k == "telefono" and not c["telefono"]:
+                c["telefono"] = v
+                c["puntos"] += 3
+            elif k == "redes" and not c["redes"]:
+                c["redes"] = v
+            elif k == "dato":
+                c["dato"] = v
+    return c, True
+
+
+def mensajes(c):
+    j = sacar_json(gemini(f"""Escribe dos mensajes cortos (máximo 60 palabras cada uno) para ofrecerle una página web a este
+negocio local. Los firma Jefferson, de JR Web Studio (hace páginas web para negocios de New Jersey).
+Negocio: {c['nombre']} ({c['tipo_es']}) en {c['pueblo'] or 'New Jersey'}.
+Detalle real del negocio: {c.get('dato') or 'ninguno'}
+Tono: amable, de vecino, nada de vendedor agresivo. Ofrece hacerle un ejemplo de su web gratis, sin compromiso.
+No inventes precios ni datos. Uno 100% en inglés y otro 100% en español (no mezcles idiomas).
+Responde SOLO con JSON: {{"en": "mensaje en inglés", "es": "mensaje en español"}}"""))
+    if j and j.get("en") and j.get("es"):
+        return j["en"].strip(), j["es"].strip()
+    n = c["nombre"]
+    return (f"Hi {n}! I'm Jefferson from JR Web Studio, I build websites for local New Jersey businesses. "
+            f"I noticed you don't have your own website yet, so I'd love to make you a free sample, no strings attached. "
+            f"Want me to send it over?",
+            f"¡Hola, {n}! Soy Jefferson de JR Web Studio y hago páginas web para negocios de New Jersey. "
+            f"Vi que todavía no tienen web propia y me encantaría hacerles un ejemplo gratis, sin compromiso. "
+            f"¿Se lo mando?")
+
+
+# ---------------------------------------------------------------- 3) Aviso
+def avisar(texto, url=None):
+    log("AVISO:", texto)
+    if not TEMA:
+        return
+    h = {"Title": "Socio: clientes nuevos para JR Web Studio", "Tags": "moneybag", "Priority": "default"}
+    if url:
+        h["Click"] = url
+        h["Actions"] = f"view, Ver la lista, {url}"
+    try:
+        http(f"https://ntfy.sh/{TEMA}", data=texto[:3900], headers=h, timeout=20)
+    except Exception as e:  # noqa
+        log("[aviso] ntfy:", e)
+
+
+def main():
+    estado = leer_estado()
+    hoy = f"{datetime.now(NY):%Y-%m-%d}"
+    todos = [ficha(e) for e in buscar_osm()]
+    todos = [c for c in todos if c["nombre"] and c["id"] not in estado["vistos"]]
+    todos.sort(key=lambda c: -c["puntos"])
+    log(f"Nuevos posibles clientes: {len(todos)}")
+
+    elegidos = []
+    for c in todos[:POR_DIA * 3]:
+        if len(elegidos) >= POR_DIA:
+            break
+        c, sin_web = confirmar(c)
+        if sin_web is False:
+            estado["vistos"][c["id"]] = {"nombre": c["nombre"], "estado": "ya_tiene_web", "fecha": hoy}
+            log(f"  - {c['nombre']}: ya tiene web, lo salto")
+            continue
+        c["confirmado"] = sin_web is True
+        c["en"], c["es"] = mensajes(c)
+        elegidos.append(c)
+        estado["vistos"][c["id"]] = {"nombre": c["nombre"], "estado": "propuesto", "fecha": hoy}
+        log(f"  + {c['nombre']} ({c['tipo_es']}, {c['pueblo']}) {c['telefono']}")
+        time.sleep(2)
+
+    if not elegidos:
+        avisar("Hoy no encontré clientes nuevos sin web. Mañana busco otra vez.")
+    else:
+        HOY_MD.parent.mkdir(exist_ok=True)
+        lineas = [f"# Clientes nuevos para JR Web Studio — {hoy}", "",
+                  "Negocios de North Jersey que **no tienen página web propia**. Elige a quién escribirle "
+                  "(WhatsApp, llamada o sus redes) y copia el mensaje. Socio nunca escribe por ti.", ""]
+        for i, c in enumerate(elegidos, 1):
+            maps = "https://www.google.com/maps/search/" + urllib.parse.quote(f"{c['nombre']} {c['direccion']} {c['pueblo']} NJ")
+            lineas += [f"## {i}. {c['nombre']}",
+                       f"- **Tipo:** {c['tipo_es']}" + (" · ✅ confirmado sin web" if c["confirmado"] else " · posible sin web"),
+                       f"- **Dónde:** {c['direccion']} {c['pueblo']} — [ver en el mapa]({maps})",
+                       f"- **Teléfono:** {c['telefono'] or 'no aparece (búscalo en el mapa)'}"]
+            if c["redes"]:
+                lineas.append(f"- **Redes:** {c['redes']}")
+            lineas += ["", "**Mensaje en inglés:**", "", f"> {c['en']}", "", "**Mensaje en español:**", "", f"> {c['es']}", ""]
+        HOY_MD.write_text("\n".join(lineas))
+        url = f"https://github.com/{REPO}/blob/main/clientes/HOY.md"
+        resumen = "\n".join(f"{i}. {c['nombre']} ({c['tipo_es']}, {c['pueblo'] or 'NJ'}) {c['telefono']}"
+                            for i, c in enumerate(elegidos[:6], 1))
+        avisar(f"Encontré {len(elegidos)} negocios sin página web. Los mejores:\n{resumen}\n\n"
+               f"Toca para ver los mensajes listos para copiar.", url)
+    estado["dias"].append({"fecha": hoy, "propuestos": len(elegidos), "posibles_restantes": max(0, len(todos) - len(elegidos))})
+    estado["dias"] = estado["dias"][-90:]
+    ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()
