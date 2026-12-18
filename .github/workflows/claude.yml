@@ -26,12 +26,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, Claude tampoco trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
   claude:
+    needs: pausa
     if: >-
+      needs.pausa.outputs.pausa != 'true' && (
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'issues' && github.event.label.name == 'claude') ||
       (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') &&
-       github.event.comment.user.login == github.repository_owner)
+       github.event.comment.user.login == github.repository_owner))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

@@ -56,7 +56,12 @@ FUERA = {
     "Torre, Sofía, Arquitecto y Socio": "Viven en Cloudflare / la Torre, fuera de este repositorio.",
 }
 
-PROHIBIDO_RUTA = re.compile(r"(^\.github/|^\.git/|^fuentes/|\.\.|^estado/pausa\.json$)")
+PROHIBIDO_RUTA = re.compile(r"(^\.github/|^\.git/|^fuentes/|\.\.|^estado/|^general/|^CLAUDE\.md$)")
+MAX_CLAUDE_SEMANA = int(os.environ.get("MAX_CLAUDE_SEMANA", "6") or 6)  # tope de trabajos para Claude por semana
+# Órdenes a Claude que nunca se mandan solas: quitar frenos, gastar, borrar, escribir a desconocidos
+ORDEN_PROHIBIDA = re.compile(r"(general/general\.py|CLAUDE\.md|quitar (el |los )?(l[ií]mite|freno|tope)|sin l[ií]mite|"
+                             r"desactivar (el )?(freno|vigilante|bot[oó]n de p[aá]nico)|plan de pago|comprar|pagar|tarjeta|"
+                             r"borrar (la )?cuenta|eliminar (la )?cuenta|enviar mensajes? a (clientes|negocios|desconocidos)|spam)", re.I)
 EXT_OK = (".py", ".json", ".md", ".txt")
 # Si un cambio trae algo de esto, no se aplica solo: se le pregunta a Jeff
 PIDE_PERMISO = re.compile(
@@ -293,9 +298,19 @@ def trabajos_claude_abiertos():
         return []
 
 
-def encargar_a_claude(d, abiertos):
+def encargar_a_claude(d, abiertos, estado=None):
     """Abre un issue con la etiqueta 'claude' y lanza el robot de Claude para que lo haga."""
     titulo = f"{d['bot']}: {d['que']}"[:120]
+    texto = f"{d.get('que', '')} {d.get('por_que', '')} {d.get('detalle', '')}"
+    if ORDEN_PROHIBIDA.search(texto):
+        log("Orden bloqueada (se sale de las reglas):", titulo)
+        return {"bloqueada": True}
+    if estado is not None:
+        semana = [x for x in estado.setdefault("encargos", []) if AHORA - datetime.fromisoformat(x) < timedelta(days=7)]
+        estado["encargos"] = semana
+        if len(semana) >= MAX_CLAUDE_SEMANA:
+            log("Tope semanal de trabajos para Claude alcanzado")
+            return {"tope": True}
     if any(i.get("title", "")[:60] == titulo[:60] for i in abiertos):
         return None
     cuerpo = (f"**Trabajo difícil que el General le encarga a Claude**\n\n"
@@ -311,6 +326,8 @@ def encargar_a_claude(d, abiertos):
     except Exception:
         pass  # ya existe
     issue = gh_enviar("issues", {"title": titulo, "body": cuerpo, "labels": ["claude"]})
+    if estado is not None:
+        estado["encargos"].append(AHORA.isoformat())
     try:
         gh_enviar("actions/workflows/claude.yml/dispatches", {"ref": "main", "inputs": {"issue": str(issue["number"])}})
     except Exception as e:  # noqa
@@ -424,15 +441,18 @@ Tienes permiso para mejorar los bots tú solo, SIN preguntarle, con estas reglas
 5. Solo puedes cambiar archivos .py/.json/.md/.txt de este repositorio (nunca .github/, ni secretos).
 6. Cambios pequeños y seguros: arreglar errores primero, luego mejoras que se puedan medir. Máximo %d mejoras.
 7. Trading Master está en la PC de Jeff: no lo puedes cambiar; si ves algo, ponlo como "aviso" para Jeff.
-9. Tienes a CLAUDE como socio para los trabajos difíciles (tipo "claude"): crear un bot nuevo completo, cambios
+9. LIBERTAD: puedes darle órdenes a Claude para mejorar lo que tú creas (bots, videos, guiones, ideas de bots nuevos
+   que ganen dinero), sin pedirle permiso a Jeff. Pero nunca le pidas que quite tus límites o frenos, que te cambie a
+   ti mismo, que gaste dinero, que borre cuentas o que les escriba a desconocidos: esas órdenes se bloquean solas.
+11. Tienes a CLAUDE como socio para los trabajos difíciles (tipo "claude"): crear un bot nuevo completo, cambios
    grandes en varios archivos, arreglos que no salen con cambios pequeños, o investigar algo a fondo. Claude gasta
-   del plan de Jeff: úsalo solo cuando valga la pena (máximo 2 por día) y no repitas trabajos que ya tiene abiertos.
+   del plan de Jeff: úsalo solo cuando valga la pena (máximo 2 por día y %d por semana) y no repitas trabajos abiertos.
 10. META DE DINERO: Jeff quiere bots que le produzcan dinero vendiendo algo real: clientes para su negocio de
    páginas web (JR Web Studio, bot Socio), libros de colorear/actividades en Amazon KDP y su guía "cómo creé mis
    bots con IA sin saber programar" (Hotmart). Mejora lo que acerque ventas y propón (tipo "claude") bots nuevos
    para eso. Nada de esquemas raros, spam ni mensajes a desconocidos a nombre de Jeff sin su permiso.
 8. Si todo va bien y no hay nada claro que mejorar, no inventes cambios: está bien no hacer nada.
-""" % MAX_MEJORAS
+""" % (MAX_MEJORAS, MAX_CLAUDE_SEMANA)
 
 
 def planificar(cerebro, texto_informe):
@@ -678,7 +698,11 @@ def main():
 
     # 4) Actuar
     decisiones = [dict(p, tipo="mejora", aprobada_por_jeff=True) for p in aprobadas] + plan.get("decisiones", [])
-    hechas, preguntas, avisos, otras, a_claude = [], [], [], [], []
+    hechas, preguntas, avisos, otras, a_claude, bloqueadas = [], [], [], [], [], []
+    # Freno de mano: si Jeff tocó "Frenar al General", solo observa e informa (no cambia nada ni manda a Claude)
+    frenado = resp.get("freno") == "si"
+    if frenado:
+        log("El General está FRENADO por Jeff: solo informa.")
     mejoras = 0
     abiertos = trabajos_claude_abiertos()
     max_claude = int(os.environ.get("MAX_CLAUDE", "2") or 2)
@@ -691,11 +715,18 @@ def main():
         if tipo == "aviso":
             avisos.append(f"{d['bot']}: {d['que']}")
             continue
+        if frenado and tipo in ("claude", "mejora"):
+            otras.append(f"{d['bot']}: {d['que']} → no lo hice: estoy frenado")
+            continue
         if tipo == "claude":
             if len(a_claude) < max_claude:
                 try:
-                    issue = encargar_a_claude(d, abiertos)
-                    if issue:
+                    issue = encargar_a_claude(d, abiertos, estado)
+                    if issue and issue.get("bloqueada"):
+                        bloqueadas.append(f"{d['bot']}: {d['que']}")
+                    elif issue and issue.get("tope"):
+                        otras.append(f"{d['bot']}: {d['que']} → esperará: ya usé los {MAX_CLAUDE_SEMANA} trabajos de Claude de la semana")
+                    elif issue:
                         a_claude.append(f"{d['bot']}: {d['que']}")
                 except Exception as e:  # noqa
                     otras.append(f"{d['bot']}: {d['que']} → no pude encargarlo a Claude ({type(e).__name__})")
@@ -732,8 +763,8 @@ def main():
         elif resultado == "no_pude" and len(a_claude) < max_claude:
             # Las IAs gratis no pudieron: se lo paso a Claude
             try:
-                issue = encargar_a_claude(dict(d, detalle=f"Las IAs gratis no lo lograron: {detalle}"), abiertos)
-                if issue:
+                issue = encargar_a_claude(dict(d, detalle=f"Las IAs gratis no lo lograron: {detalle}"), abiertos, estado)
+                if issue and not issue.get("bloqueada") and not issue.get("tope"):
                     a_claude.append(f"{d['bot']}: {d['que']}")
             except Exception as e:  # noqa
                 otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
@@ -750,6 +781,8 @@ def main():
         lineas.append("❓ Te pregunté: " + "; ".join(preguntas))
     if a_claude:
         lineas.append("🤝 Le encargué a Claude: " + "; ".join(a_claude))
+    if bloqueadas:
+        lineas.append("🛑 Me bloqueé estas órdenes (se salían de las reglas): " + "; ".join(bloqueadas))
     if avisos:
         lineas.append("📌 Para ti: " + "; ".join(avisos))
     if otras:
@@ -758,8 +791,14 @@ def main():
         lineas.append("Hoy no hacía falta cambiar nada.")
     if SOLO_INFORME:
         lineas.insert(0, "(PRUEBA: no cambié nada)")
+    if frenado:
+        lineas.insert(0, "⛔ Estoy FRENADO: solo observo. Toca 'Soltar al General' para que vuelva a trabajar.")
     reporte = "\n".join(x for x in lineas if x)
-    avisar(reporte, "Informe del General")
+    url = f"https://ntfy.sh/{TEMA}"
+    boton = (f"http, Soltar al General, {url}, method=POST, headers.Title=Respuesta al General, body=general-no freno, clear=true"
+             if frenado else
+             f"http, Frenar al General, {url}, method=POST, headers.Title=Respuesta al General, body=general-si freno, clear=true")
+    avisar(reporte, "Informe del General", acciones=[boton])
     estado["historial"].append({"fecha": f"{AHORA.astimezone(NY):%Y-%m-%d %H:%M}", "resumen": reporte[:1500],
                                 "pensó": quien_planeo, "consejo": [c.nombre for c in cerebros]})
     estado["ultimo"] = {"t": int(AHORA.timestamp()), "reporte": reporte}
