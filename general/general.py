@@ -327,7 +327,15 @@ def informe(estado):
     partes = [f"Fecha: {AHORA.astimezone(NY):%Y-%m-%d %H:%M} (New York)"]
     partes.append("ESTADO DEL VIGILANTE:\n" + leer("estado/vigilante.json", 2500))
     errores = {}
+    try:
+        apagados = {Path(w["path"]).name for w in gh("actions/workflows?per_page=100").get("workflows", [])
+                    if w.get("state") != "active"}
+    except Exception:
+        apagados = set()
     for nombre, b in BOTS.items():
+        if b["wf"] in apagados:
+            partes.append(f"- {nombre} ({b['wf']}): APAGADO a propósito por Jeff. Ignóralo, no lo arregles ni lo menciones.")
+            continue
         runs = corridas(b["wf"])
         lin = [f"{r.get('conclusion') or r.get('status')} {r.get('created_at', '')[:16]}" for r in runs[:6]]
         txt = f"- {nombre} ({b['wf']}): " + (", ".join(lin) or "sin corridas")
