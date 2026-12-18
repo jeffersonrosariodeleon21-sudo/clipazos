@@ -1,0 +1,686 @@
+"""El General: jefe de todos los bots.
+
+Una vez al día:
+  1. Revisa cómo va cada bot (estado del Vigilante, corridas de GitHub, errores, vistas, operaciones).
+  2. Deshace solo cualquier cambio suyo que haya hecho fallar a un bot.
+  3. Le pregunta a un consejo de IAs gratis (Gemini + Groq + OpenRouter, las que tengan clave) qué mejorar.
+  4. Hace las mejoras él mismo (cambia el código o los ajustes de los bots) si el consejo las aprueba
+     y pasan las pruebas.
+  5. Te manda al teléfono (ntfy) cada decisión que tomó, y te PREGUNTA antes de:
+       - gastar dinero
+       - borrar cuentas, o archivos que él no haya creado
+       - cualquier cosa que él mismo crea que necesita tu permiso
+No usa Claude: cero créditos.
+
+Variables: GEMINI_API_KEY (obligatoria), GROQ_API_KEY y OPENROUTER_API_KEY (opcionales, más cerebros),
+NTFY_TOPIC, GITHUB_TOKEN, GITHUB_REPOSITORY, SOLO_INFORME=si (piensa y avisa pero no cambia nada),
+MAX_MEJORAS (default 3).
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+RAIZ = Path(__file__).resolve().parent.parent
+ESTADO = RAIZ / "estado" / "general.json"
+NY = ZoneInfo("America/New_York")
+REPO = os.environ.get("GITHUB_REPOSITORY", "jeffersonrosariodeleon21-sudo/clipazos")
+TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+TEMA = os.environ.get("NTFY_TOPIC", "").strip()
+SOLO_INFORME = os.environ.get("SOLO_INFORME", "").strip().lower() in ("si", "sí", "1", "true")
+MAX_MEJORAS = int(os.environ.get("MAX_MEJORAS", "3") or 3)
+AHORA = datetime.now(timezone.utc)
+
+# Cada bot: su robot en GitHub y los archivos que son "suyos"
+BOTS = {
+    "Cazaclips": {"wf": "clipazos.yml", "archivos": ["clipazos.py", "publicar.py", "streamers.json"]},
+    "Lentes (analista de Cazaclips)": {"wf": "analista.yml", "archivos": ["analista.py"]},
+    "Mango (Frutinovela)": {"wf": "frutinovela.yml", "archivos": ["frutinovela/diario.py", "frutinovela/render.py"]},
+    "Director (videos de trading)": {"wf": "trading.yml", "archivos": ["trading/diario.py", "trading/plantilla3d.py", "trading/lentes.py"]},
+    "Radar (noticias)": {"wf": "noticias.yml", "archivos": ["noticias/noticias.py"]},
+    "Centinela y Tuercas (vigilante)": {"wf": "vigilante.yml", "archivos": ["vigilante/vigilante.py"]},
+    "Campañas pagadas": {"wf": "campanas.yml", "archivos": ["campana.py"]},
+}
+# Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
+FUERA = {
+    "Trading Master": "Corre en MetaTrader en la PC de Jeff (V20). El General solo ve sus operaciones y su latido.",
+    "Torre, Sofía, Arquitecto y Socio": "Viven en Cloudflare / la Torre, fuera de este repositorio.",
+}
+
+PROHIBIDO_RUTA = re.compile(r"(^\.github/|^\.git/|^fuentes/|\.\.|^estado/pausa\.json$)")
+EXT_OK = (".py", ".json", ".md", ".txt")
+# Si un cambio trae algo de esto, no se aplica solo: se le pregunta a Jeff
+PIDE_PERMISO = re.compile(
+    r"(requests\.delete|method\s*=\s*['\"]DELETE|['\"]DELETE['\"]|delete_?account|deleteChannel|deleteProfile|"
+    r"stripe|paypal|checkout|purchase|billing|subscribe\(|upgrade_plan|rm -rf|shutil\.rmtree|os\.remove|\.unlink\()",
+    re.I)
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+# ---------------------------------------------------------------- HTTP
+def http(url, data=None, headers=None, metodo=None, timeout=120):
+    h = {"User-Agent": "general-bot"}
+    h.update(headers or {})
+    if isinstance(data, (dict, list)):
+        data = json.dumps(data).encode()
+        h.setdefault("Content-Type", "application/json")
+    elif isinstance(data, str):
+        data = data.encode()
+    req = urllib.request.Request(url, data=data, headers=h, method=metodo)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def gh(ruta, crudo=False):
+    h = {"Accept": "application/vnd.github+json"}
+    if TOKEN:
+        h["Authorization"] = f"Bearer {TOKEN}"
+    t = http(f"https://api.github.com/repos/{REPO}/{ruta}", headers=h, timeout=40)
+    return t if crudo else json.loads(t)
+
+
+# ---------------------------------------------------------------- Cerebros (IAs gratis)
+class Cerebro:
+    def __init__(self, nombre, modelos, llamar):
+        self.nombre, self.modelos, self._llamar = nombre, modelos, llamar
+
+    def pensar(self, prompt, grande=False):
+        ultimo = ""
+        for m in self.modelos[:4]:
+            for intento in range(2):
+                try:
+                    t = self._llamar(m, prompt)
+                    if t and t.strip():
+                        log(f"   {self.nombre}/{m}: ok ({len(t)} letras)")
+                        return t, f"{self.nombre}/{m}"
+                except urllib.error.HTTPError as e:
+                    cuerpo = e.read().decode("utf-8", "replace")[:300]
+                    ultimo = f"{m}: HTTP {e.code} {cuerpo}"
+                    if e.code == 429 and intento == 0:
+                        time.sleep(20)
+                        continue
+                except Exception as e:  # noqa
+                    ultimo = f"{m}: {type(e).__name__} {e}"
+                break
+        log(f"   {self.nombre} no respondió: {ultimo[:200]}")
+        return None, None
+
+
+def _preferir(nombres, buenos):
+    def nota(n):
+        n2 = n.lower()
+        for i, b in enumerate(buenos):
+            if b in n2:
+                return i
+        return len(buenos)
+    return sorted(nombres, key=nota)
+
+
+def cerebro_gemini():
+    clave = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not clave:
+        return None
+    hay = []
+    try:
+        t = http(f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key={clave}", timeout=30)
+        for m in json.loads(t).get("models", []):
+            n = m.get("name", "").replace("models/", "")
+            if "generateContent" in m.get("supportedGenerationMethods", []) and n.startswith("gemini") and not any(
+                    x in n for x in ("image", "tts", "audio", "live", "embedding", "vision")):
+                hay.append(n)
+    except Exception as e:  # noqa
+        log("   no pude listar modelos de Gemini:", e)
+    # El más listo primero ("pro"), luego los "flash"
+    hay = sorted(hay, key=lambda n: (0 if "pro" in n else 1 if "flash" in n and "lite" not in n else 2,
+                                      "preview" in n or "exp" in n, [-int(x) for x in re.findall(r"\d+", n)][:2]))
+    modelos = ([os.environ["GENERAL_GEMINI"]] if os.environ.get("GENERAL_GEMINI") else []) + hay + [
+        "gemini-pro-latest", "gemini-flash-latest"]
+
+    def llamar(m, prompt):
+        t = http(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={clave}",
+                 data={"contents": [{"parts": [{"text": prompt}]}],
+                       "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}}, timeout=300)
+        j = json.loads(t)
+        return "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
+    return Cerebro("Gemini", list(dict.fromkeys(modelos)), llamar)
+
+
+def _openai_compat(nombre, base, clave, modelos):
+    def llamar(m, prompt):
+        t = http(f"{base}/chat/completions", headers={"Authorization": f"Bearer {clave}"},
+                 data={"model": m, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}, timeout=300)
+        return json.loads(t)["choices"][0]["message"]["content"]
+    return Cerebro(nombre, modelos, llamar)
+
+
+def cerebro_groq():
+    clave = os.environ.get("GROQ_API_KEY", "").strip()
+    if not clave:
+        return None
+    try:
+        t = http("https://api.groq.com/openai/v1/models", headers={"Authorization": f"Bearer {clave}"}, timeout=30)
+        hay = [m["id"] for m in json.loads(t).get("data", []) if not any(
+            x in m["id"] for x in ("whisper", "tts", "guard", "playai", "compound", "orpheus"))]
+    except Exception as e:  # noqa
+        log("   no pude listar modelos de Groq:", e)
+        hay = []
+    hay = _preferir(hay, ["kimi", "gpt-oss-120b", "qwen3", "llama-4-maverick", "deepseek", "70b"])
+    return _openai_compat("Groq", "https://api.groq.com/openai/v1", clave, hay or ["openai/gpt-oss-120b"])
+
+
+def cerebro_openrouter():
+    clave = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if not clave:
+        return None
+    hay = []
+    try:
+        t = http("https://openrouter.ai/api/v1/models", timeout=30)
+        for m in json.loads(t).get("data", []):
+            p = m.get("pricing", {})
+            if m["id"].endswith(":free") and str(p.get("prompt")) in ("0", "0.0") and str(p.get("completion")) in ("0", "0.0"):
+                hay.append(m["id"])
+    except Exception as e:  # noqa
+        log("   no pude listar modelos de OpenRouter:", e)
+    # Solo modelos gratis (":free"): nunca gasta dinero
+    hay = _preferir(hay, ["deepseek", "qwen3-coder", "kimi", "gpt-oss", "llama-4", "glm", "qwen"])
+    return _openai_compat("OpenRouter", "https://openrouter.ai/api/v1", clave, hay)
+
+
+def sacar_json(texto):
+    if not texto:
+        return None
+    texto = re.sub(r"^```(json)?|```$", "", texto.strip(), flags=re.M).strip()
+    try:
+        return json.loads(texto)
+    except ValueError:
+        pass
+    a, b = texto.find("{"), texto.rfind("}")
+    if a >= 0 and b > a:
+        try:
+            return json.loads(texto[a:b + 1])
+        except ValueError:
+            return None
+    return None
+
+
+# ---------------------------------------------------------------- Memoria del General
+def leer_estado():
+    try:
+        e = json.loads(ESTADO.read_text())
+    except Exception:
+        e = {}
+    for k, v in {"cambios": [], "pendientes": [], "historial": [], "creados": []}.items():
+        e.setdefault(k, v)
+    return e
+
+
+def guardar_estado(e):
+    e["cambios"] = e["cambios"][-60:]
+    e["historial"] = e["historial"][-30:]
+    ESTADO.write_text(json.dumps(e, ensure_ascii=False, indent=1))
+
+
+# ---------------------------------------------------------------- Avisos al teléfono
+def avisar(texto, titulo="General", prioridad="default", acciones=None):
+    log(f"AVISO [{titulo}]:", texto)
+    if not TEMA:
+        return
+    h = {"Title": titulo.encode("utf-8").decode("latin-1", "ignore"), "Priority": prioridad, "Tags": "military_helmet"}
+    if acciones:
+        h["Actions"] = "; ".join(acciones)
+    try:
+        http(f"https://ntfy.sh/{TEMA}", data=texto[:3900], headers=h, timeout=20)
+    except Exception as e:  # noqa
+        log("[aviso] ntfy:", e)
+
+
+def preguntar_a_jeff(p):
+    url = f"https://ntfy.sh/{TEMA}"
+    acciones = [f"http, Sí, hazlo, {url}, method=POST, headers.Title=Respuesta al General, body=general-si {p['id']}, clear=true",
+                f"http, No, {url}, method=POST, headers.Title=Respuesta al General, body=general-no {p['id']}, clear=true"]
+    avisar(f"Necesito tu permiso:\n{p['que']}\n\nPor qué: {p.get('por_que', '')}", "El General pregunta", "high", acciones)
+
+
+def respuestas_de_jeff():
+    """Lee en ntfy los botones Sí/No que tocó Jeff."""
+    if not TEMA:
+        return {}
+    out = {}
+    try:
+        t = http(f"https://ntfy.sh/{TEMA}/json?poll=1&since=14d", timeout=30)
+    except Exception as e:  # noqa
+        log("[aviso] no pude leer respuestas:", e)
+        return {}
+    for linea in t.splitlines():
+        try:
+            ev = json.loads(linea)
+        except ValueError:
+            continue
+        m = re.match(r"general-(si|no)\s+(\S+)", (ev.get("message") or "").strip())
+        if ev.get("event") == "message" and m:
+            out[m[2]] = m[1]
+    return out
+
+
+# ---------------------------------------------------------------- Informe de cómo van los bots
+def corridas(wf, n=8):
+    try:
+        return gh(f"actions/workflows/{wf}/runs?per_page={n}").get("workflow_runs", [])
+    except Exception as e:  # noqa
+        log(f"[aviso] corridas {wf}:", e)
+        return []
+
+
+def error_de_corrida(run):
+    """Últimas líneas del registro del paso que falló."""
+    try:
+        jobs = gh(f"actions/runs/{run['id']}/jobs").get("jobs", [])
+        for j in jobs:
+            if j.get("conclusion") == "failure":
+                texto = gh(f"actions/jobs/{j['id']}/logs", crudo=True)
+                lineas = [re.sub(r"^\S+Z ", "", x) for x in texto.splitlines() if x.strip()]
+                return "\n".join(lineas[-45:])[-3500:]
+    except Exception as e:  # noqa
+        return f"(no pude leer el error: {type(e).__name__})"
+    return ""
+
+
+def leer(ruta, limite=2500):
+    try:
+        return (RAIZ / ruta).read_text()[:limite]
+    except Exception:
+        return ""
+
+
+def resumen_trading():
+    try:
+        ops = json.loads((RAIZ / "estado/operaciones.json").read_text()).get("ops", [])
+    except Exception:
+        return "sin datos"
+    desde = (AHORA - timedelta(days=21)).timestamp()
+    cierres = [o for o in ops if o.get("tipo") == "cierra" and o.get("t", 0) >= desde]
+    total = round(sum(o.get("resultado", 0) for o in cierres), 2)
+    por = {}
+    for o in cierres:
+        por.setdefault(o.get("estrategia", "?"), []).append(o.get("resultado", 0))
+    det = ", ".join(f"{k}: {len(v)} cierres, ${round(sum(v), 2)}" for k, v in por.items())
+    saldo = cierres[-1].get("saldo") if cierres else "?"
+    return f"Últimos 21 días: {len(cierres)} cierres, resultado ${total}, saldo ${saldo}. Por estrategia: {det or 'ninguna'}"
+
+
+def informe(estado):
+    partes = [f"Fecha: {AHORA.astimezone(NY):%Y-%m-%d %H:%M} (New York)"]
+    partes.append("ESTADO DEL VIGILANTE:\n" + leer("estado/vigilante.json", 2500))
+    errores = {}
+    for nombre, b in BOTS.items():
+        runs = corridas(b["wf"])
+        lin = [f"{r.get('conclusion') or r.get('status')} {r.get('created_at', '')[:16]}" for r in runs[:6]]
+        txt = f"- {nombre} ({b['wf']}): " + (", ".join(lin) or "sin corridas")
+        fallida = next((r for r in runs if r.get("conclusion") == "failure"), None)
+        if fallida and runs and runs[0].get("conclusion") == "failure":
+            errores[nombre] = error_de_corrida(fallida)
+        partes.append(txt)
+    for nombre, e in errores.items():
+        partes.append(f"ERROR DE {nombre} (última corrida):\n{e}")
+    partes.append("VISTAS DE LOS CLIPS (Lentes):\n" + leer("estado/analista.json", 2500))
+    partes.append("VIDEOS DE TRADING:\n" + leer("estado/trading.json", 2000))
+    partes.append("FRUTINOVELA:\n" + leer("estado/frutinovela.json", 400)
+                  + "\nCapítulos escritos: " + ", ".join(sorted(p.stem for p in (RAIZ / "frutinovela/episodios").glob("*.json"))))
+    partes.append("TRADING MASTER (MetaTrader, en la PC de Jeff, el General NO lo puede cambiar):\n" + resumen_trading())
+    partes.append("BOTS FUERA DE ESTE REPOSITORIO:\n" + "\n".join(f"- {k}: {v}" for k, v in FUERA.items()))
+    hist = estado["historial"][-8:]
+    if hist:
+        partes.append("TUS DECISIONES ANTERIORES (no repitas lo mismo si no funcionó):\n" + "\n".join(
+            f"- {h.get('fecha')}: {h.get('resumen', '')[:300]}" for h in hist))
+    cambios = [c for c in estado["cambios"][-15:]]
+    if cambios:
+        partes.append("TUS CAMBIOS RECIENTES Y CÓMO TERMINARON:\n" + "\n".join(
+            f"- {c['fecha']} [{c['estado']}] {c['bot']}: {c['que']}" for c in cambios))
+    pend = [p for p in estado["pendientes"] if p.get("estado") == "esperando"]
+    if pend:
+        partes.append("PREGUNTAS QUE JEFF AÚN NO CONTESTA (no las repitas):\n" + "\n".join(f"- {p['que']}" for p in pend))
+    archivos = [f"{p.relative_to(RAIZ)} ({p.stat().st_size // 1024} KB)" for p in sorted(RAIZ.rglob("*"))
+                if p.is_file() and p.suffix in (".py", ".json") and ".git" not in p.parts and "estado" not in p.parts
+                and "episodios" not in p.parts]
+    partes.append("ARCHIVOS QUE PUEDES MEJORAR:\n" + ", ".join(archivos))
+    return "\n\n".join(partes)
+
+
+REGLAS = """Eres EL GENERAL, el jefe de todos los bots de Jeff (un creador de contenido y trader en New Jersey que no es
+técnico). Sus bots corren gratis en GitHub Actions. Tu trabajo: que cada bot funcione y mejore sus resultados
+(más vistas y seguidores en TikTok/Instagram, videos más virales, noticias útiles, cero fallas).
+Tienes permiso para mejorar los bots tú solo, SIN preguntarle, con estas reglas que NO puedes romper:
+1. Nunca gastar dinero: nada de planes de pago, APIs de pago ni compras. Si algo cuesta, PREGUNTA.
+2. Nunca borrar cuentas, ni archivos que tú no hayas creado. Si hace falta, PREGUNTA.
+3. Si crees que algo necesita su aprobación (algo arriesgado, que cambie mucho su contenido, o que no se pueda
+   deshacer), PREGUNTA.
+4. Nada de usar Claude ni nada que gaste créditos de Claude.
+5. Solo puedes cambiar archivos .py/.json/.md/.txt de este repositorio (nunca .github/, ni secretos).
+6. Cambios pequeños y seguros: arreglar errores primero, luego mejoras que se puedan medir. Máximo %d mejoras.
+7. Trading Master está en la PC de Jeff: no lo puedes cambiar; si ves algo, ponlo como "aviso" para Jeff.
+8. Si todo va bien y no hay nada claro que mejorar, no inventes cambios: está bien no hacer nada.
+""" % MAX_MEJORAS
+
+
+def planificar(cerebro, texto_informe):
+    prompt = REGLAS + """
+INFORME DE HOY:
+""" + texto_informe + """
+
+Responde SOLO con este JSON:
+{"resumen": "2-3 frases sencillas en español para Jeff sobre cómo van sus bots",
+ "decisiones": [
+   {"tipo": "mejora" | "preguntar" | "aviso",
+    "bot": "nombre del bot",
+    "que": "qué vas a hacer, en palabras sencillas",
+    "por_que": "por qué, con el dato del informe que lo justifica",
+    "archivos": ["rutas exactas de ARCHIVOS QUE PUEDES MEJORAR que hay que cambiar"]}
+ ]}
+"mejora" = lo haces tú solo. "preguntar" = necesitas el permiso de Jeff. "aviso" = solo le informas."""
+    t, quien = cerebro.pensar(prompt)
+    return sacar_json(t), quien
+
+
+# ---------------------------------------------------------------- Hacer una mejora
+def ruta_ok(ruta):
+    return bool(ruta) and not PROHIBIDO_RUTA.search(ruta) and ruta.endswith(EXT_OK) and not ruta.startswith("/")
+
+
+def proponer_cambio(cerebro, d):
+    textos = []
+    for ruta in d.get("archivos", [])[:3]:
+        if ruta_ok(ruta) and (RAIZ / ruta).is_file():
+            textos.append(f"===== ARCHIVO: {ruta}\n{(RAIZ / ruta).read_text()}")
+    if not textos:
+        return None, None
+    prompt = REGLAS + f"""
+TAREA: {d['que']}
+POR QUÉ: {d.get('por_que', '')}
+
+{chr(10).join(textos)}
+
+Escribe el cambio como reemplazos exactos. "buscar" debe ser un trozo que aparezca UNA sola vez en el archivo,
+copiado letra por letra (con sus espacios). Cambia lo mínimo. Para un archivo NUEVO usa "nuevo": true y "contenido".
+Responde SOLO con este JSON:
+{{"explicacion": "en palabras sencillas, qué cambia",
+  "cambios": [{{"archivo": "ruta", "buscar": "texto exacto", "reemplazar": "texto nuevo"}}]}}"""
+    t, quien = cerebro.pensar(prompt, grande=True)
+    return sacar_json(t), quien
+
+
+def aplicar_en_memoria(propuesta):
+    """Devuelve ({ruta: texto_nuevo}, nuevos, error)."""
+    nuevos_txt, nuevos = {}, []
+    for c in (propuesta or {}).get("cambios", [])[:8]:
+        ruta = (c.get("archivo") or "").strip()
+        if not ruta_ok(ruta):
+            return None, None, f"archivo no permitido: {ruta}"
+        p = RAIZ / ruta
+        if c.get("nuevo"):
+            if p.exists():
+                return None, None, f"{ruta} ya existe"
+            nuevos_txt[ruta] = c.get("contenido", "")
+            nuevos.append(ruta)
+            continue
+        actual = nuevos_txt.get(ruta) if ruta in nuevos_txt else (p.read_text() if p.is_file() else None)
+        if actual is None:
+            return None, None, f"{ruta} no existe"
+        buscar = c.get("buscar", "")
+        if not buscar or actual.count(buscar) != 1:
+            return None, None, f"en {ruta} el texto a reemplazar aparece {actual.count(buscar) if buscar else 0} veces"
+        nuevos_txt[ruta] = actual.replace(buscar, c.get("reemplazar", ""), 1)
+    if not nuevos_txt:
+        return None, None, "no trajo cambios"
+    return nuevos_txt, nuevos, None
+
+
+def diff(ruta, nuevo):
+    viejo = (RAIZ / ruta).read_text() if (RAIZ / ruta).is_file() else ""
+    import difflib
+    return "".join(difflib.unified_diff(viejo.splitlines(True), nuevo.splitlines(True), f"a/{ruta}", f"b/{ruta}", n=2))
+
+
+def probar(textos):
+    """Python que compila y JSON válido."""
+    import py_compile
+    import tempfile
+    for ruta, txt in textos.items():
+        if ruta.endswith(".json"):
+            try:
+                json.loads(txt)
+            except ValueError as e:
+                return f"{ruta}: JSON roto ({e})"
+        if ruta.endswith(".py"):
+            with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
+                f.write(txt)
+            try:
+                py_compile.compile(f.name, doraise=True)
+            except py_compile.PyCompileError as e:
+                return f"{ruta}: no compila ({str(e)[:200]})"
+            finally:
+                os.unlink(f.name)
+    return None
+
+
+def consejo(cerebros, d, el_diff):
+    """Las otras IAs revisan el cambio. Se aplica si la mayoría lo aprueba."""
+    prompt = REGLAS + f"""
+Otro miembro del consejo quiere hacer este cambio en el bot "{d['bot']}".
+OBJETIVO: {d['que']}
+CAMBIO:
+{el_diff[:14000]}
+
+Revísalo como un programador cuidadoso: ¿puede romper el bot? ¿rompe alguna regla? ¿mejora de verdad?
+Responde SOLO con JSON: {{"voto": "si" | "no" | "preguntar", "razon": "una frase"}}
+("preguntar" = está bien, pero Jeff debería aprobarlo primero)."""
+    votos = []
+    for c in cerebros:
+        j = sacar_json(c.pensar(prompt)[0])
+        if j and j.get("voto") in ("si", "no", "preguntar"):
+            votos.append((c.nombre, j["voto"], j.get("razon", "")))
+    return votos
+
+
+def git(*args, check=True):
+    r = subprocess.run(["git", *args], cwd=RAIZ, capture_output=True, text=True)
+    if check and r.returncode:
+        raise RuntimeError(f"git {' '.join(args)}: {r.stderr[:300]}")
+    return r.stdout.strip()
+
+
+def hacer_mejora(d, cerebros, estado, ident):
+    lider = cerebros[0]
+    propuesta, quien = proponer_cambio(lider, d)
+    textos, nuevos, error = aplicar_en_memoria(propuesta)
+    if error:
+        # segunda oportunidad con otro cerebro si hay
+        for otro in cerebros[1:2]:
+            propuesta, quien = proponer_cambio(otro, d)
+            textos, nuevos, error = aplicar_en_memoria(propuesta)
+            if not error:
+                break
+    if error:
+        return "no_pude", f"no logré escribir el cambio ({error})"
+    textos = {r: t for r, t in textos.items() if not ((RAIZ / r).is_file() and (RAIZ / r).read_text() == t)}
+    if not textos:
+        return "no_pude", "el cambio no cambiaba nada"
+    error = probar(textos)
+    if error:
+        return "no_pude", f"el cambio no pasó la prueba ({error})"
+    el_diff = "".join(diff(r, t) for r, t in textos.items())
+    lineas = sum(1 for x in el_diff.splitlines() if x[:1] in "+-" and not x.startswith(("+++", "---")))
+    if lineas > 400:
+        return "preguntar", f"es un cambio grande ({lineas} líneas)"
+    agregado = "\n".join(x for x in el_diff.splitlines() if x.startswith("+"))
+    if PIDE_PERMISO.search(agregado):
+        return "preguntar", "el cambio borra algo o toca pagos/cuentas"
+    revisores = cerebros[1:] or cerebros[:1]
+    votos = consejo(revisores, d, el_diff)
+    si = sum(1 for v in votos if v[1] == "si")
+    if any(v[1] == "preguntar" for v in votos):
+        return "preguntar", "el consejo cree que debes aprobarlo: " + "; ".join(v[2] for v in votos if v[1] == "preguntar")
+    if not votos or si * 2 <= len(votos):
+        return "rechazado", "el consejo lo rechazó: " + "; ".join(f"{v[0]}: {v[2]}" for v in votos)
+    if SOLO_INFORME:
+        return "simulado", (propuesta or {}).get("explicacion", "")
+    for ruta, txt in textos.items():
+        (RAIZ / ruta).parent.mkdir(parents=True, exist_ok=True)
+        (RAIZ / ruta).write_text(txt)
+    git("add", *textos.keys())
+    git("commit", "-q", "-m", f"General: {d['bot']} - {d['que'][:80]}\n\n{(propuesta or {}).get('explicacion', '')[:600]}\n\n[general:{ident}]")
+    estado["creados"].extend(nuevos)
+    return "hecho", f"{(propuesta or {}).get('explicacion', '')[:300]} (lo escribió {quien}; consejo {si}/{len(votos)} a favor)"
+
+
+# ---------------------------------------------------------------- Deshacer lo que salió mal
+def revisar_cambios_anteriores(estado):
+    deshechos = []
+    for c in estado["cambios"]:
+        if c.get("estado") != "hecho":
+            continue
+        wf = BOTS.get(c["bot"], {}).get("wf")
+        cuando = datetime.fromisoformat(c["t"])
+        if not wf:
+            continue
+        despues = [r for r in corridas(wf, 10) if r.get("status") == "completed" and r.get("conclusion")
+                   and datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) > cuando]
+        fallas = [r for r in despues if r.get("conclusion") == "failure"]
+        exitos = [r for r in despues if r.get("conclusion") == "success"]
+        if fallas and not exitos:
+            sha = git("log", "--format=%H", f"--grep=\\[general:{c['id']}\\]", "-1", check=False)
+            if sha and not SOLO_INFORME:
+                r = subprocess.run(["git", "revert", "--no-edit", sha], cwd=RAIZ, capture_output=True, text=True)
+                if r.returncode == 0:
+                    c["estado"] = "deshecho"
+                    deshechos.append(f"{c['bot']}: {c['que']}")
+                else:
+                    subprocess.run(["git", "revert", "--abort"], cwd=RAIZ, capture_output=True)
+                    c["estado"] = "fallo_sin_deshacer"
+                    avisar(f"Mi cambio a {c['bot']} lo hizo fallar y no pude deshacerlo solo. Revísalo: {c['que']}",
+                           "El General", "high")
+        elif len(exitos) >= 2:
+            c["estado"] = "confirmado"
+    return deshechos
+
+
+# ---------------------------------------------------------------- Principal
+def main():
+    os.chdir(RAIZ)
+    estado = leer_estado()
+    cerebros = [c for c in (cerebro_gemini(), cerebro_groq(), cerebro_openrouter()) if c and c.modelos]
+    if not cerebros:
+        avisar("No tengo ninguna IA con clave (falta GEMINI_API_KEY). No pude trabajar hoy.", "El General", "high")
+        sys.exit(1)
+    log("Consejo de IAs:", ", ".join(f"{c.nombre} ({c.modelos[0]})" for c in cerebros))
+
+    # 1) Respuestas de Jeff a preguntas anteriores
+    resp = respuestas_de_jeff()
+    aprobadas = []
+    for p in estado["pendientes"]:
+        if p.get("estado") == "esperando" and p["id"] in resp:
+            p["estado"] = "aprobado" if resp[p["id"]] == "si" else "rechazado"
+            if p["estado"] == "aprobado":
+                aprobadas.append(p)
+        elif p.get("estado") == "esperando" and AHORA - datetime.fromisoformat(p["t"]) > timedelta(days=10):
+            p["estado"] = "vencido"
+    estado["pendientes"] = [p for p in estado["pendientes"] if p.get("estado") == "esperando"
+                            or AHORA - datetime.fromisoformat(p["t"]) < timedelta(days=20)]
+
+    # 2) Deshacer cambios que hicieron fallar a un bot
+    deshechos = revisar_cambios_anteriores(estado)
+
+    # 3) Pensar
+    texto = informe(estado)
+    plan, quien_planeo = planificar(cerebros[0], texto)
+    if not plan:
+        for otro in cerebros[1:]:
+            plan, quien_planeo = planificar(otro, texto)
+            if plan:
+                break
+    if not plan:
+        avisar("Hoy ninguna IA me respondió bien; mañana lo intento otra vez.", "El General")
+        guardar_estado(estado)
+        return
+    log("Plan:", json.dumps(plan, ensure_ascii=False)[:3000])
+
+    # 4) Actuar
+    decisiones = [dict(p, tipo="mejora", aprobada_por_jeff=True) for p in aprobadas] + plan.get("decisiones", [])
+    hechas, preguntas, avisos, otras = [], [], [], []
+    mejoras = 0
+    for i, d in enumerate(decisiones):
+        if not isinstance(d, dict) or not d.get("que"):
+            continue
+        d.setdefault("bot", "General")
+        ident = f"{AHORA:%y%m%d}{i}"
+        tipo = d.get("tipo")
+        if tipo == "aviso":
+            avisos.append(f"{d['bot']}: {d['que']}")
+            continue
+        if tipo == "preguntar":
+            if any(p["que"] == d["que"] and p["estado"] == "esperando" for p in estado["pendientes"]):
+                continue
+            p = {"id": ident, "t": AHORA.isoformat(), "estado": "esperando", **{k: d.get(k) for k in ("bot", "que", "por_que", "archivos")}}
+            estado["pendientes"].append(p)
+            if not SOLO_INFORME:
+                preguntar_a_jeff(p)
+            preguntas.append(f"{d['bot']}: {d['que']}")
+            continue
+        if tipo != "mejora" or mejoras >= MAX_MEJORAS:
+            continue
+        mejoras += 1
+        try:
+            resultado, detalle = hacer_mejora(d, cerebros, estado, ident)
+        except Exception as e:  # noqa  un error en una mejora no tumba el resto
+            subprocess.run(["git", "checkout", "--", "."], cwd=RAIZ, capture_output=True)
+            resultado, detalle = "no_pude", f"error: {type(e).__name__} {str(e)[:150]}"
+        log(f"Mejora '{d['que']}': {resultado} - {detalle}")
+        if resultado == "hecho":
+            estado["cambios"].append({"id": ident, "t": AHORA.isoformat(), "fecha": f"{AHORA.astimezone(NY):%Y-%m-%d}",
+                                      "bot": d["bot"], "que": d["que"], "estado": "hecho", "detalle": detalle})
+            hechas.append(f"{d['bot']}: {d['que']}")
+        elif resultado == "preguntar" and not d.get("aprobada_por_jeff"):
+            p = {"id": ident, "t": AHORA.isoformat(), "estado": "esperando", "bot": d["bot"],
+                 "que": d["que"], "por_que": detalle, "archivos": d.get("archivos")}
+            estado["pendientes"].append(p)
+            if not SOLO_INFORME:
+                preguntar_a_jeff(p)
+            preguntas.append(f"{d['bot']}: {d['que']}")
+        else:
+            otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
+
+    # 5) Informe al teléfono
+    lineas = [plan.get("resumen", "")]
+    if deshechos:
+        lineas.append("↩️ Deshice (había fallado): " + "; ".join(deshechos))
+    if hechas:
+        lineas.append("✅ Mejoré: " + "; ".join(hechas))
+    if preguntas:
+        lineas.append("❓ Te pregunté: " + "; ".join(preguntas))
+    if avisos:
+        lineas.append("📌 Para ti: " + "; ".join(avisos))
+    if otras:
+        lineas.append("⏸ No hice: " + "; ".join(otras))
+    if not (hechas or preguntas or avisos or deshechos):
+        lineas.append("Hoy no hacía falta cambiar nada.")
+    if SOLO_INFORME:
+        lineas.insert(0, "(PRUEBA: no cambié nada)")
+    reporte = "\n".join(x for x in lineas if x)
+    avisar(reporte, "Informe del General")
+    estado["historial"].append({"fecha": f"{AHORA.astimezone(NY):%Y-%m-%d %H:%M}", "resumen": reporte[:1500],
+                                "pensó": quien_planeo, "consejo": [c.nombre for c in cerebros]})
+    estado["ultimo"] = {"t": int(AHORA.timestamp()), "reporte": reporte}
+    guardar_estado(estado)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,77 @@
+name: El General (jefe de los bots)
+
+# Todos los días a las 6:20 AM (New York) revisa a todos los bots, los mejora solo con IAs gratis
+# (Gemini + Groq + OpenRouter) y manda el informe al teléfono. No usa Claude.
+on:
+  schedule:
+    - cron: "20 11 * * *"   # 6:20 AM New York (11:20 UTC en invierno)
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "si = solo pensar y avisar, sin cambiar nada"
+        required: false
+        default: "no"
+        type: choice
+        options: ["no", si]
+
+permissions:
+  contents: write   # para guardar sus mejoras y estado/general.json
+  actions: read     # para ver las corridas y los errores de cada bot
+
+concurrency:
+  group: general
+  cancel-in-progress: false
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, el General tampoco trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+          [ "$v" = true ] && echo "⏸ La Torre tiene activado el botón de pánico: el General no corre." || true
+
+  general:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 60   # para poder deshacer sus propios cambios
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: El General trabaja
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SOLO_INFORME: ${{ github.event.inputs.prueba || 'no' }}
+          MAX_MEJORAS: ${{ vars.GENERAL_MAX_MEJORAS || '3' }}
+        run: |
+          git config user.name "El General"
+          git config user.email "clipazos-bot@users.noreply.github.com"
+          python general/general.py
+
+      - name: Guardar mejoras y memoria
+        if: always()
+        run: |
+          git config user.name "El General"
+          git config user.email "clipazos-bot@users.noreply.github.com"
+          if [ -n "$(git status --porcelain estado/general.json)" ]; then
+            git add estado/general.json && git commit -q -m "General: memoria del día"
+          fi
+          if [ -n "$(git log origin/main..HEAD --oneline)" ]; then
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

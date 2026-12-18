@@ -41,3 +41,14 @@ las noticias y el guion los hace Gemini (gratis) y el video lo hace `trading/pla
 - Necesita el secreto `GEMINI_API_KEY` y el TikTok @themarketrecap0 conectado en Buffer.
 - Probar sin publicar: Actions → "Videos de trading" → Run workflow → publicar = `no` (el video queda en Artifacts).
 - Variable `TRADING_PUBLICAR`: `si` (default), `borrador` o `no`.
+
+## El General (jefe de todos los bots)
+Robot `general/general.py` (workflow "El General"). Todos los días a las 6:20 AM (New York) revisa a todos los bots,
+arregla errores y los mejora solo, con un consejo de IAs gratis. No usa Claude.
+- Cerebros: Gemini (`GEMINI_API_KEY`, obligatoria) + Groq (`GROQ_API_KEY`) + OpenRouter (`OPENROUTER_API_KEY`, solo modelos gratis).
+  Con más claves, más IAs revisan cada cambio antes de aplicarlo.
+- Cada cambio pasa pruebas y lo vota el consejo. Si un cambio hace fallar a un bot, lo deshace solo al día siguiente.
+- Te pregunta por el teléfono (botones Sí/No en ntfy) antes de gastar dinero, borrar cuentas o archivos que él no creó,
+  o cuando cree que necesita tu permiso.
+- No puede tocar `.github/`, los secretos, ni Trading Master (está en tu PC): ahí solo te avisa.
+- Memoria y decisiones: `estado/general.json`. Probar sin cambiar nada: Actions → "El General" → Run workflow → prueba = `si`.
