@@ -50,7 +50,8 @@ jobs:
 
       - name: Sin token todavía
         if: env.T == ''
-        run: echo "Falta el secreto CLAUDE_CODE_OAUTH_TOKEN; el issue #$ISSUE queda para la reunión semanal con Claude."
+        run: |
+          echo "Falta el secreto CLAUDE_CODE_OAUTH_TOKEN; el issue numero $ISSUE queda para la reunion semanal con Claude."
 
       - name: Claude trabaja
         if: env.T != ''
