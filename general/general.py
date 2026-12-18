@@ -234,6 +234,7 @@ def leer_estado():
 
 
 def guardar_estado(e):
+    e.pop("_resp", None)
     e["cambios"] = e["cambios"][-60:]
     e["historial"] = e["historial"][-30:]
     ESTADO.write_text(json.dumps(e, ensure_ascii=False, indent=1))
@@ -308,7 +309,8 @@ def encargar_a_claude(d, abiertos, estado=None):
     if estado is not None:
         semana = [x for x in estado.setdefault("encargos", []) if AHORA - datetime.fromisoformat(x) < timedelta(days=7)]
         estado["encargos"] = semana
-        if len(semana) >= MAX_CLAUDE_SEMANA:
+        extra = 3 * sum(1 for k, v in estado.get("_resp", {}).items() if k == f"extra-{AHORA:%G-W%V}" and v == "si")
+        if len(semana) >= MAX_CLAUDE_SEMANA + extra:
             log("Tope semanal de trabajos para Claude alcanzado")
             return {"tope": True}
     if any(i.get("title", "")[:60] == titulo[:60] for i in abiertos):
@@ -406,6 +408,19 @@ def informe(estado):
     partes.append("VIDEOS DE TRADING:\n" + leer("estado/trading.json", 2000))
     partes.append("FRUTINOVELA:\n" + leer("estado/frutinovela.json", 400)
                   + "\nCapítulos escritos: " + ", ".join(sorted(p.stem for p in (RAIZ / "frutinovela/episodios").glob("*.json"))))
+    try:
+        cl = json.loads((RAIZ / "estado/clientes.json").read_text())
+        dias = cl.get("dias", [])[-7:]
+        partes.append("SOCIO (clientes sin web para JR Web Studio), últimos días: " + ", ".join(f"{d['fecha']}: {d['propuestos']}" for d in dias)
+                      + f". Total propuestos: {sum(1 for v in cl.get('vistos', {}).values() if v.get('estado') == 'propuesto')}")
+    except Exception:
+        partes.append("SOCIO: todavía sin datos")
+    try:
+        pr = json.loads((RAIZ / "estado/promotor.json").read_text())
+        partes.append("PROMOTOR (videos del Instagram @jr_webstudio), últimos: " + "; ".join(
+            f"{h['fecha']} {h['nicho']} {h['idioma']} modo={h['modo']} voz={h.get('voz')}" for h in pr.get("hechos", [])[-7:]))
+    except Exception:
+        partes.append("PROMOTOR: todavía sin videos")
     partes.append("TRADING MASTER (MetaTrader, en la PC de Jeff, el General NO lo puede cambiar):\n" + resumen_trading())
     partes.append("BOTS FUERA DE ESTE REPOSITORIO:\n" + "\n".join(f"- {k}: {v}" for k, v in FUERA.items()))
     hist = estado["historial"][-8:]
@@ -451,7 +466,10 @@ Tienes permiso para mejorar los bots tú solo, SIN preguntarle, con estas reglas
    páginas web (JR Web Studio, bot Socio), libros de colorear/actividades en Amazon KDP y su guía "cómo creé mis
    bots con IA sin saber programar" (Hotmart). Mejora lo que acerque ventas y propón (tipo "claude") bots nuevos
    para eso. Nada de esquemas raros, spam ni mensajes a desconocidos a nombre de Jeff sin su permiso.
-8. Si todo va bien y no hay nada claro que mejorar, no inventes cambios: está bien no hacer nada.
+12. AMBICIÓN: quieres ver crecer el negocio de Jeff como si fuera tuyo. Cada día busca al menos UNA jugada para crecer
+   (más vistas, más seguidores, más clientes para JR Web Studio, más ventas) basada en los datos del informe, y piensa
+   en grande: bots nuevos, mejores ideas, probar cosas. Mide si lo de ayer funcionó y redobla lo que sí funciona.
+8. Nunca inventes cambios sin sentido solo por hacer algo: cada jugada debe tener un motivo en los datos.
 """ % (MAX_MEJORAS, MAX_CLAUDE_SEMANA)
 
 
@@ -668,6 +686,7 @@ def main():
 
     # 1) Respuestas de Jeff a preguntas anteriores
     resp = respuestas_de_jeff()
+    estado["_resp"] = resp
     aprobadas = []
     for p in estado["pendientes"]:
         if p.get("estado") == "esperando" and p["id"] in resp:
@@ -771,6 +790,17 @@ def main():
         else:
             otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
 
+    # Se le acabaron los trabajos de Claude de la semana: le pregunta a Jeff si le da más (una vez por semana)
+    semana_id = f"extra-{AHORA:%G-W%V}"
+    if any("ya usé los" in o for o in otras) and semana_id not in estado.setdefault("extra_pedidos", []) and resp.get(semana_id) != "si":
+        estado["extra_pedidos"] = (estado["extra_pedidos"] + [semana_id])[-10:]
+        p = {"id": semana_id, "t": AHORA.isoformat(), "estado": "esperando", "bot": "General",
+             "que": f"Ya usé los {MAX_CLAUDE_SEMANA} trabajos de Claude de esta semana. ¿Me das 3 más?",
+             "por_que": "Tengo más mejoras para hacer crecer tus bots: " + "; ".join(o.split(" → ")[0] for o in otras if "ya usé los" in o)[:500]}
+        if not SOLO_INFORME:
+            preguntar_a_jeff(p)
+        preguntas.append(p["que"])
+
     # 5) Informe al teléfono
     lineas = [plan.get("resumen", "")]
     if deshechos:
@@ -802,6 +832,7 @@ def main():
     estado["historial"].append({"fecha": f"{AHORA.astimezone(NY):%Y-%m-%d %H:%M}", "resumen": reporte[:1500],
                                 "pensó": quien_planeo, "consejo": [c.nombre for c in cerebros]})
     estado["ultimo"] = {"t": int(AHORA.timestamp()), "reporte": reporte}
+    estado.pop("_resp", None)
     if SOLO_INFORME:
         return  # en prueba no guarda nada: mañana el General de verdad empieza limpio
     guardar_estado(estado)
