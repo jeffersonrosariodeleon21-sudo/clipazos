@@ -130,6 +130,24 @@
    "simbolo": "",
    "lado": "",
    "texto": "Pausa por noticia roja hasta 02:04: La inflación del IPC de Malasia se mantiene en el 1,9% en noviembre"
+  },
+  {
+   "id": "yvBwpOS2qqoe",
+   "t": 1797600923,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "XAUUSD.sim: parcial tomada (0.01 lotes) a 1.0R"
+  },
+  {
+   "id": "yOhk0tkcaaWZ",
+   "t": 1797600923,
+   "tipo": "cierra",
+   "simbolo": "XAUUSD.sim",
+   "estrategia": "A",
+   "resultado": 43.36,
+   "saldo": 9996.18,
+   "parcial": true
   }
  ],
  "resumen_semana": ""
