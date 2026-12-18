@@ -109,6 +109,19 @@
    "simbolo": "",
    "lado": "",
    "texto": "Pausa por noticia roja hasta 19:32: Japan November core CPI rises 2.6% y/y, as expected, the fastest pace in a year"
+  },
+  {
+   "id": "z555UXsoQZUE",
+   "t": 1797562801,
+   "tipo": "abre",
+   "simbolo": "XAUUSD.sim",
+   "lado": "VENTA",
+   "estrategia": "A",
+   "lotes": 0.03,
+   "entrada": 3679.36,
+   "sl": 3722.618,
+   "tp": 3549.586,
+   "riesgo": 130.0
   }
  ],
  "resumen_semana": ""
