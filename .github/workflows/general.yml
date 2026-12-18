@@ -16,7 +16,8 @@ on:
 
 permissions:
   contents: write   # para guardar sus mejoras y estado/general.json
-  actions: read     # para ver las corridas y los errores de cada bot
+  actions: write    # para ver las corridas de cada bot y lanzar a Claude
+  issues: write     # para encargarle trabajos difíciles a Claude
 
 concurrency:
   group: general

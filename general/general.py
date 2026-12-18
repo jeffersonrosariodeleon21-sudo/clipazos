@@ -47,6 +47,7 @@ BOTS = {
     "Radar (noticias)": {"wf": "noticias.yml", "archivos": ["noticias/noticias.py"]},
     "Centinela y Tuercas (vigilante)": {"wf": "vigilante.yml", "archivos": ["vigilante/vigilante.py"]},
     "Campañas pagadas": {"wf": "campanas.yml", "archivos": ["campana.py"]},
+    "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py"]},
 }
 # Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
 FUERA = {
@@ -278,6 +279,44 @@ def respuestas_de_jeff():
 
 
 # ---------------------------------------------------------------- Informe de cómo van los bots
+def gh_enviar(ruta, datos):
+    h = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {TOKEN}"}
+    t = http(f"https://api.github.com/repos/{REPO}/{ruta}", data=datos, headers=h, timeout=40)
+    return json.loads(t) if t.strip() else {}
+
+
+def trabajos_claude_abiertos():
+    try:
+        return gh("issues?labels=claude&state=open&per_page=30")
+    except Exception:
+        return []
+
+
+def encargar_a_claude(d, abiertos):
+    """Abre un issue con la etiqueta 'claude' y lanza el robot de Claude para que lo haga."""
+    titulo = f"{d['bot']}: {d['que']}"[:120]
+    if any(i.get("title", "")[:60] == titulo[:60] for i in abiertos):
+        return None
+    cuerpo = (f"**Trabajo difícil que el General le encarga a Claude**\n\n"
+              f"**Qué hacer:** {d['que']}\n\n**Por qué:** {d.get('por_que', '')}\n\n"
+              + (f"**Archivos:** {', '.join(d.get('archivos') or [])}\n\n" if d.get("archivos") else "")
+              + (f"**Detalle:** {d['detalle']}\n\n" if d.get("detalle") else "")
+              + "Sigue las reglas de CLAUDE.md (no gastar dinero, no borrar cuentas ni archivos ajenos, "
+                "no escribirle a nadie a nombre de Jeff sin su permiso).")
+    if SOLO_INFORME:
+        return {"number": 0, "html_url": ""}
+    try:
+        gh_enviar("labels", {"name": "claude", "color": "d97757", "description": "Trabajo para Claude"})
+    except Exception:
+        pass  # ya existe
+    issue = gh_enviar("issues", {"title": titulo, "body": cuerpo, "labels": ["claude"]})
+    try:
+        gh_enviar("actions/workflows/claude.yml/dispatches", {"ref": "main", "inputs": {"issue": str(issue["number"])}})
+    except Exception as e:  # noqa
+        log("[aviso] no pude lanzar a Claude (queda para la reunión semanal):", e)
+    return issue
+
+
 def corridas(wf, n=8):
     try:
         return gh(f"actions/workflows/{wf}/runs?per_page={n}").get("workflow_runs", [])
@@ -359,6 +398,9 @@ def informe(estado):
     if cambios:
         partes.append("TUS CAMBIOS RECIENTES Y CÓMO TERMINARON:\n" + "\n".join(
             f"- {c['fecha']} [{c['estado']}] {c['bot']}: {c['que']}" for c in cambios))
+    abiertos = trabajos_claude_abiertos()
+    if abiertos:
+        partes.append("TRABAJOS QUE CLAUDE YA TIENE ABIERTOS (no los repitas):\n" + "\n".join(f"- {i['title']}" for i in abiertos))
     pend = [p for p in estado["pendientes"] if p.get("estado") == "esperando"]
     if pend:
         partes.append("PREGUNTAS QUE JEFF AÚN NO CONTESTA (no las repitas):\n" + "\n".join(f"- {p['que']}" for p in pend))
@@ -381,6 +423,13 @@ Tienes permiso para mejorar los bots tú solo, SIN preguntarle, con estas reglas
 5. Solo puedes cambiar archivos .py/.json/.md/.txt de este repositorio (nunca .github/, ni secretos).
 6. Cambios pequeños y seguros: arreglar errores primero, luego mejoras que se puedan medir. Máximo %d mejoras.
 7. Trading Master está en la PC de Jeff: no lo puedes cambiar; si ves algo, ponlo como "aviso" para Jeff.
+9. Tienes a CLAUDE como socio para los trabajos difíciles (tipo "claude"): crear un bot nuevo completo, cambios
+   grandes en varios archivos, arreglos que no salen con cambios pequeños, o investigar algo a fondo. Claude gasta
+   del plan de Jeff: úsalo solo cuando valga la pena (máximo 2 por día) y no repitas trabajos que ya tiene abiertos.
+10. META DE DINERO: Jeff quiere bots que le produzcan dinero vendiendo algo real: clientes para su negocio de
+   páginas web (JR Web Studio, bot Socio), libros de colorear/actividades en Amazon KDP y su guía "cómo creé mis
+   bots con IA sin saber programar" (Hotmart). Mejora lo que acerque ventas y propón (tipo "claude") bots nuevos
+   para eso. Nada de esquemas raros, spam ni mensajes a desconocidos a nombre de Jeff sin su permiso.
 8. Si todo va bien y no hay nada claro que mejorar, no inventes cambios: está bien no hacer nada.
 """ % MAX_MEJORAS
 
@@ -393,13 +442,13 @@ INFORME DE HOY:
 Responde SOLO con este JSON:
 {"resumen": "2-3 frases sencillas en español para Jeff sobre cómo van sus bots",
  "decisiones": [
-   {"tipo": "mejora" | "preguntar" | "aviso",
+   {"tipo": "mejora" | "claude" | "preguntar" | "aviso",
     "bot": "nombre del bot",
     "que": "qué vas a hacer, en palabras sencillas",
     "por_que": "por qué, con el dato del informe que lo justifica",
     "archivos": ["rutas exactas de ARCHIVOS QUE PUEDES MEJORAR que hay que cambiar"]}
  ]}
-"mejora" = lo haces tú solo. "preguntar" = necesitas el permiso de Jeff. "aviso" = solo le informas."""
+"mejora" = lo haces tú solo. "claude" = trabajo difícil que le encargas a Claude. "preguntar" = necesitas el permiso de Jeff. "aviso" = solo le informas."""
     t, quien = cerebro.pensar(prompt)
     return sacar_json(t), quien
 
@@ -628,8 +677,10 @@ def main():
 
     # 4) Actuar
     decisiones = [dict(p, tipo="mejora", aprobada_por_jeff=True) for p in aprobadas] + plan.get("decisiones", [])
-    hechas, preguntas, avisos, otras = [], [], [], []
+    hechas, preguntas, avisos, otras, a_claude = [], [], [], [], []
     mejoras = 0
+    abiertos = trabajos_claude_abiertos()
+    max_claude = int(os.environ.get("MAX_CLAUDE", "2") or 2)
     for i, d in enumerate(decisiones):
         if not isinstance(d, dict) or not d.get("que"):
             continue
@@ -638,6 +689,15 @@ def main():
         tipo = d.get("tipo")
         if tipo == "aviso":
             avisos.append(f"{d['bot']}: {d['que']}")
+            continue
+        if tipo == "claude":
+            if len(a_claude) < max_claude:
+                try:
+                    issue = encargar_a_claude(d, abiertos)
+                    if issue:
+                        a_claude.append(f"{d['bot']}: {d['que']}")
+                except Exception as e:  # noqa
+                    otras.append(f"{d['bot']}: {d['que']} → no pude encargarlo a Claude ({type(e).__name__})")
             continue
         if tipo == "preguntar":
             if any(p["que"] == d["que"] and p["estado"] == "esperando" for p in estado["pendientes"]):
@@ -668,6 +728,14 @@ def main():
             if not SOLO_INFORME:
                 preguntar_a_jeff(p)
             preguntas.append(f"{d['bot']}: {d['que']}")
+        elif resultado == "no_pude" and len(a_claude) < max_claude:
+            # Las IAs gratis no pudieron: se lo paso a Claude
+            try:
+                issue = encargar_a_claude(dict(d, detalle=f"Las IAs gratis no lo lograron: {detalle}"), abiertos)
+                if issue:
+                    a_claude.append(f"{d['bot']}: {d['que']}")
+            except Exception as e:  # noqa
+                otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
         else:
             otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
 
@@ -679,11 +747,13 @@ def main():
         lineas.append("✅ Mejoré: " + "; ".join(hechas))
     if preguntas:
         lineas.append("❓ Te pregunté: " + "; ".join(preguntas))
+    if a_claude:
+        lineas.append("🤝 Le encargué a Claude: " + "; ".join(a_claude))
     if avisos:
         lineas.append("📌 Para ti: " + "; ".join(avisos))
     if otras:
         lineas.append("⏸ No hice: " + "; ".join(otras))
-    if not (hechas or preguntas or avisos or deshechos):
+    if not (hechas or preguntas or avisos or deshechos or a_claude):
         lineas.append("Hoy no hacía falta cambiar nada.")
     if SOLO_INFORME:
         lineas.insert(0, "(PRUEBA: no cambié nada)")
