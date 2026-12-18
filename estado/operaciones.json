@@ -122,6 +122,14 @@
    "sl": 3722.618,
    "tp": 3549.586,
    "riesgo": 130.0
+  },
+  {
+   "id": "KLspvMoazsVD",
+   "t": 1797575400,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Pausa por noticia roja hasta 02:04: La inflación del IPC de Malasia se mantiene en el 1,9% en noviembre"
   }
  ],
  "resumen_semana": ""
