@@ -124,6 +124,7 @@ def ficha(el):
 
 # ---------------------------------------------------------------- 2) Gemini
 MODELOS = []
+SIN_BUSQUEDA = []  # si la búsqueda de Google se queda sin cupo, se deja de intentar en esta corrida
 
 
 def modelos():
@@ -143,21 +144,29 @@ def modelos():
 
 
 def gemini(prompt, buscar=False):
-    if not CLAVE:
+    if not CLAVE or (buscar and SIN_BUSQUEDA):
         return None
     cuerpo = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.4}}
     if buscar:
         cuerpo["tools"] = [{"google_search": {}}]
     else:
         cuerpo["generationConfig"]["responseMimeType"] = "application/json"
-    for m in modelos()[:4]:
-        try:
-            t = http(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={CLAVE}",
-                     data=cuerpo, timeout=120)
-            partes = json.loads(t)["candidates"][0]["content"]["parts"]
-            return "".join(p.get("text", "") for p in partes)
-        except Exception as e:  # noqa
-            log(f"[aviso] gemini {m}: {str(e)[:120]}")
+    llenos = 0
+    for intento in range(2):
+        for m in modelos()[:4]:
+            try:
+                t = http(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={CLAVE}",
+                         data=cuerpo, timeout=90)
+                partes = json.loads(t)["candidates"][0]["content"]["parts"]
+                return "".join(p.get("text", "") for p in partes)
+            except Exception as e:  # noqa
+                llenos += "429" in str(e)
+                log(f"[aviso] gemini {m}: {str(e)[:120]}")
+        if buscar:
+            SIN_BUSQUEDA.append(1)
+            log("[aviso] la búsqueda de Google no tiene cupo ahora: sigo sin confirmar")
+            return None
+        time.sleep(40)  # cupo por minuto: esperar y reintentar una vez
     return None
 
 
@@ -247,10 +256,13 @@ def main():
     todos.sort(key=lambda c: -c["puntos"])
     log(f"Nuevos posibles clientes: {len(todos)}")
 
-    elegidos = []
-    for c in todos[:POR_DIA * 3]:
+    elegidos, por_tipo = [], {}
+    for c in todos[:POR_DIA * 40]:
         if len(elegidos) >= POR_DIA:
             break
+        if por_tipo.get(c["tipo_es"], 0) >= 2:
+            continue  # variedad: máximo 2 del mismo tipo por día
+        por_tipo[c["tipo_es"]] = por_tipo.get(c["tipo_es"], 0) + 1
         c, sin_web = confirmar(c)
         if sin_web is False:
             estado["vistos"][c["id"]] = {"nombre": c["nombre"], "estado": "ya_tiene_web", "fecha": hoy}
