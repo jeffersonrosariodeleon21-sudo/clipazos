@@ -358,7 +358,7 @@ OTRAS_IAS = [
     ("Cloudflare", "CLOUDFLARE_AI", "CLOUDFLARE_AI_TOKEN", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]),
     # Sin llave (de la lista free-llm-api-resources): OVHcloud deja 2 pedidos por minuto por modelo; LLM7 es un proxy comunitario
     ("OVHcloud", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", "", ["gpt-oss-120b", "qwen3", "llama-3_3-70b", "deepseek"]),
-    # (apagada: sin llave se agota enseguida en GitHub; sacar token gratis en token.llm7.io) ("LLM7", "https://api.llm7.io/v1", "", ["deepseek-v3", "gpt-4o-mini", "qwen", "codestral", "mistral"]),
+    ("LLM7", "https://api.llm7.io/v1", "LLM7_API_KEY", ["deepseek-v3", "gpt-4o-mini", "qwen", "codestral", "mistral"]),
     # (apagada: no respondió en la prueba) ("Pollinations", "https://text.pollinations.ai/openai", "", ["openai", "mistral"]),  # sin clave
 ]
 
