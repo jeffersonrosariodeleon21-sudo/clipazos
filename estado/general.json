@@ -17,6 +17,15 @@
    "que": "Agregar tiempo límite estricto (timeout de 15 segundos) a las descargas de noticias y fuentes RSS para evitar bloqueos",
    "estado": "hecho",
    "detalle": "Se ajusta el tiempo límite (timeout) de las descargas RSS de 20 a 15 segundos en noticias/noticias.py para evitar que el proceso se quede colgado o supere los límites de tiempo de GitHub Actions. (lo escribió Gemini/gemini-3.6-flash; consejo 2/2 a favor)"
+  },
+  {
+   "id": "2612191",
+   "t": "2026-12-19T19:29:25.457563+00:00",
+   "fecha": "2026-12-19",
+   "bot": "Investigador KDP",
+   "que": "Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal. (lo escribió Aider/gemini/gemini-flash-latest; consejo 4/5 a favor)"
   }
  ],
  "pendientes": [
@@ -87,18 +96,41 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-19 14:29",
+   "resumen": "Cumpliendo la orden directa de Jeff para diversificar visualmente los videos 3D de trading sin costo alguno. Además, reparamos y optimizamos el Investigador de KDP tras detectar un fallo reciente en su última ejecución para asegurar la búsqueda continua de nichos rentables.\n📥 Tus órdenes que recibí: Director: que los videos de trading no se vean iguales. Mantén el estilo oscuro \n✅ Mejoré: Investigador KDP: Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal.\n🆓 Le encargué a Gemini (gratis): Director (videos de trading): Implementar variaciones visuales aleatorias en la plantilla 3D (paletas de colores oscuros, ángulos y movimientos de cámara, transiciones, tipos de gráfico y orden de escenas) guardando un historial para evitar repetir estilos en los últimos 5 videos.",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797707281,
-  "reporte": "Todos los bots siguen operando sin costos y la cuenta de trading cerró la semana segura con $10,043.60 en balance sin riesgo abierto. En los videos de trading los ganchos de formato pregunta alcanzaron 192 vistas frente a 0 de los de error, por lo que prioricé esa estructura. Además, puse a Gemini a ampliar los nichos de búsqueda en Socio para conseguir más clientes para JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir las palabras clave y categorías de búsqueda local en Nueva Jersey incluyendo salones de belleza, contratistas, mecánicos y restaurantes latinos\n📌 Para ti: Trading Master: La cuenta está en pausa por cierre de mercado de fin de semana con saldo en $10,043.60 y cero operaciones abiertas"
+  "t": 1797708565,
+  "reporte": "Cumpliendo la orden directa de Jeff para diversificar visualmente los videos 3D de trading sin costo alguno. Además, reparamos y optimizamos el Investigador de KDP tras detectar un fallo reciente en su última ejecución para asegurar la búsqueda continua de nichos rentables.\n📥 Tus órdenes que recibí: Director: que los videos de trading no se vean iguales. Mantén el estilo oscuro \n✅ Mejoré: Investigador KDP: Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal.\n🆓 Le encargué a Gemini (gratis): Director (videos de trading): Implementar variaciones visuales aleatorias en la plantilla 3D (paletas de colores oscuros, ángulos y movimientos de cámara, transiciones, tipos de gráfico y orden de escenas) guardando un historial para evitar repetir estilos en los últimos 5 videos."
  },
- "ordenes_hechas": [],
+ "ordenes_hechas": [
+  "j1797708304784"
+ ],
  "gemini": [
   "2026-12-19",
   "2026-12-19",
   "2026-12-19",
+  "2026-12-19",
   "2026-12-19"
- ]
+ ],
+ "ordenes_resultado": {
+  "j1797708304784": {
+   "t": "2026-12-19T19:29:25.457563+00:00",
+   "resumen": "Hice: Investigador KDP: Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal.; Se lo pasé a Gemini/Aider: Director (videos de trading): Implementar variaciones visuales aleatorias en la plantilla 3D (paletas de colores oscuros, ángulos y movimientos de cámara, transiciones, tipos de gráfico y orden de escenas) guardando un historial para evitar repetir estilos en los últimos 5 videos."
+  }
+ }
 }
