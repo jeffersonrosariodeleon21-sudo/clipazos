@@ -166,8 +166,10 @@ def cerebro_gemini():
 
 
 def _openai_compat(nombre, base, clave, modelos):
+    extra = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"} if "github.ai" in base else {}
+
     def llamar(m, prompt):
-        t = http(f"{base}/chat/completions", headers={"Authorization": f"Bearer {clave}"},
+        t = http(f"{base}/chat/completions", headers={"Authorization": f"Bearer {clave}", **extra},
                  data={"model": m, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}, timeout=300)
         return json.loads(t)["choices"][0]["message"]["content"]
     return Cerebro(nombre, modelos, llamar)
