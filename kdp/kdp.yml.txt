@@ -1,0 +1,54 @@
+# COPIAR a .github/workflows/kdp.yml (Claude no tiene permiso para crear workflows)
+name: Investigador KDP
+
+# Los sábados (9:00 AM New York) investiga con Gemini (gratis) qué temas de sopas de letras y mandalas
+# tienen demanda y poca competencia en Amazon KDP, y los guarda en estado/kdp.json para la Fábrica de libros
+# (que trabaja el domingo). No publica nada, no escribe a nadie. No usa Claude.
+on:
+  schedule:
+    - cron: "0 14 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kdp
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  investigar:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Investigar temas de libros
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python kdp/kdp.py
+      - name: Guardar
+        run: |
+          git add estado/kdp.json
+          if ! git diff --cached --quiet; then
+            git config user.name "Investigador KDP"
+            git config user.email "clipazos-bot@users.noreply.github.com"
+            git commit -q -m "KDP: temas de libros de la semana"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

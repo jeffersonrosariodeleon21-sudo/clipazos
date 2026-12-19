@@ -67,6 +67,17 @@ def leer_estado():
         return {"hechos": []}
 
 
+def ideas_kdp(tipo, usados):
+    """Temas que investigó el Investigador de KDP (estado/kdp.json), solo si son de los últimos 14 días."""
+    try:
+        d = json.loads((RAIZ / "estado" / "kdp.json").read_text(encoding="utf-8"))
+        if (dt.date.today() - dt.date.fromisoformat(d["fecha"])).days > 14:
+            return []
+        return [t for t in d.get(tipo, []) if t and t not in usados]
+    except Exception:  # noqa
+        return []
+
+
 def avisar(titulo, msg, link=None):
     log(f"AVISO: {titulo} · {msg}")
     if not NTFY:
@@ -134,13 +145,13 @@ def hacer_sopa(palabras, n, rnd):
     return g, puestas
 
 
-def armar_puzzles(rnd, nombres_usados):
+def armar_puzzles(rnd, nombres_usados, sugeridos=()):
     """Devuelve (tema_libro, [ {titulo, palabras} ]) usando Gemini o las listas propias."""
     puzzles = []
     tema = None
     j = gemini(
         f"Eres editor de libros de sopas de letras en español para adultos mayores (letra grande). Evita estos temas ya usados: "
-        f"{', '.join(nombres_usados[-10:]) or 'ninguno'}. Inventa un tema general nuevo y {N_SOPAS} sopas pequeñas dentro de ese tema. "
+        f"{', '.join(nombres_usados[-10:]) or 'ninguno'}. {('Usa uno de estos temas investigados (con demanda): ' + ', '.join(sugeridos) + '. ') if sugeridos else ''}Inventa un tema general nuevo y {N_SOPAS} sopas pequeñas dentro de ese tema. "
         'Responde SOLO JSON: {"tema":"...","sopas":[{"titulo":"...","palabras":["12 palabras en español, MAYUSCULAS, '
         'sin acentos ni ñ, de 4 a 11 letras, una sola palabra cada una"]}]}')
     try:
@@ -456,10 +467,10 @@ def main():
     rnd = random.Random(f"{hoy}-{len(hechos)}")
     SALIDA.mkdir(exist_ok=True)
     if tipo == "sopa":
-        tema, puzzles = armar_puzzles(rnd, usados)
+        tema, puzzles = armar_puzzles(rnd, usados, ideas_kdp("sopa", usados)[:4])
         paginas = interior_sopa(SALIDA / "interior.pdf", tema, puzzles, rnd)
     else:
-        libres = [t for t in TEMAS_MANDALA if t not in usados] or TEMAS_MANDALA
+        libres = ideas_kdp("mandalas", usados) or [t for t in TEMAS_MANDALA if t not in usados] or TEMAS_MANDALA
         tema = rnd.choice(libres)
         paginas = interior_mandalas(SALIDA / "interior.pdf", tema, rnd)
     f = ficha(tipo, tema, usados)
