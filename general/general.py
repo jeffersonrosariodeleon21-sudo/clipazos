@@ -37,7 +37,8 @@ TEMA = os.environ.get("NTFY_TOPIC", "").strip()
 SOLO_INFORME = os.environ.get("SOLO_INFORME", "").strip().lower() in ("si", "sí", "1", "true")
 if os.environ.get("GITHUB_EVENT_NAME") == "push":  # lo despertó Jeff desde la Torre (puede pedir "solo prueba")
     try:
-        SOLO_INFORME = SOLO_INFORME or bool(json.loads((Path(__file__).resolve().parent.parent / "estado" / "despertar.json").read_text()).get("prueba"))
+        _d = json.loads((Path(__file__).resolve().parent.parent / "estado" / "despertar.json").read_text())
+        SOLO_INFORME = SOLO_INFORME or (bool(_d.get("prueba")) and time.time() - float(_d.get("t", 0)) < 900)
     except Exception:
         pass
 MAX_MEJORAS = int(os.environ.get("MAX_MEJORAS", "8") or 8)
