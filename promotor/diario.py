@@ -11,7 +11,7 @@ No usa Claude.
 Prueba A/B: días alternos con dos estilos de gancho; mide las vistas en Buffer y se queda con el ganador.
 
 Variables: GEMINI_API_KEY, BUFFER_API_KEY_JR, NTFY_TOPIC, GH_TOKEN, GITHUB_REPOSITORY,
-PUBLICAR (no / borrador / si; default no), IDIOMA (auto / es / en), HORA (default 12:15).
+PUBLICAR (no / borrador / si; default no), IDIOMA (auto / es / en), HORA (auto = horario inteligente; o 12:15 / ahora).
 """
 import datetime as dt
 import difflib
@@ -20,6 +20,7 @@ import os
 import random
 import re
 import subprocess
+import statistics
 import sys
 import urllib.request
 from pathlib import Path
@@ -172,6 +173,30 @@ def stats_ab(hechos):
     return r
 
 
+HORAS_PRUEBA = [9, 11, 12, 14, 17, 19, 20]  # horas (New York) que prueba el horario inteligente
+HORA_BASE = 12
+
+
+def stats_horas(hechos):
+    """Mediana de vistas por hora de publicación (solo horas con 2 o más videos medidos)."""
+    por = {}
+    for h in hechos:
+        if isinstance(h.get("vistas"), (int, float)) and isinstance(h.get("hora"), int):
+            por.setdefault(h["hora"], []).append(h["vistas"])
+    return {str(k): {"videos": len(v), "vistas": int(statistics.median(v))} for k, v in sorted(por.items()) if len(v) >= 2}
+
+
+def elegir_hora(est):
+    """Horario inteligente: usa la hora con más vistas; 1 de cada 4 veces prueba otra para seguir aprendiendo."""
+    st = stats_horas(est["hechos"])
+    est["horas"] = st
+    if len(st) >= 3 and random.random() < 0.75:
+        return int(max(st, key=lambda k: st[k]["vistas"]))
+    if st and len(st) < 3 or random.random() < 0.25:
+        return random.choice([h for h in HORAS_PRUEBA if str(h) not in st] or HORAS_PRUEBA)
+    return int(max(st, key=lambda k: st[k]["vistas"])) if st else HORA_BASE
+
+
 def elegir_ab(est):
     """Días alternos A/B; cuando las dos tienen MIN_AB medidos, gana la de más vistas (3 de cada 4 días)."""
     hechos = est["hechos"]
@@ -208,6 +233,7 @@ def medir_ab(est):
     except Exception as e:  # noqa
         log("medir A/B:", str(e)[:200])
     est["ab"] = stats_ab(est["hechos"])
+    est["horas"] = stats_horas(est["hechos"])
 
 
 def guion_gemini(nicho, lang, hechos, ab="A"):
@@ -392,9 +418,12 @@ def main():
     else:
         modo = PUBLICAR
 
-    link, post_id = None, None
+    link, post_id, hora_pub = None, None, None
     if modo in ("si", "borrador") and os.environ.get("BUFFER_API_KEY_JR"):
-        hora = os.environ.get("HORA", "").strip().lower() or "12:15"
+        hora = os.environ.get("HORA", "").strip().lower() or "auto"
+        if hora in ("auto", "12:15"):  # 12:15 es lo que manda el workflow por costumbre: cuenta como automático
+            hora = f"{elegir_hora(est)}:15"
+            log("Horario inteligente: hoy publico a las", hora, "· marcador", est.get("horas"))
         if hora == "ahora":
             cuando = hoy + dt.timedelta(minutes=12)  # lo antes posible (Buffer pide unos minutos de margen)
         else:
@@ -402,6 +431,7 @@ def main():
             cuando = hoy.replace(hour=hh, minute=mm, second=0, microsecond=0)
             if cuando < hoy + dt.timedelta(minutes=20):
                 cuando += dt.timedelta(days=1)
+        hora_pub = cuando.astimezone(NY).hour
         url = subir_publico(video, f"promotor-{hoy:%Y%m%d-%H%M}")
         canal, post_id = programar(url, g, cuando, modo == "borrador")
         link = url
@@ -413,7 +443,7 @@ def main():
                f"No se publicó (modo {modo}). Tema: {tipo} ({'español' if lang == 'es' else 'inglés'}), {nota_voz}.")
     est["hechos"].append({"fecha": f"{hoy:%Y-%m-%d}", "nicho": nicho["id"], "idioma": lang, "modo": modo,
                           "gancho": g["escenas"][0]["pantalla"], "voz": parecido, "video": link,
-                          "ab": g.get("ab"), "post_id": post_id if modo == "si" else None, "vistas": None})
+                          "ab": g.get("ab"), "hora": hora_pub if modo == "si" else None, "post_id": post_id if modo == "si" else None, "vistas": None})
     est["hechos"] = est["hechos"][-90:]
     est["ultimo_idioma"] = lang
     ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1))

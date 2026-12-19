@@ -526,7 +526,8 @@ def informe(estado):
     try:
         pr = json.loads((RAIZ / "estado/promotor.json").read_text())
         partes.append("PROMOTOR (videos del Instagram @jr_webstudio), últimos: " + "; ".join(
-            f"{h['fecha']} {h['nicho']} {h['idioma']} modo={h['modo']} voz={h.get('voz')}" for h in pr.get("hechos", [])[-7:]))
+            f"{h['fecha']} {h['nicho']} {h['idioma']} modo={h['modo']} voz={h.get('voz')}" for h in pr.get("hechos", [])[-7:])
+                      + f". Horario inteligente (vistas por hora NY): {pr.get('horas') or 'aún aprendiendo'}")
     except Exception:
         partes.append("PROMOTOR: todavía sin videos")
     partes.append("TRADING MASTER (MetaTrader, en la PC de Jeff, el General NO lo puede cambiar):\n" + resumen_trading())
