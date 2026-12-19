@@ -134,14 +134,14 @@ def gemini(prompt):
 
 ESTILOS = {
     "es": "español latino neutro, cercano y con energía, como un creador de contenido de Nueva York",
-    "en": "natural American English, friendly and energetic, like a local creator in New Jersey",
+    "en": "natural American English, friendly and energetic, like a friendly local creator",
 }
 
 
 def guion_gemini(nicho, lang, hechos):
     tipo = nicho[lang][0]
     usados = "; ".join(h.get("gancho", "") for h in hechos[-15:])
-    p = f"""Escribe el guion de un reel de Instagram de 28-35 segundos para JR Web Studio, un negocio de New Jersey que
+    p = f"""Escribe el guion de un reel de Instagram de 28-35 segundos para JR Web Studio, un negocio que
 hace páginas web modernas para negocios locales (NO digas dónde está ubicado ni menciones New Jersey). Este video le habla a dueños de un/una {tipo}.
 Idioma: SOLO {'español' if lang == 'es' else 'inglés'} ({ESTILOS[lang]}). No mezcles idiomas.
 Estructura FIJA de 6 escenas, en este orden de "tipo": gancho, antes, construye, telefono, lista, cta.
