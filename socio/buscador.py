@@ -43,13 +43,18 @@ TIPOS = {
     "shop": {"hairdresser": 5, "beauty": 5, "barber": 5, "nails": 4, "tattoo": 3, "bakery": 3, "florist": 3,
              "car_repair": 4, "tyres": 3, "tailor": 2, "laundry": 2, "dry_cleaning": 2, "pet_grooming": 3,
              "clothes": 2, "furniture": 2, "cosmetics": 2, "deli": 2, "butcher": 2, "car": 3,
-             "car_detailing": 5, "auto_repair": 5, "mechanic": 5, "hardware": 3, "locksmith": 4},
+             "car_detailing": 5, "auto_repair": 5, "mechanic": 5, "hardware": 3, "locksmith": 4,
+             "beauty_salon": 5, "hair_salon": 5, "nail_salon": 4, "spa": 4},
     "amenity": {"restaurant": 4, "cafe": 3, "fast_food": 3, "dentist": 4, "car_wash": 4, "driving_school": 3,
-                "veterinary": 3, "ice_cream": 2, "gym": 3, "daycare": 3, "laundry": 3},
+                "veterinary": 3, "ice_cream": 2, "gym": 3, "daycare": 3, "laundry": 3,
+                "mexican_restaurant": 4, "colombian_restaurant": 4, "peruvian_restaurant": 4,
+                "salvadoran_restaurant": 4, "dominican_restaurant": 4, "cuban_restaurant": 4,
+                "puerto_rican_restaurant": 4, "latin_restaurant": 4, "pupuseria": 4, "taqueria": 4},
     "craft": {"electrician": 5, "plumber": 5, "hvac": 5, "carpenter": 4, "painter": 4, "roofer": 5,
               "photographer": 3, "caterer": 3, "cleaning": 5, "contractor": 5, "landscaping": 5,
               "builder": 5, "handyman": 5, "masonry": 4, "flooring": 4, "paving": 4, "pest_control": 4,
-              "moving": 4, "tree_service": 4, "window_cleaning": 4},
+              "moving": 4, "tree_service": 4, "window_cleaning": 4, "general_contractor": 5,
+              "roofing_contractor": 5, "plumbing_contractor": 5, "electrical_contractor": 5},
     "office": {"insurance": 3, "accountant": 4, "tax_advisor": 4, "lawyer": 3, "estate_agent": 3,
                "architect": 4, "consulting": 3, "security": 3},
 }
@@ -65,7 +70,15 @@ NOMBRE_TIPO = {"hairdresser": "peluquería", "beauty": "salón de belleza", "bar
                "handyman": "reparaciones generales", "masonry": "albañilería", "flooring": "pisos y alfombras",
                "paving": "pavimentación y asfalto", "pest_control": "control de plagas", "moving": "mudanzas",
                "tree_service": "corte y poda de árboles", "window_cleaning": "limpieza de ventanas", "architect": "arquitecto",
-               "consulting": "consultoría", "security": "seguridad", "estate_agent": "bienes raíces"}
+               "consulting": "consultoría", "security": "seguridad", "estate_agent": "bienes raíces",
+               "beauty_salon": "salón de belleza", "hair_salon": "salón de belleza y peluquería", "nail_salon": "salón de uñas",
+               "spa": "spa y estética", "mexican_restaurant": "restaurante mexicano", "colombian_restaurant": "restaurante colombiano",
+               "peruvian_restaurant": "restaurante peruano", "salvadoran_restaurant": "restaurante salvadoreño",
+               "dominican_restaurant": "restaurante dominicano", "cuban_restaurant": "restaurante cubano",
+               "puerto_rican_restaurant": "restaurante puertorriqueño", "latin_restaurant": "restaurante latino",
+               "pupuseria": "pupusería", "taqueria": "taquería", "general_contractor": "contratista general",
+               "roofing_contractor": "contratista de techos", "plumbing_contractor": "contratista de plomería",
+               "electrical_contractor": "contratista eléctrico"}
 
 
 def log(*a):
