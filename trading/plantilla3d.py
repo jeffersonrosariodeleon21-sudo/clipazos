@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plantilla 3D cinematográfica para videos de trading (estilo oscuro profesional).
+"""Plantilla 3D cinematográfica para videos de trading (estilo oscuro profesional con variaciones aleatorias).
 Uso: python3 plantilla3d.py guion.json salida.mp4
 Escenas: monitor, tunel, versus, servidor, orden, grande.  *palabra* = resaltada.
 """
@@ -16,6 +16,23 @@ PRON = {"spread": "espred", "trading": "tréidin", "Candle King": "Kándol King"
         "S&P": "ese and pi", "EUR/USD": "euro dólar", "SpaceX": "Spéis Ex", "Dow Jones": "Dau Yons", "%": " por ciento"}
 MODELO = os.environ.get("KOKORO_DIR", "/home/claude/kk")
 ease = lambda t: 1 - (1 - max(0., min(1., t))) ** 3
+
+# Paletas de colores oscuros profesionales (variaciones)
+PALETAS = [
+    {"bg": (.035, .035, .04), "glass_bg": (.13, .14, .18), "glass_edge": (.55, .65, 1), "accent": (.2, .45, .95), "bull": (.03, .6, .51), "bear": (.95, .21, .27)},
+    {"bg": (.03, .035, .05), "glass_bg": (.11, .13, .19), "glass_edge": (.3, .75, .9), "accent": (.1, .6, .85), "bull": (.05, .65, .55), "bear": (.92, .25, .3)},
+    {"bg": (.035, .03, .04), "glass_bg": (.16, .12, .18), "glass_edge": (.8, .5, .9), "accent": (.7, .25, .85), "bull": (.04, .6, .45), "bear": (.98, .22, .28)},
+    {"bg": (.03, .04, .035), "glass_bg": (.11, .17, .13), "glass_edge": (.4, .85, .5), "accent": (.2, .7, .45), "bull": (.02, .7, .5), "bear": (.96, .2, .25)},
+    {"bg": (.04, .035, .03), "glass_bg": (.18, .14, .11), "glass_edge": (.9, .65, .3), "accent": (.9, .5, .15), "bull": (.03, .6, .51), "bear": (.95, .21, .27)},
+]
+
+# Estilos de gráficos / visuales en monitor
+TIPOS_GRAFICO = ["velas", "linea", "area"]
+
+PAL = PALETAS[0]
+ESTILO_GRAF = "velas"
+ANGULO_CAM = 0
+TRANSICION_TIPO = "fade"
 
 # ---------------- utilidades de dibujo ----------------
 def rrect(c, x, y, w, h, r):
@@ -42,12 +59,34 @@ def velas(c, x, y, w, h, n=56, seed=3, tend=0.05, vol=True, ohlc=None):
         o = p; p += rnd.gauss(tend, 1.2); vs.append((o, max(o, p)+abs(rnd.gauss(0, .7)), min(o, p)-abs(rnd.gauss(0, .7)), p, rnd.random()))
     mn = min(v[2] for v in vs); mx = max(v[1] for v in vs); sx = w/n
     Y = lambda v: y + h*.82 - (v-mn)/(mx-mn)*h*.8
-    for i, (o, hi, lo, cl, vv) in enumerate(vs):
-        col = (.03, .6, .51) if cl >= o else (.95, .21, .27); cx = x + i*sx + sx/2
-        if vol:
-            c.set_source_rgba(*col, .35); c.rectangle(cx-sx*.35, y+h-vv*h*.14, sx*.7, vv*h*.14); c.fill()
-        c.set_source_rgb(*col); c.set_line_width(1); c.move_to(cx, Y(hi)); c.line_to(cx, Y(lo)); c.stroke()
-        c.rectangle(cx-sx*.33, Y(max(o, cl)), sx*.66, max(1.2, abs(Y(o)-Y(cl)))); c.fill()
+    
+    bull_col, bear_col = PAL["bull"], PAL["bear"]
+    if ESTILO_GRAF == "linea":
+        c.set_source_rgb(*PAL["accent"]); c.set_line_width(2.5)
+        for i, (o, hi, lo, cl, vv) in enumerate(vs):
+            cx = x + i*sx + sx/2; cy = Y(cl)
+            if i == 0: c.move_to(cx, cy)
+            else: c.line_to(cx, cy)
+        c.stroke()
+    elif ESTILO_GRAF == "area":
+        c.set_source_rgba(*PAL["accent"], .25)
+        c.move_to(x + sx/2, y + h); c.line_to(x + sx/2, Y(vs[0][3]))
+        for i, (o, hi, lo, cl, vv) in enumerate(vs):
+            cx = x + i*sx + sx/2; c.line_to(cx, Y(cl))
+        c.line_to(x + (n-1)*sx + sx/2, y + h); c.close_path(); c.fill()
+        c.set_source_rgb(*PAL["accent"]); c.set_line_width(2)
+        for i, (o, hi, lo, cl, vv) in enumerate(vs):
+            cx = x + i*sx + sx/2; cy = Y(cl)
+            if i == 0: c.move_to(cx, cy)
+            else: c.line_to(cx, cy)
+        c.stroke()
+    else: # velas tradicionales
+        for i, (o, hi, lo, cl, vv) in enumerate(vs):
+            col = bull_col if cl >= o else bear_col; cx = x + i*sx + sx/2
+            if vol:
+                c.set_source_rgba(*col, .35); c.rectangle(cx-sx*.35, y+h-vv*h*.14, sx*.7, vv*h*.14); c.fill()
+            c.set_source_rgb(*col); c.set_line_width(1); c.move_to(cx, Y(hi)); c.line_to(cx, Y(lo)); c.stroke()
+            c.rectangle(cx-sx*.33, Y(max(o, cl)), sx*.66, max(1.2, abs(Y(o)-Y(cl)))); c.fill()
     return Y(vs[-1][3])
 
 def pantalla_tv(c, x, y, w, h, e):
@@ -62,13 +101,13 @@ def pantalla_tv(c, x, y, w, h, e):
     for k in range(1, 8): c.move_to(x+34, y+30+k*(h-50)/8); c.line_to(x+w-60, y+30+k*(h-50)/8); c.stroke()
     for k in range(1, 9): c.move_to(x+34+k*(w-94)/9, y+30); c.line_to(x+34+k*(w-94)/9, y+h-20); c.stroke()
     yl = velas(c, x+44, y+40, w-114, h-70, seed=e.get("seed", 3), tend=e.get("tendencia", 0.05), ohlc=e.get("ohlc"))
-    c.set_source_rgba(.2, .45, .95, .7); c.set_dash([3, 3]); c.move_to(x+34, yl); c.line_to(x+w-60, yl); c.stroke(); c.set_dash([])
+    c.set_source_rgba(*PAL["accent"], .7); c.set_dash([3, 3]); c.move_to(x+34, yl); c.line_to(x+w-60, yl); c.stroke(); c.set_dash([])
     if e.get("ohlc"):
         mx = max(v[1] for v in e["ohlc"][-70:]); mn = min(v[2] for v in e["ohlc"][-70:])
         for k in range(8): txt(c, fmt(mx-(mx-mn)*k/7), x+w-54, y+46+k*(h-60)/8, 9.5, (.6, .62, .68))
     else:
         for k in range(8): txt(c, f"{1.1450-k*0.0012:.4f}", x+w-54, y+46+k*(h-60)/8, 9.5, (.6, .62, .68))
-    rrect(c, x+w-58, yl-9, 54, 18, 2); c.set_source_rgb(.16, .38, .9); c.fill()
+    rrect(c, x+w-58, yl-9, 54, 18, 2); c.set_source_rgb(*PAL["accent"]); c.fill()
     txt(c, e.get("precio", "1.1400"), x+w-31, yl+4, 10, (1, 1, 1), True, "c")
 
 def ventana_orden(c, x, y, e, glow=None):
@@ -87,7 +126,7 @@ def ventana_orden(c, x, y, e, glow=None):
         txt(c, v, x+244, y+60+i*28, 11.5, (.15, .15, .2))
     bid, ask = e.get("bid", "1.1395"), e.get("ask", "1.1400")
     txt(c, bid + " / " + ask, x+295, y+218, 30, (.08, .08, .12), True, "c")
-    for j, (lab, col) in enumerate([("Vender", (.93, .26, .3)), ("Comprar", (.2, .45, .95))]):
+    for j, (lab, col) in enumerate([("Vender", PAL["bear"]), ("Comprar", PAL["accent"])]):
         bx = x+146 + j*152; rrect(c, bx, y+262, 142, 38, 5); c.set_source_rgb(*col); c.fill()
         txt(c, lab, bx+71, y+286, 15, (1, 1, 1), True, "c")
         if glow == lab:
@@ -108,9 +147,11 @@ def envolver(c, s, size, ancho, bold=True):
         else: cur = t
     return lineas + ([cur] if cur else [])
 
-def vidrio(c, w, h, col=(.55, .65, 1)):
+def vidrio(c, w, h, col=None):
+    if col is None: col = PAL["glass_edge"]
     rrect(c, 0, 0, w, h, 18); g = cairo.LinearGradient(0, 0, 0, h)
-    g.add_color_stop_rgba(0, .13, .14, .18, .96); g.add_color_stop_rgba(1, .07, .075, .1, .96); c.set_source(g); c.fill()
+    gb = PAL["glass_bg"]
+    g.add_color_stop_rgba(0, gb[0]*1.1, gb[1]*1.1, gb[2]*1.1, .96); g.add_color_stop_rgba(1, gb[0], gb[1], gb[2], .96); c.set_source(g); c.fill()
     rrect(c, 1, 1, w-2, h-2, 18); c.set_source_rgba(*col, .45); c.set_line_width(1.6); c.stroke()
 
 def o_barras(e):
@@ -118,7 +159,7 @@ def o_barras(e):
     txt(c, e.get("titulo", "La semana"), 32, 58, 26, (1, 1, 1), True)
     mx = max([abs(b["cambio"]) for b in bs] + [.5])
     for i, b in enumerate(bs):
-        y = 100 + i*74; v = b["cambio"]; col = (.1, .78, .55) if v >= 0 else (.95, .27, .32)
+        y = 100 + i*74; v = b["cambio"]; col = PAL["bull"] if v >= 0 else PAL["bear"]
         txt(c, b["nombre"], 32, y+30, 19, (.88, .9, .95), True)
         rrect(c, 230, y+10, 270, 28, 6); c.set_source_rgba(1, 1, 1, .05); c.fill()
         rrect(c, 230, y+10, max(8, 270*abs(v)/mx), 28, 6); c.set_source_rgb(*col); c.fill()
@@ -186,7 +227,7 @@ def o_servidor(e):
 def o_grande(e):
     s, c = capa(680, 260)
     txt(c, e.get("grande", "SPREAD"), 340, 150, e.get("tam", 120), (1, 1, 1), True, "c")
-    if e.get("sub"): txt(c, e["sub"], 340, 215, 30, (1, .78, .15), True, "c")
+    if e.get("sub"): txt(c, e["sub"], 340, 215, 30, PAL["accent"], True, "c")
     return s
 
 # ---------------- motor 3D ----------------
@@ -194,7 +235,8 @@ def proy(P):
     return (W/2 + S*F*P[0]/P[2], S*CY + S*F*P[1]/P[2])
 
 def esquinas(w, h, pose, z_extra=0.0, refl=False):
-    x, y, z, ry, rx = pose; ry, rx = math.radians(ry), math.radians(rx); out = []
+    x, y, z, ry, rx = pose; ry, rx = math.radians(ry + ANGULO_CAM), math.radians(rx)
+    out = []
     for (u, v) in [(-w/2, -h/2), (w/2, -h/2), (w/2, h/2), (-w/2, h/2)]:
         X, Y, Z = u, v, z_extra
         Y, Z = Y*math.cos(rx) - Z*math.sin(rx), Y*math.sin(rx) + Z*math.cos(rx)
@@ -234,11 +276,13 @@ class Obj:
 # ---------------- fondos ----------------
 def piso(camz=0.0, carretera=False, luz=(1.0, 1.0, 1.0)):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
-    c.set_source_rgb(.035, .035, .04); c.paint()
+    bg = PAL["bg"]
+    c.set_source_rgb(*bg); c.paint()
     g = cairo.RadialGradient(W/2, S*(CY-120), 45, W/2, S*(CY-120), 960)
-    g.add_color_stop_rgba(0, .17*luz[0], .17*luz[1], .19*luz[2], 1); g.add_color_stop_rgba(1, .035, .035, .04, 0); c.set_source(g); c.paint()
+    ac = PAL["accent"]
+    g.add_color_stop_rgba(0, ac[0]*.7, ac[1]*.7, ac[2]*.7, 1); g.add_color_stop_rgba(1, *bg, 0); c.set_source(g); c.paint()
     hy = S*CY  # horizonte
-    fl = cairo.LinearGradient(0, hy, 0, H); fl.add_color_stop_rgba(0, .07, .07, .08, 1); fl.add_color_stop_rgba(1, .02, .02, .025, 1)
+    fl = cairo.LinearGradient(0, hy, 0, H); fl.add_color_stop_rgba(0, bg[0]*1.5, bg[1]*1.5, bg[2]*1.5, 1); fl.add_color_stop_rgba(1, bg[0]*.7, bg[1]*.7, bg[2]*.7, 1)
     c.set_source(fl); c.rectangle(0, hy + S*F*FLOOR/9000, W, H); c.fill()
     c.set_line_width(1.5)
     for i in range(-10, 11):
@@ -250,13 +294,13 @@ def piso(camz=0.0, carretera=False, luz=(1.0, 1.0, 1.0)):
         y = proy((0, FLOOR, z))[1]; c.set_source_rgba(1, 1, 1, .035*min(1, 1800/z)); c.move_to(0, y); c.line_to(W, y); c.stroke()
     if carretera:
         for side in (-1, 1):
-            c.set_source_rgba(1, 1, 1, .5); c.set_line_width(3)
+            c.set_source_rgba(*ac, .6); c.set_line_width(3)
             c.move_to(*proy((side*420, FLOOR, 9000))); c.line_to(*proy((side*420, FLOOR, 150))); c.stroke()
         for n in range(30):
             z0 = 200 + n*500 - (camz % 500)
             if z0 < 160: continue
             pts = [proy((-14, FLOOR, z0)), proy((14, FLOOR, z0)), proy((14, FLOOR, z0+220)), proy((-14, FLOOR, z0+220))]
-            c.set_source_rgba(1, 1, 1, .85*min(1, 2500/z0)); c.move_to(*pts[0])
+            c.set_source_rgba(*ac, .85*min(1, 2500/z0)); c.move_to(*pts[0])
             for p in pts[1:]: c.line_to(*p)
             c.close_path(); c.fill()
     s.flush(); return np.ndarray((H, W, 4), np.uint8, s.get_data()).copy()
@@ -290,10 +334,10 @@ def pinta_sub(dst, palabras, t_in, cabecera=""):
     for p, l, w in zip(palabras, limp, ws):
         key = p.startswith("*")
         if key:
-            rrect(c, x-9, y-40, w+18, 56, 3); c.set_source_rgba(.85, .88, 1, .85*a); c.set_line_width(1.6); c.stroke()
+            rrect(c, x-9, y-40, w+18, 56, 3); c.set_source_rgba(*PAL["accent"], .85*a); c.set_line_width(1.6); c.stroke()
             for dx, dy in [(-9, -40), (w+9, 16)]:
                 c.arc(x+dx, y+dy, 4.5, 0, 2*math.pi); c.set_source_rgba(1, 1, 1, a); c.fill_preserve()
-                c.set_source_rgba(.4, .55, 1, a); c.set_line_width(1.5); c.stroke()
+                c.set_source_rgba(*PAL["accent"], a); c.set_line_width(1.5); c.stroke()
         c.select_font_face(FONT, 0, 1 if key else 0); c.set_font_size(44)
         c.set_source_rgba(1, 1, 1, a) if key else c.set_source_rgba(.6, .6, .64, a)
         c.move_to(x, y + (1-a)*12); c.show_text(l); x += w + gap
@@ -319,8 +363,8 @@ def escena(e):
             k = t/d; o.dibuja(dst, [0, 90 - 40*ease(k), 950 + 4200*k**1.6, -6*math.sin(t*2), 28], sombra=False)
         return f, lambda t, d: piso(camz=t*1400, carretera=True)
     if v == "versus":
-        a = Obj(o_tarjeta(e.get("izq", "TÚ"), e.get("izq2", "Compras"), (.25, .5, 1)), 12)
-        b = Obj(o_tarjeta(e.get("der", "BRÓKER"), e.get("der2", "Te vende"), (.95, .3, .35)), 12)
+        a = Obj(o_tarjeta(e.get("izq", "TÚ"), e.get("izq2", "Compras"), PAL["accent"]), 12)
+        b = Obj(o_tarjeta(e.get("der", "BRÓKER"), e.get("der2", "Te vende"), PAL["bear"]), 12)
         def f(t, d, dst):
             k = ease(t/.6); s = t/d
             b.dibuja(dst, [lerp([600], [175], k)[0], 0, 1150 - 60*s, -28 - 6*s, 0])
@@ -354,7 +398,51 @@ def mov(t, d, A, B, C):
 
 # ---------------- principal ----------------
 def main(guion, salida, voz="em_alex"):
+    global PAL, ESTILO_GRAF, ANGULO_CAM, TRANSICION_TIPO
     g = json.load(open(guion)); esc = g["escenas"] if isinstance(g, dict) else g
+    
+    # Cargar historial y elegir estilo no repetido en los últimos 5 videos
+    historial_estilos = []
+    try:
+        est_path = os.path.join(os.path.dirname(guion), "..", "estado", "trading.json")
+        if os.path.exists(est_path):
+            jdata = json.loads(open(est_path, encoding="utf-8").read())
+            historial_estilos = jdata.get("estilos_recientes", [])
+    except Exception:
+        pass
+
+    # Filtrar paletas, gráficos, ángulos y transiciones para evitar repetición
+    pal_idx_disp = [i for i in range(len(PALETAS)) if i not in [h.get("pal") for h in historial_estilos]] or list(range(len(PALETAS)))
+    graf_disp = [g for g in TIPOS_GRAFICO if g not in [h.get("graf") for h in historial_estilos]] or TIPOS_GRAFICO
+    ang_disp = [a for a in [-15, -8, 0, 8, 15] if a not in [h.get("ang") for h in historial_estilos]] or [-15, -8, 0, 8, 15]
+    trans_disp = [tr for tr in ["fade", "blur", "slide"] if tr not in [h.get("trans") for h in historial_estilos]] or ["fade", "blur", "slide"]
+
+    pal_idx = random.choice(pal_idx_disp)
+    PAL = PALETAS[pal_idx]
+    ESTILO_GRAF = random.choice(graf_disp)
+    ANGULO_CAM = random.choice(ang_disp)
+    TRANSICION_TIPO = random.choice(trans_disp)
+
+    # Variación de orden de escenas secundarias (manteniendo gancho y cierre intactos)
+    if len(esc) > 4:
+        gancho = esc[0]
+        cierre = esc[-1]
+        cuerpo = esc[1:-1]
+        random.shuffle(cuerpo)
+        esc = [gancho] + cuerpo + [cierre]
+        g["escenas"] = esc
+
+    # Guardar nuevo estilo en historial (máximo 5)
+    try:
+        if os.path.exists(est_path):
+            jdata = json.loads(open(est_path, encoding="utf-8").read())
+            rec = jdata.get("estilos_recientes", [])
+            rec.append({"pal": pal_idx, "graf": ESTILO_GRAF, "ang": ANGULO_CAM, "trans": TRANSICION_TIPO})
+            jdata["estilos_recientes"] = rec[-5:]
+            open(est_path, "w", encoding="utf-8").write(json.dumps(jdata, ensure_ascii=False, indent=1))
+    except Exception:
+        pass
+
     cab = g.get("cabecera", "") if isinstance(g, dict) else ""; tts = Kokoro(f"{MODELO}/kokoro.onnx", f"{MODELO}/voices.bin")
     audios, sr = [], 24000
     for e in esc:
@@ -376,8 +464,15 @@ def main(guion, salida, voz="em_alex"):
         for f in range(int(d*FPS)):
             t = f/FPS; fr = fondo(t, d) if fondo else base.copy()
             dibuja(t, d, fr)
-            if f < 7:   # entrada con desenfoque de movimiento
-                k = int(60*(1-f/7)) | 1; fr = cv2.blur(fr, (k, 1))
+            if f < 7:   # transición de entrada según tipo aleatorio
+                if TRANSICION_TIPO == "blur":
+                    k = int(60*(1-f/7)) | 1; fr = cv2.blur(fr, (k, 1))
+                elif TRANSICION_TIPO == "slide":
+                    shift = int((1 - f/7) * W * 0.15)
+                    fr = np.roll(fr, shift, axis=1)
+                else: # fade
+                    alpha = f / 7.0
+                    fr = (fr.astype(np.float32) * alpha).astype(np.uint8)
             fr = brillo(fr)
             fr = cv2.multiply(fr, vin, scale=1/255); fr = cv2.add(fr, grano[n % 4]); fr = np.ascontiguousarray(fr)
             cur = [x for x in e["tr"] if x[0] <= t][-1]; pinta_sub(fr, cur[1], t - cur[0], cab)
