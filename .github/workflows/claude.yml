@@ -9,23 +9,45 @@ on:
       issue:
         description: "Número del issue a trabajar"
         required: true
+      cola:
+        description: "si = al terminar, seguir con la siguiente idea del plan de 30"
+        required: false
+        default: "no"
   issues:
     types: [labeled]
   issue_comment:
     types: [created]
+  schedule:
+    - cron: "7 14 * * *"   # 9:07 AM New York: retoma la fila del plan de 30 si se cortó
 
 permissions:
   contents: write
   issues: write
   pull-requests: write
   id-token: write
-  actions: read
+  actions: write
 
 concurrency:
   group: claude
   cancel-in-progress: false
 
 jobs:
+  reanudar:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          pausa=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          [ "$pausa" = true ] && exit 0
+          corriendo=$(gh run list -R "${{ github.repository }}" --workflow claude.yml --status in_progress --json databaseId -q length)
+          [ "${corriendo:-0}" -gt 0 ] && { echo "La fila sigue trabajando"; exit 0; }
+          sig=$(gh issue list -R "${{ github.repository }}" --label plan-30 --state open --limit 100 --json number,labels \
+            -q '[.[] | select([.labels[].name] | index("intentado") | not) | .number] | sort | .[0] // empty')
+          [ -n "$sig" ] && gh workflow run claude.yml -R "${{ github.repository }}" --ref main -f issue="$sig" -f cola=si || echo "Nada pendiente"
+
   pausa:
     # Botón de pánico de la Torre: si estado/pausa.json dice pausa, Claude tampoco trabaja.
     runs-on: ubuntu-latest
@@ -83,6 +105,20 @@ jobs:
           claude_args: >-
             --max-turns 80
             --allowedTools "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+
+      - name: Siguiente idea del plan de 30
+        if: success() && env.T != '' && github.event.inputs.cola == 'si'
+        run: |
+          gh label create intentado -R "$GITHUB_REPOSITORY" --color cccccc --description "Claude ya lo trabajó" 2>/dev/null || true
+          gh issue edit "$ISSUE" -R "$GITHUB_REPOSITORY" --add-label intentado >/dev/null 2>&1 || true
+          sig=$(gh issue list -R "$GITHUB_REPOSITORY" --label plan-30 --state open --limit 100 --json number,labels \
+            -q '[.[] | select([.labels[].name] | index("intentado") | not) | .number] | sort | .[0] // empty')
+          if [ -z "$sig" ]; then
+            curl -fsS -H "Title: Plan de 30" -H "Tags: tada" -d "¡Terminé todas las ideas del plan de 30!" "https://ntfy.sh/$NTFY_TOPIC" || true
+            exit 0
+          fi
+          echo "Siguiente: issue $sig"
+          gh workflow run claude.yml -R "$GITHUB_REPOSITORY" --ref main -f issue="$sig" -f cola=si
 
       - name: Avisar al teléfono
         if: always() && env.T != '' && env.NTFY_TOPIC != ''
