@@ -20,6 +20,10 @@ on:
         default: "no"
         type: choice
         options: ["no", borrador, si]
+      nicho:
+        description: "Tema: vacío = automático; general = cualquier negocio; barberia, unas, restaurante, taller..."
+        required: false
+        default: ""
       hora:
         description: "Hora de publicar (ej. 12:15) o 'ahora'"
         required: false
@@ -84,6 +88,7 @@ jobs:
           IDIOMA: ${{ github.event.inputs.idioma || 'auto' }}
           PUBLICAR: ${{ github.event.inputs.publicar || vars.PROMOTOR_PUBLICAR || 'no' }}
           HORA: ${{ github.event.inputs.hora || '12:15' }}
+          NICHO: ${{ github.event.inputs.nicho }}
         run: python promotor/diario.py
       - uses: actions/upload-artifact@v4
         if: always()

@@ -35,6 +35,11 @@ CIAN, VIOLETA, ROSA, VERDE, NARANJA, AZUL = ([0.13, 0.83, 0.93], [0.66, 0.33, 0.
                                              [0.20, 0.90, 0.55], [1.0, 0.55, 0.15], [0.25, 0.45, 1.0])
 # Negocios de ejemplo (ficticios). es/en: (tipo, nombre, hero, sub, botón, servicios, horario)
 NICHOS = [
+    {"id": "general", "color": CIAN, "color2": VIOLETA,
+     "es": ("negocio", "Tu Negocio", "Tu negocio, abierto 24/7 en internet", "Clientes nuevos te encuentran cada día", "Contáctanos",
+            ["Página moderna", "Reservas y pedidos", "Botón de WhatsApp"]),
+     "en": ("business", "Your Business", "Your business, open 24/7 online", "New customers find you every day", "Contact us",
+            ["Modern website", "Bookings & orders", "WhatsApp button"])},
     {"id": "barberia", "color": CIAN, "color2": VIOLETA,
      "es": ("barbería", "Barbería Nova", "Tu mejor corte, sin esperar", "Reserva en segundos desde tu celular", "Reservar cita",
             ["Corte clásico", "Fade y barba", "Diseños"]),
@@ -273,9 +278,13 @@ def main():
     lang = os.environ.get("IDIOMA", "auto").strip().lower()
     if lang not in ("es", "en"):
         lang = "es" if est.get("ultimo_idioma") == "en" else "en"
+    pedido = os.environ.get("NICHO", "").strip().lower()
     recientes = [h.get("nicho") for h in est["hechos"][-5:]]
     opciones = [n for n in NICHOS if n["id"] not in recientes] or NICHOS
-    nicho = random.Random(hoy.toordinal()).choice(opciones)
+    # el tema general (cualquier negocio) sale más seguido: es el más común
+    if "general" not in recientes[-2:]:
+        opciones = opciones + [NICHOS[0]] * 2
+    nicho = next((n for n in NICHOS if n["id"] == pedido), None) or random.Random(hoy.toordinal()).choice(opciones)
     g = guion_gemini(nicho, lang, est["hechos"]) or guion_reserva(nicho, lang)
     tipo, nombre, hero, sub, boton, servicios = nicho[lang]
     g["idioma"] = lang
