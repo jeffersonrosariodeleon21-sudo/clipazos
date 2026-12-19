@@ -298,7 +298,7 @@ def cerebro_gemini():
 
 
 def _openai_compat(nombre, base, clave, modelos, espera=300):
-    extra = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"} if "github.ai" in base else {}
+    extra = {"Accept": "application/json"} if "github.ai" in base else {}  # con el Accept de GitHub contestaba solo "OK"
 
     def llamar(m, prompt):
         t = http(f"{base}/chat/completions", headers={**({"Authorization": f"Bearer {clave}"} if clave else {}), **extra},
@@ -352,7 +352,7 @@ OTRAS_IAS = [
     ("Mistral", "https://api.mistral.ai/v1", "MISTRAL_API_KEY", ["mistral-medium-latest", "mistral-large-latest", "mistral-small-latest"]),
     ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["meta/llama-3.3-70b-instruct", "gpt-oss-120b", "llama-3.3-nemotron", "qwen3"]),
     ("Cohere", "https://api.cohere.ai/compatibility/v1", "COHERE_API_KEY", ["command-a", "command-r-plus"]),
-    ("Hugging Face", "https://router.huggingface.co/v1", "HF_TOKEN", ["deepseek", "qwen3", "gpt-oss-120b", "llama"]),
+    # (apagada: pide comprar créditos, HTTP 402) ("Hugging Face", "https://router.huggingface.co/v1", "HF_TOKEN", ["deepseek", "qwen3", "gpt-oss-120b", "llama"]),
     ("SambaNova", "https://api.sambanova.ai/v1", "SAMBANOVA_API_KEY", ["deepseek", "llama-4", "qwen3", "llama"]),
     ("Z.ai GLM", "https://api.z.ai/api/paas/v4", "ZAI_API_KEY", ["glm-4.5-flash", "glm-flash", "flash"]),
     ("Cloudflare", "CLOUDFLARE_AI", "CLOUDFLARE_AI_TOKEN", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]),
@@ -387,7 +387,9 @@ def cerebros_extra():
                     x in m["id"].lower() for x in ("embed", "whisper", "tts", "guard", "rerank", "vision", "image", "audio", "ocr"))]
             except Exception as e:  # noqa
                 log(f"   no pude listar modelos de {nombre}:", e)
-        modelos = _preferir(hay, buenos)[:3] if hay else buenos[:3]
+        # Solo modelos de la lista buena (si no, NVIDIA elegía modelos que no sirven para conversar)
+        hay = [m for m in _preferir(hay, buenos) if any(x in m.lower() for x in buenos)]
+        modelos = hay[:3] if hay else buenos[:3]
         if base.endswith("/openai"):  # Pollinations: la dirección ya trae /openai
             def llamar(m, prompt, base=base):
                 t = http(base, data={"model": m, "messages": [{"role": "user", "content": prompt}]}, timeout=300)
