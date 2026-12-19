@@ -57,7 +57,7 @@ TUERCAS_WF = {"noticias.yml": "Radar (noticias)", "clipazos.yml": "Cazaclips", "
               "trading.yml": "Director (videos de trading)", "analista.yml": "Lentes (analista)",
               "general.yml": "El General", "socio.yml": "Socio (clientes)", 
               "promotor.yml": "Promotor (videos JR)",
-              "semanal.yml": "Semanal"}
+              "semanal.yml": "Semanal", "virales.yml": "Copiador de virales"}
 
 
 def tuercas(ahora):
@@ -188,6 +188,7 @@ TRABAJOS_WF = {
     "general.yml": ("general", "El General revisó y mejoró a los bots"),
     "socio.yml": ("socio", "Buscó clientes sin web para JR Web Studio"),
     "promotor.yml": ("promotor", "Hizo un video para el Instagram de JR Web Studio"),
+    "virales.yml": ("general", "Investigó qué formatos pegan en TikTok/Instagram"),
 }
 
 

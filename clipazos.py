@@ -885,6 +885,14 @@ def cargar_aprendido():
         pass
 
 
+def sugerencias_virales():
+    """Consejos de la semana del Copiador de virales (estado/virales.json) para Cazaclips."""
+    try:
+        return json.loads((BASE / "estado" / "virales.json").read_text(encoding="utf-8")).get("cazaclips") or []
+    except Exception:  # noqa
+        return []
+
+
 def rinde_cat(cat):
     """Cuanto rinde ese tipo de momento segun el Analista (1 = normal), con tope para no exagerar."""
     v = (APRENDIDO.get("categorias") or {}).get(cat) or {}
@@ -1195,6 +1203,8 @@ def main():
 
     cfg = load_config()
     cargar_aprendido()
+    for c in sugerencias_virales()[:3]:
+        log("   consejo viral de la semana:", c)
     if APRENDIDO:
         log("Lo que aprendio el Analista de los titulos: " + json.dumps({k: APRENDIDO.get(k) for k in ("formato_ganador", "palabras_buenas")}, ensure_ascii=False))
     IDIOMAS.update({st["nombre"]: st.get("idioma", "es") for st in cfg.get("streamers", [])})

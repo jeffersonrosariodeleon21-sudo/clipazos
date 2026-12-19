@@ -143,6 +143,16 @@ ESTILOS = {
 }
 
 
+def sugerencias_virales(clave):
+    """Consejos de la semana del Copiador de virales (estado/virales.json); vacío si no hay."""
+    try:
+        v = json.loads((RAIZ / "estado" / "virales.json").read_text(encoding="utf-8")).get(clave) or []
+    except Exception:
+        return ""
+    v = [str(x)[:220] for x in v[:5]]
+    return ("\nTENDENCIAS DE ESTA SEMANA (úsalas solo si encajan con las reglas de arriba): " + " | ".join(v)) if v else ""
+
+
 def guion_gemini(nicho, lang, hechos):
     tipo = nicho[lang][0]
     usados = "; ".join(h.get("gancho", "") for h in hechos[-15:])
@@ -161,7 +171,7 @@ y fáciles de pronunciar, sin emojis, sin símbolos raros. NO inventes precios, 
 garantizadas. NO menciones otras marcas fuera de Google, Instagram y WhatsApp.
 Además: "caption" (2-3 frases + llamado a escribir por DM, en el mismo idioma) y "hashtags" (8 hashtags de negocios y diseño web, sin ubicaciones).
 Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "...", "items": [...]}}], "caption": "...", "hashtags": "..."}}"""
-    t = gemini(p)
+    t = gemini(p + sugerencias_virales("promotor"))
     try:
         j = json.loads(t[t.find("{"):t.rfind("}") + 1])
     except Exception:

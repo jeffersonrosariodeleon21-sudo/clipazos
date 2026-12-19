@@ -501,6 +501,12 @@ def hacer_guion(tipo, est):
             prompt, fuentes = guion_educativo(est, tipo)
     if GANCHO_HOY:
         prompt += f"\n\nESTILO DEL GANCHO (escena 1): {GANCHOS[GANCHO_HOY]}"
+    try:  # consejos de la semana del Copiador de virales
+        v = json.loads((BASE / "estado" / "virales.json").read_text(encoding="utf-8")).get("director") or []
+        if v:
+            prompt += "\n\nTENDENCIAS DE ESTA SEMANA (úsalas solo si encajan con las reglas; no cambian el formato JSON): " + " | ".join(str(x)[:220] for x in v[:5])
+    except Exception:  # noqa
+        pass
     error = ""
     for intento in range(4):
         texto, _ = gemini(prompt + (f"\n\nTU INTENTO ANTERIOR FALLÓ POR: {error}. Corrígelo." if error else ""),

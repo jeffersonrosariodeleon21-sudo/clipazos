@@ -49,6 +49,7 @@ BOTS = {
     "Campañas pagadas": {"wf": "campanas.yml", "archivos": ["campana.py"]},
     "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py", "socio/demo.py", "socio/auditoria.py", "socio/resena.py", "socio/termometro.py"]},
     "Promotor (videos de JR Web Studio)": {"wf": "promotor.yml", "archivos": ["promotor/diario.py", "promotor/video.py"]},
+    "Copiador de virales (tendencias de TikTok/Instagram)": {"wf": "virales.yml", "archivos": ["virales/virales.py"]},
     "Semanal (informe, claves y copia)": {"wf": "semanal.yml", "archivos": ["semanal/semanal.py"]},
 }
 # Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
