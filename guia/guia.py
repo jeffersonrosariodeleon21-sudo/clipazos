@@ -53,11 +53,18 @@ TEMAS = {
     "director": "El Director: un bot que hace solo videos de trading con 3D y los programa en TikTok cada día",
     "errores": "Lo que salió mal al principio (bots que se caían, videos feos) y cómo la IA ayudó a arreglarlo",
     "tiempo": "Cuánto tiempo al día le toma a Jeff manejar todos sus bots: casi nada, porque los bots trabajan solos",
+    "delegar": "Dejar que la IA haga las tareas repetitivas del día a día mientras tú te enfocas en lo importante",
+    "ideas": "Cómo pasar de una simple idea suelta en la cabeza a tener un bot funcionando en pocas horas hablando con la IA",
+    "miedo": "Perderle el miedo a la tecnología: no necesitas estudiar años de programación para crear tus propias herramientas",
+    "libertad": "Recuperar tu tiempo libre diseñando pequeños ayudantes digitales que trabajan por ti en piloto automático",
+    "paso_a_paso": "El método exacto sin rodeos para construir tu primer bot conversando con la IA como si fuera un asistente",
 }
 GANCHOS = {
     "pregunta": "una pregunta directa (ej. '¿Y si un bot hiciera tu trabajo repetitivo mientras duermes?')",
     "afirmacion": "una afirmación fuerte sin pregunta (ej. 'No sé programar y tengo 10 bots trabajando por mí')",
     "historia": "el inicio de una mini historia (ej. 'Una noche mi bot se cayó y el otro bot lo arregló')",
+    "secreto": "un secreto o revelación (ej. 'El truco que nadie cuenta para crear tus propios bots sin saber programar')",
+    "reto": "un reto directo al espectador (ej. 'Deja de hacer tareas repetitivas a mano y pon a la IA a trabajar')",
 }
 HORAS_PRUEBA = [11, 14, 16, 19, 20, 22]  # horas (New York) que prueba el horario inteligente; los minutos son :37
 HORA_BASE = 16
