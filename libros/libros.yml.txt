@@ -1,0 +1,72 @@
+# COPIAR a .github/workflows/libros.yml (Claude no tiene permiso para crear workflows)
+name: Fabrica de libros
+
+# Los domingos a las 10:00 AM (New York) hace 1 libro para Amazon KDP (sopa de letras o mandalas, alternando):
+# interior.pdf + portada.pdf + ficha.txt, los deja en un release de GitHub y avisa al teléfono (ntfy).
+# NUNCA publica en Amazon: Jeff sube el libro él mismo. No usa Claude.
+on:
+  schedule:
+    - cron: "0 15 * * 0"   # 10:00 AM New York (15:00 UTC en invierno)
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: "Tipo de libro (vacío = alterna): sopa o mandalas"
+        required: false
+        default: ""
+        type: choice
+        options: ["", sopa, mandalas]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: libros
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  libro:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: pip install -q reportlab
+      - name: Hacer el libro
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+          TIPO: ${{ github.event.inputs.tipo }}
+          AUTOR: ${{ vars.LIBROS_AUTOR }}
+        run: python libros/libros.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: libro-${{ github.run_number }}
+          path: salida_libros/*
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Guardar memoria
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain estado/libros.json)" ]; then
+            git config user.name "Libros"; git config user.email "clipazos-bot@users.noreply.github.com"
+            git add estado/libros.json && git commit -qm "Libros: libro de la semana"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
