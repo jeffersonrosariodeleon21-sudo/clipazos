@@ -142,7 +142,7 @@ def guion_gemini(nicho, lang, hechos):
     tipo = nicho[lang][0]
     usados = "; ".join(h.get("gancho", "") for h in hechos[-15:])
     p = f"""Escribe el guion de un reel de Instagram de 28-35 segundos para JR Web Studio, un negocio de New Jersey que
-hace páginas web modernas para negocios locales. Este video le habla a dueños de un/una {tipo}.
+hace páginas web modernas para negocios locales (NO digas dónde está ubicado ni menciones New Jersey). Este video le habla a dueños de un/una {tipo}.
 Idioma: SOLO {'español' if lang == 'es' else 'inglés'} ({ESTILOS[lang]}). No mezcles idiomas.
 Estructura FIJA de 6 escenas, en este orden de "tipo": gancho, antes, construye, telefono, lista, cta.
 - gancho: pregunta o frase que pare el scroll (máx 8 palabras en pantalla). Distinto a estos ganchos ya usados: {usados or 'ninguno'}.
@@ -150,11 +150,11 @@ Estructura FIJA de 6 escenas, en este orden de "tipo": gancho, antes, construye,
 - construye: la diferencia con una web moderna hecha a su medida.
 - telefono: el cliente reserva/pide desde el celular a cualquier hora.
 - lista: exactamente 4 "items" cortos (máx 4 palabras cada uno) de lo que incluye.
-- cta: "Somos JR Web Studio, en New Jersey" + que escriban por mensaje directo (DM) para un ejemplo gratis. "pantalla" vacío.
+- cta: "Somos JR Web Studio" + que escriban por mensaje directo (DM) para un ejemplo gratis. "pantalla" vacío.
 Reglas: "pantalla" máx 7 palabras; marca 1 palabra clave con *asteriscos*. "voz" de 10 a 20 palabras, frases cortas
 y fáciles de pronunciar, sin emojis, sin símbolos raros. NO inventes precios, porcentajes, estadísticas ni promesas
 garantizadas. NO menciones otras marcas fuera de Google, Instagram y WhatsApp.
-Además: "caption" (2-3 frases + llamado a escribir por DM, en el mismo idioma) y "hashtags" (8 hashtags locales y de negocio).
+Además: "caption" (2-3 frases + llamado a escribir por DM, en el mismo idioma) y "hashtags" (8 hashtags de negocios y diseño web, sin ubicaciones).
 Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "...", "items": [...]}}], "caption": "...", "hashtags": "..."}}"""
     t = gemini(p)
     try:
@@ -185,18 +185,18 @@ def guion_reserva(nicho, lang):
             {"tipo": "construye", "pantalla": "Así te pueden ver *mañana*", "voz": "Ahora mira la diferencia. Una web moderna, rápida y con tu estilo, hecha a la medida de tu negocio."},
             {"tipo": "telefono", "pantalla": "Clientes *24/7* desde el celular", "voz": "Tus clientes te encuentran y reservan a cualquier hora, desde el celular, mientras tú sigues trabajando."},
             {"tipo": "lista", "pantalla": "Todo *incluido*", "items": ["Diseño a tu medida", "Apareces en Google", "Botón de WhatsApp", "Reservas en línea"], "voz": "Diseño a tu medida, apareces en Google, botón de WhatsApp y reservas en línea. Todo listo para ti."},
-            {"tipo": "cta", "pantalla": "", "voz": "Somos JR Web Studio, en New Jersey. Escríbenos por mensaje directo y te hacemos un ejemplo gratis."}],
+            {"tipo": "cta", "pantalla": "", "voz": "Somos JR Web Studio. Escríbenos por mensaje directo y te hacemos un ejemplo gratis."}],
             "caption": f"¿Tu {tipo} ya tiene página web? Te hacemos un ejemplo gratis, sin compromiso. Escríbenos por DM 📩",
-            "hashtags": "#newjersey #negocioslocales #paginaweb #emprendedores #nj #latinosennj #marketingdigital #jrwebstudio"}
+            "hashtags": "#negocioslocales #paginaweb #emprendedores #pequeñosnegocios #diseñoweb #marketingdigital #negocios #jrwebstudio"}
     return {"escenas": [
         {"tipo": "gancho", "pantalla": f"Your {tipo} *still* has no website?", "voz": f"Your {tipo} still doesn't have a website? Watch this."},
         {"tipo": "antes", "pantalla": "How people see you *today*", "voz": "This is what customers find on Google right now. No photos, no hours, no way to book. So they go somewhere else."},
         {"tipo": "construye", "pantalla": "How they could see you *tomorrow*", "voz": "Now look at the difference. A fast, modern website, built around your style and your business."},
         {"tipo": "telefono", "pantalla": "Customers *24/7* from any phone", "voz": "Customers find you and book any time, right from their phone, while you keep working."},
         {"tipo": "lista", "pantalla": "All *included*", "items": ["Custom design", "Show up on Google", "WhatsApp button", "Online booking"], "voz": "Custom design, show up on Google, a WhatsApp button, and online booking. Everything ready for you."},
-        {"tipo": "cta", "pantalla": "", "voz": "We're JR Web Studio, right here in New Jersey. Send us a DM and we'll build you a free sample."}],
+        {"tipo": "cta", "pantalla": "", "voz": "We're JR Web Studio. Send us a DM and we'll build you a free sample."}],
         "caption": f"Does your {tipo} have a website yet? We'll build you a free sample, no strings attached. DM us 📩",
-        "hashtags": "#newjersey #smallbusiness #njbusiness #webdesign #website #localbusiness #shoplocal #jrwebstudio"}
+        "hashtags": "#smallbusiness #webdesign #website #localbusiness #shoplocal #businessowner #websitedesign #jrwebstudio"}
 
 
 # ---------------------------------------------------------------- revisar la voz
