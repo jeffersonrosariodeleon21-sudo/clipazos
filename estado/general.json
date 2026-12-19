@@ -43,10 +43,21 @@
   {
    "id": "2612190",
    "t": "2026-12-19T19:08:01.322982+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Director (videos de trading)",
    "que": "Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos",
    "por_que": "el consejo cree que debes aprobarlo: No se cuelga ni rompe reglas técnicas, pero elimina la exploración del A/B (el 25% aleatorio que dejaba probar otros ganchos y corregirse solo si 'pregunta'/'promesa' fallan) y aplica la prioridad a todos los videos sin distinguir los guiones educativos, así que Jeff debería aprobarlo antes.; El cambio altera significativamente la lógica de selección de ganchos, priorizando estilos específicos que podrían sesgar el contenido. Aunque es una mejora potencial para viralidad, rompe el equilibrio original de A/B testing y requiere aprobación por ser un cambio de comportamiento sustancial.",
+   "archivos": [
+    "trading/diario.py"
+   ]
+  },
+  {
+   "id": "2612191",
+   "t": "2026-12-19T22:21:20.615540+00:00",
+   "estado": "esperando",
+   "bot": "Director (videos de trading)",
+   "que": "Configurar la selección predeterminada de ganchos en los videos de trading para priorizar el formato de pregunta.",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio prioriza siempre el gancho de pregunta, lo que altera la lógica A/B y podría afectar negativamente el rendimiento; necesita aprobación de Jeff antes de aplicarlo.; Este cambio altera la lógica de A/B testing (que es para medir lo mejor) por una prioridad forzada de 'pregunta', lo cual es una decisión estratégica importante que requiere la aprobación de Jeff.",
    "archivos": [
     "trading/diario.py"
    ]
@@ -110,17 +121,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-19 17:21",
+   "resumen": "Tus bots continúan operando con estabilidad en este fin de semana sin costes adicionales. En los videos de trading los ganchos tipo pregunta lograron 192 vistas frente a 0 de otros formatos, por lo que adaptaré el bot para priorizarlos. Además, pondré a Gemini a optimizar la estructura de guiones de Promotor para convertir mejor la audiencia en clientes de JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Configurar la selección predeterminada de ganchos en los videos de trading para priorizar el formato de pregunta.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Refinar los guiones automáticos y los llamados a la acción en los videos promocionales para enfocar la propuesta de valor según el rubro de negocio.\n⏸ No hice: Director (videos de trading): Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos → preguntar: el consejo cree que debes aprobarlo: El cambio altera la estrategia de selección de ganchos, limitando la variedad y potencialmente afectando métricas; requiere la aprobación de Jeff antes de implementarlo.; Elimina la lógica de A/B testing que aprende qué ganchos funcionan mejor, convirtiendo el bot en un experimento estático sin datos.; El cambio altera drásticamente la lógica de selección de ganchos, limitándola a solo 'pregunta' y 'promesa', lo que podría reducir la variedad y afectar el rendimiento del bot; necesita aprobación de Jeff antes de implementarse.",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797708565,
-  "reporte": "Cumpliendo la orden directa de Jeff para diversificar visualmente los videos 3D de trading sin costo alguno. Además, reparamos y optimizamos el Investigador de KDP tras detectar un fallo reciente en su última ejecución para asegurar la búsqueda continua de nichos rentables.\n📥 Tus órdenes que recibí: Director: que los videos de trading no se vean iguales. Mantén el estilo oscuro \n✅ Mejoré: Investigador KDP: Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal.\n🆓 Le encargué a Gemini (gratis): Director (videos de trading): Implementar variaciones visuales aleatorias en la plantilla 3D (paletas de colores oscuros, ángulos y movimientos de cámara, transiciones, tipos de gráfico y orden de escenas) guardando un historial para evitar repetir estilos en los últimos 5 videos."
+  "t": 1797718880,
+  "reporte": "Tus bots continúan operando con estabilidad en este fin de semana sin costes adicionales. En los videos de trading los ganchos tipo pregunta lograron 192 vistas frente a 0 de otros formatos, por lo que adaptaré el bot para priorizarlos. Además, pondré a Gemini a optimizar la estructura de guiones de Promotor para convertir mejor la audiencia en clientes de JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Configurar la selección predeterminada de ganchos en los videos de trading para priorizar el formato de pregunta.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Refinar los guiones automáticos y los llamados a la acción en los videos promocionales para enfocar la propuesta de valor según el rubro de negocio.\n⏸ No hice: Director (videos de trading): Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos → preguntar: el consejo cree que debes aprobarlo: El cambio altera la estrategia de selección de ganchos, limitando la variedad y potencialmente afectando métricas; requiere la aprobación de Jeff antes de implementarlo.; Elimina la lógica de A/B testing que aprende qué ganchos funcionan mejor, convirtiendo el bot en un experimento estático sin datos.; El cambio altera drásticamente la lógica de selección de ganchos, limitándola a solo 'pregunta' y 'promesa', lo que podría reducir la variedad y afectar el rendimiento del bot; necesita aprobación de Jeff antes de implementarse."
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-19",
   "2026-12-19",
   "2026-12-19",
   "2026-12-19",
