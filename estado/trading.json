@@ -2,11 +2,15 @@
  "temas": [
   "Qué es el Stop Loss"
  ],
- "ultimo_dia": "2026-12-18",
+ "ultimo_dia": "2026-12-19",
  "lentes": {
-  "fecha": "2026-12-18 19:46",
-  "videos": 1,
+  "fecha": "2026-12-19 12:54",
+  "videos": 2,
   "por_tipo": {
+   "resumen": {
+    "videos": 1,
+    "vistas": 0
+   },
    "noticia": {
     "videos": 1,
     "vistas": 192
@@ -20,6 +24,10 @@
    "fecha": "2026-12-17"
   },
   "por_gancho": {
+   "error": {
+    "videos": 1,
+    "vistas": 0
+   },
    "pregunta": {
     "videos": 1,
     "vistas": 192
@@ -42,14 +50,23 @@
    "titulo": "Cierre Semanal: El rally imparable del mercado",
    "gancho": "error",
    "hora": 20
+  },
+  {
+   "id": "6b26c656ba690c34a1ecfa50",
+   "tipo": "serie",
+   "fecha": "2026-12-19",
+   "titulo": "Día 1: ¿Trading o Invertir? La diferencia explicada",
+   "gancho": "promesa",
+   "hora": 13
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-resumen-20261218-1946/trading-resumen-20261218.mp4",
-  "titulo": "Cierre Semanal: El rally imparable del mercado",
-  "tipo": "resumen",
-  "fecha": "2026-12-18",
-  "sale": "2026-12-18T20:11:40.298082-05:00",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261219-1254/trading-serie-20261219.mp4",
+  "titulo": "Día 1: ¿Trading o Invertir? La diferencia explicada",
+  "tipo": "serie",
+  "fecha": "2026-12-19",
+  "sale": "2026-12-19T13:15:53.844118-05:00",
   "borrador": false
- }
+ },
+ "serie_dia": 2
 }
