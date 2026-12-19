@@ -1,0 +1,71 @@
+{
+ "escenas": [
+  {
+   "tipo": "gancho",
+   "pantalla": "¿Tu *negocio* sigue invisible en internet?",
+   "voz": "¿Alguien busca tus servicios hoy en Google y no apareces? Estás perdiendo clientes todos los días.",
+   "items": []
+  },
+  {
+   "tipo": "antes",
+   "pantalla": "Sin web pierdes *clientes* valiosos",
+   "voz": "Sin fotos claras ni horarios, la gente duda, cierra la búsqueda y compra con tu competencia.",
+   "items": []
+  },
+  {
+   "tipo": "construye",
+   "pantalla": "Tu negocio con diseño a *medida*",
+   "voz": "Todo cambia con una página web moderna que refleje la verdadera calidad de tu trabajo.",
+   "items": []
+  },
+  {
+   "tipo": "telefono",
+   "pantalla": "Ventas y reservas desde el *celular*",
+   "voz": "Tus clientes podrán pedir presupuestos, ver servicios o escribirte a cualquier hora del día.",
+   "items": []
+  },
+  {
+   "tipo": "lista",
+   "pantalla": "Todo lo que necesitas *incluido*",
+   "voz": "Te entregamos una plataforma rápida, conectada a tu negocio y lista para recibir nuevos clientes.",
+   "items": [
+    "Diseño móvil profesional",
+    "Botón directo a WhatsApp",
+    "Ubicación en Google Maps",
+    "Catálogo de tus servicios"
+   ]
+  },
+  {
+   "tipo": "cta",
+   "pantalla": "",
+   "voz": "Somos JR Web Studio. Envíanos un mensaje directo hoy y diseñamos un ejemplo totalmente gratis.",
+   "items": []
+  }
+ ],
+ "caption": "Tener presencia en internet ya no es opcional, es la clave para que más clientes te elijan a ti. En JR Web Studio creamos páginas web modernas pensadas para negocios locales que quieren crecer. Envíanos un DM hoy mismo y te preparamos un ejemplo gratis para tu negocio.",
+ "hashtags": "#negocioslocales #diseñoweb #emprendedores #paginasweb #marketingdigital #creceunegocio #diseñomovil #pequeñosnegocios",
+ "idioma": "es",
+ "negocio": {
+  "nombre": "Tu Negocio",
+  "dominio": "tunegocio.com",
+  "color": [
+   0.13,
+   0.83,
+   0.93
+  ],
+  "color2": [
+   0.66,
+   0.33,
+   0.97
+  ],
+  "hero": "Tu negocio, abierto 24/7 en internet",
+  "sub": "Clientes nuevos te encuentran cada día",
+  "boton": "Contáctanos",
+  "servicios": [
+   "Página moderna",
+   "Reservas y pedidos",
+   "Botón de WhatsApp"
+  ],
+  "horario": "9:00 AM – 7:00 PM"
+ }
+}
