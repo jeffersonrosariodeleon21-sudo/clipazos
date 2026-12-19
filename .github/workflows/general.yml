@@ -8,6 +8,10 @@ on:
     - cron: "20 15 * * *"   # 10:20 AM New York
     - cron: "20 19 * * *"   # 2:20 PM New York
     - cron: "20 23 * * *"   # 6:20 PM New York
+  push:
+    # La Torre lo despierta escribiendo estos archivos (botón "Despertar" y tareas que Jeff le da en el chat)
+    branches: [main]
+    paths: ["estado/despertar.json", "estado/ordenes_jeff.json"]
   workflow_dispatch:
     inputs:
       prueba:

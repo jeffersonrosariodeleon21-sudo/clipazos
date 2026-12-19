@@ -35,6 +35,11 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "jeffersonrosariodeleon21-sudo/clipaz
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 TEMA = os.environ.get("NTFY_TOPIC", "").strip()
 SOLO_INFORME = os.environ.get("SOLO_INFORME", "").strip().lower() in ("si", "sí", "1", "true")
+if os.environ.get("GITHUB_EVENT_NAME") == "push":  # lo despertó Jeff desde la Torre (puede pedir "solo prueba")
+    try:
+        SOLO_INFORME = SOLO_INFORME or bool(json.loads((Path(__file__).resolve().parent.parent / "estado" / "despertar.json").read_text()).get("prueba"))
+    except Exception:
+        pass
 MAX_MEJORAS = int(os.environ.get("MAX_MEJORAS", "8") or 8)
 AHORA = datetime.now(timezone.utc)
 
