@@ -68,7 +68,7 @@ jobs:
           cat > /tmp/prompt.txt <<'FIN'
           Eres un programador ayudando a Jeff con su repositorio de bots (la carpeta actual).
           Primero lee CLAUDE.md: sus reglas también son para ti y no se pueden romper.
-          La tarea está en /tmp/tarea.md. Hazla cambiando solo los archivos necesarios.
+          La tarea está al final de este mensaje (después de "TAREA:"). Hazla cambiando solo los archivos necesarios.
           Reglas extra:
           - No toques .github/, general/, fuentes/, estado/, CLAUDE.md ni GEMINI.md (se rechazan solos).
           - No borres archivos. No pongas claves ni contraseñas en archivos.
@@ -76,6 +76,7 @@ jobs:
           - Si cambias un .py, compruébalo con: python -m py_compile ARCHIVO
           Al final escribe un resumen corto en español sencillo para Jeff: qué cambiaste y si él tiene que hacer algo.
           FIN
+          { echo; echo "TAREA:"; head -c 6000 /tmp/tarea.md; } >> /tmp/prompt.txt
           ok=no
           # Si se acabó la cuota del día de un modelo, prueba el siguiente; si es el límite por minuto, espera y reintenta
           for m in gemini-flash-latest gemini-flash-lite-latest gemini-flash-lite-latest gemini-flash-lite-latest; do
