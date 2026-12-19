@@ -57,7 +57,10 @@ jobs:
         run: npm install -g @google/gemini-cli >/dev/null 2>&1 && gemini --version
 
       - name: Leer la tarea
-        run: gh issue view "$ISSUE" -R "$GITHUB_REPOSITORY" --comments > /tmp/tarea.md && head -c 3000 /tmp/tarea.md
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" -q '"# " + .title + "\n\n" + .body' > /tmp/tarea.md
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -q '.[] | select(.user.login != "github-actions[bot]") | "\nComentario de " + .user.login + ":\n" + .body' >> /tmp/tarea.md
+          head -c 3000 /tmp/tarea.md
 
       - name: Gemini trabaja
         env:
