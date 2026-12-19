@@ -507,6 +507,13 @@ def hacer_guion(tipo, est):
             prompt += "\n\nTENDENCIAS DE ESTA SEMANA (úsalas solo si encajan con las reglas; no cambian el formato JSON): " + " | ".join(str(x)[:220] for x in v[:5])
     except Exception:  # noqa
         pass
+    try:  # ideas de hoy del bot Tendencias (solo si son de hoy o ayer)
+        from datetime import datetime as _dt, timezone as _tz
+        j = json.loads((BASE / "estado" / "tendencias.json").read_text(encoding="utf-8"))
+        if 0 <= (_dt.now(_tz.utc).date() - _dt.strptime(j.get("fecha", ""), "%Y-%m-%d").date()).days <= 1 and j.get("director"):
+            prompt += "\n\nTENDENCIAS DE HOY (úsalas solo si encajan de verdad; no cambian el formato JSON): " + " | ".join(str(x)[:220] for x in j["director"][:4])
+    except Exception:  # noqa
+        pass
     error = ""
     for intento in range(4):
         texto, _ = gemini(prompt + (f"\n\nTU INTENTO ANTERIOR FALLÓ POR: {error}. Corrígelo." if error else ""),

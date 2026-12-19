@@ -190,6 +190,7 @@ TRABAJOS_WF = {
     "socio.yml": ("socio", "Buscó clientes sin web para JR Web Studio"),
     "promotor.yml": ("promotor", "Hizo un video para el Instagram de JR Web Studio"),
     "virales.yml": ("general", "Investigó qué formatos pegan en TikTok/Instagram"),
+    "tendencias.yml": ("general", "Buscó los temas y audios de moda de hoy"),
     "reciclador.yml": ("promotor", "Convirtió un video en carrusel e historias de Instagram"),
 }
 

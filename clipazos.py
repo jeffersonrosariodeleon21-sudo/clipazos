@@ -1205,6 +1205,14 @@ def main():
     cargar_aprendido()
     for c in sugerencias_virales()[:3]:
         log("   consejo viral de la semana:", c)
+    try:
+        from datetime import datetime as _dt, timezone as _tz
+        tj = json.loads((BASE / "estado" / "tendencias.json").read_text(encoding="utf-8"))
+        if 0 <= (_dt.now(_tz.utc).date() - _dt.strptime(tj.get("fecha", ""), "%Y-%m-%d").date()).days <= 1:
+            for c in (tj.get("cazaclips") or [])[:3]:
+                log("   tendencia de hoy:", c)
+    except Exception:  # noqa
+        pass
     if APRENDIDO:
         log("Lo que aprendio el Analista de los titulos: " + json.dumps({k: APRENDIDO.get(k) for k in ("formato_ganador", "palabras_buenas")}, ensure_ascii=False))
     IDIOMAS.update({st["nombre"]: st.get("idioma", "es") for st in cfg.get("streamers", [])})

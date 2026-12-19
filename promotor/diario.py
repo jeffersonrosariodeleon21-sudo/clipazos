@@ -146,14 +146,29 @@ ESTILOS = {
 }
 
 
+def tendencias_hoy(clave):
+    """Ideas de hoy del bot Tendencias (estado/tendencias.json); vacío si no hay o son viejas (más de 1 día)."""
+    try:
+        from datetime import datetime, timezone
+        j = json.loads((RAIZ / "estado" / "tendencias.json").read_text(encoding="utf-8"))
+        edad = (datetime.now(timezone.utc).date() - datetime.strptime(j.get("fecha", ""), "%Y-%m-%d").date()).days
+        return [str(x)[:220] for x in (j.get(clave) or [])[:4]] if 0 <= edad <= 1 else []
+    except Exception:
+        return []
+
+
 def sugerencias_virales(clave):
-    """Consejos de la semana del Copiador de virales (estado/virales.json); vacío si no hay."""
+    """Consejos de la semana del Copiador de virales y tendencias del día; vacío si no hay."""
     try:
         v = json.loads((RAIZ / "estado" / "virales.json").read_text(encoding="utf-8")).get(clave) or []
     except Exception:
-        return ""
+        v = []
     v = [str(x)[:220] for x in v[:5]]
-    return ("\nTENDENCIAS DE ESTA SEMANA (úsalas solo si encajan con las reglas de arriba): " + " | ".join(v)) if v else ""
+    t = tendencias_hoy(clave)
+    r = ("\nTENDENCIAS DE ESTA SEMANA (úsalas solo si encajan con las reglas de arriba): " + " | ".join(v)) if v else ""
+    if t:
+        r += "\nTENDENCIAS DE HOY (úsalas solo si encajan de verdad, sin romper las reglas): " + " | ".join(t)
+    return r
 
 
 # ---------------------------------------------------------------- prueba A/B de ganchos
