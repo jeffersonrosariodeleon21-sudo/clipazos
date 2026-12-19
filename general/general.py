@@ -350,11 +350,11 @@ OTRAS_IAS = [
     # ["openai/gpt-4.1", "deepseek/deepseek-v3-0324", "openai/gpt-4.1-mini", "meta/llama-4-maverick-17b-128e-instruct-fp8"]),
     ("Cerebras", "https://api.cerebras.ai/v1", "CEREBRAS_API_KEY", ["gpt-oss-120b", "qwen-3", "llama"]),
     ("Mistral", "https://api.mistral.ai/v1", "MISTRAL_API_KEY", ["mistral-medium-latest", "mistral-large-latest", "mistral-small-latest"]),
-    ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["gpt-oss-120b", "deepseek-v3", "qwen3-coder", "llama-3.3-70b-instruct", "kimi-k2", "mistral-large"]),
+    ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["kimi", "nemotron-3-ultra", "minimax", "deepseek", "gpt-oss", "qwen3"]),
     ("Cohere", "https://api.cohere.ai/compatibility/v1", "COHERE_API_KEY", ["command-a", "command-r-plus"]),
     # (apagada: pide comprar créditos, HTTP 402) ("Hugging Face", "https://router.huggingface.co/v1", "HF_TOKEN", ["deepseek", "qwen3", "gpt-oss-120b", "llama"]),
-    ("SambaNova", "https://api.sambanova.ai/v1", "SAMBANOVA_API_KEY", ["deepseek", "llama-4", "qwen3", "llama"]),
-    ("Z.ai GLM", "https://api.z.ai/api/paas/v4", "ZAI_API_KEY", ["glm-4.5-flash", "glm-flash", "flash"]),
+    ("SambaNova", "https://api.sambanova.ai/v1", "SAMBANOVA_API_KEY", ["DeepSeek-V3.1", "gpt-oss-120b", "Meta-Llama-3.3-70B-Instruct"]),
+    ("Z.ai GLM", "https://api.z.ai/api/paas/v4", "ZAI_API_KEY", ["glm-4.7-flash", "glm-4.5-flash"]),
     ("Cloudflare", "CLOUDFLARE_AI", "CLOUDFLARE_AI_TOKEN", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]),
     # Sin llave (de la lista free-llm-api-resources): OVHcloud deja 2 pedidos por minuto por modelo; LLM7 es un proxy comunitario
     ("OVHcloud", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", "", ["gpt-oss-120b", "qwen3", "llama-3_3-70b", "deepseek"]),
@@ -380,7 +380,7 @@ def cerebros_extra():
                 continue
             base = f"https://api.cloudflare.com/client/v4/accounts/{cuenta}/ai/v1"
         hay = []
-        if nombre not in ("Cloudflare", "GitHub Models", "Pollinations"):
+        if nombre not in ("Cloudflare", "GitHub Models", "Pollinations", "SambaNova", "Z.ai GLM"):  # estas: nombres exactos de los gratis
             try:
                 t = http(f"{base}/models", headers={"Authorization": f"Bearer {clave}"} if clave else {}, timeout=30)
                 hay = [m["id"] for m in json.loads(t).get("data", []) if not any(
