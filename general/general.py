@@ -47,7 +47,7 @@ BOTS = {
     "Radar (noticias)": {"wf": "noticias.yml", "archivos": ["noticias/noticias.py"]},
     "Centinela y Tuercas (vigilante)": {"wf": "vigilante.yml", "archivos": ["vigilante/vigilante.py"]},
     "Campañas pagadas": {"wf": "campanas.yml", "archivos": ["campana.py"]},
-    "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py", "socio/demo.py"]},
+    "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py", "socio/demo.py", "socio/auditoria.py"]},
     "Promotor (videos de JR Web Studio)": {"wf": "promotor.yml", "archivos": ["promotor/diario.py", "promotor/video.py"]},
     "Semanal (informe, claves y copia)": {"wf": "semanal.yml", "archivos": ["semanal/semanal.py"]},
 }

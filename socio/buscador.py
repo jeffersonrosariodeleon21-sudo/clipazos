@@ -22,10 +22,12 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import auditoria  # noqa: E402
 import demo  # noqa: E402
 ESTADO = RAIZ / "estado" / "clientes.json"
 HOY_MD = RAIZ / "clientes" / "HOY.md"
 DEMOS = RAIZ / "clientes" / "demos"
+AUDITORIAS = RAIZ / "clientes" / "auditorias"
 NY = ZoneInfo("America/New_York")
 TEMA = os.environ.get("NTFY_TOPIC", "").strip()
 CLAVE = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -34,6 +36,7 @@ CONDADOS = [c.strip() for c in os.environ.get("CONDADOS", "Essex,Passaic,Hudson,
 REPO = os.environ.get("GITHUB_REPOSITORY", "jeffersonrosariodeleon21-sudo/clipazos")
 _DUENO, _, _NOMBRE_REPO = REPO.partition("/")
 URL_DEMOS = f"https://{_DUENO}.github.io/{_NOMBRE_REPO}/clientes/demos/"  # GitHub Pages (gratis)
+URL_PDFS = f"https://{_DUENO}.github.io/{_NOMBRE_REPO}/clientes/auditorias/"
 
 # Qué negocios buscar y cuánto valen (más puntos = mejor cliente para una web)
 TIPOS = {
@@ -280,6 +283,10 @@ def main():
             c["demo"] = URL_DEMOS + demo.crear(c, DEMOS)
         except Exception as e:  # noqa
             log(f"[aviso] demo de {c['nombre']}: {e}")
+        try:
+            c["pdf"] = {k: URL_PDFS + v for k, v in auditoria.crear(c, AUDITORIAS).items()}
+        except Exception as e:  # noqa
+            log(f"[aviso] auditoría de {c['nombre']}: {e}")
         elegidos.append(c)
         estado["vistos"][c["id"]] = {"nombre": c["nombre"], "estado": "propuesto", "fecha": hoy}
         log(f"  + {c['nombre']} ({c['tipo_es']}, {c['pueblo']}) {c['telefono']}")
@@ -302,6 +309,8 @@ def main():
                 lineas.append(f"- **Redes:** {c['redes']}")
             if c.get("demo"):
                 lineas.append(f"- **Web de ejemplo (para mandar):** {c['demo']}")
+            if c.get("pdf"):
+                lineas.append(f"- **Mini-auditoría en PDF (1 página):** [en inglés]({c['pdf']['en']}) · [en español]({c['pdf']['es']})")
             lineas += ["", "**Mensaje en inglés:**", "", f"> {c['en']}", "", "**Mensaje en español:**", "", f"> {c['es']}", ""]
         HOY_MD.write_text("\n".join(lineas))
         url = f"https://github.com/{REPO}/blob/main/clientes/HOY.md"
