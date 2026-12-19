@@ -312,7 +312,7 @@ def encargar_a_claude(d, abiertos, estado=None):
     """Abre un issue con la etiqueta 'claude' y lanza el robot de Claude para que lo haga."""
     titulo = f"{d['bot']}: {d['que']}"[:120]
     texto = f"{d.get('que', '')} {d.get('por_que', '')} {d.get('detalle', '')}"
-    if ORDEN_PROHIBIDA.search(texto):
+    if ORDEN_PROHIBIDA.search(texto) and not d.get("aprobada_por_jeff"):  # solo pasa si Jeff tocó "Sí"
         log("Orden bloqueada (se sale de las reglas):", titulo)
         return {"bloqueada": True}
     if estado is not None:
@@ -729,7 +729,7 @@ def main():
     log("Plan:", json.dumps(plan, ensure_ascii=False)[:3000])
 
     # 4) Actuar
-    decisiones = [dict(p, tipo="mejora", aprobada_por_jeff=True) for p in aprobadas] + plan.get("decisiones", [])
+    decisiones = [dict(p, tipo=p.get("tipo") or "mejora", aprobada_por_jeff=True) for p in aprobadas] + plan.get("decisiones", [])
     hechas, preguntas, avisos, otras, a_claude, bloqueadas = [], [], [], [], [], []
     # Freno de mano: si Jeff tocó "Frenar al General", solo observa e informa (no cambia nada ni manda a Claude)
     frenado = resp.get("freno") == "si"
@@ -757,7 +757,7 @@ def main():
                     if issue and issue.get("bloqueada"):
                         bloqueadas.append(f"{d['bot']}: {d['que']}")
                         if not any(p["que"] == d["que"] for p in estado["pendientes"]):
-                            p = {"id": ident, "t": AHORA.isoformat(), "estado": "esperando", "bot": d["bot"], "que": d["que"],
+                            p = {"id": ident, "t": AHORA.isoformat(), "estado": "esperando", "bot": d["bot"], "que": d["que"], "tipo": "claude",
                                  "por_que": "La bloqueé por seguridad. Si dices que sí, se la paso a Claude. " + d.get("por_que", "")}
                             estado["pendientes"].append(p)
                             if not SOLO_INFORME:
