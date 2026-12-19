@@ -66,7 +66,7 @@ FUERA = {
 }
 
 PROHIBIDO_RUTA = re.compile(r"(^\.github/|^\.git/|^fuentes/|\.\.|^estado/|^general/|^CLAUDE\.md$)")
-MAX_CLAUDE_SEMANA = int(os.environ.get("MAX_CLAUDE_SEMANA", "6") or 6)  # tope de trabajos para Claude por semana
+MAX_CLAUDE_SEMANA = int(os.environ.get("MAX_CLAUDE_SEMANA", "3") or 3)  # tope de trabajos para Claude por semana
 # Órdenes a Claude que nunca se mandan solas: quitar frenos, gastar, borrar, escribir a desconocidos
 ORDEN_PROHIBIDA = re.compile(r"(general/general\.py|CLAUDE\.md|quitar (el |los )?(l[ií]mite|freno|tope)|sin l[ií]mite|"
                              r"desactivar (el )?(freno|vigilante|bot[oó]n de p[aá]nico)|plan de pago|comprar|pagar|tarjeta|"
@@ -578,7 +578,7 @@ Tienes permiso para mejorar los bots tú solo, SIN preguntarle, con estas reglas
    no salen con un cambio pequeño, cambios en 2-4 archivos de un bot, agregar una función, mejorar guiones o datos).
    CLAUDE (tipo "claude") gasta del plan de Jeff: úsalo SOLO para lo muy difícil (crear un bot nuevo completo, cambios
    grandes en muchos archivos, algo que Gemini ya intentó y no pudo, o investigar a fondo). Primero Gemini; Claude
-   solo cuando de verdad haga falta (máximo 2 por día y %d por semana). No repitas trabajos abiertos.
+   solo cuando de verdad haga falta (máximo 1 por día y %d por semana). No repitas trabajos abiertos.
 10. META DE DINERO: Jeff quiere bots que le produzcan dinero vendiendo algo real: clientes para su negocio de
    páginas web (JR Web Studio, bot Socio), libros de colorear/actividades en Amazon KDP y su guía "cómo creé mis
    bots con IA sin saber programar" (Hotmart). Mejora lo que acerque ventas y propón (tipo "claude") bots nuevos
@@ -855,7 +855,7 @@ def main():
         log("El General está FRENADO por Jeff: solo informa.")
     mejoras = 0
     abiertos = trabajos_claude_abiertos()
-    max_claude = int(os.environ.get("MAX_CLAUDE", "2") or 2)
+    max_claude = int(os.environ.get("MAX_CLAUDE", "1") or 1)
     for i, d in enumerate(decisiones):
         if not isinstance(d, dict) or not d.get("que"):
             continue

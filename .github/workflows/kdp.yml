@@ -45,7 +45,7 @@ jobs:
         run: python kdp/kdp.py
       - name: Guardar
         run: |
-          git add estado/kdp.json
+          git add estado/kdp.json 2>/dev/null || exit 0
           if ! git diff --cached --quiet; then
             git config user.name "Investigador KDP"
             git config user.email "clipazos-bot@users.noreply.github.com"

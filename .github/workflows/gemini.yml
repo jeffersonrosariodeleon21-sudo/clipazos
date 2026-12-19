@@ -9,16 +9,37 @@ on:
       issue:
         description: "Número del issue a trabajar"
         required: true
+      cola:
+        description: "si = al terminar, seguir con la siguiente idea del plan de 30"
+        required: false
+        default: "no"
+  schedule:
+    - cron: "17 8 * * *"   # 3:17 AM New York, cuando se renueva la cuota gratis de Gemini: retoma la fila
 
 permissions:
   contents: write
   issues: write
+  actions: write
 
 concurrency:
   group: gemini
   cancel-in-progress: false
 
 jobs:
+  reanudar:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          pausa=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          [ "$pausa" = true ] && exit 0
+          sig=$(gh api "repos/${{ github.repository }}/issues?labels=plan-30&state=open&per_page=100" \
+            -q '[.[] | select([.labels[].name] | index("intentado") | not) | .number] | sort | .[0] // empty')
+          [ -n "$sig" ] && gh workflow run gemini.yml -R "${{ github.repository }}" --ref main -f issue="$sig" -f cola=si || echo "Nada pendiente"
+
   pausa:
     # Botón de pánico de la Torre
     runs-on: ubuntu-latest
@@ -33,7 +54,7 @@ jobs:
 
   gemini:
     needs: pausa
-    if: needs.pausa.outputs.pausa != 'true'
+    if: needs.pausa.outputs.pausa != 'true' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -76,6 +97,9 @@ jobs:
           - No toques .github/, general/, fuentes/, estado/, CLAUDE.md ni GEMINI.md (se rechazan solos).
           - No borres archivos. No pongas claves ni contraseñas en archivos.
           - No uses git (ni commit ni push): este robot revisa y sube tus cambios.
+          - Si un bot nuevo necesita su workflow, escríbelo como CARPETA/NOMBRE.yml.txt (no en .github/), con el job
+            "pausa" igual que los demás, y dilo en el resumen: Claude lo instala después.
+          - Si la tarea dice que necesita el Sí de Jeff, no la hagas: explica en el resumen qué hace falta.
           - Si cambias un .py, compruébalo con: python -m py_compile ARCHIVO
           Al final escribe un resumen corto en español sencillo para Jeff: qué cambiaste y si él tiene que hacer algo.
           FIN
@@ -127,6 +151,16 @@ jobs:
 
           $resumen"
           gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY"
+
+      - name: Siguiente idea del plan de 30
+        if: always() && github.event.inputs.cola == 'si' && !cancelled()
+        run: |
+          if grep -q . /tmp/sin_cuota 2>/dev/null; then echo "Sin cuota: sigue mañana"; exit 0; fi
+          gh label create intentado -R "$GITHUB_REPOSITORY" --color cccccc --description "Ya se trabajó" 2>/dev/null || true
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/labels" -f 'labels[]=intentado' >/dev/null 2>&1 || true
+          sig=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=plan-30&state=open&per_page=100" \
+            -q '[.[] | select([.labels[].name] | index("intentado") | not) | .number] | sort | .[0] // empty')
+          [ -n "$sig" ] && gh workflow run gemini.yml -R "$GITHUB_REPOSITORY" --ref main -f issue="$sig" -f cola=si || echo "Terminé la fila"
 
       - name: Avisar al teléfono
         if: always() && env.NTFY_TOPIC != ''

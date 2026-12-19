@@ -17,8 +17,6 @@ on:
     types: [labeled]
   issue_comment:
     types: [created]
-  schedule:
-    - cron: "7 14 * * *"   # 9:07 AM New York: retoma la fila del plan de 30 si se cortó
 
 permissions:
   contents: write
@@ -119,7 +117,7 @@ jobs:
             exit 0
           fi
           echo "Siguiente: issue $sig"
-          gh workflow run claude.yml -R "$GITHUB_REPOSITORY" --ref main -f issue="$sig" -f cola=si
+          gh workflow run gemini.yml -R "$GITHUB_REPOSITORY" --ref main -f issue="$sig" -f cola=si   # la fila sigue con Gemini (gratis)
 
       - name: Avisar al teléfono
         if: always() && env.T != '' && env.NTFY_TOPIC != ''
