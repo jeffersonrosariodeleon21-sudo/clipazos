@@ -20,6 +20,10 @@ on:
         default: "no"
         type: choice
         options: ["no", borrador, si]
+      hora:
+        description: "Hora de publicar (ej. 12:15) o 'ahora'"
+        required: false
+        default: "12:15"
 
 permissions:
   contents: write
@@ -79,6 +83,7 @@ jobs:
           KOKORO_DIR: /home/runner/kokoro
           IDIOMA: ${{ github.event.inputs.idioma || 'auto' }}
           PUBLICAR: ${{ github.event.inputs.publicar || vars.PROMOTOR_PUBLICAR || 'no' }}
+          HORA: ${{ github.event.inputs.hora || '12:15' }}
         run: python promotor/diario.py
       - uses: actions/upload-artifact@v4
         if: always()

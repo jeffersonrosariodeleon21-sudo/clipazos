@@ -299,10 +299,14 @@ def main():
 
     link = None
     if modo in ("si", "borrador") and os.environ.get("BUFFER_API_KEY_JR"):
-        hh, mm = (int(x) for x in os.environ.get("HORA", "12:15").split(":"))
-        cuando = hoy.replace(hour=hh, minute=mm, second=0, microsecond=0)
-        if cuando < hoy + dt.timedelta(minutes=20):
-            cuando += dt.timedelta(days=1)
+        hora = os.environ.get("HORA", "").strip().lower() or "12:15"
+        if hora == "ahora":
+            cuando = hoy + dt.timedelta(minutes=12)  # lo antes posible (Buffer pide unos minutos de margen)
+        else:
+            hh, mm = (int(x) for x in hora.split(":"))
+            cuando = hoy.replace(hour=hh, minute=mm, second=0, microsecond=0)
+            if cuando < hoy + dt.timedelta(minutes=20):
+                cuando += dt.timedelta(days=1)
         url = subir_publico(video, f"promotor-{hoy:%Y%m%d-%H%M}")
         canal = programar(url, g, cuando, modo == "borrador")
         link = url
