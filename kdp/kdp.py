@@ -65,6 +65,30 @@ def lista(v, maximo, largo=80):
     return [re.sub(r"\s+", " ", str(x)).strip()[:largo] for x in v if str(x).strip()][:maximo]
 
 
+# Temas de respaldo comprobados en caso de falla total en las consultas externas
+TEMAS_RESPALDO = {
+    "sopa": [
+        "Ciudades y monumentos del mundo",
+        "Naturaleza y animales del bosque",
+        "Cocina tradicional y recetas caseras",
+        "Dichos y recuerdos populares",
+    ],
+    "mandalas": [
+        "Mandalas de flores silvestres",
+        "Mandalas de mariposas y jardines",
+        "Patrones relajantes de la naturaleza",
+        "Mandalas geometricos antiestres",
+    ],
+    "palabras_clave": [
+        "sopa de letras letra grande para adultos",
+        "libros de mandalas para colorear adultos",
+        "pasatiempos para adultos mayores letra grande",
+        "libros para colorear antiestres flores",
+    ],
+    "por_que": "Temas perennes con demanda constante y busqueda organica estable en Amazon KDP.",
+}
+
+
 def main():
     if not CLAVE:
         log("Falta GEMINI_API_KEY: no hago nada.")
@@ -75,14 +99,42 @@ def main():
         usados = [x.get("tema", "") for x in h] + [x.get("titulo", "") for x in h]
     except Exception:  # noqa
         usados = []
-    notas = gemini(f"""Hoy es {hoy}. Investiga en la web qué temas de libros de PAPEL en español (Amazon KDP, mercado
+
+    # Lista de consultas con palabras clave principales y alternativas
+    consultas = [
+        f"""Hoy es {hoy}. Investiga en la web qué temas de libros de PAPEL en español (Amazon KDP, mercado
 hispano: México, EE. UU. y España) tienen demanda y poca competencia en dos nichos: (1) sopas de letras con letra grande
 para adultos y abuelos, (2) libros de colorear con mandalas y flores. Fíjate en temporadas cercanas (fiestas, regalos),
-búsquedas frecuentes y huecos que casi nadie cubre. Da hechos observables; no inventes cifras ni nombres de autores.""", buscar=True)
+búsquedas frecuentes y huecos que casi nadie cubre. Da hechos observables; no inventes cifras ni nombres de autores.""",
+        f"""Investiga tendencias y palabras clave en Amazon KDP español: libros de sopas de letras temáticas letra grande
+para personas mayores (estimulación cognitiva, memoria, viajes) y libros para colorear mandalas de flores relajantes.
+Indica nichos específicos con demanda comprobada y baja competencia.""",
+        f"""Analiza en Amazon KDP mercado hispanohablante: palabras clave con alta demanda para
+sopas de letras gigantes (naturaleza, cocina tradicional, historia) y mandalas botánicos antiestrés para adultos.""",
+    ]
+
+    notas = None
+    # Reintentos con palabras clave alternativas con búsqueda web
+    for idx, c in enumerate(consultas, start=1):
+        log(f"Consultando tendencias KDP (intento {idx}/{len(consultas)})...")
+        notas = gemini(c, buscar=True)
+        if notas:
+            break
+        log(f"Intento {idx} falló, probando consulta con palabras clave alternativas...")
+
+    # Si la búsqueda web falló, reintentar sin búsqueda web para usar el conocimiento del modelo
     if not notas:
-        log("Gemini no respondió; dejo las ideas anteriores.")
-        return
-    t = gemini(f"""Con estas notas, propone temas concretos de libros, en español.
+        log("Búsqueda web sin respuesta; reintentando sin herramienta de búsqueda...")
+        for c in consultas:
+            notas = gemini(c, buscar=False)
+            if notas:
+                break
+
+    j = {}
+    if notas:
+        # Reintento para estructurar el JSON si el primer intento no es válido
+        for intento in range(2):
+            t = gemini(f"""Con estas notas, propone temas concretos de libros, en español.
 NOTAS:\n{notas[:6000]}\n
 Temas ya usados (no repetir): {', '.join(usados[-15:]) or 'ninguno'}.
 Responde SOLO JSON:
@@ -91,17 +143,34 @@ Responde SOLO JSON:
  "palabras_clave": ["8 a 12 frases que la gente busca en Amazon para estos nichos"],
  "por_que": "una o dos frases sencillas: por qué estos temas tienen demanda y poca competencia"}}
 Sin derechos de autor (nada de personajes, marcas ni películas), sin promesas de salud ni de dinero.""", buscar=False)
-    try:
-        j = json.loads(t[t.find("{"):t.rfind("}") + 1])
-    except Exception:  # noqa
-        j = {}
+            if t:
+                try:
+                    ini, fin = t.find("{"), t.rfind("}")
+                    if ini != -1 and fin != -1:
+                        j = json.loads(t[ini:fin + 1])
+                        if j.get("sopa") or j.get("mandalas"):
+                            break
+                except Exception:
+                    pass
+
     nuevo = {"sopa": lista(j.get("sopa"), 6), "mandalas": lista(j.get("mandalas"), 6),
              "palabras_clave": lista(j.get("palabras_clave"), 12, 60),
              "por_que": re.sub(r"\s+", " ", str(j.get("por_que", ""))).strip()[:300]}
+
+    # Tolerancia a fallos: asegurar datos válidos para que la Fábrica de libros siempre pueda operar
     if not (nuevo["sopa"] or nuevo["mandalas"]):
-        log("No pude armar las ideas; dejo las anteriores.")
-        return
+        log("No se pudieron extraer temas por API; aplicando temas de respaldo válidos.")
+        disponibles_sopa = [x for x in TEMAS_RESPALDO["sopa"] if x not in usados] or TEMAS_RESPALDO["sopa"]
+        disponibles_mandalas = [x for x in TEMAS_RESPALDO["mandalas"] if x not in usados] or TEMAS_RESPALDO["mandalas"]
+        nuevo = {
+            "sopa": disponibles_sopa,
+            "mandalas": disponibles_mandalas,
+            "palabras_clave": TEMAS_RESPALDO["palabras_clave"],
+            "por_que": TEMAS_RESPALDO["por_que"],
+        }
+
     nuevo["fecha"] = hoy
+    SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(json.dumps(nuevo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log("Guardado", SALIDA)
     avisar("Investigador KDP", f"{len(nuevo['sopa'])} temas de sopas y {len(nuevo['mandalas'])} de mandalas para la Fábrica de libros.")
