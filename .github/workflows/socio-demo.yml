@@ -1,0 +1,52 @@
+name: Socio - web de ejemplo a pedido
+
+# Arranca cuando Jeff toca "Hacer su web de ejemplo" en la Torre (escribe estado/demos_pedidos.json).
+# Crea la web en GitHub Pages y le avisa a Jeff. NUNCA envía nada al negocio. No usa Claude.
+on:
+  push:
+    branches: [main]
+    paths: ["estado/demos_pedidos.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: socio
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  demo:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hacer las webs de ejemplo pedidas
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python socio/demo_pedido.py
+      - name: Guardar
+        run: |
+          git add clientes
+          if ! git diff --cached --quiet; then
+            git config user.name "Socio"
+            git config user.email "clipazos-bot@users.noreply.github.com"
+            git commit -q -m "Socio: web de ejemplo a pedido de Jeff"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

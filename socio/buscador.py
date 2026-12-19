@@ -281,7 +281,8 @@ def guardar_lista(elegidos, hoy):
     nuevos = [{"id": c["id"], "fecha": hoy, "nombre": c["nombre"], "tipo": c["tipo_es"], "confirmado": bool(c.get("confirmado")),
                "direccion": f"{c['direccion']} {c['pueblo']}".strip(), "telefono": c["telefono"], "redes": c["redes"],
                "mapa": "https://www.google.com/maps/search/" + urllib.parse.quote(f"{c['nombre']} {c['direccion']} {c['pueblo']} NJ"),
-               "demo": c.get("demo") or "", "en": c["en"], "es": c["es"]} for c in elegidos]
+               "demo": c.get("demo") or "", "en": c["en"], "es": c["es"],
+               "tipo_osm": c["tipo"], "pueblo": c["pueblo"], "calle": c["direccion"]} for c in elegidos]
     lista = (nuevos + [x for x in lista if x.get("id") not in ids])[:60]
     LISTA.write_text(json.dumps(lista, ensure_ascii=False, indent=1))
 
@@ -308,10 +309,8 @@ def main():
             continue
         c["confirmado"] = sin_web is True
         c["en"], c["es"] = mensajes(c)
-        try:
-            c["demo"] = URL_DEMOS + demo.crear(c, DEMOS)
-        except Exception as e:  # noqa
-            log(f"[aviso] demo de {c['nombre']}: {e}")
+        # La web de ejemplo ya NO se hace de entrada: Jeff la pide desde la Torre cuando el negocio está interesado
+        # (socio/demo_pedido.py). Así no se trabaja para quien no contesta.
         try:
             c["pdf"] = {k: URL_PDFS + v for k, v in auditoria.crear(c, AUDITORIAS).items()}
         except Exception as e:  # noqa

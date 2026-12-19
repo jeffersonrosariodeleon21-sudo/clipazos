@@ -53,7 +53,7 @@ BOTS = {
     "Radar (noticias)": {"wf": "noticias.yml", "archivos": ["noticias/noticias.py"]},
     "Centinela y Tuercas (vigilante)": {"wf": "vigilante.yml", "archivos": ["vigilante/vigilante.py"]},
     "Campañas pagadas": {"wf": "campanas.yml", "archivos": ["campana.py"]},
-    "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py", "socio/demo.py", "socio/auditoria.py", "socio/resena.py", "socio/termometro.py"]},
+    "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py", "socio/demo.py", "socio/auditoria.py", "socio/resena.py", "socio/termometro.py", "socio/demo_pedido.py"]},
     "Promotor (videos de JR Web Studio)": {"wf": "promotor.yml", "archivos": ["promotor/diario.py", "promotor/video.py"]},
     "Copiador de virales (tendencias de TikTok/Instagram)": {"wf": "virales.yml", "archivos": ["virales/virales.py"]},
     "Reciclador (carruseles e historias de JR Web Studio)": {"wf": "reciclador.yml", "archivos": ["reciclador/reciclador.py"]},
