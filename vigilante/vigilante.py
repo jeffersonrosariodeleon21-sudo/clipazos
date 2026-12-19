@@ -58,7 +58,7 @@ TUERCAS_WF = {"noticias.yml": "Radar (noticias)", "clipazos.yml": "Cazaclips", "
               "general.yml": "El General", "socio.yml": "Socio (clientes)", 
               "promotor.yml": "Promotor (videos JR)",
               "semanal.yml": "Semanal", "virales.yml": "Copiador de virales",
-              "reciclador.yml": "Reciclador de contenido"}
+              "reciclador.yml": "Reciclador de contenido", "tendencias.yml": "Tendencias del día"}
 
 
 def tuercas(ahora):
