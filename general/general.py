@@ -833,6 +833,20 @@ def main():
 
     # 3) Pensar
     texto = informe(estado)
+    # Órdenes que Jeff le dio directo desde la Torre (chat con el General)
+    try:
+        ordenes = json.loads((RAIZ / "estado/ordenes_jeff.json").read_text()).get("ordenes", [])
+    except Exception:
+        ordenes = []
+    hechas_ids = set(estado.setdefault("ordenes_hechas", []))
+    nuevas = [o for o in ordenes if o.get("id") not in hechas_ids
+              and AHORA - datetime.fromisoformat(str(o.get("t", "2000-01-01T00:00:00+00:00")).replace("Z", "+00:00")) < timedelta(days=14)][:5]
+    if nuevas:
+        texto = ("ÓRDENES DIRECTAS DE JEFF (prioridad máxima, hazlas primero en esta ronda. Conviértelas en decisiones: "
+                 "'mejora' si es un cambio pequeño, 'gemini' si es mediano, 'claude' solo si es muy difícil, "
+                 "'preguntar' si necesita su permiso por las reglas):\n"
+                 + "\n".join(f"- ({o.get('bot', 'General')}) {o.get('texto', '')}" for o in nuevas) + "\n\n" + texto)
+        log("Órdenes de Jeff:", [o.get("texto") for o in nuevas])
     plan, quien_planeo = planificar(cerebros[0], texto)
     if not plan:
         for otro in cerebros[1:]:
@@ -968,6 +982,9 @@ def main():
 
     # 5) Informe al teléfono
     lineas = [plan.get("resumen", "")]
+    if nuevas and not SOLO_INFORME:
+        estado["ordenes_hechas"] = (estado.get("ordenes_hechas", []) + [o["id"] for o in nuevas])[-100:]
+        lineas.append("📥 Tus órdenes que recibí: " + "; ".join(o.get("texto", "")[:80] for o in nuevas))
     if deshechos:
         lineas.append("↩️ Deshice (había fallado): " + "; ".join(deshechos))
     if hechas:
