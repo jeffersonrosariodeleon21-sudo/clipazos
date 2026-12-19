@@ -131,7 +131,7 @@ def leer_fuentes(horas):
     noticias = []
     for nombre, url in FUENTES.items():
         try:
-            r = requests.get(url, headers=UA, timeout=20)
+            r = requests.get(url, headers=UA, timeout=15)
             r.raise_for_status()
             feed = feedparser.parse(r.content)
         except Exception as e:
