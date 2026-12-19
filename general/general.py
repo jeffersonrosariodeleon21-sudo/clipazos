@@ -52,6 +52,7 @@ BOTS = {
     "Copiador de virales (tendencias de TikTok/Instagram)": {"wf": "virales.yml", "archivos": ["virales/virales.py"]},
     "Reciclador (carruseles e historias de JR Web Studio)": {"wf": "reciclador.yml", "archivos": ["reciclador/reciclador.py"]},
     "Tendencias del día (temas y audios de moda)": {"wf": "tendencias.yml", "archivos": ["tendencias/tendencias.py"]},
+    "Calendario de contenido (plan semanal de todas las cuentas)": {"wf": "calendario.yml", "archivos": ["calendario/calendario.py"]},
     "Semanal (informe, claves y copia)": {"wf": "semanal.yml", "archivos": ["semanal/semanal.py"]},
 }
 # Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
