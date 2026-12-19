@@ -1,0 +1,56 @@
+# COPIAR a .github/workflows/gastos.yml (Claude no tiene permiso para crear workflows)
+name: Detector de gastos
+
+# Cada día (7:20 AM New York) revisa que GitHub, Gemini, Buffer y ntfy sigan siendo gratis y no estén cerca
+# del límite. Avisa al teléfono solo si hay algo. Guarda estado/gastos.json. No usa Claude ni gasta dinero.
+on:
+  schedule:
+    - cron: "20 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gastos
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  revisar:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Revisar gastos y límites
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_API_KEY_JR: ${{ secrets.BUFFER_API_KEY_JR }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+        run: python gastos/gastos.py
+      - name: Guardar
+        run: |
+          git add estado/gastos.json
+          if ! git diff --cached --quiet; then
+            git config user.name "Detector de gastos"
+            git config user.email "clipazos-bot@users.noreply.github.com"
+            git commit -q -m "Gastos: revisión diaria de límites gratis"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

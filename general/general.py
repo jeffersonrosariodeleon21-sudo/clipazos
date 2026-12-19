@@ -56,6 +56,7 @@ BOTS = {
     "Vendedor de la guía (reels diarios en TikTok para la guía de bots)": {"wf": "guia.yml", "archivos": ["guia/guia.py"]},
     "Fábrica de libros (libros para Amazon KDP cada semana)": {"wf": "libros.yml", "archivos": ["libros/libros.py"]},
     "Investigador de KDP (temas de libros con demanda para la Fábrica)": {"wf": "kdp.yml", "archivos": ["kdp/kdp.py"]},
+    "Detector de gastos (avisa si un servicio cobra o llega al límite gratis)": {"wf": "gastos.yml", "archivos": ["gastos/gastos.py"]},
     "Semanal (informe, claves y copia)": {"wf": "semanal.yml", "archivos": ["semanal/semanal.py"]},
 }
 # Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
