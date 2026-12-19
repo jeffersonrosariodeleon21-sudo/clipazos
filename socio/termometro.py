@@ -1,0 +1,102 @@
+"""Socio - Termómetro de ventas.
+
+Cuenta el camino de cada negocio: encontrado -> contactado -> respondió -> compró,
+y dice qué mensaje (inglés o español) funciona mejor. Guarda todo en estado/termometro.json
+(la Torre lo lee para mostrarlo en el piso de Socio).
+
+Solo anota lo que Jeff le dice (no envía nada a nadie, no usa Claude ni APIs de pago).
+Variables (opcionales; sin ellas solo recalcula los números):
+  NEGOCIO  nombre del negocio      EVENTO  contactado | respondio | compro | descartado
+  IDIOMA   en | es (idioma del mensaje que mandaste)      NTFY_TOPIC  aviso al teléfono
+"""
+import json
+import os
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+CLIENTES = RAIZ / "estado" / "clientes.json"
+VENTAS = RAIZ / "estado" / "ventas.json"
+SALIDA = RAIZ / "estado" / "termometro.json"
+EVENTOS = ("contactado", "respondio", "compro", "descartado")
+
+
+def leer(ruta, defecto):
+    try:
+        return json.loads(Path(ruta).read_text(encoding="utf-8"))
+    except Exception:
+        return defecto
+
+
+def registrar(ventas, negocio, evento, idioma, hoy):
+    clave = " ".join(negocio.lower().split())
+    n = ventas.setdefault("negocios", {}).setdefault(clave, {"nombre": negocio.strip()})
+    if idioma in ("en", "es"):
+        n["idioma"] = idioma
+    # Un paso adelante implica los anteriores (si compró, es que respondió y lo contactaron).
+    cadena = {"contactado": ["contactado"], "respondio": ["contactado", "respondio"],
+              "compro": ["contactado", "respondio", "compro"], "descartado": ["descartado"]}[evento]
+    for e in cadena:
+        n.setdefault(e, hoy)
+    return n
+
+
+def tasa(a, b):
+    return round(100 * a / b) if b else 0
+
+
+def calcular(clientes, ventas, hoy):
+    encontrados = len(clientes.get("vistos", {}))
+    negocios = ventas.get("negocios", {}).values()
+    cont = [n for n in negocios if "contactado" in n]
+    resp = [n for n in cont if "respondio" in n]
+    comp = [n for n in cont if "compro" in n]
+    por_idioma = {}
+    for idi in ("en", "es"):
+        c = [n for n in cont if n.get("idioma") == idi]
+        por_idioma[idi] = {"contactados": len(c), "respondieron": sum(1 for n in c if "respondio" in n),
+                           "compraron": sum(1 for n in c if "compro" in n)}
+        por_idioma[idi]["pct_respuesta"] = tasa(por_idioma[idi]["respondieron"], len(c))
+    en, es = por_idioma["en"], por_idioma["es"]
+    if min(en["contactados"], es["contactados"]) < 5:
+        mejor = "pocos datos todavía (hacen falta al menos 5 contactos por idioma)"
+    elif en["pct_respuesta"] == es["pct_respuesta"]:
+        mejor = "empate entre inglés y español"
+    else:
+        mejor = "inglés" if en["pct_respuesta"] > es["pct_respuesta"] else "español"
+    return {"actualizado": hoy, "encontrados": encontrados, "contactados": len(cont), "respondieron": len(resp),
+            "compraron": len(comp), "descartados": sum(1 for n in ventas.get("negocios", {}).values() if "descartado" in n),
+            "pct_contacto": tasa(len(cont), encontrados), "pct_respuesta": tasa(len(resp), len(cont)),
+            "pct_compra": tasa(len(comp), len(cont)), "por_idioma": por_idioma, "mejor_mensaje": mejor}
+
+
+def main():
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    ventas = leer(VENTAS, {"negocios": {}})
+    negocio = os.environ.get("NEGOCIO", "").strip()
+    evento = os.environ.get("EVENTO", "").strip().lower()
+    idioma = os.environ.get("IDIOMA", "").strip().lower()
+    if negocio and evento:
+        if evento not in EVENTOS:
+            raise SystemExit(f"Evento no válido: {evento}. Usa: {', '.join(EVENTOS)}")
+        registrar(ventas, negocio[:120], evento, idioma, hoy)
+        VENTAS.write_text(json.dumps(ventas, ensure_ascii=False, indent=1), encoding="utf-8")
+    r = calcular(leer(CLIENTES, {}), ventas, hoy)
+    SALIDA.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    texto = (f"Encontrados {r['encontrados']} · contactados {r['contactados']} · respondieron {r['respondieron']} "
+             f"· compraron {r['compraron']}. Mejor mensaje: {r['mejor_mensaje']}.")
+    print(texto)
+    tema = os.environ.get("NTFY_TOPIC", "").strip()
+    if tema and negocio and evento:
+        try:
+            req = urllib.request.Request(f"https://ntfy.sh/{tema}", data=texto.encode(),
+                                         headers={"Title": urllib.parse.quote("Socio: termómetro de ventas")})
+            urllib.request.urlopen(req, timeout=20)
+        except Exception as e:
+            print("[aviso] ntfy:", e)
+
+
+if __name__ == "__main__":
+    main()

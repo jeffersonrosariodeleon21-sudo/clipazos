@@ -1,0 +1,26 @@
+{
+ "actualizado": "2026-12-19",
+ "encontrados": 3,
+ "contactados": 0,
+ "respondieron": 0,
+ "compraron": 0,
+ "descartados": 0,
+ "pct_contacto": 0,
+ "pct_respuesta": 0,
+ "pct_compra": 0,
+ "por_idioma": {
+  "en": {
+   "contactados": 0,
+   "respondieron": 0,
+   "compraron": 0,
+   "pct_respuesta": 0
+  },
+  "es": {
+   "contactados": 0,
+   "respondieron": 0,
+   "compraron": 0,
+   "pct_respuesta": 0
+  }
+ },
+ "mejor_mensaje": "pocos datos todavía (hacen falta al menos 5 contactos por idioma)"
+}

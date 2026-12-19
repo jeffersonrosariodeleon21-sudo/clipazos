@@ -47,7 +47,7 @@ BOTS = {
     "Radar (noticias)": {"wf": "noticias.yml", "archivos": ["noticias/noticias.py"]},
     "Centinela y Tuercas (vigilante)": {"wf": "vigilante.yml", "archivos": ["vigilante/vigilante.py"]},
     "Campañas pagadas": {"wf": "campanas.yml", "archivos": ["campana.py"]},
-    "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py", "socio/demo.py", "socio/auditoria.py", "socio/resena.py"]},
+    "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py", "socio/demo.py", "socio/auditoria.py", "socio/resena.py", "socio/termometro.py"]},
     "Promotor (videos de JR Web Studio)": {"wf": "promotor.yml", "archivos": ["promotor/diario.py", "promotor/video.py"]},
     "Semanal (informe, claves y copia)": {"wf": "semanal.yml", "archivos": ["semanal/semanal.py"]},
 }
@@ -516,6 +516,9 @@ def informe(estado):
         dias = cl.get("dias", [])[-7:]
         partes.append("SOCIO (clientes sin web para JR Web Studio), últimos días: " + ", ".join(f"{d['fecha']}: {d['propuestos']}" for d in dias)
                       + f". Total propuestos: {sum(1 for v in cl.get('vistos', {}).values() if v.get('estado') == 'propuesto')}")
+        t = json.loads((RAIZ / "estado/termometro.json").read_text())
+        partes.append(f"TERMÓMETRO DE VENTAS: encontrados {t['encontrados']}, contactados {t['contactados']}, "
+                      f"respondieron {t['respondieron']}, compraron {t['compraron']}. Mejor mensaje: {t['mejor_mensaje']}")
     except Exception:
         partes.append("SOCIO: todavía sin datos")
     try:
