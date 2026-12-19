@@ -52,3 +52,4 @@ arregla errores y los mejora solo, con un consejo de IAs gratis. No usa Claude.
   o cuando cree que necesita tu permiso.
 - No puede tocar `.github/`, los secretos, ni Trading Master (está en tu PC): ahí solo te avisa.
 - Memoria y decisiones: `estado/general.json`. Probar sin cambiar nada: Actions → "El General" → Run workflow → prueba = `si`.
+- Trabajos medianos: los hace Gemini gratis (etiqueta gemini). Claude solo hace lo muy difícil.
