@@ -77,12 +77,17 @@ jobs:
           Al final escribe un resumen corto en español sencillo para Jeff: qué cambiaste y si él tiene que hacer algo.
           FIN
           ok=no
-          for m in gemini-flash-latest gemini-2.5-flash gemini-flash-lite-latest; do
+          # Si se acabó la cuota del día de un modelo, prueba el siguiente; si es el límite por minuto, espera y reintenta
+          for m in gemini-flash-latest gemini-flash-lite-latest gemini-flash-lite-latest gemini-flash-lite-latest; do
             echo "Probando $m"
             if timeout 30m gemini -m "$m" --yolo -p "$(cat /tmp/prompt.txt)" > /tmp/gemini.txt 2>/tmp/gemini_err.txt; then ok=si; break; fi
-            tail -5 /tmp/gemini_err.txt
+            grep -E "critical error" /tmp/gemini_err.txt | tail -1
             git checkout -- . 2>/dev/null; git clean -fdq 2>/dev/null
+            grep -q "per minute\|retry in" /tmp/gemini_err.txt && sleep 70
           done
+          if [ "$ok" != si ] && grep -q "daily quota\|exhausted\|exceeded" /tmp/gemini_err.txt; then
+            echo "Gemini sin cuota gratis por ahora" > /tmp/sin_cuota
+          fi
           tail -40 /tmp/gemini.txt
           [ "$ok" = si ]
 
