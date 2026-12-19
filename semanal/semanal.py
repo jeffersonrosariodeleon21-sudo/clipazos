@@ -205,6 +205,8 @@ def main():
     trading, total = semana_trading()
     crec = crecimiento()
     claves, malas = probar_claves()
+    for x in claves:
+        log("CLAVE:", x)
     ok, tag = respaldo()
     secciones = [("Crecimiento", crec), ("Trading Master", trading), ("Claves", claves),
                  ("Copia de seguridad", [f"Guardada en {tag}" if ok else "No se pudo guardar esta semana"])]
