@@ -1,0 +1,20 @@
+{
+ "hechos": [
+  {
+   "fecha": "2026-12-19",
+   "tema": "trading",
+   "gancho": "pregunta",
+   "gancho_texto": "¿Dejarías que un *bot* analice el mercado por ti?",
+   "hora": 20,
+   "modo": "no"
+  }
+ ],
+ "ultimo": {
+  "fecha": "2026-12-19",
+  "tema": "trading",
+  "gancho": "pregunta",
+  "gancho_texto": "¿Dejarías que un *bot* analice el mercado por ti?",
+  "hora": 20,
+  "modo": "no"
+ }
+}
