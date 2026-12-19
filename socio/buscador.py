@@ -42,18 +42,22 @@ URL_PDFS = f"https://{_DUENO}.github.io/{_NOMBRE_REPO}/clientes/auditorias/"
 TIPOS = {
     "shop": {"hairdresser": 5, "beauty": 5, "barber": 5, "nails": 4, "tattoo": 3, "bakery": 3, "florist": 3,
              "car_repair": 4, "tyres": 3, "tailor": 2, "laundry": 2, "dry_cleaning": 2, "pet_grooming": 3,
-             "clothes": 2, "furniture": 2, "cosmetics": 2, "deli": 2, "butcher": 2, "car": 3},
+             "clothes": 2, "furniture": 2, "cosmetics": 2, "deli": 2, "butcher": 2, "car": 3,
+             "car_detailing": 4},
     "amenity": {"restaurant": 4, "cafe": 3, "fast_food": 3, "dentist": 4, "car_wash": 3, "driving_school": 3,
                 "veterinary": 3, "ice_cream": 2},
     "craft": {"electrician": 4, "plumber": 4, "hvac": 4, "carpenter": 3, "painter": 3, "roofer": 4,
-              "photographer": 3, "caterer": 3, "cleaning": 4},
+              "photographer": 3, "caterer": 3, "cleaning": 4, "contractor": 5, "landscaping": 5,
+              "builder": 4},
     "office": {"insurance": 3, "accountant": 4, "tax_advisor": 4, "lawyer": 3, "estate_agent": 3},
 }
 NOMBRE_TIPO = {"hairdresser": "peluquería", "beauty": "salón de belleza", "barber": "barbería", "nails": "uñas",
                "car_repair": "taller mecánico", "restaurant": "restaurante", "cafe": "cafetería", "fast_food": "comida rápida",
                "dentist": "dentista", "bakery": "panadería", "florist": "floristería", "tax_advisor": "impuestos",
                "accountant": "contador", "insurance": "seguros", "plumber": "plomero", "electrician": "electricista",
-               "cleaning": "limpieza", "car_wash": "lavado de autos", "deli": "deli", "lawyer": "abogado"}
+               "cleaning": "limpieza", "car_wash": "lavado de autos", "deli": "deli", "lawyer": "abogado",
+               "contractor": "contratista", "landscaping": "jardinería y paisajismo", "car_detailing": "taller de detallado automotriz",
+               "builder": "constructor"}
 
 
 def log(*a):
