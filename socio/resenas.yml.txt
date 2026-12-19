@@ -1,0 +1,59 @@
+name: Socio - pedir reseña (borrador)
+
+# Solo a mano: tú das el nombre del negocio y el link de reseñas, y te deja el mensaje listo en clientes/RESENAS.md.
+# NUNCA envía nada a nadie. No usa Claude.
+on:
+  workflow_dispatch:
+    inputs:
+      negocio:
+        description: "Nombre del negocio al que ya le entregaste su web"
+        required: true
+      link:
+        description: "Link de reseñas de Google (opcional, https://...)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resenas
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  borrador:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar el mensaje
+        env:
+          NEGOCIO: ${{ github.event.inputs.negocio }}
+          LINK_RESENA: ${{ github.event.inputs.link }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python socio/resena.py
+      - name: Guardar
+        run: |
+          if [ -n "$(git status --porcelain clientes)" ]; then
+            git config user.name "Socio"
+            git config user.email "clipazos-bot@users.noreply.github.com"
+            git add clientes/RESENAS.md
+            git commit -q -m "Socio: borrador de reseña"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
