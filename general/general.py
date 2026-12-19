@@ -301,7 +301,7 @@ def _openai_compat(nombre, base, clave, modelos, espera=300):
     extra = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"} if "github.ai" in base else {}
 
     def llamar(m, prompt):
-        t = http(f"{base}/chat/completions", headers={"Authorization": f"Bearer {clave}", **extra},
+        t = http(f"{base}/chat/completions", headers={**({"Authorization": f"Bearer {clave}"} if clave else {}), **extra},
                  data={"model": m, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}, timeout=espera)
         try:
             return json.loads(t)["choices"][0]["message"]["content"]
@@ -356,15 +356,23 @@ OTRAS_IAS = [
     ("SambaNova", "https://api.sambanova.ai/v1", "SAMBANOVA_API_KEY", ["deepseek", "llama-4", "qwen3", "llama"]),
     ("Z.ai GLM", "https://api.z.ai/api/paas/v4", "ZAI_API_KEY", ["glm-4.5-flash", "glm-flash", "flash"]),
     ("Cloudflare", "CLOUDFLARE_AI", "CLOUDFLARE_AI_TOKEN", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]),
+    # Sin llave (de la lista free-llm-api-resources): OVHcloud deja 2 pedidos por minuto por modelo; LLM7 es un proxy comunitario
+    ("OVHcloud", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", "", ["gpt-oss-120b", "qwen3", "llama-3_3-70b", "deepseek"]),
+    ("LLM7", "https://api.llm7.io/v1", "", ["deepseek-v3", "gpt-4o-mini", "qwen", "codestral", "mistral"]),
     # (apagada: no respondió en la prueba) ("Pollinations", "https://text.pollinations.ai/openai", "", ["openai", "mistral"]),  # sin clave
 ]
+
+
+SIN_LLAVE = {"OVHcloud": "", "LLM7": "unused", "Pollinations": "gratis"}  # IAs que funcionan sin llave
 
 
 def cerebros_extra():
     salen = []
     for nombre, base, env, buenos in OTRAS_IAS:
-        clave = os.environ.get(env, "").strip() if env else "gratis"
-        if not clave:
+        if not env and nombre not in SIN_LLAVE:
+            continue
+        clave = os.environ.get(env, "").strip() if env else SIN_LLAVE.get(nombre, "")
+        if not clave and env:
             continue
         if base == "CLOUDFLARE_AI":
             cuenta = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
@@ -372,9 +380,9 @@ def cerebros_extra():
                 continue
             base = f"https://api.cloudflare.com/client/v4/accounts/{cuenta}/ai/v1"
         hay = []
-        if env and nombre not in ("Cloudflare", "GitHub Models"):
+        if nombre not in ("Cloudflare", "GitHub Models", "Pollinations"):
             try:
-                t = http(f"{base}/models", headers={"Authorization": f"Bearer {clave}"}, timeout=30)
+                t = http(f"{base}/models", headers={"Authorization": f"Bearer {clave}"} if clave else {}, timeout=30)
                 hay = [m["id"] for m in json.loads(t).get("data", []) if not any(
                     x in m["id"].lower() for x in ("embed", "whisper", "tts", "guard", "rerank", "vision", "image", "audio", "ocr"))]
             except Exception as e:  # noqa
@@ -850,11 +858,73 @@ def git(*args, check=True):
     return r.stdout.strip()
 
 
+# ---------------------------------------------------------------- Aider (escribe los cambios con IAs gratis)
+AIDER = os.environ.get("AIDER_BIN", "aider")
+AIDER_MODELOS = [("gemini/gemini-flash-latest", "GEMINI_API_KEY"), ("groq/openai/gpt-oss-120b", "GROQ_API_KEY")]
+
+
+def aider_disponible():
+    import shutil
+    return bool(shutil.which(AIDER)) and os.environ.get("USAR_AIDER", "si") != "no"
+
+
+def escribir_con_aider(d):
+    """Aider escribe el cambio en los archivos permitidos. Devuelve ({ruta: texto_nuevo}, quien) y deja todo como estaba
+    (el General decide después, con pruebas y el consejo, si lo guarda). Solo recibe las llaves de IA, nunca la de GitHub."""
+    archivos = [r for r in (d.get("archivos") or [])[:3] if ruta_ok(r) and (RAIZ / r).is_file()]
+    if not archivos:
+        return None, None
+    tarea = (f"TAREA: {d['que']}\nPOR QUÉ: {d.get('por_que', '')}\n\n"
+             "Cambia SOLO lo necesario en estos archivos. No crees archivos nuevos, no borres funciones que se usan, "
+             "no gastes dinero ni agregues servicios de pago, no pongas claves ni datos privados. Escribe comentarios en español sencillo.")
+    for modelo, llave in AIDER_MODELOS:
+        if not os.environ.get(llave):
+            continue
+        env = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "PYTHONIOENCODING")}
+        env[llave] = os.environ[llave]
+        cmd = [AIDER, "--model", modelo, "--message", tarea, "--yes-always", "--no-auto-commits", "--no-dirty-commits",
+               "--no-git", "--analytics-disable", "--no-check-update", "--no-suggest-shell-commands", "--no-detect-urls",
+               "--no-auto-lint", "--no-auto-test", "--map-tokens", "0", "--no-stream", "--no-pretty", "--no-show-model-warnings",
+               "--edit-format", "diff", *archivos]
+        VIVO.paso(f"🛠️ Aider escribe el cambio con {modelo.split('/')[0].capitalize()}", "escribir", ia=modelo)
+        antes = {r: (RAIZ / r).read_text() for r in archivos}
+        try:
+            r = subprocess.run(cmd, cwd=RAIZ, env=env, capture_output=True, text=True, timeout=420)
+            log(f"   aider ({modelo}): salió con {r.returncode}; {r.stdout[-400:]!r}")
+        except Exception as e:  # noqa
+            log(f"   aider ({modelo}) falló: {type(e).__name__}")
+        # Lo que cambió en los archivos permitidos; cualquier otro archivo tocado se deshace
+        nuevos = {x: (RAIZ / x).read_text() for x in archivos if (RAIZ / x).is_file() and (RAIZ / x).read_text() != antes[x]}
+        for x, t in antes.items():
+            (RAIZ / x).write_text(t)
+        sucio = [l[3:] for l in git("status", "--porcelain", check=False).splitlines()
+                 if l[3:] not in archivos and not l[3:].startswith(("estado/", ".aider"))]
+        for x in sucio:
+            subprocess.run(["git", "checkout", "--", x], cwd=RAIZ, capture_output=True)
+            if (RAIZ / x).is_file() and x not in git("ls-files", x, check=False):
+                (RAIZ / x).unlink()
+        for x in RAIZ.glob(".aider*"):
+            subprocess.run(["rm", "-rf", str(x)])
+        if nuevos:
+            return nuevos, f"Aider/{modelo}"
+    return None, None
+
+
 def hacer_mejora(d, cerebros, estado, ident):
     lider = cerebros[0]
     VIVO.paso(f"✍️ Escribiendo el cambio para {d['bot']}", "escribir", bot=d["bot"])
-    propuesta, quien = proponer_cambio(lider, d)
-    textos, nuevos, error = aplicar_en_memoria(propuesta)
+    textos, quien, propuesta, nuevos, error = None, None, None, [], "sin aider"
+    if aider_disponible():
+        try:
+            textos, quien = escribir_con_aider(d)
+        except Exception as e:  # noqa  si Aider falla, el General lo escribe como siempre
+            log("   aider no pudo:", type(e).__name__, e)
+            textos = None
+        if textos:
+            error, propuesta = None, {"explicacion": f"Lo escribió Aider: {d['que']}"}
+    if not textos:
+        propuesta, quien = proponer_cambio(lider, d)
+        textos, nuevos, error = aplicar_en_memoria(propuesta)
     if error:
         # segunda oportunidad con otro cerebro si hay
         for otro in cerebros[1:2]:

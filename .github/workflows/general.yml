@@ -65,6 +65,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Instalar Aider (escribe los cambios con IAs gratis; versión fija revisada por Claude)
+        continue-on-error: true
+        run: |
+          pipx install "aider-chat==0.86.2" --python "$(which python)" >/dev/null 2>&1 && aider --version || echo "Aider no se instaló: el General escribe como siempre"
+
       - name: El General trabaja
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -85,6 +90,7 @@ jobs:
           SOLO_INFORME: ${{ github.event.inputs.prueba || 'no' }}
           PROBAR_IAS: ${{ github.event.inputs.probar_ias || 'no' }}
           MAX_MEJORAS: ${{ vars.GENERAL_MAX_MEJORAS || '8' }}
+          USAR_AIDER: ${{ vars.GENERAL_USAR_AIDER || 'si' }}
         run: |
           git config user.name "El General"
           git config user.email "clipazos-bot@users.noreply.github.com"
