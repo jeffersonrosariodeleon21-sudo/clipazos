@@ -30,6 +30,17 @@
    "archivos": [
     "promotor/diario.py"
    ]
+  },
+  {
+   "id": "2612190",
+   "t": "2026-12-19T19:08:01.322982+00:00",
+   "estado": "esperando",
+   "bot": "Director (videos de trading)",
+   "que": "Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos",
+   "por_que": "el consejo cree que debes aprobarlo: No se cuelga ni rompe reglas técnicas, pero elimina la exploración del A/B (el 25% aleatorio que dejaba probar otros ganchos y corregirse solo si 'pregunta'/'promesa' fallan) y aplica la prioridad a todos los videos sin distinguir los guiones educativos, así que Jeff debería aprobarlo antes.; El cambio altera significativamente la lógica de selección de ganchos, priorizando estilos específicos que podrían sesgar el contenido. Aunque es una mejora potencial para viralidad, rompe el equilibrio original de A/B testing y requiere aprobación por ser un cambio de comportamiento sustancial.",
+   "archivos": [
+    "trading/diario.py"
+   ]
   }
  ],
  "historial": [
@@ -62,15 +73,30 @@
     "OpenRouter",
     "Mistral"
    ]
+  },
+  {
+   "fecha": "2026-12-19 14:08",
+   "resumen": "Todos los bots siguen operando sin costos y la cuenta de trading cerró la semana segura con $10,043.60 en balance sin riesgo abierto. En los videos de trading los ganchos de formato pregunta alcanzaron 192 vistas frente a 0 de los de error, por lo que prioricé esa estructura. Además, puse a Gemini a ampliar los nichos de búsqueda en Socio para conseguir más clientes para JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir las palabras clave y categorías de búsqueda local en Nueva Jersey incluyendo salones de belleza, contratistas, mecánicos y restaurantes latinos\n📌 Para ti: Trading Master: La cuenta está en pausa por cierre de mercado de fin de semana con saldo en $10,043.60 y cero operaciones abiertas",
+   "pensó": "Gemini/gemini-3.8-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797696923,
-  "reporte": "Tus bots siguen activos este sábado y la cuenta de trading cerró la semana con saldo a favor de $10,043.60 sin riesgo abierto. Noté que el bot de noticias se queda pegado consumiendo tiempo en GitHub, así que le aplico un límite de espera para que no se trabe. Además, puse a Gemini a ampliar los tipos de negocios locales para que Socio encuentre más prospectos para JR Web Studio.\n✅ Mejoré: Radar (noticias): Agregar tiempo límite estricto (timeout de 15 segundos) a las descargas de noticias y fuentes RSS para evitar bloqueos\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Ampliar las categorías y términos de búsqueda en Nueva Jersey (incluyendo contratistas, talleres de detallado automotriz, jardinería y servicios de limpieza)\n📌 Para ti: Trading Master: Fin de semana tranquilo: Trading Master cerró con $43.93 de ganancia acumulada y 0 operaciones abiertas. Además, tienes 3 negocios sin web listos en Socio para contactar cuando gustes\n⏸ No hice: Promotor (videos de JR Web Studio): Incorporar ganchos con llamado a la acción enfocado en negocios locales de New Jersey y oferta de diagnóstico web gratuito en los guiones diarios. → preguntar: el consejo cree que debes aprobarlo: Cambia gran parte del contenido del bot (prompt, CTA y plantillas), lo que la regla 3 requiere aprobación de Jeff."
+  "t": 1797707281,
+  "reporte": "Todos los bots siguen operando sin costos y la cuenta de trading cerró la semana segura con $10,043.60 en balance sin riesgo abierto. En los videos de trading los ganchos de formato pregunta alcanzaron 192 vistas frente a 0 de los de error, por lo que prioricé esa estructura. Además, puse a Gemini a ampliar los nichos de búsqueda en Socio para conseguir más clientes para JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir las palabras clave y categorías de búsqueda local en Nueva Jersey incluyendo salones de belleza, contratistas, mecánicos y restaurantes latinos\n📌 Para ti: Trading Master: La cuenta está en pausa por cierre de mercado de fin de semana con saldo en $10,043.60 y cero operaciones abiertas"
  },
  "ordenes_hechas": [],
  "gemini": [
+  "2026-12-19",
   "2026-12-19",
   "2026-12-19",
   "2026-12-19"
