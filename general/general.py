@@ -1069,6 +1069,10 @@ def main():
     except Exception:
         ordenes = []
     hechas_ids = set(estado.setdefault("ordenes_hechas", []))
+    try:  # las que Jeff canceló desde la Torre no se hacen
+        hechas_ids |= set(json.loads((RAIZ / "estado/ordenes_canceladas.json").read_text()).get("ids", []))
+    except Exception:
+        pass
     nuevas = [o for o in ordenes if o.get("id") not in hechas_ids
               and AHORA - datetime.fromisoformat(str(o.get("t", "2000-01-01T00:00:00+00:00")).replace("Z", "+00:00")) < timedelta(days=14)][:5]
     if nuevas:
@@ -1227,9 +1231,18 @@ def main():
 
     # 5) Informe al teléfono
     VIVO.paso("📱 Escribiendo tu informe para el teléfono", "informe", bot="")
+    reporte_corto = "; ".join(x for x in (
+        ("Hice: " + ", ".join(hechas)) if hechas else "", ("Se lo pasé a Gemini/Aider: " + ", ".join(a_gemini)) if a_gemini else "",
+        ("Se lo pasé a Claude: " + ", ".join(a_claude)) if a_claude else "", ("Te pregunté: " + ", ".join(preguntas)) if preguntas else "",
+        ("No hice: " + ", ".join(otras)) if otras else "") if x) or plan.get("resumen", "")
     lineas = [plan.get("resumen", "")]
     if nuevas and not SOLO_INFORME:
         estado["ordenes_hechas"] = (estado.get("ordenes_hechas", []) + [o["id"] for o in nuevas])[-100:]
+        # Para la pantalla de tareas de la Torre: cuándo la recibió y qué decidió en esa ronda
+        res = estado.setdefault("ordenes_resultado", {})
+        for o in nuevas:
+            res[o["id"]] = {"t": AHORA.isoformat(), "resumen": reporte_corto[:600]}
+        estado["ordenes_resultado"] = dict(list(res.items())[-60:])
         lineas.append("📥 Tus órdenes que recibí: " + "; ".join(o.get("texto", "")[:80] for o in nuevas))
     if deshechos:
         lineas.append("↩️ Deshice (había fallado): " + "; ".join(deshechos))
