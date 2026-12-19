@@ -105,6 +105,123 @@ def gh(ruta, crudo=False):
     return t if crudo else json.loads(t)
 
 
+# ---------------------------------------------------------------- En vivo (para la Sala de mando de la Torre)
+class EnVivo:
+    """Cuenta cada paso del General en la rama 'general-vivo' (archivo vivo/general.json).
+    La Torre lo lee cada pocos segundos para que Jeff lo vea trabajar en vivo. Si falla, el General sigue igual."""
+    RAMA, RUTA = "general-vivo", "vivo/general.json"
+
+    def __init__(self):
+        ahora = int(time.time())
+        run = os.environ.get("GITHUB_RUN_ID", "")
+        self.d = {"corriendo": True, "inicio": ahora, "t": ahora, "fin": None, "paso": "Me estoy despertando",
+                  "fase": "inicio", "bot": None, "ia": None, "pasos": [], "poderes": {},
+                  "prueba": SOLO_INFORME, "corrida": f"https://github.com/{REPO}/actions/runs/{run}" if run else ""}
+        self.sha, self.ult, self.pendiente = None, 0.0, False
+        self.ok = bool(TOKEN) and os.environ.get("PROBAR_IAS") != "si"
+        if self.ok:
+            self._rama()
+            self.escribir()
+
+    def _api(self, ruta, datos=None, metodo=None):
+        h = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {TOKEN}"}
+        return json.loads(http(f"https://api.github.com/repos/{REPO}/{ruta}", data=datos, headers=h, metodo=metodo, timeout=20) or "{}")
+
+    def _rama(self):
+        sha = os.environ.get("GITHUB_SHA") or git("rev-parse", "HEAD", check=False)
+        try:  # la rama vuelve a empezar en cada corrida: no crece para siempre
+            self._api(f"git/refs/heads/{self.RAMA}", {"sha": sha, "force": True}, "PATCH")
+        except Exception:
+            try:
+                self._api("git/refs", {"ref": f"refs/heads/{self.RAMA}", "sha": sha}, "POST")
+            except Exception as e:  # noqa
+                log("[vivo] no pude preparar la rama:", e)
+                self.ok = False
+
+    def escribir(self):
+        if not self.ok:
+            return
+        import base64
+        self.d["t"] = int(time.time())
+        cuerpo = {"message": "General en vivo", "branch": self.RAMA,
+                  "content": base64.b64encode(json.dumps(self.d, ensure_ascii=False).encode()).decode()}
+        for intento in range(2):
+            if self.sha:
+                cuerpo["sha"] = self.sha
+            try:
+                r = self._api(f"contents/{self.RUTA}", cuerpo, "PUT")
+                self.sha = (r.get("content") or {}).get("sha")
+                self.ult, self.pendiente = time.time(), False
+                return
+            except urllib.error.HTTPError as e:
+                if e.code in (409, 422) and intento == 0:  # no sabía el sha: lo pido y repito
+                    try:
+                        self.sha = self._api(f"contents/{self.RUTA}?ref={self.RAMA}").get("sha")
+                    except Exception:
+                        self.sha = None
+                    continue
+                log("[vivo] no pude escribir:", e.code)
+            except Exception as e:  # noqa
+                log("[vivo] no pude escribir:", type(e).__name__)
+            break
+
+    def paso(self, texto, fase="info", bot=None, ia=None, fuerza=False):
+        """Un paso nuevo. Se sube como máximo cada 3 segundos (los demás van en la siguiente subida)."""
+        log(f"[vivo] {texto}")
+        self.d["paso"], self.d["fase"] = str(texto)[:300], fase
+        if bot is not None:
+            self.d["bot"] = bot or None
+        if ia is not None:
+            self.d["ia"] = ia or None
+        self.d["pasos"] = (self.d["pasos"] + [{"t": int(time.time()), "txt": str(texto)[:300], "fase": fase,
+                                                "bot": self.d["bot"], "ia": self.d["ia"]}])[-80:]
+        self.pendiente = True
+        if fuerza or time.time() - self.ult >= 3:
+            self.escribir()
+
+    def pensando(self, quien):
+        """Qué IA está pensando ahora mismo (sin paso nuevo)."""
+        self.d["ia"] = quien
+        self.pendiente = True
+        if time.time() - self.ult >= 6:
+            self.escribir()
+
+    def poderes(self, estado, cerebros=None, frenado=None):
+        hoy = f"{AHORA.astimezone(NY):%Y-%m-%d}"
+        enc = [x for x in estado.get("encargos", []) if AHORA - datetime.fromisoformat(x) < timedelta(days=7)]
+        p = self.d["poderes"]
+        p.update({
+            "mejoras_hoy": sum(1 for c in estado.get("cambios", []) if c.get("fecha") == hoy and c.get("estado") in ("hecho", "confirmado")),
+            "max_mejoras": MAX_MEJORAS,
+            "creados": len(estado.get("creados", [])),
+            "gemini_hoy": sum(1 for x in estado.get("gemini", []) if x == hoy), "max_gemini": MAX_GEMINI_DIA,
+            "claude_hoy": sum(1 for x in enc if datetime.fromisoformat(x).astimezone(NY).strftime("%Y-%m-%d") == hoy),
+            "claude_semana": len(enc), "max_claude_semana": MAX_CLAUDE_SEMANA,
+            "preguntas": sum(1 for x in estado.get("pendientes", []) if x.get("estado") == "esperando"),
+            "deshechos": sum(1 for c in estado.get("cambios", []) if c.get("estado") == "deshecho"),
+            "confirmados": sum(1 for c in estado.get("cambios", []) if c.get("estado") == "confirmado"),
+        })
+        if cerebros is not None:
+            p["consejo"] = [c.nombre for c in cerebros]
+        if frenado is not None:
+            p["frenado"] = bool(frenado)
+
+    def terminar(self, texto, estado=None):
+        if estado is not None:
+            self.poderes(estado)
+        self.d["corriendo"], self.d["fin"] = False, int(time.time())
+        self.d["bot"], self.d["ia"] = None, None
+        self.paso(texto, "fin", fuerza=True)
+
+
+class _Apagado:
+    def __getattr__(self, _):
+        return lambda *a, **k: None
+
+
+VIVO = _Apagado()  # se enciende en main()
+
+
 # ---------------------------------------------------------------- Cerebros (IAs gratis)
 class Cerebro:
     def __init__(self, nombre, modelos, llamar):
@@ -115,6 +232,7 @@ class Cerebro:
         for m in self.modelos[:6]:
             for intento in range(2):
                 try:
+                    VIVO.pensando(f"{self.nombre}/{m}")
                     t = self._llamar(m, prompt)
                     if t and t.strip():
                         log(f"   {self.nombre}/{m}: ok ({len(t)} letras)")
@@ -328,13 +446,18 @@ def respuestas_de_jeff():
         out = json.loads((RAIZ / "estado" / "general_respuestas.json").read_text())
     except Exception:
         out = {}
+    try:  # lo que Jeff contestó desde la Sala de mando de la Torre
+        torre = json.loads((RAIZ / "estado" / "respuestas_torre.json").read_text()).get("respuestas", {})
+        out.update({str(k): v for k, v in torre.items() if v in ("si", "no")})
+    except Exception:
+        pass
     if not TEMA:
         return out
     try:
         t = http(f"https://ntfy.sh/{TEMA}/json?poll=1&since=12h", timeout=30)
     except Exception as e:  # noqa
         log("[aviso] no pude leer respuestas:", e)
-        return {}
+        return out
     for linea in t.splitlines():
         try:
             ev = json.loads(linea)
@@ -710,6 +833,7 @@ Responde SOLO con JSON: {{"voto": "si" | "no" | "preguntar", "razon": "una frase
         j = sacar_json(c.pensar(prompt)[0])
         if j and j.get("voto") in ("si", "no", "preguntar"):
             votos.append((c.nombre, j["voto"], j.get("razon", "")))
+            VIVO.paso(f"   {c.nombre} vota {({'si': 'SÍ ✅', 'no': 'NO ❌', 'preguntar': 'PREGUNTAR A JEFF ❓'})[j['voto']]}: {j.get('razon', '')[:140]}", "voto")
     return votos
 
 
@@ -722,11 +846,13 @@ def git(*args, check=True):
 
 def hacer_mejora(d, cerebros, estado, ident):
     lider = cerebros[0]
+    VIVO.paso(f"✍️ Escribiendo el cambio para {d['bot']}", "escribir", bot=d["bot"])
     propuesta, quien = proponer_cambio(lider, d)
     textos, nuevos, error = aplicar_en_memoria(propuesta)
     if error:
         # segunda oportunidad con otro cerebro si hay
         for otro in cerebros[1:2]:
+            VIVO.paso(f"🔁 No salió a la primera; lo intenta {otro.nombre}", "escribir")
             propuesta, quien = proponer_cambio(otro, d)
             textos, nuevos, error = aplicar_en_memoria(propuesta)
             if not error:
@@ -736,6 +862,7 @@ def hacer_mejora(d, cerebros, estado, ident):
     textos = {r: t for r, t in textos.items() if not ((RAIZ / r).is_file() and (RAIZ / r).read_text() == t)}
     if not textos:
         return "no_pude", "el cambio no cambiaba nada"
+    VIVO.paso("🧪 Probando que el cambio no rompa nada", "probar")
     error = probar(textos)
     if error:
         return "no_pude", f"el cambio no pasó la prueba ({error})"
@@ -747,8 +874,10 @@ def hacer_mejora(d, cerebros, estado, ident):
     if PIDE_PERMISO.search(agregado):
         return "preguntar", "el cambio borra algo o toca pagos/cuentas"
     revisores = cerebros[1:6] or cerebros[:1]  # máximo 5 votos para no tardar
+    VIVO.paso(f"🗳️ El consejo de IAs está votando ({len(revisores)} votos, {lineas} líneas cambiadas)", "consejo")
     votos = consejo(revisores, d, el_diff)
     si = sum(1 for v in votos if v[1] == "si")
+    VIVO.paso(f"🗳️ Votación: {si} a favor de {len(votos)}", "consejo")
     if any(v[1] == "preguntar" for v in votos):
         return "preguntar", "el consejo cree que debes aprobarlo: " + "; ".join(v[2] for v in votos if v[1] == "preguntar")
     if not votos or si * 2 <= len(votos):
@@ -783,6 +912,7 @@ def revisar_cambios_anteriores(estado):
             if sha and not SOLO_INFORME:
                 r = subprocess.run(["git", "revert", "--no-edit", sha], cwd=RAIZ, capture_output=True, text=True)
                 if r.returncode == 0:
+                    VIVO.paso(f"↩️ Deshice mi cambio a {c['bot']}: lo había hecho fallar", "deshacer", bot=c["bot"])
                     c["estado"] = "deshecho"
                     deshechos.append(f"{c['bot']}: {c['que']}")
                 else:
@@ -804,6 +934,10 @@ def main():
         avisar("No tengo ninguna IA con clave (falta GEMINI_API_KEY). No pude trabajar hoy.", "El General", "high")
         sys.exit(1)
     log("Consejo de IAs:", ", ".join(f"{c.nombre} ({c.modelos[0]})" for c in cerebros))
+    global VIVO
+    VIVO = EnVivo()
+    VIVO.poderes(estado, cerebros)
+    VIVO.paso(f"☀️ Me desperté. Mi consejo de IAs: {', '.join(c.nombre for c in cerebros)}", "inicio", fuerza=True)
     if os.environ.get("PROBAR_IAS") == "si":
         # Solo revisa qué IAs responden (no cambia nada)
         lineas = []
@@ -815,6 +949,7 @@ def main():
         return
 
     # 1) Respuestas de Jeff a preguntas anteriores
+    VIVO.paso("📨 Leyendo tus respuestas (Sí / No)", "leer")
     resp = respuestas_de_jeff()
     estado["_resp"] = resp
     aprobadas = []
@@ -828,10 +963,14 @@ def main():
     estado["pendientes"] = [p for p in estado["pendientes"] if p.get("estado") == "esperando"
                             or AHORA - datetime.fromisoformat(p["t"]) < timedelta(days=20)]
 
+    if aprobadas:
+        VIVO.paso(f"👍 Aprobaste {len(aprobadas)} cosa(s): las hago en esta ronda", "leer")
     # 2) Deshacer cambios que hicieron fallar a un bot
+    VIVO.paso("🔍 Revisando si algún cambio mío hizo fallar a un bot", "revisar")
     deshechos = revisar_cambios_anteriores(estado)
 
     # 3) Pensar
+    VIVO.paso("📊 Revisando cómo van todos los bots (corridas, errores, vistas)", "revisar")
     texto = informe(estado)
     # Órdenes que Jeff le dio directo desde la Torre (chat con el General)
     try:
@@ -847,6 +986,8 @@ def main():
                  "'preguntar' si necesita su permiso por las reglas):\n"
                  + "\n".join(f"- ({o.get('bot', 'General')}) {o.get('texto', '')}" for o in nuevas) + "\n\n" + texto)
         log("Órdenes de Jeff:", [o.get("texto") for o in nuevas])
+        VIVO.paso(f"📥 Tengo {len(nuevas)} orden(es) tuya(s): van primero", "leer")
+    VIVO.paso("🧠 Pensando el plan de hoy", "pensar")
     plan, quien_planeo = planificar(cerebros[0], texto)
     if not plan:
         for otro in cerebros[1:]:
@@ -856,8 +997,10 @@ def main():
     if not plan:
         avisar("Hoy ninguna IA me respondió bien; mañana lo intento otra vez.", "El General")
         guardar_estado(estado)
+        VIVO.terminar("😴 Ninguna IA me respondió bien. Lo intento en mi próximo turno.", estado)
         return
     log("Plan:", json.dumps(plan, ensure_ascii=False)[:3000])
+    VIVO.paso(f"📋 Plan listo ({len(plan.get('decisiones', []))} decisiones): {plan.get('resumen', '')[:220]}", "plan", ia=quien_planeo or "")
 
     # 4) Actuar
     decisiones = [dict(p, tipo=p.get("tipo") or "mejora", aprobada_por_jeff=True) for p in aprobadas] + plan.get("decisiones", [])
@@ -865,8 +1008,10 @@ def main():
     a_gemini = []
     # Freno de mano: si Jeff tocó "Frenar al General", solo observa e informa (no cambia nada ni manda a Claude)
     frenado = resp.get("freno") == "si"
+    VIVO.poderes(estado, frenado=frenado)
     if frenado:
         log("El General está FRENADO por Jeff: solo informa.")
+        VIVO.paso("⛔ Estoy FRENADO por ti: solo observo e informo", "freno")
     mejoras = 0
     abiertos = trabajos_claude_abiertos()
     max_claude = int(os.environ.get("MAX_CLAUDE", "1") or 1)
@@ -878,11 +1023,13 @@ def main():
         tipo = d.get("tipo")
         if tipo == "aviso":
             avisos.append(f"{d['bot']}: {d['que']}")
+            VIVO.paso(f"📌 Nota para ti sobre {d['bot']}: {d['que'][:200]}", "aviso", bot=d["bot"])
             continue
         if frenado and tipo in ("claude", "mejora", "gemini"):
             otras.append(f"{d['bot']}: {d['que']} → no lo hice: estoy frenado")
             continue
         if tipo == "gemini":
+            VIVO.paso(f"🆓 Le encargo a Gemini (gratis): {d['que'][:200]}", "gemini", bot=d["bot"])
             try:
                 issue = encargar_a_gemini(d, estado)
                 if issue and issue.get("bloqueada"):
@@ -896,6 +1043,7 @@ def main():
             continue
         if tipo == "claude":
             if len(a_claude) < max_claude:
+                VIVO.paso(f"🤝 Trabajo difícil para Claude: {d['que'][:200]}", "claude", bot=d["bot"])
                 try:
                     issue = encargar_a_claude(d, abiertos, estado)
                     if issue and issue.get("bloqueada"):
@@ -921,6 +1069,7 @@ def main():
             if not SOLO_INFORME:
                 preguntar_a_jeff(p)
             preguntas.append(f"{d['bot']}: {d['que']}")
+            VIVO.paso(f"❓ Te pregunto antes de hacerlo: {d['que'][:200]}", "pregunta", bot=d["bot"])
             continue
         if tipo != "mejora" or mejoras >= MAX_MEJORAS:
             continue
@@ -931,12 +1080,17 @@ def main():
             otras.append(f"{d['bot']}: {d['que']} → mañana (ese bot ya cambió hoy; primero hay que medir)")
             continue
         mejoras += 1
+        VIVO.paso(f"🔧 Voy con {d['bot']}: {d['que'][:200]}", "mejora", bot=d["bot"])
         try:
             resultado, detalle = hacer_mejora(d, cerebros, estado, ident)
         except Exception as e:  # noqa  un error en una mejora no tumba el resto
             subprocess.run(["git", "checkout", "--", "."], cwd=RAIZ, capture_output=True)
             resultado, detalle = "no_pude", f"error: {type(e).__name__} {str(e)[:150]}"
         log(f"Mejora '{d['que']}': {resultado} - {detalle}")
+        VIVO.paso({"hecho": "✅ ¡Listo! Mejora guardada", "simulado": "✅ Saldría bien (es prueba: no lo guardo)",
+                   "preguntar": "❓ Esta necesita tu permiso", "rechazado": "❌ El consejo la rechazó",
+                   "no_pude": "⚠️ No me salió"}.get(resultado, resultado) + f": {detalle[:200]}", "resultado")
+        VIVO.poderes(estado)
         if resultado == "hecho":
             estado["cambios"].append({"id": ident, "t": AHORA.isoformat(), "fecha": f"{AHORA.astimezone(NY):%Y-%m-%d}",
                                       "bot": d["bot"], "que": d["que"], "estado": "hecho", "detalle": detalle})
@@ -981,6 +1135,7 @@ def main():
         preguntas.append(p["que"])
 
     # 5) Informe al teléfono
+    VIVO.paso("📱 Escribiendo tu informe para el teléfono", "informe", bot="")
     lineas = [plan.get("resumen", "")]
     if nuevas and not SOLO_INFORME:
         estado["ordenes_hechas"] = (estado.get("ordenes_hechas", []) + [o["id"] for o in nuevas])[-100:]
@@ -1017,10 +1172,15 @@ def main():
                                 "pensó": quien_planeo, "consejo": [c.nombre for c in cerebros]})
     estado["ultimo"] = {"t": int(AHORA.timestamp()), "reporte": reporte}
     estado.pop("_resp", None)
+    VIVO.terminar("😴 Terminé mi turno. Informe enviado a tu teléfono." + (" (Era prueba: no cambié nada.)" if SOLO_INFORME else ""), estado)
     if SOLO_INFORME:
         return  # en prueba no guarda nada: mañana el General de verdad empieza limpio
     guardar_estado(estado)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        VIVO.terminar(f"💥 Me tropecé con un error ({type(e).__name__}). Tuercas lo revisa.")
+        raise
