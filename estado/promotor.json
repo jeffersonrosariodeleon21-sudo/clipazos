@@ -35,7 +35,16 @@
    "gancho": "Missing emergency calls for your *plumbing*?",
    "voz": 1.0,
    "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261218-2031/jrwebstudio-plomero-en-20261218.mp4"
+  },
+  {
+   "fecha": "2026-12-18",
+   "nicho": "general",
+   "idioma": "es",
+   "modo": "no",
+   "gancho": "¿Tu *negocio* sigue invisible en internet?",
+   "voz": 1.0,
+   "video": null
   }
  ],
- "ultimo_idioma": "en"
+ "ultimo_idioma": "es"
 }
