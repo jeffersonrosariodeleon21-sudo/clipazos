@@ -15,19 +15,25 @@ import re
 import time
 import urllib.parse
 import urllib.request
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import demo  # noqa: E402
 ESTADO = RAIZ / "estado" / "clientes.json"
 HOY_MD = RAIZ / "clientes" / "HOY.md"
+DEMOS = RAIZ / "clientes" / "demos"
 NY = ZoneInfo("America/New_York")
 TEMA = os.environ.get("NTFY_TOPIC", "").strip()
 CLAVE = os.environ.get("GEMINI_API_KEY", "").strip()
 POR_DIA = int(os.environ.get("POR_DIA", "8") or 8)
 CONDADOS = [c.strip() for c in os.environ.get("CONDADOS", "Essex,Passaic,Hudson,Union,Bergen").split(",") if c.strip()]
 REPO = os.environ.get("GITHUB_REPOSITORY", "jeffersonrosariodeleon21-sudo/clipazos")
+_DUENO, _, _NOMBRE_REPO = REPO.partition("/")
+URL_DEMOS = f"https://{_DUENO}.github.io/{_NOMBRE_REPO}/clientes/demos/"  # GitHub Pages (gratis)
 
 # Qué negocios buscar y cuánto valen (más puntos = mejor cliente para una web)
 TIPOS = {
@@ -270,6 +276,10 @@ def main():
             continue
         c["confirmado"] = sin_web is True
         c["en"], c["es"] = mensajes(c)
+        try:
+            c["demo"] = URL_DEMOS + demo.crear(c, DEMOS)
+        except Exception as e:  # noqa
+            log(f"[aviso] demo de {c['nombre']}: {e}")
         elegidos.append(c)
         estado["vistos"][c["id"]] = {"nombre": c["nombre"], "estado": "propuesto", "fecha": hoy}
         log(f"  + {c['nombre']} ({c['tipo_es']}, {c['pueblo']}) {c['telefono']}")
@@ -290,6 +300,8 @@ def main():
                        f"- **Teléfono:** {c['telefono'] or 'no aparece (búscalo en el mapa)'}"]
             if c["redes"]:
                 lineas.append(f"- **Redes:** {c['redes']}")
+            if c.get("demo"):
+                lineas.append(f"- **Web de ejemplo (para mandar):** {c['demo']}")
             lineas += ["", "**Mensaje en inglés:**", "", f"> {c['en']}", "", "**Mensaje en español:**", "", f"> {c['es']}", ""]
         HOY_MD.write_text("\n".join(lineas))
         url = f"https://github.com/{REPO}/blob/main/clientes/HOY.md"
