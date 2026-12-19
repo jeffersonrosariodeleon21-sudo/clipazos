@@ -1,0 +1,88 @@
+# COPIAR a .github/workflows/guia.yml (Claude no tiene permiso para crear workflows)
+name: Vendedor de la guía
+
+# Todos los días a las 7:30 AM (New York) hace 1 reel de texto sobre fondo oscuro para promocionar la guía
+# "cómo creé mis bots con IA sin saber programar" y lo programa en el TikTok @themarketrecap0 (Buffer).
+# Mientras PUBLICAR no diga "si" (variable GUIA_PUBLICAR o la opción manual), solo hace un video de prueba. No usa Claude.
+on:
+  schedule:
+    - cron: "30 12 * * *"   # 7:30 AM New York (12:30 UTC en invierno)
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "no = solo video de prueba; borrador = borrador en Buffer; si = se programa"
+        required: false
+        default: "no"
+        type: choice
+        options: ["no", borrador, si]
+      tema:
+        description: "Tema (vacío = automático): cazaclips, general, trading, torre, frutinovela, vigilante, sin_codigo, gratis, frenos, director, errores, tiempo"
+        required: false
+        default: ""
+      hora:
+        description: "Hora de publicar (ej. 16:37); vacío = la elige sola"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guia
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  video:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fonts-inter fonts-dejavu-core fontconfig > /dev/null
+          mkdir -p ~/.fonts && cp fuentes/*.ttf ~/.fonts/ && fc-cache -f > /dev/null
+          pip install -q cairocffi opencv-python-headless numpy soundfile requests
+      - name: Hacer el video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+          PUBLICAR: ${{ github.event.inputs.publicar || vars.GUIA_PUBLICAR || 'no' }}
+          TEMA: ${{ github.event.inputs.tema }}
+          HORA: ${{ github.event.inputs.hora }}
+        run: python guia/guia.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guia-${{ github.run_number }}
+          path: |
+            salida_guia/*.mp4
+            salida_guia/textos.txt
+            salida_guia/guion.json
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Guardar memoria
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain estado/guia.json)" ]; then
+            git config user.name "Guia"; git config user.email "clipazos-bot@users.noreply.github.com"
+            git add estado/guia.json && git commit -qm "Guía: video del día"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

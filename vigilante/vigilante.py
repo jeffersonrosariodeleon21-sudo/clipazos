@@ -59,7 +59,7 @@ TUERCAS_WF = {"noticias.yml": "Radar (noticias)", "clipazos.yml": "Cazaclips", "
               "promotor.yml": "Promotor (videos JR)",
               "semanal.yml": "Semanal", "virales.yml": "Copiador de virales",
               "reciclador.yml": "Reciclador de contenido", "tendencias.yml": "Tendencias del día",
-              "calendario.yml": "Calendario de contenido"}
+              "calendario.yml": "Calendario de contenido", "guia.yml": "Vendedor de la guía"}
 
 
 def tuercas(ahora):
@@ -194,6 +194,7 @@ TRABAJOS_WF = {
     "tendencias.yml": ("general", "Buscó los temas y audios de moda de hoy"),
     "calendario.yml": ("general", "Armó el calendario de contenido de la semana"),
     "reciclador.yml": ("promotor", "Convirtió un video en carrusel e historias de Instagram"),
+    "guia.yml": ("videos", "Hizo un reel para vender la guía de bots"),
 }
 
 

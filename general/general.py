@@ -53,6 +53,7 @@ BOTS = {
     "Reciclador (carruseles e historias de JR Web Studio)": {"wf": "reciclador.yml", "archivos": ["reciclador/reciclador.py"]},
     "Tendencias del día (temas y audios de moda)": {"wf": "tendencias.yml", "archivos": ["tendencias/tendencias.py"]},
     "Calendario de contenido (plan semanal de todas las cuentas)": {"wf": "calendario.yml", "archivos": ["calendario/calendario.py"]},
+    "Vendedor de la guía (reels diarios en TikTok para la guía de bots)": {"wf": "guia.yml", "archivos": ["guia/guia.py"]},
     "Semanal (informe, claves y copia)": {"wf": "semanal.yml", "archivos": ["semanal/semanal.py"]},
 }
 # Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
