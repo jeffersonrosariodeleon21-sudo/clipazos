@@ -1,0 +1,127 @@
+name: Gemini (trabajos medianos del General, gratis)
+
+# El General abre un issue con la etiqueta "gemini" y lanza este robot con el número del issue.
+# Usa Gemini CLI con la clave gratis GEMINI_API_KEY: no gasta del plan de Claude de Jeff.
+# Gemini solo edita archivos; este robot revisa lo que cambió y solo sube lo que cumple las reglas.
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Número del issue a trabajar"
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: gemini
+  cancel-in-progress: false
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  gemini:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ISSUE: ${{ github.event.inputs.issue }}
+      GH_TOKEN: ${{ github.token }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # Gemini no puede subir nada por su cuenta
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Gemini CLI
+        run: npm install -g @google/gemini-cli >/dev/null 2>&1 && gemini --version
+
+      - name: Leer la tarea
+        run: gh issue view "$ISSUE" -R "$GITHUB_REPOSITORY" --comments > /tmp/tarea.md && head -c 3000 /tmp/tarea.md
+
+      - name: Gemini trabaja
+        env:
+          GH_TOKEN: ""            # sin permisos de GitHub mientras trabaja
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          cat > /tmp/prompt.txt <<'FIN'
+          Eres un programador ayudando a Jeff con su repositorio de bots (la carpeta actual).
+          Primero lee CLAUDE.md: sus reglas también son para ti y no se pueden romper.
+          La tarea está en /tmp/tarea.md. Hazla cambiando solo los archivos necesarios.
+          Reglas extra:
+          - No toques .github/, general/, fuentes/, estado/, CLAUDE.md ni GEMINI.md (se rechazan solos).
+          - No borres archivos. No pongas claves ni contraseñas en archivos.
+          - No uses git (ni commit ni push): este robot revisa y sube tus cambios.
+          - Si cambias un .py, compruébalo con: python -m py_compile ARCHIVO
+          Al final escribe un resumen corto en español sencillo para Jeff: qué cambiaste y si él tiene que hacer algo.
+          FIN
+          ok=no
+          for m in gemini-flash-latest gemini-2.5-flash gemini-flash-lite-latest; do
+            echo "Probando $m"
+            if timeout 30m gemini -m "$m" --yolo -p "$(cat /tmp/prompt.txt)" > /tmp/gemini.txt 2>/tmp/gemini_err.txt; then ok=si; break; fi
+            tail -5 /tmp/gemini_err.txt
+            git checkout -- . 2>/dev/null; git clean -fdq 2>/dev/null
+          done
+          tail -40 /tmp/gemini.txt
+          [ "$ok" = si ]
+
+      - name: Revisar y subir
+        run: |
+          git config user.name "Gemini (del General)"; git config user.email "noreply@github.com"
+          git add -A
+          cambios=$(git diff --cached --name-only)
+          resumen=$(tail -c 1500 /tmp/gemini.txt)
+          if [ -z "$cambios" ]; then
+            gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" -b "🤖 Gemini revisó esto y no cambió archivos.
+
+          $resumen"
+            gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY"; exit 0
+          fi
+          motivo=""
+          prohibidos=$(echo "$cambios" | grep -E '^\.github/|^\.git/|^general/|^fuentes/|^estado/|^CLAUDE\.md$|^GEMINI\.md$|\.\.' || true)
+          [ -n "$prohibidos" ] && motivo="tocó archivos que no puede tocar: $prohibidos"
+          borrados=$(git diff --cached --name-only --diff-filter=D)
+          [ -n "$borrados" ] && motivo="$motivo quería borrar: $borrados"
+          if git diff --cached -U0 | grep -E '^\+' | grep -Eiq '(sk-ant-|ghp_|github_pat_|AIza[0-9A-Za-z_-]{30}|gsk_[0-9A-Za-z]{20}|sk-or-v1-)'; then motivo="$motivo puso una clave en un archivo"; fi
+          for f in $(echo "$cambios" | grep '\.py$'); do
+            [ -f "$f" ] && ! python -m py_compile "$f" 2>/tmp/err.txt && motivo="$motivo $f tiene un error: $(tail -1 /tmp/err.txt)"
+          done
+          if [ -n "$motivo" ]; then
+            gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" -b "⛔ No subí lo que hizo Gemini: $motivo. Queda abierto para que el General o Claude lo vean."
+            exit 1
+          fi
+          git commit -qm "Gemini (del General): $(gh issue view "$ISSUE" -R "$GITHUB_REPOSITORY" --json title -q .title)"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" -b "🤖 Gemini terminó (gratis). Archivos: $(echo $cambios)
+
+          $resumen"
+          gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY"
+
+      - name: Avisar al teléfono
+        if: always() && env.NTFY_TOPIC != ''
+        run: |
+          titulo=$(gh issue view "$ISSUE" -R "$GITHUB_REPOSITORY" --json title -q .title 2>/dev/null || echo "issue #$ISSUE")
+          if [ "${{ job.status }}" = success ]; then m="Gemini terminó: $titulo"; else m="Gemini no pudo: $titulo (queda para el General)"; fi
+          curl -fsS -H "Title: Gemini + el General" -H "Tags: robot" \
+            -H "Click: https://github.com/${{ github.repository }}/issues/$ISSUE" -d "$m" "https://ntfy.sh/$NTFY_TOPIC" || true

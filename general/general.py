@@ -206,6 +206,53 @@ def cerebro_openrouter():
     return _openai_compat("OpenRouter", "https://openrouter.ai/api/v1", clave, hay)
 
 
+# 10 IAs gratis más para el consejo (todas con plan gratis, sin tarjeta). Si falta la clave, esa IA no se usa.
+# (nombre, dirección, clave, modelos preferidos)
+OTRAS_IAS = [
+    ("GitHub Models", "https://models.github.ai/inference", "GITHUB_MODELS_TOKEN",
+     ["openai/gpt-4.1", "deepseek/deepseek-v3-0324", "openai/gpt-4.1-mini", "meta/llama-4-maverick-17b-128e-instruct-fp8"]),
+    ("Cerebras", "https://api.cerebras.ai/v1", "CEREBRAS_API_KEY", ["gpt-oss-120b", "qwen-3", "llama"]),
+    ("Mistral", "https://api.mistral.ai/v1", "MISTRAL_API_KEY", ["mistral-medium-latest", "mistral-large-latest", "mistral-small-latest"]),
+    ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["deepseek", "qwen3", "kimi", "llama-3.3-nemotron", "llama"]),
+    ("Cohere", "https://api.cohere.ai/compatibility/v1", "COHERE_API_KEY", ["command-a", "command-r-plus"]),
+    ("Hugging Face", "https://router.huggingface.co/v1", "HF_TOKEN", ["deepseek", "qwen3", "gpt-oss-120b", "llama"]),
+    ("SambaNova", "https://api.sambanova.ai/v1", "SAMBANOVA_API_KEY", ["deepseek", "llama-4", "qwen3", "llama"]),
+    ("Z.ai GLM", "https://api.z.ai/api/paas/v4", "ZAI_API_KEY", ["glm-4.5-flash", "glm-flash", "flash"]),
+    ("Cloudflare", "CLOUDFLARE_AI", "CLOUDFLARE_AI_TOKEN", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]),
+    ("Pollinations", "https://text.pollinations.ai/openai", "", ["openai", "mistral"]),  # sin clave
+]
+
+
+def cerebros_extra():
+    salen = []
+    for nombre, base, env, buenos in OTRAS_IAS:
+        clave = os.environ.get(env, "").strip() if env else "gratis"
+        if not clave:
+            continue
+        if base == "CLOUDFLARE_AI":
+            cuenta = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+            if not cuenta:
+                continue
+            base = f"https://api.cloudflare.com/client/v4/accounts/{cuenta}/ai/v1"
+        hay = []
+        if env and nombre not in ("Cloudflare", "GitHub Models"):
+            try:
+                t = http(f"{base}/models", headers={"Authorization": f"Bearer {clave}"}, timeout=30)
+                hay = [m["id"] for m in json.loads(t).get("data", []) if not any(
+                    x in m["id"].lower() for x in ("embed", "whisper", "tts", "guard", "rerank", "vision", "image", "audio", "ocr"))]
+            except Exception as e:  # noqa
+                log(f"   no pude listar modelos de {nombre}:", e)
+        modelos = _preferir(hay, buenos)[:6] if hay else buenos
+        if base.endswith("/openai"):  # Pollinations: la dirección ya trae /openai
+            def llamar(m, prompt, base=base):
+                t = http(base, data={"model": m, "messages": [{"role": "user", "content": prompt}]}, timeout=300)
+                return json.loads(t)["choices"][0]["message"]["content"]
+            salen.append(Cerebro(nombre, modelos, llamar))
+        else:
+            salen.append(_openai_compat(nombre, base, clave, modelos))
+    return salen
+
+
 def sacar_json(texto):
     if not texto:
         return None
@@ -347,6 +394,47 @@ def encargar_a_claude(d, abiertos, estado=None):
     return issue
 
 
+MAX_GEMINI_DIA = int(os.environ.get("MAX_GEMINI_DIA", "6") or 6)  # trabajos gratis para Gemini por día
+
+
+def encargar_a_gemini(d, estado):
+    """Trabajo mediano: lo hace Gemini CLI gratis (issue con la etiqueta 'gemini')."""
+    titulo = f"{d['bot']}: {d['que']}"[:120]
+    texto = f"{d.get('que', '')} {d.get('por_que', '')} {d.get('detalle', '')}"
+    if ORDEN_PROHIBIDA.search(texto) and not d.get("aprobada_por_jeff"):
+        log("Orden bloqueada (se sale de las reglas):", titulo)
+        return {"bloqueada": True}
+    hoy = f"{AHORA.astimezone(NY):%Y-%m-%d}"
+    dia = [x for x in estado.setdefault("gemini", []) if x == hoy]
+    estado["gemini"] = dia
+    if len(dia) >= MAX_GEMINI_DIA:
+        return {"tope": True}
+    try:
+        abiertos = gh("issues?labels=gemini&state=open&per_page=30")
+    except Exception:
+        abiertos = []
+    if any(i.get("title", "")[:60] == titulo[:60] for i in abiertos):
+        return None
+    cuerpo = (f"**Trabajo que el General le encarga a Gemini (gratis)**\n\n"
+              f"**Qué hacer:** {d['que']}\n\n**Por qué:** {d.get('por_que', '')}\n\n"
+              + (f"**Archivos:** {', '.join(d.get('archivos') or [])}\n\n" if d.get("archivos") else "")
+              + (f"**Detalle:** {d['detalle']}\n\n" if d.get("detalle") else "")
+              + "Sigue las reglas de CLAUDE.md.")
+    if SOLO_INFORME:
+        return {"number": 0}
+    try:
+        gh_enviar("labels", {"name": "gemini", "color": "4285f4", "description": "Trabajo para Gemini (gratis)"})
+    except Exception:
+        pass
+    issue = gh_enviar("issues", {"title": titulo, "body": cuerpo, "labels": ["gemini"]})
+    estado["gemini"].append(hoy)
+    try:
+        gh_enviar("actions/workflows/gemini.yml/dispatches", {"ref": "main", "inputs": {"issue": str(issue["number"])}})
+    except Exception as e:  # noqa
+        log("[aviso] no pude lanzar a Gemini:", e)
+    return issue
+
+
 def corridas(wf, n=8):
     try:
         return gh(f"actions/workflows/{wf}/runs?per_page={n}").get("workflow_runs", [])
@@ -469,9 +557,11 @@ Tienes permiso para mejorar los bots tú solo, SIN preguntarle, con estas reglas
 9. LIBERTAD: puedes darle órdenes a Claude para mejorar lo que tú creas (bots, videos, guiones, ideas de bots nuevos
    que ganen dinero), sin pedirle permiso a Jeff. Pero nunca le pidas que quite tus límites o frenos, que te cambie a
    ti mismo, que gaste dinero, que borre cuentas o que les escriba a desconocidos: esas órdenes se bloquean solas.
-11. Tienes a CLAUDE como socio para los trabajos difíciles (tipo "claude"): crear un bot nuevo completo, cambios
-   grandes en varios archivos, arreglos que no salen con cambios pequeños, o investigar algo a fondo. Claude gasta
-   del plan de Jeff: úsalo solo cuando valga la pena (máximo 2 por día y %d por semana) y no repitas trabajos abiertos.
+11. Tienes dos ayudantes programadores. GEMINI (tipo "gemini") es GRATIS: úsalo para trabajos medianos (arreglos que
+   no salen con un cambio pequeño, cambios en 2-4 archivos de un bot, agregar una función, mejorar guiones o datos).
+   CLAUDE (tipo "claude") gasta del plan de Jeff: úsalo SOLO para lo muy difícil (crear un bot nuevo completo, cambios
+   grandes en muchos archivos, algo que Gemini ya intentó y no pudo, o investigar a fondo). Primero Gemini; Claude
+   solo cuando de verdad haga falta (máximo 2 por día y %d por semana). No repitas trabajos abiertos.
 10. META DE DINERO: Jeff quiere bots que le produzcan dinero vendiendo algo real: clientes para su negocio de
    páginas web (JR Web Studio, bot Socio), libros de colorear/actividades en Amazon KDP y su guía "cómo creé mis
    bots con IA sin saber programar" (Hotmart). Mejora lo que acerque ventas y propón (tipo "claude") bots nuevos
@@ -495,13 +585,13 @@ INFORME DE HOY:
 Responde SOLO con este JSON:
 {"resumen": "2-3 frases sencillas en español para Jeff sobre cómo van sus bots",
  "decisiones": [
-   {"tipo": "mejora" | "claude" | "preguntar" | "aviso",
+   {"tipo": "mejora" | "gemini" | "claude" | "preguntar" | "aviso",
     "bot": "nombre del bot",
     "que": "qué vas a hacer, en palabras sencillas",
     "por_que": "por qué, con el dato del informe que lo justifica",
     "archivos": ["rutas exactas de ARCHIVOS QUE PUEDES MEJORAR que hay que cambiar"]}
  ]}
-"mejora" = lo haces tú solo. "claude" = trabajo difícil que le encargas a Claude. "preguntar" = necesitas el permiso de Jeff. "aviso" = solo le informas."""
+"mejora" = lo haces tú solo. "gemini" = trabajo mediano para Gemini (gratis). "claude" = trabajo muy difícil para Claude. "preguntar" = necesitas el permiso de Jeff. "aviso" = solo le informas."""
     t, quien = cerebro.pensar(prompt)
     return sacar_json(t), quien
 
@@ -639,7 +729,7 @@ def hacer_mejora(d, cerebros, estado, ident):
     agregado = "\n".join(x for x in el_diff.splitlines() if x.startswith("+"))
     if PIDE_PERMISO.search(agregado):
         return "preguntar", "el cambio borra algo o toca pagos/cuentas"
-    revisores = cerebros[1:] or cerebros[:1]
+    revisores = cerebros[1:6] or cerebros[:1]  # máximo 5 votos para no tardar
     votos = consejo(revisores, d, el_diff)
     si = sum(1 for v in votos if v[1] == "si")
     if any(v[1] == "preguntar" for v in votos):
@@ -692,7 +782,7 @@ def revisar_cambios_anteriores(estado):
 def main():
     os.chdir(RAIZ)
     estado = leer_estado()
-    cerebros = [c for c in (cerebro_gemini(), cerebro_groq(), cerebro_openrouter()) if c and c.modelos]
+    cerebros = [c for c in (cerebro_gemini(), cerebro_groq(), cerebro_openrouter(), *cerebros_extra()) if c and c.modelos]
     if not cerebros:
         avisar("No tengo ninguna IA con clave (falta GEMINI_API_KEY). No pude trabajar hoy.", "El General", "high")
         sys.exit(1)
@@ -732,6 +822,7 @@ def main():
     # 4) Actuar
     decisiones = [dict(p, tipo=p.get("tipo") or "mejora", aprobada_por_jeff=True) for p in aprobadas] + plan.get("decisiones", [])
     hechas, preguntas, avisos, otras, a_claude, bloqueadas = [], [], [], [], [], []
+    a_gemini = []
     # Freno de mano: si Jeff tocó "Frenar al General", solo observa e informa (no cambia nada ni manda a Claude)
     frenado = resp.get("freno") == "si"
     if frenado:
@@ -748,8 +839,20 @@ def main():
         if tipo == "aviso":
             avisos.append(f"{d['bot']}: {d['que']}")
             continue
-        if frenado and tipo in ("claude", "mejora"):
+        if frenado and tipo in ("claude", "mejora", "gemini"):
             otras.append(f"{d['bot']}: {d['que']} → no lo hice: estoy frenado")
+            continue
+        if tipo == "gemini":
+            try:
+                issue = encargar_a_gemini(d, estado)
+                if issue and issue.get("bloqueada"):
+                    bloqueadas.append(f"{d['bot']}: {d['que']}")
+                elif issue and issue.get("tope"):
+                    otras.append(f"{d['bot']}: {d['que']} → mañana: Gemini ya hizo {MAX_GEMINI_DIA} trabajos hoy")
+                elif issue:
+                    a_gemini.append(f"{d['bot']}: {d['que']}")
+            except Exception as e:  # noqa
+                otras.append(f"{d['bot']}: {d['que']} → no pude encargarlo a Gemini ({type(e).__name__})")
             continue
         if tipo == "claude":
             if len(a_claude) < max_claude:
@@ -805,6 +908,16 @@ def main():
             if not SOLO_INFORME:
                 preguntar_a_jeff(p)
             preguntas.append(f"{d['bot']}: {d['que']}")
+        elif resultado == "no_pude" and not d.get("_gemini_no"):
+            # Las IAs gratis no pudieron con un cambio pequeño: primero se lo paso a Gemini (gratis)
+            try:
+                issue = encargar_a_gemini(dict(d, detalle=f"Con un cambio pequeño no salió: {detalle}"), estado)
+                if issue and not issue.get("bloqueada") and not issue.get("tope"):
+                    a_gemini.append(f"{d['bot']}: {d['que']}")
+                else:
+                    otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
+            except Exception as e:  # noqa
+                otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
         elif resultado == "no_pude" and len(a_claude) < max_claude:
             # Las IAs gratis no pudieron: se lo paso a Claude
             try:
@@ -835,6 +948,8 @@ def main():
         lineas.append("✅ Mejoré: " + "; ".join(hechas))
     if preguntas:
         lineas.append("❓ Te pregunté: " + "; ".join(preguntas))
+    if a_gemini:
+        lineas.append("🆓 Le encargué a Gemini (gratis): " + "; ".join(a_gemini))
     if a_claude:
         lineas.append("🤝 Le encargué a Claude: " + "; ".join(a_claude))
     if bloqueadas:
@@ -843,7 +958,7 @@ def main():
         lineas.append("📌 Para ti: " + "; ".join(avisos))
     if otras:
         lineas.append("⏸ No hice: " + "; ".join(otras))
-    if not (hechas or preguntas or avisos or deshechos or a_claude):
+    if not (hechas or preguntas or avisos or deshechos or a_claude or a_gemini):
         lineas.append("Hoy no hacía falta cambiar nada.")
     if SOLO_INFORME:
         lineas.insert(0, "(PRUEBA: no cambié nada)")
