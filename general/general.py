@@ -171,7 +171,10 @@ def _openai_compat(nombre, base, clave, modelos):
     def llamar(m, prompt):
         t = http(f"{base}/chat/completions", headers={"Authorization": f"Bearer {clave}", **extra},
                  data={"model": m, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}, timeout=300)
-        return json.loads(t)["choices"][0]["message"]["content"]
+        try:
+            return json.loads(t)["choices"][0]["message"]["content"]
+        except ValueError:
+            raise ValueError(f"respuesta rara: {t[:160]!r}")
     return Cerebro(nombre, modelos, llamar)
 
 
