@@ -63,6 +63,7 @@ jobs:
         env:
           GH_TOKEN: ""            # sin permisos de GitHub mientras trabaja
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
         run: |
           cat > /tmp/prompt.txt <<'FIN'
           Eres un programador ayudando a Jeff con su repositorio de bots (la carpeta actual).
