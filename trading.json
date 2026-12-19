@@ -1,0 +1,72 @@
+{
+ "temas": [
+  "Qué es el Stop Loss"
+ ],
+ "ultimo_dia": "2026-12-19",
+ "lentes": {
+  "fecha": "2026-12-19 12:54",
+  "videos": 2,
+  "por_tipo": {
+   "resumen": {
+    "videos": 1,
+    "vistas": 0
+   },
+   "noticia": {
+    "videos": 1,
+    "vistas": 192
+   }
+  },
+  "por_hora": {},
+  "mejor": {
+   "tipo": "noticia",
+   "vistas": 192,
+   "inter": 3,
+   "fecha": "2026-12-17"
+  },
+  "por_gancho": {
+   "error": {
+    "videos": 1,
+    "vistas": 0
+   },
+   "pregunta": {
+    "videos": 1,
+    "vistas": 192
+   }
+  }
+ },
+ "posts": [
+  {
+   "id": "6b242fc2311b9dd075de6176",
+   "tipo": "noticia",
+   "fecha": "2026-12-17",
+   "titulo": "OpenAI abre la puerta a minoristas para su IPO",
+   "gancho": "pregunta",
+   "hora": 14
+  },
+  {
+   "id": "6b25d6480f5247b3d5a21934",
+   "tipo": "resumen",
+   "fecha": "2026-12-18",
+   "titulo": "Cierre Semanal: El rally imparable del mercado",
+   "gancho": "error",
+   "hora": 20
+  },
+  {
+   "id": "6b26c656ba690c34a1ecfa50",
+   "tipo": "serie",
+   "fecha": "2026-12-19",
+   "titulo": "Día 1: ¿Trading o Invertir? La diferencia explicada",
+   "gancho": "promesa",
+   "hora": 13
+  }
+ ],
+ "ultimo_video": {
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261219-1254/trading-serie-20261219.mp4",
+  "titulo": "Día 1: ¿Trading o Invertir? La diferencia explicada",
+  "tipo": "serie",
+  "fecha": "2026-12-19",
+  "sale": "2026-12-19T13:15:53.844118-05:00",
+  "borrador": false
+ },
+ "serie_dia": 2
+}

@@ -1,0 +1,516 @@
+{
+ "actualizado": 1797706564,
+ "bots": {
+  "noticias": {
+   "estado": "ok",
+   "detalle": "Trabajando (empezo hace 5 h)"
+  },
+  "cazaclips": {
+   "estado": "ok",
+   "detalle": "Corrio bien hace 8 h"
+  },
+  "trading": {
+   "estado": "pausa",
+   "detalle": "Vivo (hace 0 min) · saldo $10043.60 | equity $10043.60 | abiertas 0 | algo=ON | panico=OFF"
+  },
+  "frutinovela": {
+   "estado": "ok",
+   "detalle": "Corrio bien hace 17 h"
+  },
+  "videos": {
+   "estado": "ok",
+   "detalle": "Corrio bien hace 54 min"
+  },
+  "analista": {
+   "estado": "ok",
+   "detalle": "Corrio bien hace 133 h"
+  }
+ },
+ "trabajos": [
+  {
+   "t": 1797621086,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797623873,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797624542,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797627494,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797631110,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797632024,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797632365,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797634036,
+   "bot": "socio",
+   "txt": "Buscó clientes sin web para JR Web Studio"
+  },
+  {
+   "t": 1797634241,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797634738,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797636735,
+   "bot": "promotor",
+   "txt": "Hizo un video para el Instagram de JR Web Studio"
+  },
+  {
+   "t": 1797637189,
+   "bot": "promotor",
+   "txt": "Hizo un video para el Instagram de JR Web Studio"
+  },
+  {
+   "t": 1797637508,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797637612,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797638357,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797639050,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797641809,
+   "bot": "videos",
+   "txt": "Hizo un video de trading"
+  },
+  {
+   "t": 1797641992,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797642263,
+   "bot": "promotor",
+   "txt": "Hizo un video para el Instagram de JR Web Studio"
+  },
+  {
+   "t": 1797642867,
+   "bot": "clips",
+   "txt": "Hizo un episodio de Frutinovela"
+  },
+  {
+   "t": 1797643942,
+   "bot": "promotor",
+   "txt": "Hizo un video para el Instagram de JR Web Studio"
+  },
+  {
+   "t": 1797644065,
+   "bot": "noticias",
+   "txt": "Leyó las noticias del mercado"
+  },
+  {
+   "t": 1797644219,
+   "bot": "promotor",
+   "txt": "Hizo un video para el Instagram de JR Web Studio"
+  },
+  {
+   "t": 1797644720,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797648306,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797648342,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797651967,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797655590,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797659200,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797662821,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797663909,
+   "bot": "promotor",
+   "txt": "Hizo un video para el Instagram de JR Web Studio"
+  },
+  {
+   "t": 1797664911,
+   "bot": "noticias",
+   "txt": "Leyó las noticias del mercado"
+  },
+  {
+   "t": 1797665101,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797665585,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797665607,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797666787,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797666901,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797667070,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797668701,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797669189,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797669648,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797669801,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797669966,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797670128,
+   "bot": "general",
+   "txt": "Investigó qué formatos pegan en TikTok/Instagram"
+  },
+  {
+   "t": 1797670134,
+   "bot": "general",
+   "txt": "Buscó los temas y audios de moda de hoy"
+  },
+  {
+   "t": 1797670163,
+   "bot": "general",
+   "txt": "Revisó que los servicios sigan gratis y lejos del límite"
+  },
+  {
+   "t": 1797670197,
+   "bot": "promotor",
+   "txt": "Convirtió un video en carrusel e historias de Instagram"
+  },
+  {
+   "t": 1797670204,
+   "bot": "general",
+   "txt": "Armó el calendario de contenido de la semana"
+  },
+  {
+   "t": 1797670333,
+   "bot": "videos",
+   "txt": "Hizo un reel para vender la guía de bots"
+  },
+  {
+   "t": 1797670376,
+   "bot": "general",
+   "txt": "Hizo un libro nuevo para Amazon KDP"
+  },
+  {
+   "t": 1797670501,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797672301,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797672819,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797674101,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797675901,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797676175,
+   "bot": "clips",
+   "txt": "Buscó y cortó clips de GTA 6"
+  },
+  {
+   "t": 1797676421,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797677701,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797679501,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797680048,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797681301,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797683101,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797683659,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797684901,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797685746,
+   "bot": "noticias",
+   "txt": "Leyó las noticias del mercado"
+  },
+  {
+   "t": 1797686426,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797686701,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797688501,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797690029,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797690215,
+   "bot": "general",
+   "txt": "Investigó temas de libros con demanda para Amazon KDP"
+  },
+  {
+   "t": 1797690301,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797691518,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797692120,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797693648,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797693920,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797694854,
+   "bot": "general",
+   "txt": "Buscó los temas y audios de moda de hoy"
+  },
+  {
+   "t": 1797695720,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797696200,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797697277,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797697520,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797697993,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797698328,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797699318,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797699320,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797699826,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797699997,
+   "bot": "general",
+   "txt": "Revisó que los servicios sigan gratis y lejos del límite"
+  },
+  {
+   "t": 1797700612,
+   "bot": "videos",
+   "txt": "Hizo un reel para vender la guía de bots"
+  },
+  {
+   "t": 1797700897,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797701120,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797702920,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797703266,
+   "bot": "videos",
+   "txt": "Hizo un video de trading"
+  },
+  {
+   "t": 1797703491,
+   "bot": "general",
+   "txt": "Investigó temas de libros con demanda para Amazon KDP"
+  },
+  {
+   "t": 1797704517,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1797704720,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  },
+  {
+   "t": 1797704774,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1797706321,
+   "bot": "promotor",
+   "txt": "Hizo un video para el Instagram de JR Web Studio"
+  },
+  {
+   "t": 1797706520,
+   "bot": "trading",
+   "txt": "Revisó el oro · 0 operación(es) abierta(s)"
+  }
+ ]
+}

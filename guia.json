@@ -1,0 +1,28 @@
+{
+ "hechos": [
+  {
+   "fecha": "2026-12-19",
+   "tema": "trading",
+   "gancho": "pregunta",
+   "gancho_texto": "¿Dejarías que un *bot* analice el mercado por ti?",
+   "hora": 20,
+   "modo": "no"
+  },
+  {
+   "fecha": "2026-12-19",
+   "tema": "general",
+   "gancho": "afirmacion",
+   "gancho_texto": "Sin programar, un *bot jefe* supervisa todo mi sistema.",
+   "hora": 22,
+   "modo": "no"
+  }
+ ],
+ "ultimo": {
+  "fecha": "2026-12-19",
+  "tema": "general",
+  "gancho": "afirmacion",
+  "gancho_texto": "Sin programar, un *bot jefe* supervisa todo mi sistema.",
+  "hora": 22,
+  "modo": "no"
+ }
+}

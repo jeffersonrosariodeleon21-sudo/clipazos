@@ -1,0 +1,26 @@
+{
+ "vistos": {
+  "n13626394090": {
+   "nombre": "Tremols Professional Nail System",
+   "estado": "propuesto",
+   "fecha": "2026-12-18"
+  },
+  "n4552269187": {
+   "nombre": "Graceful Nail Spa 2",
+   "estado": "propuesto",
+   "fecha": "2026-12-18"
+  },
+  "n4773847415": {
+   "nombre": "Heaven Spa",
+   "estado": "propuesto",
+   "fecha": "2026-12-18"
+  }
+ },
+ "dias": [
+  {
+   "fecha": "2026-12-18",
+   "propuestos": 3,
+   "posibles_restantes": 4086
+  }
+ ]
+}
