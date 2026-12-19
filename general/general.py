@@ -222,17 +222,17 @@ def cerebro_openrouter():
 # 10 IAs gratis más para el consejo (todas con plan gratis, sin tarjeta). Si falta la clave, esa IA no se usa.
 # (nombre, dirección, clave, modelos preferidos)
 OTRAS_IAS = [
-    ("GitHub Models", "https://models.github.ai/inference", "GITHUB_MODELS_TOKEN",
-     ["openai/gpt-4.1", "deepseek/deepseek-v3-0324", "openai/gpt-4.1-mini", "meta/llama-4-maverick-17b-128e-instruct-fp8"]),
+    # (apagada: no respondió en la prueba) ("GitHub Models", "https://models.github.ai/inference", "GITHUB_MODELS_TOKEN",
+    # ["openai/gpt-4.1", "deepseek/deepseek-v3-0324", "openai/gpt-4.1-mini", "meta/llama-4-maverick-17b-128e-instruct-fp8"]),
     ("Cerebras", "https://api.cerebras.ai/v1", "CEREBRAS_API_KEY", ["gpt-oss-120b", "qwen-3", "llama"]),
     ("Mistral", "https://api.mistral.ai/v1", "MISTRAL_API_KEY", ["mistral-medium-latest", "mistral-large-latest", "mistral-small-latest"]),
-    ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["meta/llama-3.3-70b-instruct", "gpt-oss-120b", "llama-3.3-nemotron", "qwen3"]),
+    # (apagada: no respondió en la prueba) ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["meta/llama-3.3-70b-instruct", "gpt-oss-120b", "llama-3.3-nemotron", "qwen3"]),
     ("Cohere", "https://api.cohere.ai/compatibility/v1", "COHERE_API_KEY", ["command-a", "command-r-plus"]),
-    ("Hugging Face", "https://router.huggingface.co/v1", "HF_TOKEN", ["deepseek", "qwen3", "gpt-oss-120b", "llama"]),
+    # (apagada: no respondió en la prueba) ("Hugging Face", "https://router.huggingface.co/v1", "HF_TOKEN", ["deepseek", "qwen3", "gpt-oss-120b", "llama"]),
     ("SambaNova", "https://api.sambanova.ai/v1", "SAMBANOVA_API_KEY", ["deepseek", "llama-4", "qwen3", "llama"]),
     ("Z.ai GLM", "https://api.z.ai/api/paas/v4", "ZAI_API_KEY", ["glm-4.5-flash", "glm-flash", "flash"]),
     ("Cloudflare", "CLOUDFLARE_AI", "CLOUDFLARE_AI_TOKEN", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]),
-    ("Pollinations", "https://text.pollinations.ai/openai", "", ["openai", "mistral"]),  # sin clave
+    # (apagada: no respondió en la prueba) ("Pollinations", "https://text.pollinations.ai/openai", "", ["openai", "mistral"]),  # sin clave
 ]
 
 
