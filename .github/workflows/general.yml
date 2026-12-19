@@ -16,6 +16,12 @@ on:
         default: "no"
         type: choice
         options: ["no", si]
+      probar_ias:
+        description: "si = solo revisar qué IAs responden"
+        required: false
+        default: "no"
+        type: choice
+        options: ["no", si]
 
 permissions:
   contents: write   # para guardar sus mejoras y estado/general.json
@@ -73,6 +79,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           GITHUB_TOKEN: ${{ github.token }}
           SOLO_INFORME: ${{ github.event.inputs.prueba || 'no' }}
+          PROBAR_IAS: ${{ github.event.inputs.probar_ias || 'no' }}
           MAX_MEJORAS: ${{ vars.GENERAL_MAX_MEJORAS || '8' }}
         run: |
           git config user.name "El General"

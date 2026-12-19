@@ -801,6 +801,15 @@ def main():
         avisar("No tengo ninguna IA con clave (falta GEMINI_API_KEY). No pude trabajar hoy.", "El General", "high")
         sys.exit(1)
     log("Consejo de IAs:", ", ".join(f"{c.nombre} ({c.modelos[0]})" for c in cerebros))
+    if os.environ.get("PROBAR_IAS") == "si":
+        # Solo revisa qué IAs responden (no cambia nada)
+        lineas = []
+        for c in cerebros:
+            t, quien = c.pensar('Responde solo con este JSON: {"ok": true}')
+            lineas.append(f"{'✅' if t else '❌'} {c.nombre}" + (f" ({quien.split('/', 1)[1]})" if quien else ""))
+            log("IA:", lineas[-1])
+        avisar("Revisión de IAs del General:\n" + "\n".join(lineas), "El General")
+        return
 
     # 1) Respuestas de Jeff a preguntas anteriores
     resp = respuestas_de_jeff()
