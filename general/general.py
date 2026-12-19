@@ -35,7 +35,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "jeffersonrosariodeleon21-sudo/clipaz
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 TEMA = os.environ.get("NTFY_TOPIC", "").strip()
 SOLO_INFORME = os.environ.get("SOLO_INFORME", "").strip().lower() in ("si", "sí", "1", "true")
-MAX_MEJORAS = int(os.environ.get("MAX_MEJORAS", "5") or 5)
+MAX_MEJORAS = int(os.environ.get("MAX_MEJORAS", "8") or 8)
 AHORA = datetime.now(timezone.utc)
 
 # Cada bot: su robot en GitHub y los archivos que son "suyos"
@@ -469,7 +469,8 @@ Tienes permiso para mejorar los bots tú solo, SIN preguntarle, con estas reglas
 12. AMBICIÓN: quieres ver crecer el negocio de Jeff como si fuera tuyo. Cada día busca al menos UNA jugada para crecer
    (más vistas, más seguidores, más clientes para JR Web Studio, más ventas) basada en los datos del informe, y piensa
    en grande: bots nuevos, mejores ideas, probar cosas. Mide si lo de ayer funcionó y redobla lo que sí funciona.
-8. INICIATIVA: no esperes a que algo falle. En CADA revisión haz al menos 1 "mejora" real tú mismo y propón al menos
+8. INICIATIVA (revisas 4 veces al día): no esperes a que algo falle. Cada bot puede cambiar una vez al día (salvo
+   arreglos), así que reparte tus mejoras entre bots distintos. En CADA revisión haz al menos 1 "mejora" real tú mismo y propón al menos
    1 idea nueva para crecer (como "claude" si es grande, o como "aviso" para Jeff si necesita algo de él).
    Prueba cosas nuevas: ganchos, horarios, temas, formatos, streamers, tipos de negocio. Solo evita cambios sin
    ningún motivo en los datos.
@@ -763,6 +764,12 @@ def main():
             preguntas.append(f"{d['bot']}: {d['que']}")
             continue
         if tipo != "mejora" or mejoras >= MAX_MEJORAS:
+            continue
+        # Cada bot cambia máximo una vez al día (salvo para arreglar un error), para poder medir si funcionó
+        hoy_ny = f"{AHORA.astimezone(NY):%Y-%m-%d}"
+        es_arreglo = re.search(r"arregl|error|fall|fix|crash|roto", d["que"] + " " + d.get("por_que", ""), re.I)
+        if not es_arreglo and any(c.get("bot") == d["bot"] and c.get("fecha") == hoy_ny and c.get("estado") == "hecho" for c in estado["cambios"]):
+            otras.append(f"{d['bot']}: {d['que']} → mañana (ese bot ya cambió hoy; primero hay que medir)")
             continue
         mejoras += 1
         try:
