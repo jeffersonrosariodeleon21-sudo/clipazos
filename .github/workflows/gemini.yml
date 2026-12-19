@@ -77,6 +77,18 @@ jobs:
       - name: Instalar Gemini CLI
         run: npm install -g @google/gemini-cli >/dev/null 2>&1 && gemini --version
 
+      - name: Aider guardado (respaldo si Gemini se queda sin cuota)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/pipx
+            ~/.local/bin
+          key: aider-0.86.2-py312-${{ runner.os }}
+
+      - name: Instalar Aider
+        continue-on-error: true
+        run: aider --version 2>/dev/null || { pipx install "aider-chat==0.86.2" --python "$(which python)" >/dev/null 2>&1 && aider --version; } || echo "Sin Aider"
+
       - name: Leer la tarea
         run: |
           gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" -q '"# " + .title + "\n\n" + .body' > /tmp/tarea.md
@@ -88,6 +100,10 @@ jobs:
           GH_TOKEN: ""            # sin permisos de GitHub mientras trabaja
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_CLI_TRUST_WORKSPACE: "true"
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           cat > /tmp/prompt.txt <<'FIN'
           Eres un programador ayudando a Jeff con su repositorio de bots (la carpeta actual).
@@ -113,6 +129,20 @@ jobs:
             git checkout -- . 2>/dev/null; git clean -fdq 2>/dev/null
             grep -q "per minute\|retry in" /tmp/gemini_err.txt && sleep 70
           done
+          # Si Gemini no pudo, sigue la cadena de IAs gratis que programan, con Aider (Z.ai, Groq, Cloudflare)
+          if [ "$ok" != si ] && command -v aider >/dev/null; then
+            A="--yes-always --no-auto-commits --no-dirty-commits --analytics-disable --no-check-update --no-suggest-shell-commands --no-detect-urls --no-auto-lint --no-auto-test --no-stream --no-pretty --no-show-model-warnings"
+            probar() {  # $1 = nombre, $2 = modelo; las llaves van solo a Aider
+              echo "Probando Aider con $1"
+              if timeout 15m env "${@:3}" aider --model "$2" $A --message "$(cat /tmp/prompt.txt)" > /tmp/gemini.txt 2>/tmp/gemini_err.txt \
+                 && [ -n "$(git status --porcelain | grep -v '\.aider')" ]; then ok=si; return 0; fi
+              git checkout -- . 2>/dev/null; git clean -fdq -e '.aider*' 2>/dev/null; return 1
+            }
+            [ -n "$ZAI_API_KEY" ] && probar Z.ai openai/glm-4.7-flash OPENAI_API_BASE=https://api.z.ai/api/paas/v4 OPENAI_API_KEY="$ZAI_API_KEY" \
+            || { [ -n "$GROQ_API_KEY" ] && probar Groq groq/openai/gpt-oss-120b GROQ_API_KEY="$GROQ_API_KEY"; } \
+            || { [ -n "$CLOUDFLARE_AI_TOKEN" ] && probar Cloudflare "openai/@cf/openai/gpt-oss-120b" OPENAI_API_BASE="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/v1" OPENAI_API_KEY="$CLOUDFLARE_AI_TOKEN"; } || true
+            rm -rf .aider* 2>/dev/null
+          fi
           if [ "$ok" != si ] && grep -q "daily quota\|exhausted\|exceeded" /tmp/gemini_err.txt; then
             echo "Gemini sin cuota gratis por ahora" > /tmp/sin_cuota
           fi
@@ -166,6 +196,6 @@ jobs:
         if: always() && env.NTFY_TOPIC != ''
         run: |
           titulo=$(gh issue view "$ISSUE" -R "$GITHUB_REPOSITORY" --json title -q .title 2>/dev/null || echo "issue #$ISSUE")
-          if [ "${{ job.status }}" = success ]; then m="Gemini terminó: $titulo"; else m="Gemini no pudo: $titulo (queda para el General)"; fi
+          if [ "${{ job.status }}" = success ]; then m="Trabajo mediano terminado (gratis): $titulo"; else m="Gemini no pudo: $titulo (queda para el General)"; fi
           curl -fsS -H "Title: Gemini + el General" -H "Tags: robot" \
             -H "Click: https://github.com/${{ github.repository }}/issues/$ISSUE" -d "$m" "https://ntfy.sh/$NTFY_TOPIC" || true

@@ -864,7 +864,20 @@ def git(*args, check=True):
 
 # ---------------------------------------------------------------- Aider (escribe los cambios con IAs gratis)
 AIDER = os.environ.get("AIDER_BIN", "aider")
-AIDER_MODELOS = [("gemini/gemini-flash-latest", "GEMINI_API_KEY"), ("groq/openai/gpt-oss-120b", "GROQ_API_KEY")]
+def aider_cadena():
+    """IAs gratis que saben programar, en orden. Cada una: (nombre, modelo para Aider, variables que necesita)."""
+    e, c = os.environ.get, []
+    if e("GEMINI_API_KEY"):
+        c.append(("Gemini", "gemini/gemini-flash-latest", {"GEMINI_API_KEY": e("GEMINI_API_KEY")}))
+    if e("ZAI_API_KEY"):
+        c.append(("Z.ai", "openai/glm-4.7-flash", {"OPENAI_API_BASE": "https://api.z.ai/api/paas/v4", "OPENAI_API_KEY": e("ZAI_API_KEY")}))
+    if e("GROQ_API_KEY"):
+        c.append(("Groq", "groq/openai/gpt-oss-120b", {"GROQ_API_KEY": e("GROQ_API_KEY")}))
+    if e("CLOUDFLARE_AI_TOKEN") and e("CLOUDFLARE_ACCOUNT_ID"):
+        c.append(("Cloudflare", "openai/@cf/openai/gpt-oss-120b", {
+            "OPENAI_API_BASE": f"https://api.cloudflare.com/client/v4/accounts/{e('CLOUDFLARE_ACCOUNT_ID')}/ai/v1",
+            "OPENAI_API_KEY": e("CLOUDFLARE_AI_TOKEN")}))
+    return c
 
 
 def aider_disponible():
@@ -881,16 +894,14 @@ def escribir_con_aider(d):
     tarea = (f"TAREA: {d['que']}\nPOR QUÉ: {d.get('por_que', '')}\n\n"
              "Cambia SOLO lo necesario en estos archivos. No crees archivos nuevos, no borres funciones que se usan, "
              "no gastes dinero ni agregues servicios de pago, no pongas claves ni datos privados. Escribe comentarios en español sencillo.")
-    for modelo, llave in AIDER_MODELOS:
-        if not os.environ.get(llave):
-            continue
+    for nombre_ia, modelo, llaves in aider_cadena():
         env = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "PYTHONIOENCODING")}
-        env[llave] = os.environ[llave]
+        env.update(llaves)
         cmd = [AIDER, "--model", modelo, "--message", tarea, "--yes-always", "--no-auto-commits", "--no-dirty-commits",
                "--no-git", "--analytics-disable", "--no-check-update", "--no-suggest-shell-commands", "--no-detect-urls",
                "--no-auto-lint", "--no-auto-test", "--map-tokens", "0", "--no-stream", "--no-pretty", "--no-show-model-warnings",
                "--edit-format", "diff", *archivos]
-        VIVO.paso(f"🛠️ Aider escribe el cambio con {modelo.split('/')[0].capitalize()}", "escribir", ia=modelo)
+        VIVO.paso(f"🛠️ Aider escribe el cambio con {nombre_ia}", "escribir", ia=f"{nombre_ia}/{modelo.split('/')[-1]}")
         antes = {r: (RAIZ / r).read_text() for r in archivos}
         try:
             r = subprocess.run(cmd, cwd=RAIZ, env=env, capture_output=True, text=True, timeout=420)

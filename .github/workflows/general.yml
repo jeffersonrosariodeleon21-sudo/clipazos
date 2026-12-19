@@ -65,10 +65,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Aider guardado (para no instalarlo cada vez)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/pipx
+            ~/.local/bin
+          key: aider-0.86.2-py312-${{ runner.os }}
+
       - name: Instalar Aider (escribe los cambios con IAs gratis; versión fija revisada por Claude)
         continue-on-error: true
         run: |
-          pipx install "aider-chat==0.86.2" --python "$(which python)" >/dev/null 2>&1 && aider --version || echo "Aider no se instaló: el General escribe como siempre"
+          aider --version 2>/dev/null || { pipx install "aider-chat==0.86.2" --python "$(which python)" >/dev/null 2>&1 && aider --version; } || echo "Aider no se instaló: el General escribe como siempre"
 
       - name: El General trabaja
         env:
