@@ -286,6 +286,15 @@ def respuestas_de_jeff():
 
 
 # ---------------------------------------------------------------- Informe de cómo van los bots
+def canon(bot):
+    """Nombre oficial del bot (las IAs a veces escriben 'cazaclips' o 'socio')."""
+    b = (bot or "").strip().lower()
+    for k in BOTS:
+        if k.lower() == b or k.lower().startswith(b) or b.startswith(k.lower().split(" (")[0]):
+            return k
+    return bot or "General"
+
+
 def gh_enviar(ruta, datos):
     h = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {TOKEN}"}
     t = http(f"https://api.github.com/repos/{REPO}/{ruta}", data=datos, headers=h, timeout=40)
@@ -653,7 +662,7 @@ def revisar_cambios_anteriores(estado):
     for c in estado["cambios"]:
         if c.get("estado") != "hecho":
             continue
-        wf = BOTS.get(c["bot"], {}).get("wf")
+        wf = BOTS.get(canon(c["bot"]), {}).get("wf")
         cuando = datetime.fromisoformat(c["t"])
         if not wf:
             continue
@@ -732,7 +741,7 @@ def main():
     for i, d in enumerate(decisiones):
         if not isinstance(d, dict) or not d.get("que"):
             continue
-        d.setdefault("bot", "General")
+        d["bot"] = canon(d.get("bot"))
         ident = f"{AHORA:%y%m%d}{i}"
         tipo = d.get("tipo")
         if tipo == "aviso":
@@ -747,6 +756,12 @@ def main():
                     issue = encargar_a_claude(d, abiertos, estado)
                     if issue and issue.get("bloqueada"):
                         bloqueadas.append(f"{d['bot']}: {d['que']}")
+                        if not any(p["que"] == d["que"] for p in estado["pendientes"]):
+                            p = {"id": ident, "t": AHORA.isoformat(), "estado": "esperando", "bot": d["bot"], "que": d["que"],
+                                 "por_que": "La bloqueé por seguridad. Si dices que sí, se la paso a Claude. " + d.get("por_que", "")}
+                            estado["pendientes"].append(p)
+                            if not SOLO_INFORME:
+                                preguntar_a_jeff(p)
                     elif issue and issue.get("tope"):
                         otras.append(f"{d['bot']}: {d['que']} → esperará: ya usé los {MAX_CLAUDE_SEMANA} trabajos de Claude de la semana")
                     elif issue:
@@ -822,7 +837,7 @@ def main():
     if a_claude:
         lineas.append("🤝 Le encargué a Claude: " + "; ".join(a_claude))
     if bloqueadas:
-        lineas.append("🛑 Me bloqueé estas órdenes (se salían de las reglas): " + "; ".join(bloqueadas))
+        lineas.append("🛑 Me bloqueé estas órdenes y te las pregunté a ti: " + "; ".join(bloqueadas))
     if avisos:
         lineas.append("📌 Para ti: " + "; ".join(avisos))
     if otras:
