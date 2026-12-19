@@ -36,7 +36,8 @@ MODELOS = []  # se llena solo con los modelos "flash" que Google tenga disponibl
 ACTIVOS = {"S&P 500": "^GSPC", "Nasdaq": "^IXIC", "Tesla": "TSLA", "Nvidia": "NVDA", "Apple": "AAPL",
            "DoorDash": "DASH", "Oro": "GC=F", "EUR/USD": "EURUSD=X"}
 # dia (0 = lunes) -> tipo de video; hora de publicacion en New York (segun estudios de TikTok 2026)
-TIPOS = {6: "viene", 0: "concepto", 1: "mito", 2: "error", 3: "noticia", 4: "resumen", 5: "guarda"}
+# Fines de semana (5=sábado, 6=domingo): mercados cerrados, priorizamos conceptos educativos (gestión de riesgo y psicología)
+TIPOS = {6: "concepto", 0: "concepto", 1: "mito", 2: "error", 3: "noticia", 4: "resumen", 5: "concepto"}
 HORAS = {"serie": "13:07", "viene": "09:07", "concepto": "13:07", "mito": "18:07", "error": "18:07", "noticia": "13:07",
          "resumen": "18:07", "guarda": "11:07"}
 CABECERA = {"resumen": "ASÍ CERRÓ LA SEMANA", "viene": "LO QUE VIENE", "concepto": "CONCEPTO EN 60 SEGUNDOS",
