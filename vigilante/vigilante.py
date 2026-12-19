@@ -56,7 +56,8 @@ def ultima_corrida(archivo):
 TUERCAS_WF = {"noticias.yml": "Radar (noticias)", "clipazos.yml": "Cazaclips", "frutinovela.yml": "Mango (Frutinovela)",
               "trading.yml": "Director (videos de trading)", "analista.yml": "Lentes (analista)",
               "general.yml": "El General", "socio.yml": "Socio (clientes)",
-              "promotor.yml": "Promotor (videos JR)"}
+              "promotor.yml": "Promotor (videos JR)",
+              "semanal.yml": "Semanal"}
 
 
 def tuercas(ahora):
