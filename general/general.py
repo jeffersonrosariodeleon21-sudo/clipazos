@@ -350,7 +350,7 @@ OTRAS_IAS = [
     # ["openai/gpt-4.1", "deepseek/deepseek-v3-0324", "openai/gpt-4.1-mini", "meta/llama-4-maverick-17b-128e-instruct-fp8"]),
     ("Cerebras", "https://api.cerebras.ai/v1", "CEREBRAS_API_KEY", ["gpt-oss-120b", "qwen-3", "llama"]),
     ("Mistral", "https://api.mistral.ai/v1", "MISTRAL_API_KEY", ["mistral-medium-latest", "mistral-large-latest", "mistral-small-latest"]),
-    # (apagada: la llave no tiene acceso a los modelos, HTTP 404; renovar llave) ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["meta/llama-3.3-70b-instruct", "gpt-oss-120b", "llama-3.3-nemotron", "qwen3"]),
+    ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["gpt-oss-120b", "deepseek-v3", "qwen3-coder", "llama-3.3-70b-instruct", "kimi-k2", "mistral-large"]),
     ("Cohere", "https://api.cohere.ai/compatibility/v1", "COHERE_API_KEY", ["command-a", "command-r-plus"]),
     # (apagada: pide comprar créditos, HTTP 402) ("Hugging Face", "https://router.huggingface.co/v1", "HF_TOKEN", ["deepseek", "qwen3", "gpt-oss-120b", "llama"]),
     ("SambaNova", "https://api.sambanova.ai/v1", "SAMBANOVA_API_KEY", ["deepseek", "llama-4", "qwen3", "llama"]),
@@ -387,6 +387,8 @@ def cerebros_extra():
                     x in m["id"].lower() for x in ("embed", "whisper", "tts", "guard", "rerank", "vision", "image", "audio", "ocr"))]
             except Exception as e:  # noqa
                 log(f"   no pude listar modelos de {nombre}:", e)
+        if hay and os.environ.get("PROBAR_IAS") == "si":
+            log(f"   modelos de {nombre}: {', '.join(hay[:40])}")
         # Solo modelos de la lista buena (si no, NVIDIA elegía modelos que no sirven para conversar)
         hay = [m for m in _preferir(hay, buenos) if any(x in m.lower() for x in buenos)]
         modelos = hay[:3] if hay else buenos[:3]
