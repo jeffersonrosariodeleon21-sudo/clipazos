@@ -17,7 +17,16 @@
    "gancho": "Is your *bakery* missing online orders?",
    "voz": 0.9902912621359223,
    "video": null
+  },
+  {
+   "fecha": "2026-12-18",
+   "nicho": "salon",
+   "idioma": "es",
+   "modo": "borrador",
+   "gancho": "¿Tu *salón* pierde citas diarias?",
+   "voz": 0.9603960396039604,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261218-2001/jrwebstudio-salon-es-20261218.mp4"
   }
  ],
- "ultimo_idioma": "en"
+ "ultimo_idioma": "es"
 }
