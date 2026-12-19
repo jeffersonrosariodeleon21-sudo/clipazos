@@ -8,6 +8,8 @@ Cada día:
   5. Lo programa en Buffer (cuenta de JR Web Studio, clave BUFFER_API_KEY_JR) o lo deja de prueba.
 No usa Claude.
 
+Prueba A/B: días alternos con dos estilos de gancho; mide las vistas en Buffer y se queda con el ganador.
+
 Variables: GEMINI_API_KEY, BUFFER_API_KEY_JR, NTFY_TOPIC, GH_TOKEN, GITHUB_REPOSITORY,
 PUBLICAR (no / borrador / si; default no), IDIOMA (auto / es / en), HORA (default 12:15).
 """
@@ -153,14 +155,69 @@ def sugerencias_virales(clave):
     return ("\nTENDENCIAS DE ESTA SEMANA (úsalas solo si encajan con las reglas de arriba): " + " | ".join(v)) if v else ""
 
 
-def guion_gemini(nicho, lang, hechos):
+# ---------------------------------------------------------------- prueba A/B de ganchos
+GANCHOS_AB = {
+    "A": "pregunta directa al dueño del negocio (ej. '¿Tu barbería todavía no tiene web?')",
+    "B": "afirmación fuerte o situación que duele, SIN pregunta (ej. 'Tu competencia ya aparece en Google')",
+}
+MIN_AB = 4  # videos medidos de cada versión antes de declarar ganadora
+
+
+def stats_ab(hechos):
+    """Promedio de vistas por versión del gancho (solo videos ya medidos)."""
+    r = {}
+    for v in GANCHOS_AB:
+        x = [h["vistas"] for h in hechos if h.get("ab") == v and isinstance(h.get("vistas"), (int, float))]
+        r[v] = {"videos": len(x), "vistas": round(sum(x) / len(x), 1) if x else 0}
+    return r
+
+
+def elegir_ab(est):
+    """Días alternos A/B; cuando las dos tienen MIN_AB medidos, gana la de más vistas (3 de cada 4 días)."""
+    hechos = est["hechos"]
+    st = stats_ab(hechos)
+    est["ab"] = st
+    if all(st[v]["videos"] >= MIN_AB for v in st) and random.random() < 0.75:
+        return max(st, key=lambda v: st[v]["vistas"])
+    usados = {v: sum(1 for h in hechos if h.get("ab") == v) for v in GANCHOS_AB}
+    ultimo = next((h.get("ab") for h in reversed(hechos) if h.get("ab")), None)
+    return "B" if ultimo == "A" else "A" if ultimo == "B" else min(usados, key=usados.get)
+
+
+def medir_ab(est):
+    """Lee de Buffer (cuenta de JR) las vistas de los videos publicados hace más de 36 h."""
+    pend = [h for h in est["hechos"] if h.get("post_id") and h.get("vistas") is None and h.get("fecha")]
+    hoy = dt.datetime.now(NY).date()
+    pend = [h for h in pend if (hoy - dt.date.fromisoformat(h["fecha"])).days >= 2]
+    if not pend or not os.environ.get("BUFFER_API_KEY_JR"):
+        return
+    try:
+        canal = canal_instagram()
+        org = gql("query { account { organizations { id } } }")["account"]["organizations"]
+        vistas = {}
+        for o in org:
+            q = ("query { posts(first: 50, input: {organizationId: " + json.dumps(o["id"]) + ", filter: {status: [sent], channelIds: "
+                 + json.dumps([canal["id"]] if canal else []) + "}}) { edges { node { id metrics { type name value } } } } }")
+            for e in gql(q)["posts"]["edges"]:
+                for m in e["node"].get("metrics") or []:
+                    if (m.get("type") or "").lower() in ("views", "impressions", "reach") or (m.get("name") or "").lower() in ("views", "impressions", "reach"):
+                        vistas[e["node"]["id"]] = max(vistas.get(e["node"]["id"], 0), float(m.get("value") or 0))
+        for h in pend:
+            if h["post_id"] in vistas:
+                h["vistas"] = vistas[h["post_id"]]
+    except Exception as e:  # noqa
+        log("medir A/B:", str(e)[:200])
+    est["ab"] = stats_ab(est["hechos"])
+
+
+def guion_gemini(nicho, lang, hechos, ab="A"):
     tipo = nicho[lang][0]
     usados = "; ".join(h.get("gancho", "") for h in hechos[-15:])
     p = f"""Escribe el guion de un reel de Instagram de 28-35 segundos para JR Web Studio, un negocio que
 hace páginas web modernas para negocios locales (NO digas dónde está ubicado ni menciones New Jersey). Este video le habla a dueños de un/una {tipo}.
 Idioma: SOLO {'español' if lang == 'es' else 'inglés'} ({ESTILOS[lang]}). No mezcles idiomas.
 Estructura FIJA de 6 escenas, en este orden de "tipo": gancho, antes, construye, telefono, lista, cta.
-- gancho: pregunta o frase que pare el scroll (máx 8 palabras en pantalla). Distinto a estos ganchos ya usados: {usados or 'ninguno'}.
+- gancho: frase que pare el scroll (máx 8 palabras en pantalla). ESTILO DEL GANCHO (prueba A/B, versión {ab}): {GANCHOS_AB[ab]}. Distinto a estos ganchos ya usados: {usados or 'ninguno'}.
 - antes: cómo lo ven hoy sin web (sin fotos, sin horario, sin reservas) y que el cliente se va con la competencia.
 - construye: la diferencia con una web moderna hecha a su medida.
 - telefono: el cliente reserva/pide desde el celular a cualquier hora.
@@ -279,7 +336,7 @@ def programar(url, g, cuando, borrador):
       ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }""", {"input": inp})["createPost"]
     if res.get("__typename") != "PostActionSuccess":
         raise RuntimeError(res.get("message") or str(res))
-    return canal["name"]
+    return canal["name"], (res.get("post") or {}).get("id")
 
 
 def main():
@@ -304,7 +361,14 @@ def main():
         nicho = next((n for n in NICHOS if n[lang][1] == g["negocio"]["nombre"]), nicho)
     else:
         reusar = False
-        g = guion_gemini(nicho, lang, est["hechos"]) or guion_reserva(nicho, lang)
+        medir_ab(est)
+        ab = elegir_ab(est)
+        log(f"Prueba A/B del gancho: hoy versión {ab} · marcador {est.get('ab')}")
+        g = guion_gemini(nicho, lang, est["hechos"], ab)
+        if g:
+            g["ab"] = ab
+        else:  # guion de reserva: no cuenta para la prueba
+            g = guion_reserva(nicho, lang)
     tipo, nombre, hero, sub, boton, servicios = nicho[lang]
     g["idioma"] = lang
     g["negocio"] = {"nombre": nombre, "dominio": re.sub(r"[^a-z]", "", nombre.lower()) + ".com", "color": nicho["color"],
@@ -328,7 +392,7 @@ def main():
     else:
         modo = PUBLICAR
 
-    link = None
+    link, post_id = None, None
     if modo in ("si", "borrador") and os.environ.get("BUFFER_API_KEY_JR"):
         hora = os.environ.get("HORA", "").strip().lower() or "12:15"
         if hora == "ahora":
@@ -339,7 +403,7 @@ def main():
             if cuando < hoy + dt.timedelta(minutes=20):
                 cuando += dt.timedelta(days=1)
         url = subir_publico(video, f"promotor-{hoy:%Y%m%d-%H%M}")
-        canal = programar(url, g, cuando, modo == "borrador")
+        canal, post_id = programar(url, g, cuando, modo == "borrador")
         link = url
         avisar("Promotor: video de JR Web Studio listo",
                f"{'Programado' if modo == 'si' else 'Borrador'} en Instagram {canal} para {cuando:%a %I:%M %p}. "
@@ -348,7 +412,8 @@ def main():
         avisar("Promotor: video de prueba listo",
                f"No se publicó (modo {modo}). Tema: {tipo} ({'español' if lang == 'es' else 'inglés'}), {nota_voz}.")
     est["hechos"].append({"fecha": f"{hoy:%Y-%m-%d}", "nicho": nicho["id"], "idioma": lang, "modo": modo,
-                          "gancho": g["escenas"][0]["pantalla"], "voz": parecido, "video": link})
+                          "gancho": g["escenas"][0]["pantalla"], "voz": parecido, "video": link,
+                          "ab": g.get("ab"), "post_id": post_id if modo == "si" else None, "vistas": None})
     est["hechos"] = est["hechos"][-90:]
     est["ultimo_idioma"] = lang
     ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1))
