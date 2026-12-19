@@ -346,11 +346,11 @@ def cerebro_openrouter():
 # 10 IAs gratis más para el consejo (todas con plan gratis, sin tarjeta). Si falta la clave, esa IA no se usa.
 # (nombre, dirección, clave, modelos preferidos)
 OTRAS_IAS = [
-    ("GitHub Models", "https://models.github.ai/inference", "GITHUB_MODELS_TOKEN",
-     ["openai/gpt-4.1", "deepseek/deepseek-v3-0324", "openai/gpt-4.1-mini", "meta/llama-4-maverick-17b-128e-instruct-fp8"]),
+    # (apagada: contesta solo "OK", dic 2026) ("GitHub Models", "https://models.github.ai/inference", "GITHUB_MODELS_TOKEN",
+    # ["openai/gpt-4.1", "deepseek/deepseek-v3-0324", "openai/gpt-4.1-mini", "meta/llama-4-maverick-17b-128e-instruct-fp8"]),
     ("Cerebras", "https://api.cerebras.ai/v1", "CEREBRAS_API_KEY", ["gpt-oss-120b", "qwen-3", "llama"]),
     ("Mistral", "https://api.mistral.ai/v1", "MISTRAL_API_KEY", ["mistral-medium-latest", "mistral-large-latest", "mistral-small-latest"]),
-    ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["meta/llama-3.3-70b-instruct", "gpt-oss-120b", "llama-3.3-nemotron", "qwen3"]),
+    # (apagada: la llave no tiene acceso a los modelos, HTTP 404; renovar llave) ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["meta/llama-3.3-70b-instruct", "gpt-oss-120b", "llama-3.3-nemotron", "qwen3"]),
     ("Cohere", "https://api.cohere.ai/compatibility/v1", "COHERE_API_KEY", ["command-a", "command-r-plus"]),
     # (apagada: pide comprar créditos, HTTP 402) ("Hugging Face", "https://router.huggingface.co/v1", "HF_TOKEN", ["deepseek", "qwen3", "gpt-oss-120b", "llama"]),
     ("SambaNova", "https://api.sambanova.ai/v1", "SAMBANOVA_API_KEY", ["deepseek", "llama-4", "qwen3", "llama"]),
@@ -358,7 +358,7 @@ OTRAS_IAS = [
     ("Cloudflare", "CLOUDFLARE_AI", "CLOUDFLARE_AI_TOKEN", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]),
     # Sin llave (de la lista free-llm-api-resources): OVHcloud deja 2 pedidos por minuto por modelo; LLM7 es un proxy comunitario
     ("OVHcloud", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", "", ["gpt-oss-120b", "qwen3", "llama-3_3-70b", "deepseek"]),
-    ("LLM7", "https://api.llm7.io/v1", "", ["deepseek-v3", "gpt-4o-mini", "qwen", "codestral", "mistral"]),
+    # (apagada: sin llave se agota enseguida en GitHub; sacar token gratis en token.llm7.io) ("LLM7", "https://api.llm7.io/v1", "", ["deepseek-v3", "gpt-4o-mini", "qwen", "codestral", "mistral"]),
     # (apagada: no respondió en la prueba) ("Pollinations", "https://text.pollinations.ai/openai", "", ["openai", "mistral"]),  # sin clave
 ]
 
