@@ -1,0 +1,27 @@
+{
+ "fecha": "2026-12-19T08:49:14+00:00",
+ "todo_gratis": true,
+ "servicios": [
+  {
+   "servicio": "GitHub",
+   "estado": "ok",
+   "nota": "Repositorio público: las Actions son gratis. Cupo de la API: 4962/5000."
+  },
+  {
+   "servicio": "Gemini",
+   "estado": "ok",
+   "nota": "Funciona y todavía hay cupo gratis."
+  },
+  {
+   "servicio": "Buffer",
+   "estado": "ok",
+   "nota": "Las claves funcionan. El plan gratis de Buffer tiene pocos canales y posts en cola."
+  },
+  {
+   "servicio": "ntfy",
+   "estado": "ok",
+   "nota": "84 avisos en 24 horas (el plan gratis permite unos 250).",
+   "avisos_24h": 84
+  }
+ ]
+}
