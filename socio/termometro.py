@@ -20,6 +20,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 CLIENTES = RAIZ / "estado" / "clientes.json"
 VENTAS = RAIZ / "estado" / "ventas.json"
 SALIDA = RAIZ / "estado" / "termometro.json"
+TORRE = RAIZ / "estado" / "ventas_torre.json"
 EVENTOS = ("contactado", "respondio", "compro", "descartado")
 
 
@@ -78,6 +79,15 @@ def main():
     negocio = os.environ.get("NEGOCIO", "").strip()
     evento = os.environ.get("EVENTO", "").strip().lower()
     idioma = os.environ.get("IDIOMA", "").strip().lower()
+    # Lo que Jeff anotó con los botones de la Torre (estado/ventas_torre.json); cada evento se anota una sola vez
+    hechos = set(ventas.setdefault("torre_hechos", []))
+    for e in leer(TORRE, {}).get("eventos", []):
+        if e.get("id") in hechos or e.get("evento") not in EVENTOS or not str(e.get("negocio", "")).strip():
+            continue
+        registrar(ventas, str(e["negocio"])[:120], e["evento"], str(e.get("idioma", "")), str(e.get("fecha") or hoy)[:10])
+        hechos.add(e["id"])
+    ventas["torre_hechos"] = sorted(hechos)[-500:]
+    VENTAS.write_text(json.dumps(ventas, ensure_ascii=False, indent=1), encoding="utf-8")
     if negocio and evento:
         if evento not in EVENTOS:
             raise SystemExit(f"Evento no válido: {evento}. Usa: {', '.join(EVENTOS)}")

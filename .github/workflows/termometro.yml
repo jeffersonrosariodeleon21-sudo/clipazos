@@ -4,6 +4,10 @@ name: Socio - termómetro de ventas
 # A mano: anotas "a este negocio le escribí / respondió / compró" y el termómetro recalcula los números.
 # Sin datos nuevos, solo recalcula. NUNCA envía nada a nadie. No usa Claude.
 on:
+  push:
+    # La Torre anota "le escribí / respondió / compró" escribiendo este archivo
+    branches: [main]
+    paths: ["estado/ventas_torre.json"]
   workflow_dispatch:
     inputs:
       negocio:

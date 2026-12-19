@@ -269,6 +269,23 @@ def avisar(texto, url=None):
         log("[aviso] ntfy:", e)
 
 
+LISTA = RAIZ / "clientes" / "lista.json"  # la Torre la muestra con botones (copiar, WhatsApp, llamar)
+
+
+def guardar_lista(elegidos, hoy):
+    try:
+        lista = json.loads(LISTA.read_text())
+    except Exception:
+        lista = []
+    ids = {c["id"] for c in elegidos}
+    nuevos = [{"id": c["id"], "fecha": hoy, "nombre": c["nombre"], "tipo": c["tipo_es"], "confirmado": bool(c.get("confirmado")),
+               "direccion": f"{c['direccion']} {c['pueblo']}".strip(), "telefono": c["telefono"], "redes": c["redes"],
+               "mapa": "https://www.google.com/maps/search/" + urllib.parse.quote(f"{c['nombre']} {c['direccion']} {c['pueblo']} NJ"),
+               "demo": c.get("demo") or "", "en": c["en"], "es": c["es"]} for c in elegidos]
+    lista = (nuevos + [x for x in lista if x.get("id") not in ids])[:60]
+    LISTA.write_text(json.dumps(lista, ensure_ascii=False, indent=1))
+
+
 def main():
     estado = leer_estado()
     hoy = f"{datetime.now(NY):%Y-%m-%d}"
@@ -325,6 +342,7 @@ def main():
                 lineas.append(f"- **Mini-auditoría en PDF (1 página):** [en inglés]({c['pdf']['en']}) · [en español]({c['pdf']['es']})")
             lineas += ["", "**Mensaje en inglés:**", "", f"> {c['en']}", "", "**Mensaje en español:**", "", f"> {c['es']}", ""]
         HOY_MD.write_text("\n".join(lineas))
+        guardar_lista(elegidos, hoy)
         url = f"https://github.com/{REPO}/blob/main/clientes/HOY.md"
         resumen = "\n".join(f"{i}. {c['nombre']} ({c['tipo_es']}, {c['pueblo'] or 'NJ'}) {c['telefono']}"
                             for i, c in enumerate(elegidos[:6], 1))
