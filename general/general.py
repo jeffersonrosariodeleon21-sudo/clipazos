@@ -173,12 +173,12 @@ def cerebro_gemini():
     return Cerebro("Gemini", list(dict.fromkeys(modelos)), llamar)
 
 
-def _openai_compat(nombre, base, clave, modelos):
+def _openai_compat(nombre, base, clave, modelos, espera=300):
     extra = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"} if "github.ai" in base else {}
 
     def llamar(m, prompt):
         t = http(f"{base}/chat/completions", headers={"Authorization": f"Bearer {clave}", **extra},
-                 data={"model": m, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}, timeout=300)
+                 data={"model": m, "temperature": 0.3, "messages": [{"role": "user", "content": prompt}]}, timeout=espera)
         try:
             return json.loads(t)["choices"][0]["message"]["content"]
         except ValueError:
@@ -226,7 +226,7 @@ OTRAS_IAS = [
      ["openai/gpt-4.1", "deepseek/deepseek-v3-0324", "openai/gpt-4.1-mini", "meta/llama-4-maverick-17b-128e-instruct-fp8"]),
     ("Cerebras", "https://api.cerebras.ai/v1", "CEREBRAS_API_KEY", ["gpt-oss-120b", "qwen-3", "llama"]),
     ("Mistral", "https://api.mistral.ai/v1", "MISTRAL_API_KEY", ["mistral-medium-latest", "mistral-large-latest", "mistral-small-latest"]),
-    ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["deepseek", "qwen3", "kimi", "llama-3.3-nemotron", "llama"]),
+    ("NVIDIA", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", ["meta/llama-3.3-70b-instruct", "gpt-oss-120b", "llama-3.3-nemotron", "qwen3"]),
     ("Cohere", "https://api.cohere.ai/compatibility/v1", "COHERE_API_KEY", ["command-a", "command-r-plus"]),
     ("Hugging Face", "https://router.huggingface.co/v1", "HF_TOKEN", ["deepseek", "qwen3", "gpt-oss-120b", "llama"]),
     ("SambaNova", "https://api.sambanova.ai/v1", "SAMBANOVA_API_KEY", ["deepseek", "llama-4", "qwen3", "llama"]),
@@ -255,14 +255,14 @@ def cerebros_extra():
                     x in m["id"].lower() for x in ("embed", "whisper", "tts", "guard", "rerank", "vision", "image", "audio", "ocr"))]
             except Exception as e:  # noqa
                 log(f"   no pude listar modelos de {nombre}:", e)
-        modelos = _preferir(hay, buenos)[:6] if hay else buenos
+        modelos = _preferir(hay, buenos)[:3] if hay else buenos[:3]
         if base.endswith("/openai"):  # Pollinations: la dirección ya trae /openai
             def llamar(m, prompt, base=base):
                 t = http(base, data={"model": m, "messages": [{"role": "user", "content": prompt}]}, timeout=300)
                 return json.loads(t)["choices"][0]["message"]["content"]
             salen.append(Cerebro(nombre, modelos, llamar))
         else:
-            salen.append(_openai_compat(nombre, base, clave, modelos))
+            salen.append(_openai_compat(nombre, base, clave, modelos, espera=120))  # las extra no frenan al General
     return salen
 
 
