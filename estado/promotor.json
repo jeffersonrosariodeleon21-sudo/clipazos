@@ -53,7 +53,31 @@
    "gancho": "¿Tu *negocio* sigue invisible en internet?",
    "voz": 1.0,
    "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261219-0204/jrwebstudio-general-es-20261218.mp4"
+  },
+  {
+   "fecha": "2026-12-19",
+   "nicho": "restaurante",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Is your *restaurant* losing table bookings?",
+   "voz": 0.9844559585492227,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261219-1349/jrwebstudio-restaurante-en-20261219.mp4",
+   "ab": "A",
+   "hora": 14,
+   "post_id": "6b26d242544619e160b5cb63",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "es"
+ "ultimo_idioma": "en",
+ "ab": {
+  "A": {
+   "videos": 0,
+   "vistas": 0
+  },
+  "B": {
+   "videos": 0,
+   "vistas": 0
+  }
+ },
+ "horas": {}
 }
