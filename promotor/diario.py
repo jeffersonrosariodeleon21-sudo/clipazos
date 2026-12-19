@@ -285,16 +285,28 @@ def main():
     if "general" not in recientes[-2:]:
         opciones = opciones + [NICHOS[0]] * 2
     nicho = next((n for n in NICHOS if n["id"] == pedido), None) or random.Random(hoy.toordinal()).choice(opciones)
-    g = guion_gemini(nicho, lang, est["hechos"]) or guion_reserva(nicho, lang)
+    reusar = os.environ.get("REUSAR", "").strip().lower() in ("si", "sí")
+    viejo = sorted(SALIDA.glob("*.mp4")) if reusar else []
+    if reusar and viejo and (SALIDA / "guion.json").exists():
+        # Publicar el video de prueba que Jeff ya vio (no se hace uno nuevo)
+        g = json.loads((SALIDA / "guion.json").read_text())
+        lang = g.get("idioma", lang)
+        nicho = next((n for n in NICHOS if n[lang][1] == g["negocio"]["nombre"]), nicho)
+    else:
+        reusar = False
+        g = guion_gemini(nicho, lang, est["hechos"]) or guion_reserva(nicho, lang)
     tipo, nombre, hero, sub, boton, servicios = nicho[lang]
     g["idioma"] = lang
     g["negocio"] = {"nombre": nombre, "dominio": re.sub(r"[^a-z]", "", nombre.lower()) + ".com", "color": nicho["color"],
                     "color2": nicho["color2"], "hero": hero, "sub": sub, "boton": boton, "servicios": servicios,
                     "horario": HORARIOS[lang]}
     SALIDA.mkdir(exist_ok=True)
-    (SALIDA / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=1))
-    video = SALIDA / f"jrwebstudio-{nicho['id']}-{lang}-{hoy:%Y%m%d}.mp4"
-    subprocess.run([sys.executable, str(RAIZ / "promotor" / "video.py"), str(SALIDA / "guion.json"), str(video)], check=True)
+    if reusar:
+        video = viejo[0]
+    else:
+        (SALIDA / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=1))
+        video = SALIDA / f"jrwebstudio-{nicho['id']}-{lang}-{hoy:%Y%m%d}.mp4"
+        subprocess.run([sys.executable, str(RAIZ / "promotor" / "video.py"), str(SALIDA / "guion.json"), str(video)], check=True)
 
     parecido, oido = revisar_voz(video, g, lang)
     nota_voz = f"voz entendida al {parecido:.0%}" if parecido is not None else f"voz sin revisar ({oido})"

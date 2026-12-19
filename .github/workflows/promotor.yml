@@ -20,6 +20,12 @@ on:
         default: "no"
         type: choice
         options: ["no", borrador, si]
+      reusar:
+        description: "si = publicar el último video de prueba (el que Jeff vio) en vez de hacer uno nuevo"
+        required: false
+        default: "no"
+        type: choice
+        options: ["no", si]
       nicho:
         description: "Tema: vacío = automático; general = cualquier negocio; barberia, unas, restaurante, taller..."
         required: false
@@ -78,6 +84,12 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small-v1
+      - name: Traer el video de prueba
+        if: github.event.inputs.reusar == 'si'
+        run: |
+          git fetch -q --depth 1 origin promotor-previa && mkdir -p salida
+          git --work-tree=salida checkout origin/promotor-previa -- . && git reset -q
+          ls -la salida
       - name: Hacer el video
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -89,6 +101,7 @@ jobs:
           PUBLICAR: ${{ github.event.inputs.publicar || vars.PROMOTOR_PUBLICAR || 'no' }}
           HORA: ${{ github.event.inputs.hora || '12:15' }}
           NICHO: ${{ github.event.inputs.nicho }}
+          REUSAR: ${{ github.event.inputs.reusar || 'no' }}
         run: python promotor/diario.py
       - uses: actions/upload-artifact@v4
         if: always()
