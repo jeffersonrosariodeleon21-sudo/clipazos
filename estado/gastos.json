@@ -1,11 +1,11 @@
 {
- "fecha": "2026-12-19T17:06:25+00:00",
+ "fecha": "2026-12-20T17:20:57+00:00",
  "todo_gratis": false,
  "servicios": [
   {
    "servicio": "GitHub",
    "estado": "ok",
-   "nota": "Repositorio público: las Actions son gratis. Cupo de la API: 4977/5000."
+   "nota": "Repositorio público: las Actions son gratis. Cupo de la API: 4999/5000."
   },
   {
    "servicio": "Gemini",
@@ -20,8 +20,8 @@
   {
    "servicio": "ntfy",
    "estado": "ok",
-   "nota": "79 avisos en 24 horas (el plan gratis permite unos 250).",
-   "avisos_24h": 79
+   "nota": "4 avisos en 24 horas (el plan gratis permite unos 250).",
+   "avisos_24h": 4
   }
  ]
 }
