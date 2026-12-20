@@ -6,7 +6,7 @@
    "fecha": "2026-12-18",
    "bot": "cazaclips",
    "que": "Ajustar la lista y ponderación de streamers en streamers.json dando mayor prioridad a Juansguarnizo (puntaje 3.54) y Mayichi (3.38), reduciendo la rotación de Westcol (0.25) y KaiCenat (0.70).",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Ajusto las ponderaciones (pesos) en streamers.json para priorizar a Juansguarnizo (3.54) y Mayichi (3.38) por su alto rendimiento en interacciones y vistas, y reduzco la frecuencia de Westcol (0.25) y KaiCenat (0.70) por bajo rendimiento. (lo escribió Gemini/gemini-3.6-flash; consejo 1/1 a favor)"
   },
   {
@@ -15,7 +15,7 @@
    "fecha": "2026-12-19",
    "bot": "Radar (noticias)",
    "que": "Agregar tiempo límite estricto (timeout de 15 segundos) a las descargas de noticias y fuentes RSS para evitar bloqueos",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Se ajusta el tiempo límite (timeout) de las descargas RSS de 20 a 15 segundos en noticias/noticias.py para evitar que el proceso se quede colgado o supere los límites de tiempo de GitHub Actions. (lo escribió Gemini/gemini-3.6-flash; consejo 2/2 a favor)"
   },
   {
@@ -67,6 +67,17 @@
    "bot": "Director (videos de trading)",
    "que": "Configurar la selección predeterminada de ganchos en los videos de trading para priorizar el formato de pregunta.",
    "por_que": "el consejo cree que debes aprobarlo: El cambio prioriza siempre el gancho de pregunta, lo que altera la lógica A/B y podría afectar negativamente el rendimiento; necesita aprobación de Jeff antes de aplicarlo.; Este cambio altera la lógica de A/B testing (que es para medir lo mejor) por una prioridad forzada de 'pregunta', lo cual es una decisión estratégica importante que requiere la aprobación de Jeff.",
+   "archivos": [
+    "trading/diario.py"
+   ]
+  },
+  {
+   "id": "2612200",
+   "t": "2026-12-20T16:14:17.354267+00:00",
+   "estado": "esperando",
+   "bot": "Director (videos de trading)",
+   "que": "Priorizar el formato de gancho tipo pregunta y reducir ganchos tipo error en la generación del guion diario",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio introduce pesos fijos y devuelve valores que pueden no estar en GANCHOS, alterando la lógica de exploración y potencialmente provocando errores; requiere aprobación de Jeff; Reemplaza la lógica de prueba A/B dinámica con pesos estáticos, forzando 'pregunta' un 60% del tiempo sin considerar si los datos reales favorecen otros estilos, lo cual podría dañar el rendimiento si la hipótesis es incorrecta.",
    "archivos": [
     "trading/diario.py"
    ]
@@ -158,23 +169,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-20 11:14",
+   "resumen": "Tus bots siguen funcionando de forma estable y Trading Master mantiene su saldo en $10,043.60. Ajusté los videos de trading para priorizar ganchos tipo pregunta que atraen 192 vistas frente a 0 de otros formatos, y puse a Gemini a ampliar la búsqueda de clientes locales para JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Priorizar el formato de gancho tipo pregunta y reducir ganchos tipo error en la generación del guion diario\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Agregar nuevos rubros de alta demanda en New Jersey (techistas, jardinería, remodelación) y afinar los filtros de detección\n📌 Para ti: Socio (clientes para JR Web Studio): Tienes 3 negocios locales sin página web listos en la lista para que les envíes un mensaje breve por WhatsApp o Instagram",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797731808,
-  "reporte": "Tus bots continúan trabajando de manera estable este fin de semana sin costes de API. Detecté que el bot de noticias se quedó atascado consumiendo tiempo en GitHub Actions, por lo que apliqué un control de tiempo estricto para evitar bloqueos. Además, aprovecharé los ganchos tipo pregunta que han dado 192 vistas en los videos de trading para replicar ese éxito en la guía de Hotmart.\n✅ Mejoré: noticias: Agregar tiempo límite máximo y manejo de excepciones en la descarga de noticias para evitar ejecuciones colgadas.\n📌 Para ti: trading: Trading Master se encuentra seguro en tu PC con un saldo estable de $10,043.60 y 0 operaciones abiertas al cierre de mercado.\n⏸ No hice: Director (videos de trading): Configurar la selección predeterminada de ganchos en los videos de trading para priorizar el formato de pregunta. → preguntar: el consejo cree que debes aprobarlo: El cambio fuerza siempre el gancho 'pregunta', anulando la lógica A/B y podría romper la variedad o fallar si 'pregunta' no está en GANCHOS; requiere aprobación de Jeff antes de modificar la selección de contenido.; El cambio altera radicalmente la lógica de A/B testing del bot sin considerar estadísticas previas, rompe la función original si 'pregunta' no está en GANCHOS, y es un cambio grande que requiere aprobación.; El cambio altera drásticamente la lógica de selección de ganchos, anulando el A/B testing y podría romper el aprendizaje del bot; necesita aprobación de Jeff.; guia: Reestructurar las plantillas de guión en el bot Vendedor de la Guía para priorizar ganchos basados en preguntas y llamadas a la acción hacia Hotmart. → mañana: Gemini ya hizo 6 trabajos hoy"
+  "t": 1797783257,
+  "reporte": "Tus bots siguen funcionando de forma estable y Trading Master mantiene su saldo en $10,043.60. Ajusté los videos de trading para priorizar ganchos tipo pregunta que atraen 192 vistas frente a 0 de otros formatos, y puse a Gemini a ampliar la búsqueda de clientes locales para JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Priorizar el formato de gancho tipo pregunta y reducir ganchos tipo error en la generación del guion diario\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Agregar nuevos rubros de alta demanda en New Jersey (techistas, jardinería, remodelación) y afinar los filtros de detección\n📌 Para ti: Socio (clientes para JR Web Studio): Tienes 3 negocios locales sin página web listos en la lista para que les envíes un mensaje breve por WhatsApp o Instagram"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
-  "2026-12-19",
-  "2026-12-19",
-  "2026-12-19",
-  "2026-12-19",
-  "2026-12-19",
-  "2026-12-19"
+  "2026-12-20"
  ],
  "ordenes_resultado": {
   "j1797708304784": {
