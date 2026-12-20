@@ -1,6 +1,6 @@
 """Plantillas de webs para vender (idea 18 del plan de 30).
 
-Una vez por semana hace UNA plantilla de página web para un tipo de negocio (barbería, restaurante, plomero...):
+Solo cuando Jeff la pide hace UNA plantilla de página web para un tipo de negocio (barbería, restaurante, plomero...):
   - index.html (una sola página, se ve bien en celular, colores y textos fáciles de cambiar),
   - LEEME/README y licencia, todo en un .zip listo para vender en Etsy o Gumroad,
   - preview.png (foto de la plantilla para la ficha) y ficha.txt (título, descripción y 13 etiquetas).

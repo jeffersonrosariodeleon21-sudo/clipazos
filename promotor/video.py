@@ -169,8 +169,10 @@ def mock_web(neg, lang, ancho=880, alto=1300):
     c.set_source(degradado(c, 42, 102, 98, 158, [(0, col, 1), (1, col2, 1)]))
     c.fill()
     t(c, iniciales(neg["nombre"]), 70, 140, 26, (0.02, 0.02, 0.06), 1, True, "c")
-    t(c, neg["nombre"], 114, 141, 32, (1, 1, 1))
     menu = ["Inicio", "Servicios", "Reservar"] if lang == "es" else ["Home", "Services", "Book"]
+    if neg.get("real") or len(neg["nombre"]) > 18:  # nombre largo: menú corto para que no se encimen
+        menu = menu[1:2]
+    t(c, neg["nombre"], 114, 141, 32 if len(neg["nombre"]) <= 18 else 28, (1, 1, 1))
     x = ancho - 40
     for m in reversed(menu):
         x -= t(c, m, -1000, -1000, 22, bold=False) + 26
@@ -232,7 +234,8 @@ def mock_web(neg, lang, ancho=880, alto=1300):
     c.arc(230, 1130, 18, 0, 2 * math.pi)
     c.set_source_rgb(*ROSA)
     c.fill()
-    t(c, "Abierto hoy" if lang == "es" else "Open today", 420, 1110, 28, (1, 1, 1))
+    t(c, ("Contáctanos" if lang == "es" else "Contact us") if neg.get("real") else ("Abierto hoy" if lang == "es" else "Open today"),
+      420, 1110, 28, (1, 1, 1))
     t(c, neg["horario"], 420, 1150, 24, (1, 1, 1), 0.7, False)
     rrect(c, 420, 1172, 300, 56, 28)
     c.set_source_rgb(*VERDE)
@@ -250,8 +253,11 @@ def mock_viejo(neg, lang, ancho=820, alto=980):
     c.set_source_rgb(0.75, 0.75, 0.75)
     c.rectangle(0, 0, ancho, 90)
     c.fill()
-    t(c, neg["nombre"], 40, 60, 40, (0.25, 0.25, 0.25), 1, True, nombre="DejaVu Serif")
-    t(c, "★★★☆☆" if lang == "es" else "★★★☆☆", 40, 150, 40, (0.55, 0.55, 0.55), 1, False, nombre="DejaVu Sans")
+    # Si es un negocio real (caso de éxito), el "antes" no lleva su nombre ni estrellas: nunca lo hacemos ver mal
+    viejo = ("Tu negocio" if lang == "es" else "Your business") if neg.get("real") else neg["nombre"]
+    t(c, viejo, 40, 60, 40, (0.25, 0.25, 0.25), 1, True, nombre="DejaVu Serif")
+    if not neg.get("real"):
+        t(c, "★★★☆☆", 40, 150, 40, (0.55, 0.55, 0.55), 1, False, nombre="DejaVu Sans")
     filas = [("Sitio web", "— no disponible —"), ("Reservas", "llame al teléfono"), ("Horario", "¿?"), ("Fotos", "0")] if lang == "es" \
         else [("Website", "— not available —"), ("Booking", "call us"), ("Hours", "?"), ("Photos", "0")]
     y = 260

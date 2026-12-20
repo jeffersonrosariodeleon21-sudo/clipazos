@@ -86,6 +86,16 @@ NICHOS = [
 ]
 HORARIOS = {"es": "9:00 AM – 7:00 PM", "en": "9:00 AM – 7:00 PM"}
 
+# Caso real: la web que JR Web Studio le hizo a De Leon Document Solutions (Bloomfield, NJ). Jeff pidió (20 dic 2026)
+# mostrarla como ejemplo y darle promoción al negocio en el mismo video. Sus precios NUNCA se dicen (los da ella).
+CASO = {"id": "caso-deleon", "color": AZUL, "color2": CIAN, "real": True, "dominio": "deleondocumentsolutions.net",
+        "lugar": "Bloomfield, NJ",
+        "es": ("multiservicios", "De Leon Document Solutions", "Notaría, traducciones y taxes", "En Bloomfield, NJ · Hablamos español",
+               "Escríbenos", ["Notary public", "Traducciones", "Taxes", "Envíos y FedEx"]),
+        "en": ("multiservice", "De Leon Document Solutions", "Notary, translations & taxes", "Bloomfield, NJ · Se habla español",
+               "Message us", ["Notary public", "Translations", "Tax prep", "Money transfers & FedEx"])}
+CASO_CADA = int(os.environ.get("CASO_CADA", "7") or 7)  # 1 video de caso real cada tantos videos
+
 
 def log(*a):
     print(*a, flush=True)
@@ -254,7 +264,7 @@ def medir_ab(est):
 def guion_gemini(nicho, lang, hechos, ab="A"):
     tipo = nicho[lang][0]
     usados = "; ".join(h.get("gancho", "") for h in hechos[-15:])
-    p = f"""Escribe el guion de un reel de Instagram de 28-35 segundos para JR Web Studio, una agencia que crea páginas web modernas, rápidas y optimizadas para negocios locales (NO digas dónde estás ubicado ni menciones New Jersey). Este video le habla directamente a dueños de un/una {tipo} que pierden clientes por no tener una presencia online profesional.
+    p = f"""Escribe el guion de un reel de Instagram de 28-35 segundos para JR Web Studio, una agencia que crea páginas web modernas, rápidas y optimizadas para negocios locales de New Jersey (puedes mencionar New Jersey o North Jersey). Este video le habla directamente a dueños de un/una {tipo} que pierden clientes por no tener una presencia online profesional.
 Idioma: SOLO {'español' if lang == 'es' else 'inglés'} ({ESTILOS[lang]}). No mezcles idiomas.
 Estructura FIJA de 6 escenas, en este orden exacto de "tipo": gancho, antes, construye, telefono, lista, cta.
 - gancho: frase poderosa que detenga el scroll enfocada en el dolor de perder clientes (máx 8 palabras en pantalla). ESTILO DEL GANCHO (prueba A/B, versión {ab}): {GANCHOS_AB[ab]}. Distinto a estos ganchos ya usados: {usados or 'ninguno'}.
@@ -262,9 +272,9 @@ Estructura FIJA de 6 escenas, en este orden exacto de "tipo": gancho, antes, con
 - construye: presenta la solución de JR Web Studio, una página web moderna, elegante y diseñada exclusivamente para su tipo de negocio.
 - telefono: muestra cómo sus clientes podrán cotizar, ver el menú o reservar citas de forma inmediata desde el celular a cualquier hora.
 - lista: exactamente 4 "items" cortos y contundentes (máx 4 palabras cada uno) con beneficios clave (ej. Diseño exclusivo, Optimizado para Google, Botón de WhatsApp, Reservas directas).
-- cta: llamado a la acción comercial irresistible: "Consigue más clientes con JR Web Studio. Escríbenos por mensaje directo (DM) y te regalamos una maqueta de ejemplo gratis." "pantalla" vacío.
+- cta: llamado a la acción comercial irresistible: "Consigue más clientes con JR Web Studio. Escríbenos por mensaje directo (DM) y te hacemos un diagnóstico web gratis de tu negocio." "pantalla" vacío.
 Reglas: "pantalla" máx 7 palabras; marca 1 palabra clave con *asteriscos*. "voz" de 12 a 22 palabras, oraciones cortas, persuasivas y enfocadas en conversión, sin emojis, sin símbolos raros. NO inventes precios exactos ni porcentajes exagerados. NO menciones otras marcas fuera de Google, Instagram y WhatsApp.
-Además: "caption" (copy persuasivo de 2-3 líneas destacando la propuesta de valor + llamado a escribir por DM, en el mismo idioma) y "hashtags" (8 hashtags profesionales de negocios y diseño web, sin ubicaciones).
+Además: "caption" (copy persuasivo de 2-3 líneas destacando la propuesta de valor + llamado a escribir por DM, en el mismo idioma) y "hashtags" (8 hashtags profesionales de negocios y diseño web; puedes incluir #newjersey o #njbusiness).
 Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "...", "items": [...]}}], "caption": "...", "hashtags": "..."}}"""
     t = gemini(p + sugerencias_virales("promotor"))
     try:
@@ -286,6 +296,62 @@ Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "..
     return j
 
 
+def guion_caso(lang, hechos):
+    """Video de caso real: muestra la web de De Leon Document Solutions y le da promoción al negocio."""
+    n = CASO[lang]
+    p = f"""Escribe el guion de un reel de Instagram de 28-35 segundos para JR Web Studio (agencia de páginas web para negocios de New Jersey).
+Es un CASO REAL: JR Web Studio le hizo la página web a "{n[1]}" ({CASO['dominio']}), un negocio de multiservicios en {CASO['lugar']}
+(notary public, traducciones, preparación de taxes, envíos de dinero y FedEx; se habla español). El video hace DOS cosas a la vez:
+1) le da promoción a {n[1]}: invita a la gente de Bloomfield y alrededores a usar sus servicios y visitar su web;
+2) muestra que JR Web Studio hace webs así para cualquier negocio.
+Idioma: SOLO {'español' if lang == 'es' else 'inglés'} ({ESTILOS[lang]}). No mezcles idiomas.
+Estructura FIJA de 6 escenas, en este orden exacto de "tipo": gancho, antes, construye, telefono, lista, cta.
+- gancho: presenta el caso real con orgullo (máx 8 palabras en pantalla), ej. "Esta web la hicimos para un negocio real".
+- antes: antes el negocio no tenía página web propia (sin hablar mal del negocio).
+- construye: JR Web Studio le creó su web moderna: {CASO['dominio']}.
+- telefono: sus clientes ven los servicios y le escriben por WhatsApp desde el celular.
+- lista: exactamente 4 "items" con SUS servicios (máx 4 palabras cada uno): notary public, traducciones, taxes, envíos/FedEx.
+- cta: primero la promoción del negocio ("¿Necesitas notario, taxes o traducciones en Bloomfield? Visita {n[1]}."), luego
+  "¿Quieres una web así? Escríbenos por DM a JR Web Studio y te hacemos un diagnóstico web gratis." "pantalla" vacío.
+Reglas: NUNCA digas precios del negocio ni inventes reseñas, números o premios. "pantalla" máx 7 palabras; marca 1 palabra clave con
+*asteriscos*. "voz" de 12 a 24 palabras, oraciones cortas, sin emojis ni símbolos raros.
+Además: "caption" (2-3 líneas: promoción de {n[1]} con su web {CASO['dominio']} y su Instagram @deleondocumentsolutions, y luego
+la invitación a escribir a JR Web Studio por DM) y "hashtags" (8, incluye #bloomfieldnj y #newjersey).
+Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "...", "items": [...]}}], "caption": "...", "hashtags": "..."}}"""
+    t = gemini(p)
+    try:
+        j = json.loads(t[t.find("{"):t.rfind("}") + 1])
+        if [e.get("tipo") for e in j["escenas"]] == ["gancho", "antes", "construye", "telefono", "lista", "cta"] \
+                and len(j["escenas"][4].get("items", [])) >= 3 and not re.search(r"\$\s?\d", json.dumps(j)):
+            for e in j["escenas"]:
+                e["voz"] = re.sub(r"[^\w\s¿?¡!.,'’:;@/-]", "", e.get("voz", ""), flags=re.U).strip()
+            if all(5 <= len(e["voz"].split()) <= 28 for e in j["escenas"]):
+                j["escenas"][5]["pantalla"] = ""
+                return j
+    except Exception:  # noqa
+        pass
+    log("guion del caso real: uso el de reserva")
+    if lang == "es":
+        return {"escenas": [
+            {"tipo": "gancho", "pantalla": "Esta web es de un negocio *real*", "voz": "Esta página web la hicimos para un negocio real de Bloomfield, New Jersey."},
+            {"tipo": "antes", "pantalla": "Antes: *sin* página web", "voz": "Antes, sus clientes solo podían encontrarlos por recomendación o en redes sociales."},
+            {"tipo": "construye", "pantalla": "Ahora tienen su *web*", "voz": "JR Web Studio le creó su página moderna: de leon document solutions punto net."},
+            {"tipo": "telefono", "pantalla": "Te escriben por *WhatsApp*", "voz": "Ahora sus clientes ven todos sus servicios y les escriben por WhatsApp desde el celular."},
+            {"tipo": "lista", "pantalla": "Sus *servicios*", "items": ["Notary public", "Traducciones", "Taxes", "Envíos y FedEx"], "voz": "Notario público, traducciones, taxes, envíos de dinero y FedEx, todo en un mismo lugar."},
+            {"tipo": "cta", "pantalla": "", "voz": "¿Necesitas notario o taxes en Bloomfield? Visita De Leon Document Solutions. ¿Quieres una web así? Escríbenos por mensaje directo."}],
+            "caption": "📍 ¿Necesitas notario, traducciones, taxes, envíos de dinero o FedEx en Bloomfield, NJ? Visita De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\n¿Quieres una web así para tu negocio? Escríbenos por DM y te hacemos un diagnóstico web gratis 📩",
+            "hashtags": "#bloomfieldnj #newjersey #notarypublic #taxes #negocioslocales #paginaweb #diseñoweb #jrwebstudio"}
+    return {"escenas": [
+        {"tipo": "gancho", "pantalla": "We built this for a *real* business", "voz": "We built this website for a real local business in Bloomfield, New Jersey."},
+        {"tipo": "antes", "pantalla": "Before: *no* website", "voz": "Before, customers could only find them through word of mouth or social media."},
+        {"tipo": "construye", "pantalla": "Now they're *online*", "voz": "JR Web Studio built their modern website: de leon document solutions dot net."},
+        {"tipo": "telefono", "pantalla": "Customers message on *WhatsApp*", "voz": "Now customers see every service and message them on WhatsApp right from their phone."},
+        {"tipo": "lista", "pantalla": "Their *services*", "items": ["Notary public", "Translations", "Tax prep", "Money transfers & FedEx"], "voz": "Notary public, translations, tax preparation, money transfers and FedEx, all in one place."},
+        {"tipo": "cta", "pantalla": "", "voz": "Need a notary or tax help in Bloomfield? Visit De Leon Document Solutions. Want a website like this? Send us a DM."}],
+        "caption": "📍 Need a notary, translations, tax prep, money transfers or FedEx in Bloomfield, NJ? Visit De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\nWant a website like this for your business? DM us for a free website checkup 📩",
+        "hashtags": "#bloomfieldnj #newjersey #notarypublic #taxprep #smallbusiness #webdesign #localbusiness #jrwebstudio"}
+
+
 def guion_reserva(nicho, lang):
     tipo = nicho[lang][0]
     if lang == "es":
@@ -295,8 +361,8 @@ def guion_reserva(nicho, lang):
             {"tipo": "construye", "pantalla": "Tu web moderna y *profesional*", "voz": "Con JR Web Studio transformamos tu negocio con una página moderna, rápida y diseñada para vender más."},
             {"tipo": "telefono", "pantalla": "Ventas y reservas *24/7*", "voz": "Tus clientes podrán reservar, cotizar o comprar directamente desde su celular, a cualquier hora del día."},
             {"tipo": "lista", "pantalla": "Todo lo que *necesitas*", "items": ["Diseño web exclusivo", "Aparece en Google", "Botón de WhatsApp", "Reservas automáticas"], "voz": "Diseño web exclusivo, apareces en Google, botón de WhatsApp y reservas automáticas listas para ti."},
-            {"tipo": "cta", "pantalla": "", "voz": "Atrae más clientes con JR Web Studio. Escríbenos por mensaje directo y te diseñamos una muestra gratis."}],
-            "caption": f"Haz que tu {tipo} destaque y venda más en internet. Escríbenos por mensaje directo y te regalamos una maqueta de ejemplo sin compromiso 📩",
+            {"tipo": "cta", "pantalla": "", "voz": "Atrae más clientes con JR Web Studio en New Jersey. Escríbenos por mensaje directo y te hacemos un diagnóstico web gratis."}],
+            "caption": f"Haz que tu {tipo} destaque y venda más en internet. Escríbenos por mensaje directo y te hacemos un diagnóstico web gratis, sin compromiso 📩",
             "hashtags": "#negocioslocales #paginaweb #emprendedores #pequeñosnegocios #diseñoweb #marketingdigital #ventasonline #jrwebstudio"}
     return {"escenas": [
         {"tipo": "gancho", "pantalla": f"Is your {tipo} *losing* clients?", "voz": f"Is your {tipo} losing customers every single day just because you don't have a professional website?"},
@@ -304,8 +370,8 @@ def guion_reserva(nicho, lang):
         {"tipo": "construye", "pantalla": "A modern web built for *growth*", "voz": "With JR Web Studio we elevate your business with a fast, modern website tailored to attract and convert more clients."},
         {"tipo": "telefono", "pantalla": "Bookings & sales *24/7*", "voz": "Your customers can easily book, order, or contact you straight from their phones, anytime they want."},
         {"tipo": "lista", "pantalla": "Everything you *need*", "items": ["Custom web design", "Google optimization", "WhatsApp button", "Direct bookings"], "voz": "Custom web design, Google optimization, a WhatsApp button, and direct bookings ready to go."},
-        {"tipo": "cta", "pantalla": "", "voz": "Scale your business with JR Web Studio. Send us a DM right now and we'll build you a free sample."}],
-        "caption": f"Ready to grow your {tipo} online? Send us a DM and we'll create a free custom sample for your business 📩",
+        {"tipo": "cta", "pantalla": "", "voz": "Grow your New Jersey business with JR Web Studio. Send us a DM and get a free website checkup."}],
+        "caption": f"Ready to grow your {tipo} online? Send us a DM for a free website checkup, no strings attached 📩",
         "hashtags": "#smallbusiness #webdesign #websitedesign #localbusiness #businessgrowth #entrepreneur #digitalpresence #jrwebstudio"}
 
 
@@ -390,28 +456,36 @@ def main():
     if "general" not in recientes[-2:]:
         opciones = opciones + [NICHOS[0]] * 2
     nicho = next((n for n in NICHOS if n["id"] == pedido), None) or random.Random(hoy.toordinal()).choice(opciones)
+    # Caso real (De Leon Document Solutions): si Jeff lo pide (NICHO=caso) o toca según CASO_CADA
+    hubo_caso = any(h.get("nicho") == CASO["id"] for h in est["hechos"][-CASO_CADA:])
+    if pedido in ("caso", "deleon", CASO["id"]) or (not pedido and not hubo_caso):
+        nicho = CASO
     reusar = os.environ.get("REUSAR", "").strip().lower() in ("si", "sí")
     viejo = sorted(SALIDA.glob("*.mp4")) if reusar else []
     if reusar and viejo and (SALIDA / "guion.json").exists():
         # Publicar el video de prueba que Jeff ya vio (no se hace uno nuevo)
         g = json.loads((SALIDA / "guion.json").read_text())
         lang = g.get("idioma", lang)
-        nicho = next((n for n in NICHOS if n[lang][1] == g["negocio"]["nombre"]), nicho)
+        nicho = next((n for n in NICHOS + [CASO] if n[lang][1] == g["negocio"]["nombre"]), nicho)
     else:
         reusar = False
         medir_ab(est)
         ab = elegir_ab(est)
         log(f"Prueba A/B del gancho: hoy versión {ab} · marcador {est.get('ab')}")
-        g = guion_gemini(nicho, lang, est["hechos"], ab)
-        if g:
-            g["ab"] = ab
-        else:  # guion de reserva: no cuenta para la prueba
-            g = guion_reserva(nicho, lang)
+        if nicho is CASO:
+            g = guion_caso(lang, est["hechos"])  # no cuenta para la prueba A/B
+        else:
+            g = guion_gemini(nicho, lang, est["hechos"], ab)
+            if g:
+                g["ab"] = ab
+            else:  # guion de reserva: no cuenta para la prueba
+                g = guion_reserva(nicho, lang)
     tipo, nombre, hero, sub, boton, servicios = nicho[lang]
     g["idioma"] = lang
-    g["negocio"] = {"nombre": nombre, "dominio": re.sub(r"[^a-z]", "", nombre.lower()) + ".com", "color": nicho["color"],
+    g["negocio"] = {"nombre": nombre, "dominio": nicho.get("dominio") or re.sub(r"[^a-z]", "", nombre.lower()) + ".com",
+                    "real": bool(nicho.get("real")), "color": nicho["color"],
                     "color2": nicho["color2"], "hero": hero, "sub": sub, "boton": boton, "servicios": servicios,
-                    "horario": HORARIOS[lang]}
+                    "horario": ("Por WhatsApp" if lang == "es" else "Via WhatsApp") if nicho.get("real") else HORARIOS[lang]}
     SALIDA.mkdir(exist_ok=True)
     if reusar:
         video = viejo[0]

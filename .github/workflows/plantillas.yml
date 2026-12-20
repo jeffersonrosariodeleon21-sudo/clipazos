@@ -1,12 +1,10 @@
 name: Plantillas de webs para vender
 
-# Los sábados a las 11:20 AM (New York) hace 1 plantilla de página web para un tipo de negocio:
+# SOLO cuando Jeff la pide (Actions → "Plantillas de webs para vender" → Run workflow). Hace 1 plantilla de página web:
 # .zip listo para vender en Etsy o Gumroad + foto + ficha (título, descripción, etiquetas). La deja en un release
 # de GitHub y avisa al teléfono. NUNCA crea cuentas ni publica: eso lo hace Jeff. No usa Claude.
 on:
-  schedule:
-    - cron: "20 16 * * 6"   # 11:20 AM New York (16:20 UTC en invierno)
-  workflow_dispatch:
+  workflow_dispatch:   # Jeff (20 dic 2026): nada de plantillas automáticas, solo a pedido
     inputs:
       nicho:
         description: "Tipo de negocio (vacío = el siguiente de la lista): barber, nails, restaurant, cleaning, plumber..."

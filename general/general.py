@@ -65,7 +65,7 @@ BOTS = {
     "Detector de gastos (avisa si un servicio cobra o llega al límite gratis)": {"wf": "gastos.yml", "archivos": ["gastos/gastos.py"]},
     "Semanal (informe, claves y copia)": {"wf": "semanal.yml", "archivos": ["semanal/semanal.py"]},
     "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)": {"wf": "seguimiento.yml", "archivos": ["seguimiento/seguimiento.py", "cotizador/cotizador.py"]},
-    "Plantillas de webs (1 por semana para vender en Etsy/Gumroad)": {"wf": "plantillas.yml", "archivos": ["plantillas/plantillas.py"]},
+    "Plantillas de webs (solo cuando Jeff las pide; no las lances solo)": {"wf": "plantillas.yml", "archivos": ["plantillas/plantillas.py"]},
 }
 # Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
 FUERA = {
