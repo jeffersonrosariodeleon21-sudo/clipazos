@@ -1,120 +1,111 @@
 {
- "fecha": "2026-12-14 00:43",
+ "fecha": "2026-12-20 14:23",
  "dias": 21,
- "posts": 126,
+ "posts": 154,
  "vistas_promedio_por_red": {
-  "youtube": 1,
-  "instagram": 57,
-  "tiktok": 189
+  "instagram": 76,
+  "tiktok": 163
  },
  "streamers": {
-  "Juansguarnizo": {
-   "posts": 17,
-   "puntaje": 3.54
-  },
-  "Mayichi": {
-   "posts": 4,
-   "puntaje": 3.38
+  "IlloJuan": {
+   "posts": 15,
+   "puntaje": 1.52
   },
   "Vegetta777": {
-   "posts": 12,
-   "puntaje": 2.88
-  },
-  "IlloJuan": {
-   "posts": 9,
-   "puntaje": 2.76
-  },
-  "AldoGeo": {
-   "posts": 7,
-   "puntaje": 2.37
+   "posts": 18,
+   "puntaje": 1.5
   },
   "AuronPlay": {
-   "posts": 9,
-   "puntaje": 2.07
+   "posts": 12,
+   "puntaje": 1.48
   },
-  "RDjavi": {
-   "posts": 9,
-   "puntaje": 1.9
+  "Mayichi": {
+   "posts": 6,
+   "puntaje": 1.4
+  },
+  "Juansguarnizo": {
+   "posts": 24,
+   "puntaje": 1.37
   },
   "Rubius": {
+   "posts": 14,
+   "puntaje": 1.24
+  },
+  "AldoGeo": {
    "posts": 5,
-   "puntaje": 1.35
-  },
-  "Jynxzi": {
-   "posts": 8,
-   "puntaje": 1.15
-  },
-  "AdinRoss": {
-   "posts": 3,
-   "puntaje": 0.9
+   "puntaje": 1.16
   },
   "TheGrefg": {
-   "posts": 11,
-   "puntaje": 0.88
+   "posts": 16,
+   "puntaje": 0.85
   },
-  "xQc": {
-   "posts": 3,
-   "puntaje": 0.74
+  "RDjavi": {
+   "posts": 8,
+   "puntaje": 0.85
   },
   "KaiCenat": {
-   "posts": 20,
-   "puntaje": 0.7
+   "posts": 16,
+   "puntaje": 0.74
+  },
+  "Jynxzi": {
+   "posts": 6,
+   "puntaje": 0.6
   },
   "Westcol": {
-   "posts": 5,
-   "puntaje": 0.25
+   "posts": 4,
+   "puntaje": 0.24
   }
  },
  "cambios_peso": [
   {
    "streamer": "Westcol",
-   "antes": 0.55,
-   "ahora": 0.48
+   "antes": 0.25,
+   "ahora": 0.4
   },
   {
    "streamer": "RDjavi",
-   "antes": 1.53,
-   "ahora": 1.6
+   "antes": 1.6,
+   "ahora": 1.24
   },
   {
    "streamer": "AuronPlay",
-   "antes": 1.61,
-   "ahora": 1.7
+   "antes": 1.7,
+   "ahora": 1.53
   },
   {
    "streamer": "Rubius",
-   "antes": 1.51,
-   "ahora": 1.39
-  },
-  {
-   "streamer": "KaiCenat",
-   "antes": 0.93,
-   "ahora": 0.84
+   "antes": 1.39,
+   "ahora": 1.29
   },
   {
    "streamer": "Juansguarnizo",
-   "antes": 2.12,
-   "ahora": 2.31
+   "antes": 3.54,
+   "ahora": 2.41
   },
   {
    "streamer": "AldoGeo",
-   "antes": 1.48,
-   "ahora": 1.74
+   "antes": 1.74,
+   "ahora": 1.43
   },
   {
    "streamer": "IlloJuan",
-   "antes": 1.81,
-   "ahora": 2.03
+   "antes": 2.03,
+   "ahora": 1.71
   },
   {
    "streamer": "Vegetta777",
-   "antes": 2.05,
-   "ahora": 2.19
+   "antes": 2.19,
+   "ahora": 1.79
   },
   {
    "streamer": "Mayichi",
-   "antes": 1.0,
-   "ahora": 1.75
+   "antes": 3.38,
+   "ahora": 2.34
+  },
+  {
+   "streamer": "Jynxzi",
+   "antes": 1.07,
+   "ahora": 0.87
   }
  ],
  "horas_sugeridas": [
@@ -125,137 +116,221 @@
  ],
  "mejores": [
   {
+   "red": "tiktok",
+   "streamer": "Juansguarnizo",
+   "hora": 12,
+   "vistas": 1763.0,
+   "inter": 47.0,
+   "gracioso": false,
+   "texto": "Esto solo le pasa a Juansguarnizo en GTA 6 🔥 Comenta lo que piensas • Clips de GTA 6 todos los días 🎮 Síguenos",
+   "fecha": "2026-12-04",
+   "punt": 6.0
+  },
+  {
    "red": "instagram",
-   "streamer": "Vegetta777",
+   "streamer": "AuronPlay",
+   "hora": 15,
+   "vistas": 188.0,
+   "inter": 14.0,
+   "gracioso": false,
+   "texto": "🔥 AuronPlay en GTA 6: \"¡AHORA, AHORA, AHORA!\" ¿Qué hubieras hecho tú? 👇",
+   "fecha": "2026-12-15",
+   "punt": 5.6
+  },
+  {
+   "red": "instagram",
+   "streamer": "IlloJuan",
+   "hora": 18,
+   "vistas": 171.0,
+   "inter": 11.0,
+   "gracioso": false,
+   "texto": "Esto solo le pasa a IlloJuan en GTA 6 🔥 Comenta lo que piensas • Clips de GTA 6 todos los días 🎮 Síguenos",
+   "fecha": "2026-11-30",
+   "punt": 4.573404255319149
+  },
+  {
+   "red": "instagram",
+   "streamer": "TheGrefg",
    "hora": 21,
-   "vistas": 151.0,
-   "inter": 3.0,
+   "vistas": 140.0,
+   "inter": 10.0,
    "gracioso": false,
-   "texto": "🔥 Vegetta777 rompió GTA 6 ¿Qué hubieras hecho tú? 👇",
-   "fecha": "2026-12-12",
-   "punt": 6.0
+   "texto": "🤯 TheGrefg: A LA CAMA (GTA 6) ¿Exageró o no? 🤔",
+   "fecha": "2026-12-09",
+   "punt": 4.042553191489361
   },
   {
-   "red": "instagram",
-   "streamer": "Juansguarnizo",
+   "red": "tiktok",
+   "streamer": "KaiCenat",
    "hora": 18,
-   "vistas": 135.0,
-   "inter": 0.0,
+   "vistas": 177.0,
+   "inter": 51.0,
    "gracioso": false,
-   "texto": "🤯 La reacción de Juansguarnizo lo dice todo ¿Exageró o no? 🤔",
-   "fecha": "2026-12-12",
-   "punt": 6.0
-  },
-  {
-   "red": "instagram",
-   "streamer": "RDjavi",
-   "hora": 15,
-   "vistas": 118.0,
-   "inter": 1.0,
-   "gracioso": false,
-   "texto": "🔥 RDjavi en GTA 6: \"¿DÓNDE VAN A TRABAJAR?\" ¿Qué hubieras hecho tú? 👇",
-   "fecha": "2026-12-12",
-   "punt": 6.0
-  },
-  {
-   "red": "instagram",
-   "streamer": "Juansguarnizo",
-   "hora": 18,
-   "vistas": 143.0,
-   "inter": 3.0,
-   "gracioso": false,
-   "texto": "😳 Esto solo le pasa a Juansguarnizo en GTA 6 ¿Te ha pasado en GTA 6? 👇",
-   "fecha": "2026-12-11",
-   "punt": 6.0
-  },
-  {
-   "red": "instagram",
-   "streamer": "Mayichi",
-   "hora": 15,
-   "vistas": 118.0,
-   "inter": 6.0,
-   "gracioso": true,
-   "texto": "🔥 Mayichi: Mono pajillero xDDD (GTA 6) ¿Qué hubieras hecho tú? 👇",
-   "fecha": "2026-12-11",
-   "punt": 6.0
+   "texto": "KaiCenat perdió la cabeza con esto en GTA 6 🤯 Comenta tu reacción • Clips de GTA 6 todos los días 🎮 Síguenos",
+   "fecha": "2026-11-29",
+   "punt": 3.8859999999999997
   }
  ],
  "consejos": [
-  "Más clips de Juansguarnizo, Mayichi, Vegetta777",
-  "Menos clips de KaiCenat, Westcol",
-  "Los clips graciosos rinden más (3.15 contra 1.85)",
+  "Más clips de IlloJuan, Vegetta777, AuronPlay",
+  "Menos clips de Jynxzi, Westcol",
+  "Los clips graciosos rinden menos (1.14 contra 1.15)",
   "Mejores horas para publicar: 12:00, 15:00, 18:00, 21:00",
-  "Títulos que pegan: frase del streamer entre comillas (1.92x el promedio)",
-  "Palabras que traen vistas: actividad, anormal, piensas, vegetta, pasa",
-  "Frutinovela: el capítulo que más pega es el 1 (130 vistas en total)"
+  "Títulos que pegan: título del clip original (1.09x el promedio)",
+  "Palabras que traen vistas: ahora, piensas, comenta, pasa, síguenos",
+  "Frutinovela: el capítulo que más pega es el 2 (240 vistas en total) · la serie va subiendo (140 → 195 vistas)"
  ],
  "titulos": {
   "categorias": {
-   "otro": {
-    "posts": 119,
-    "rinde": 0.96
-   },
    "reaccion": {
     "posts": 7,
-    "rinde": 1.64
+    "rinde": 1.39
+   },
+   "otro": {
+    "posts": 135,
+    "rinde": 1.0
+   },
+   "choque": {
+    "posts": 6,
+    "rinde": 0.46
    }
   },
   "formatos": {
-   "plantilla": {
-    "posts": 99,
-    "rinde": 0.89
-   },
    "cita": {
-    "posts": 6,
-    "rinde": 1.92
+    "posts": 28,
+    "rinde": 1.07
+   },
+   "plantilla": {
+    "posts": 93,
+    "rinde": 0.94
    },
    "original": {
-    "posts": 21,
-    "rinde": 1.25
+    "posts": 33,
+    "rinde": 1.09
    }
   },
   "palabras_buenas": [
-   "actividad",
-   "anormal",
+   "ahora",
    "piensas",
-   "vegetta",
-   "pasa",
    "comenta",
-   "agua",
-   "rosa",
+   "pasa",
+   "síguenos",
    "solo",
-   "clips",
    "días",
-   "síguenos"
+   "clips",
+   "vegetta",
+   "rompió"
   ],
   "palabras_malas": [
-   "millonario",
    "hacerse",
-   "intenta",
-   "venir",
-   "mira"
+   "millonario",
+   "intenta"
   ],
-  "formato_ganador": "cita",
-  "formato_ganador_txt": "frase del streamer entre comillas (1.92x el promedio)"
+  "formato_ganador": "original",
+  "formato_ganador_txt": "título del clip original (1.09x el promedio)"
  },
  "frutinovela": {
   "capitulos": {
    "1": {
-    "vistas": 130.0,
+    "vistas": 140.0,
     "interaccion": 3.0,
     "por_red": {
      "instagram": {
-      "vistas": 11.0,
+      "vistas": 18.0,
       "interaccion": 0.0
      },
      "tiktok": {
-      "vistas": 119.0,
+      "vistas": 122.0,
+      "interaccion": 3.0
+     }
+    }
+   },
+   "2": {
+    "vistas": 240.0,
+    "interaccion": 4.0,
+    "por_red": {
+     "tiktok": {
+      "vistas": 129.0,
+      "interaccion": 4.0
+     },
+     "instagram": {
+      "vistas": 111.0,
+      "interaccion": 0.0
+     }
+    }
+   },
+   "3": {
+    "vistas": 172.0,
+    "interaccion": 4.0,
+    "por_red": {
+     "instagram": {
+      "vistas": 21.0,
+      "interaccion": 0.0
+     },
+     "tiktok": {
+      "vistas": 151.0,
+      "interaccion": 4.0
+     }
+    }
+   },
+   "4": {
+    "vistas": 140.0,
+    "interaccion": 6.0,
+    "por_red": {
+     "instagram": {
+      "vistas": 15.0,
+      "interaccion": 1.0
+     },
+     "tiktok": {
+      "vistas": 125.0,
+      "interaccion": 5.0
+     }
+    }
+   },
+   "5": {
+    "vistas": 28.0,
+    "interaccion": 0.0,
+    "por_red": {
+     "instagram": {
+      "vistas": 25.0,
+      "interaccion": 0.0
+     },
+     "tiktok": {
+      "vistas": 3.0,
+      "interaccion": 0.0
+     }
+    }
+   },
+   "6": {
+    "vistas": 155.0,
+    "interaccion": 1.0,
+    "por_red": {
+     "instagram": {
+      "vistas": 25.0,
+      "interaccion": 0.0
+     },
+     "tiktok": {
+      "vistas": 130.0,
+      "interaccion": 1.0
+     }
+    }
+   },
+   "7": {
+    "vistas": 195.0,
+    "interaccion": 3.0,
+    "por_red": {
+     "instagram": {
+      "vistas": 20.0,
+      "interaccion": 0.0
+     },
+     "tiktok": {
+      "vistas": 175.0,
       "interaccion": 3.0
      }
     }
    }
   },
-  "mejor": 1,
-  "consejo": "Frutinovela: el capítulo que más pega es el 1 (130 vistas en total)"
+  "mejor": 2,
+  "consejo": "Frutinovela: el capítulo que más pega es el 2 (240 vistas en total) · la serie va subiendo (140 → 195 vistas)"
  }
 }
