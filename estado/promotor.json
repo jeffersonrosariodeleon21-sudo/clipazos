@@ -79,6 +79,19 @@
    "hora": 12,
    "post_id": "6b2823f11ade8fa540b76d01",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-20",
+   "nicho": "caso-deleon",
+   "idioma": "es",
+   "modo": "no",
+   "gancho": "Esta web es de un negocio *real*",
+   "voz": 0.9176470588235294,
+   "video": null,
+   "ab": null,
+   "hora": null,
+   "post_id": null,
+   "vistas": null
   }
  ],
  "ultimo_idioma": "es",
