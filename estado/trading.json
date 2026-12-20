@@ -2,35 +2,43 @@
  "temas": [
   "Qué es el Stop Loss"
  ],
- "ultimo_dia": "2026-12-19",
+ "ultimo_dia": "2026-12-20",
  "lentes": {
-  "fecha": "2026-12-19 12:54",
-  "videos": 2,
+  "fecha": "2026-12-20 12:56",
+  "videos": 3,
   "por_tipo": {
+   "serie": {
+    "videos": 1,
+    "vistas": 201
+   },
    "resumen": {
     "videos": 1,
-    "vistas": 0
+    "vistas": 63
    },
    "noticia": {
     "videos": 1,
-    "vistas": 192
+    "vistas": 194
    }
   },
   "por_hora": {},
   "mejor": {
-   "tipo": "noticia",
-   "vistas": 192,
-   "inter": 3,
-   "fecha": "2026-12-17"
+   "tipo": "serie",
+   "vistas": 201,
+   "inter": 10,
+   "fecha": "2026-12-19"
   },
   "por_gancho": {
+   "promesa": {
+    "videos": 1,
+    "vistas": 201
+   },
    "error": {
     "videos": 1,
-    "vistas": 0
+    "vistas": 63
    },
    "pregunta": {
     "videos": 1,
-    "vistas": 192
+    "vistas": 194
    }
   }
  },
@@ -58,15 +66,23 @@
    "titulo": "Día 1: ¿Trading o Invertir? La diferencia explicada",
    "gancho": "promesa",
    "hora": 13
+  },
+  {
+   "id": "6b2817facdca2b4c2aa0ebf1",
+   "tipo": "serie",
+   "fecha": "2026-12-20",
+   "titulo": "¿Qué es un mercado financiero? (Día 2 de 30)",
+   "gancho": "dato",
+   "hora": 13
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261219-1254/trading-serie-20261219.mp4",
-  "titulo": "Día 1: ¿Trading o Invertir? La diferencia explicada",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261220-1256/trading-serie-20261220.mp4",
+  "titulo": "¿Qué es un mercado financiero? (Día 2 de 30)",
   "tipo": "serie",
-  "fecha": "2026-12-19",
-  "sale": "2026-12-19T13:15:53.844118-05:00",
+  "fecha": "2026-12-20",
+  "sale": "2026-12-20T13:16:29.499488-05:00",
   "borrador": false
  },
- "serie_dia": 2
+ "serie_dia": 3
 }
