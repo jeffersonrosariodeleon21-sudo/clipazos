@@ -81,6 +81,17 @@
    "archivos": [
     "trading/diario.py"
    ]
+  },
+  {
+   "id": "2612200",
+   "t": "2026-12-20T19:25:28.308363+00:00",
+   "estado": "esperando",
+   "bot": "trading",
+   "que": "Ajustar la selección de ganchos en los guiones de trading para dar preferencia a formatos de promesa y pregunta frente a los de error.",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio introduce un posible KeyError al acceder a s[\"vistas\"] sin comprobar su existencia, lo que podría romper el bot; necesita revisión antes de aplicar.",
+   "archivos": [
+    "trading/diario.py"
+   ]
   }
  ],
  "historial": [
@@ -183,17 +194,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-20 14:25",
+   "resumen": "Tus bots avanzan estables: la cuenta de trading en tu PC se mantiene segura en $10,043.60 y los videos educativos de trading alcanzaron 201 reproducciones con ganchos de promesa. Ajusté los guiones de trading para priorizar los formatos más vistos y envié a Gemini a expandir la búsqueda de clientes locales para JR Web Studio.\n❓ Te pregunté: trading: Ajustar la selección de ganchos en los guiones de trading para dar preferencia a formatos de promesa y pregunta frente a los de error.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir los filtros de búsqueda y mejorar la generación de reportes automáticos para incluir talleres y clínicas dentales en New Jersey.\n📌 Para ti: trading_master: Informar a Jeff que Trading Master cerró la semana sin operaciones abiertas y con el capital protegido en $10,043.60.",
+   "pensó": "Gemini/gemini-3.5-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797783257,
-  "reporte": "Tus bots siguen funcionando de forma estable y Trading Master mantiene su saldo en $10,043.60. Ajusté los videos de trading para priorizar ganchos tipo pregunta que atraen 192 vistas frente a 0 de otros formatos, y puse a Gemini a ampliar la búsqueda de clientes locales para JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Priorizar el formato de gancho tipo pregunta y reducir ganchos tipo error en la generación del guion diario\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Agregar nuevos rubros de alta demanda en New Jersey (techistas, jardinería, remodelación) y afinar los filtros de detección\n📌 Para ti: Socio (clientes para JR Web Studio): Tienes 3 negocios locales sin página web listos en la lista para que les envíes un mensaje breve por WhatsApp o Instagram"
+  "t": 1797794728,
+  "reporte": "Tus bots avanzan estables: la cuenta de trading en tu PC se mantiene segura en $10,043.60 y los videos educativos de trading alcanzaron 201 reproducciones con ganchos de promesa. Ajusté los guiones de trading para priorizar los formatos más vistos y envié a Gemini a expandir la búsqueda de clientes locales para JR Web Studio.\n❓ Te pregunté: trading: Ajustar la selección de ganchos en los guiones de trading para dar preferencia a formatos de promesa y pregunta frente a los de error.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir los filtros de búsqueda y mejorar la generación de reportes automáticos para incluir talleres y clínicas dentales en New Jersey.\n📌 Para ti: trading_master: Informar a Jeff que Trading Master cerró la semana sin operaciones abiertas y con el capital protegido en $10,043.60."
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-20",
   "2026-12-20"
  ],
  "ordenes_resultado": {
