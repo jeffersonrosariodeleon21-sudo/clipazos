@@ -66,9 +66,22 @@
    "hora": 14,
    "post_id": "6b26d242544619e160b5cb63",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-20",
+   "nicho": "limpieza",
+   "idioma": "es",
+   "modo": "si",
+   "gancho": "Tus clientes de *limpieza* eligen a otro",
+   "voz": 0.9827586206896551,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261220-1349/jrwebstudio-limpieza-es-20261220.mp4",
+   "ab": "B",
+   "hora": 12,
+   "post_id": "6b2823f11ade8fa540b76d01",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "en",
+ "ultimo_idioma": "es",
  "ab": {
   "A": {
    "videos": 0,
