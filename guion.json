@@ -1,0 +1,68 @@
+{
+ "escenas": [
+  {
+   "tipo": "gancho",
+   "pantalla": "Esta web es de un negocio *real*",
+   "voz": "Esta página web la hicimos para un negocio real de Bloomfield, New Jersey."
+  },
+  {
+   "tipo": "antes",
+   "pantalla": "Antes: *sin* página web",
+   "voz": "Antes, sus clientes solo podían encontrarlos por recomendación o en redes sociales."
+  },
+  {
+   "tipo": "construye",
+   "pantalla": "Ahora tienen su *web*",
+   "voz": "JR Web Studio le creó su página moderna: de leon document solutions punto net."
+  },
+  {
+   "tipo": "telefono",
+   "pantalla": "Te escriben por *WhatsApp*",
+   "voz": "Ahora sus clientes ven todos sus servicios y les escriben por WhatsApp desde el celular."
+  },
+  {
+   "tipo": "lista",
+   "pantalla": "Sus *servicios*",
+   "items": [
+    "Notary public",
+    "Traducciones",
+    "Taxes",
+    "Envíos y FedEx"
+   ],
+   "voz": "Notario público, traducciones, taxes, envíos de dinero y FedEx, todo en un mismo lugar."
+  },
+  {
+   "tipo": "cta",
+   "pantalla": "",
+   "voz": "¿Necesitas notario o taxes en Bloomfield? Visita De Leon Document Solutions. ¿Quieres una web así? Escríbenos por mensaje directo."
+  }
+ ],
+ "caption": "📍 ¿Necesitas notario, traducciones, taxes, envíos de dinero o FedEx en Bloomfield, NJ? Visita De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\n¿Quieres una web así para tu negocio? Escríbenos por DM y te hacemos un diagnóstico web gratis 📩",
+ "hashtags": "#bloomfieldnj #newjersey #notarypublic #taxes #negocioslocales #paginaweb #diseñoweb #jrwebstudio",
+ "idioma": "es",
+ "negocio": {
+  "nombre": "De Leon Document Solutions",
+  "dominio": "deleondocumentsolutions.net",
+  "real": true,
+  "color": [
+   0.25,
+   0.45,
+   1.0
+  ],
+  "color2": [
+   0.13,
+   0.83,
+   0.93
+  ],
+  "hero": "Notaría, traducciones y taxes",
+  "sub": "En Bloomfield, NJ · Hablamos español",
+  "boton": "Escríbenos",
+  "servicios": [
+   "Notary public",
+   "Traducciones",
+   "Taxes",
+   "Envíos y FedEx"
+  ],
+  "horario": "Por WhatsApp"
+ }
+}
