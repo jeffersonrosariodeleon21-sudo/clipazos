@@ -41,13 +41,13 @@ URL_PDFS = f"https://{_DUENO}.github.io/{_NOMBRE_REPO}/clientes/auditorias/"
 # Qué negocios buscar y cuánto valen (más puntos = mejor cliente para una web)
 TIPOS = {
     "shop": {"hairdresser": 5, "beauty": 5, "barber": 5, "nails": 4, "tattoo": 3, "bakery": 3, "florist": 3,
-             "car_repair": 4, "tyres": 3, "tailor": 2, "laundry": 2, "dry_cleaning": 2, "pet_grooming": 3,
+             "car_repair": 5, "tyres": 3, "tailor": 2, "laundry": 2, "dry_cleaning": 2, "pet_grooming": 3,
              "clothes": 2, "furniture": 2, "cosmetics": 2, "deli": 2, "butcher": 2, "car": 3,
              "car_detailing": 5, "auto_repair": 5, "mechanic": 5, "hardware": 3, "locksmith": 4,
              "beauty_salon": 5, "hair_salon": 5, "nail_salon": 4, "spa": 4,
              "workshop": 5, "metal_construction": 5, "joinery": 5, "cabinet_maker": 5,
-             "upholsterer": 4, "auto_body": 5},
-    "amenity": {"restaurant": 4, "cafe": 3, "fast_food": 3, "dentist": 4, "dental_clinic": 5, "car_wash": 4, "driving_school": 3,
+             "upholsterer": 4, "auto_body": 5, "dental_clinic": 5, "dentist": 5},
+    "amenity": {"restaurant": 4, "cafe": 3, "fast_food": 3, "dentist": 5, "dental_clinic": 5, "car_wash": 4, "driving_school": 3,
                 "veterinary": 3, "ice_cream": 2, "gym": 3, "daycare": 3, "laundry": 3,
                 "mexican_restaurant": 4, "colombian_restaurant": 4, "peruvian_restaurant": 4,
                 "salvadoran_restaurant": 4, "dominican_restaurant": 4, "cuban_restaurant": 4,
@@ -61,7 +61,7 @@ TIPOS = {
               "concrete": 4, "fence": 4, "paving_contractor": 4, "masonry_contractor": 4,
               "workshop": 5, "blacksmith": 5},
     "office": {"insurance": 3, "accountant": 4, "tax_advisor": 4, "lawyer": 3, "estate_agent": 3,
-               "architect": 4, "consulting": 3, "security": 3},
+               "architect": 4, "consulting": 3, "security": 3, "dental_clinic": 5},
 }
 NOMBRE_TIPO = {"hairdresser": "peluquería", "beauty": "salón de belleza", "barber": "barbería", "nails": "uñas",
                "car_repair": "taller mecánico", "restaurant": "restaurante", "cafe": "cafetería", "fast_food": "comida rápida",
