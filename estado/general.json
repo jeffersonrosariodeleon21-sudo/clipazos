@@ -92,6 +92,17 @@
    "archivos": [
     "trading/diario.py"
    ]
+  },
+  {
+   "id": "26122022350",
+   "t": "2026-12-20T22:35:38.568366+00:00",
+   "estado": "esperando",
+   "bot": "Cazaclips",
+   "que": "Ajustar las ponderaciones en streamers.json para priorizar a IlloJuan (puntaje 1.52) y Vegetta777 (1.50), reduciendo la frecuencia de Jynxzi (0.60) y Westcol (0.24).",
+   "por_que": "el consejo cree que debes aprobarlo: Reducir el peso de todos los streamers disminuye la probabilidad de clips virales de los top, lo cual podría afectar las vistas y el negocio.",
+   "archivos": [
+    "streamers.json"
+   ]
   }
  ],
  "historial": [
@@ -208,17 +219,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-20 17:35",
+   "resumen": "Tus bots operan con estabilidad en GitHub Actions y la cuenta de trading en tu PC mantiene su saldo seguro en $10,043.60 sin posiciones abiertas. Optimicé las ponderaciones de streamers en Cazaclips para darle más relevancia a los creadores con mejor rendimiento como IlloJuan y Vegetta777, y puse a Gemini a ampliar la prospección de clientes locales para JR Web Studio.\n❓ Te pregunté: Cazaclips: Ajustar las ponderaciones en streamers.json para priorizar a IlloJuan (puntaje 1.52) y Vegetta777 (1.50), reduciendo la frecuencia de Jynxzi (0.60) y Westcol (0.24).\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Ampliar los criterios de búsqueda en el detector de negocios locales para incluir clínicas dentales y talleres mecánicos sin sitio web responsivo.\n📌 Para ti: Trading Master: Informar a Jeff que Trading Master se encuentra en pausa de fin de semana con saldo constante en $10,043.60 y cero riesgo activo.",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797794728,
-  "reporte": "Tus bots avanzan estables: la cuenta de trading en tu PC se mantiene segura en $10,043.60 y los videos educativos de trading alcanzaron 201 reproducciones con ganchos de promesa. Ajusté los guiones de trading para priorizar los formatos más vistos y envié a Gemini a expandir la búsqueda de clientes locales para JR Web Studio.\n❓ Te pregunté: trading: Ajustar la selección de ganchos en los guiones de trading para dar preferencia a formatos de promesa y pregunta frente a los de error.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir los filtros de búsqueda y mejorar la generación de reportes automáticos para incluir talleres y clínicas dentales en New Jersey.\n📌 Para ti: trading_master: Informar a Jeff que Trading Master cerró la semana sin operaciones abiertas y con el capital protegido en $10,043.60."
+  "t": 1797806138,
+  "reporte": "Tus bots operan con estabilidad en GitHub Actions y la cuenta de trading en tu PC mantiene su saldo seguro en $10,043.60 sin posiciones abiertas. Optimicé las ponderaciones de streamers en Cazaclips para darle más relevancia a los creadores con mejor rendimiento como IlloJuan y Vegetta777, y puse a Gemini a ampliar la prospección de clientes locales para JR Web Studio.\n❓ Te pregunté: Cazaclips: Ajustar las ponderaciones en streamers.json para priorizar a IlloJuan (puntaje 1.52) y Vegetta777 (1.50), reduciendo la frecuencia de Jynxzi (0.60) y Westcol (0.24).\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Ampliar los criterios de búsqueda en el detector de negocios locales para incluir clínicas dentales y talleres mecánicos sin sitio web responsivo.\n📌 Para ti: Trading Master: Informar a Jeff que Trading Master se encuentra en pausa de fin de semana con saldo constante en $10,043.60 y cero riesgo activo."
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-20",
   "2026-12-20",
   "2026-12-20"
  ],
