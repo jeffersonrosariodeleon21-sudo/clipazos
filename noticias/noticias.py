@@ -22,6 +22,7 @@ import calendar
 import json
 import os
 import re
+import signal
 import time
 import unicodedata
 from pathlib import Path
@@ -230,6 +231,13 @@ def actualizar_alerta(nuevas):
     print(f"Alerta para Trading Master: pausa hasta {time.strftime('%H:%M UTC', time.gmtime(hasta))} por: {n['titulo'][:80]}")
 
 
+# Tiempo límite máximo de ejecución en segundos (3 horas)
+TIMEOUT_MAX = 3 * 3600
+
+def timeout_handler(signum, frame):
+    """Maneja la señal de timeout para cortar la ejecución."""
+    raise TimeoutError("Tiempo máximo de ejecución alcanzado")
+
 def main():
     webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
     rol = None
@@ -237,41 +245,53 @@ def main():
     maximo = int(os.environ.get("MAX_POR_VUELTA", "8") or 8)
     horas = float(os.environ.get("HORAS", "3") or 3)
 
-    est = cargar_estado()
-    primera_vez = not est["links"]
-    vistas = [set(x[1]) for x in est["titulos"]]
+    # Configurar el manejador de señal para el timeout
+    signal.signal(signal.SIGALRM, timeout_handler)
+    signal.alarm(TIMEOUT_MAX)
 
-    nuevas = []
-    for n in sorted(leer_fuentes(horas), key=lambda x: x["ts"]):
-        h = huella(n["titulo"])
-        if not n["titulo"] or n["link"] in est["links"] or parecida(h, vistas):
-            continue
-        vistas.append(h)
-        est["links"][n["link"]] = time.time()
-        est["titulos"].append([time.time(), sorted(h)])
-        n["nivel"], n["puntos"] = nota(n["titulo"], n["resumen"])
-        nuevas.append(n)
+    try:
+        est = cargar_estado()
+        primera_vez = not est["links"]
+        vistas = [set(x[1]) for x in est["titulos"]]
 
-    elegidas = [n for n in nuevas if ORDEN[n["nivel"]] >= ORDEN.get(min_nivel, 0)]
-    if primera_vez:
-        # La primera vez no inundamos el canal: solo las mas importantes.
-        elegidas = sorted(elegidas, key=lambda x: -x["puntos"])[:3]
-    if len(elegidas) > maximo:
-        elegidas = sorted(elegidas, key=lambda x: -x["puntos"])[:maximo]
-    elegidas.sort(key=lambda x: x["ts"])
+        nuevas = []
+        for n in sorted(leer_fuentes(horas), key=lambda x: x["ts"]):
+            h = huella(n["titulo"])
+            if not n["titulo"] or n["link"] in est["links"] or parecida(h, vistas):
+                continue
+            vistas.append(h)
+            est["links"][n["link"]] = time.time()
+            est["titulos"].append([time.time(), sorted(h)])
+            n["nivel"], n["puntos"] = nota(n["titulo"], n["resumen"])
+            nuevas.append(n)
 
-    print(f"Nuevas sin repetir: {len(nuevas)} · a publicar: {len(elegidas)}")
-    for n in elegidas:
-        print(f"  {ICONO[n['nivel']]} ({n['puntos']:.1f}) [{n['fuente']}] {n['titulo']}")
-        if webhook:
-            try:
-                publicar(webhook, n, rol)
-            except Exception as e:
-                print(f"[error] no se pudo publicar: {e}")
-    if not webhook:
-        print("Modo prueba: falta DISCORD_WEBHOOK, no se publico nada.")
-    actualizar_alerta(nuevas)
-    guardar_estado(est)
+        elegidas = [n for n in nuevas if ORDEN[n["nivel"]] >= ORDEN.get(min_nivel, 0)]
+        if primera_vez:
+            # La primera vez no inundamos el canal: solo las mas importantes.
+            elegidas = sorted(elegidas, key=lambda x: -x["puntos"])[:3]
+        if len(elegidas) > maximo:
+            elegidas = sorted(elegidas, key=lambda x: -x["puntos"])[:maximo]
+        elegidas.sort(key=lambda x: x["ts"])
+
+        print(f"Nuevas sin repetir: {len(nuevas)} · a publicar: {len(elegidas)}")
+        for n in elegidas:
+            print(f"  {ICONO[n['nivel']]} ({n['puntos']:.1f}) [{n['fuente']}] {n['titulo']}")
+            if webhook:
+                try:
+                    publicar(webhook, n, rol)
+                except Exception as e:
+                    print(f"[error] no se pudo publicar: {e}")
+        if not webhook:
+            print("Modo prueba: falta DISCORD_WEBHOOK, no se publico nada.")
+        actualizar_alerta(nuevas)
+        guardar_estado(est)
+    except TimeoutError:
+        print(f"[error] Tiempo máximo de {TIMEOUT_MAX} segundos alcanzado. Cancelando ejecución.")
+        signal.alarm(0)
+        raise
+    finally:
+        # Desactivar la alarma al finalizar
+        signal.alarm(0)
 
 
 if __name__ == "__main__":
