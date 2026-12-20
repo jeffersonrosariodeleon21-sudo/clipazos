@@ -15,14 +15,24 @@
    "gancho_texto": "Sin programar, un *bot jefe* supervisa todo mi sistema.",
    "hora": 22,
    "modo": "no"
+  },
+  {
+   "fecha": "2026-12-20",
+   "tema": "libertad",
+   "gancho": "historia",
+   "gancho_texto": "Un domingo apagué mi laptop y mis *bots* continuaron.",
+   "hora": 22,
+   "modo": "si",
+   "id": "6b2810c0cdca2b4c2a9e81d1"
   }
  ],
  "ultimo": {
-  "fecha": "2026-12-19",
-  "tema": "general",
-  "gancho": "afirmacion",
-  "gancho_texto": "Sin programar, un *bot jefe* supervisa todo mi sistema.",
+  "fecha": "2026-12-20",
+  "tema": "libertad",
+  "gancho": "historia",
+  "gancho_texto": "Un domingo apagué mi laptop y mis *bots* continuaron.",
   "hora": 22,
-  "modo": "no"
+  "modo": "si",
+  "id": "6b2810c0cdca2b4c2a9e81d1"
  }
 }
