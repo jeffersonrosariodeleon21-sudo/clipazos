@@ -44,8 +44,10 @@ TIPOS = {
              "car_repair": 4, "tyres": 3, "tailor": 2, "laundry": 2, "dry_cleaning": 2, "pet_grooming": 3,
              "clothes": 2, "furniture": 2, "cosmetics": 2, "deli": 2, "butcher": 2, "car": 3,
              "car_detailing": 5, "auto_repair": 5, "mechanic": 5, "hardware": 3, "locksmith": 4,
-             "beauty_salon": 5, "hair_salon": 5, "nail_salon": 4, "spa": 4},
-    "amenity": {"restaurant": 4, "cafe": 3, "fast_food": 3, "dentist": 4, "car_wash": 4, "driving_school": 3,
+             "beauty_salon": 5, "hair_salon": 5, "nail_salon": 4, "spa": 4,
+             "workshop": 5, "metal_construction": 5, "joinery": 5, "cabinet_maker": 5,
+             "upholsterer": 4, "auto_body": 5},
+    "amenity": {"restaurant": 4, "cafe": 3, "fast_food": 3, "dentist": 4, "dental_clinic": 5, "car_wash": 4, "driving_school": 3,
                 "veterinary": 3, "ice_cream": 2, "gym": 3, "daycare": 3, "laundry": 3,
                 "mexican_restaurant": 4, "colombian_restaurant": 4, "peruvian_restaurant": 4,
                 "salvadoran_restaurant": 4, "dominican_restaurant": 4, "cuban_restaurant": 4,
@@ -56,7 +58,8 @@ TIPOS = {
               "moving": 4, "tree_service": 4, "window_cleaning": 4, "general_contractor": 5,
               "roofing_contractor": 5, "plumbing_contractor": 5, "electrical_contractor": 5,
               "remodeling": 5, "home_improvement": 5, "deck_builder": 5, "siding": 5,
-              "concrete": 4, "fence": 4, "paving_contractor": 4, "masonry_contractor": 4},
+              "concrete": 4, "fence": 4, "paving_contractor": 4, "masonry_contractor": 4,
+              "workshop": 5, "blacksmith": 5},
     "office": {"insurance": 3, "accountant": 4, "tax_advisor": 4, "lawyer": 3, "estate_agent": 3,
                "architect": 4, "consulting": 3, "security": 3},
 }
@@ -84,7 +87,11 @@ NOMBRE_TIPO = {"hairdresser": "peluquería", "beauty": "salón de belleza", "bar
                "home_improvement": "mejoras para el hogar", "deck_builder": "construcción de terrazas y decks",
                "siding": "instalación de revestimientos (siding)", "concrete": "servicios de concreto y cimientos",
                "fence": "instalación de cercas y vallas", "paving_contractor": "contratista de pavimentación",
-               "masonry_contractor": "contratista de albañilería"}
+               "masonry_contractor": "contratista de albañilería", "dental_clinic": "clínica dental",
+               "workshop": "taller", "metal_construction": "taller de metal", "joinery": "taller de carpintería y ebanistería",
+               "cabinet_maker": "ebanistería y talleres de muebles", "upholsterer": "tapicería",
+               "auto_body": "taller de chapistería y pintura", "blacksmith": "herrería y taller",
+               "dentist": "dentista"}
 
 
 def log(*a):

@@ -101,7 +101,16 @@ def hacer_pdf(c, idioma="en"):
         texto(sub, 10.5, color=(0.35, 0.35, 0.35), sube=20)
     texto(T["hallazgo_si"] if c.get("confirmado") else T["hallazgo_no"], 11.5, True, sube=26)
     texto(T["sub"], 13, True, color=(0.36, 0.24, 0.77), sube=20)
-    for tit, det in T["puntos"]:
+    tipo_osm = str(c.get("tipo", "")).lower()
+    tipo_es = str(c.get("tipo_es", "")).lower()
+    if "dentist" in tipo_osm or "dental" in tipo_es or "clínica dental" in tipo_es:
+        puntos_a_usar = T["puntos_dental"]
+    elif any(k in tipo_osm or k in tipo_es for k in ("workshop", "taller", "mechanic", "auto", "carpenter", "cabinet", "upholsterer", "blacksmith", "metal", "joinery", "chapistería")):
+        puntos_a_usar = T["puntos_taller"]
+    else:
+        puntos_a_usar = T["puntos"]
+
+    for tit, det in puntos_a_usar:
         texto("- " + tit, 11, True, sube=15)
         texto(det, 10.5, x=62, ancho=480, sube=20)
     datos = [(T["dir"], " ".join(x for x in (c.get("direccion"), c.get("pueblo")) if x)),
