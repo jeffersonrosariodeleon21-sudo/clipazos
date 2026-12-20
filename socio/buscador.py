@@ -54,7 +54,9 @@ TIPOS = {
               "photographer": 3, "caterer": 3, "cleaning": 5, "contractor": 5, "landscaping": 5,
               "builder": 5, "handyman": 5, "masonry": 4, "flooring": 4, "paving": 4, "pest_control": 4,
               "moving": 4, "tree_service": 4, "window_cleaning": 4, "general_contractor": 5,
-              "roofing_contractor": 5, "plumbing_contractor": 5, "electrical_contractor": 5},
+              "roofing_contractor": 5, "plumbing_contractor": 5, "electrical_contractor": 5,
+              "remodeling": 5, "home_improvement": 5, "deck_builder": 5, "siding": 5,
+              "concrete": 4, "fence": 4, "paving_contractor": 4, "masonry_contractor": 4},
     "office": {"insurance": 3, "accountant": 4, "tax_advisor": 4, "lawyer": 3, "estate_agent": 3,
                "architect": 4, "consulting": 3, "security": 3},
 }
@@ -78,7 +80,11 @@ NOMBRE_TIPO = {"hairdresser": "peluquería", "beauty": "salón de belleza", "bar
                "puerto_rican_restaurant": "restaurante puertorriqueño", "latin_restaurant": "restaurante latino",
                "pupuseria": "pupusería", "taqueria": "taquería", "general_contractor": "contratista general",
                "roofing_contractor": "contratista de techos", "plumbing_contractor": "contratista de plomería",
-               "electrical_contractor": "contratista eléctrico"}
+               "electrical_contractor": "contratista eléctrico", "remodeling": "remodelación y construcción",
+               "home_improvement": "mejoras para el hogar", "deck_builder": "construcción de terrazas y decks",
+               "siding": "instalación de revestimientos (siding)", "concrete": "servicios de concreto y cimientos",
+               "fence": "instalación de cercas y vallas", "paving_contractor": "contratista de pavimentación",
+               "masonry_contractor": "contratista de albañilería"}
 
 
 def log(*a):
