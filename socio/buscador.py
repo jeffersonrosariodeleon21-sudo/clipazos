@@ -373,6 +373,16 @@ def main():
                             for i, c in enumerate(elegidos[:6], 1))
         avisar(f"Encontré {len(elegidos)} negocios sin página web. Los mejores:\n{resumen}\n\n"
                f"Toca para ver los mensajes listos para copiar.", url)
+        # Una notificación silenciosa por cliente con botones: WhatsApp y "Le escribí" (para el Seguimiento a los 3 días)
+        try:
+            sys.path.insert(0, str(RAIZ / "seguimiento"))
+            import seguimiento  # noqa: E402
+            ids = {c["id"] for c in elegidos}
+            for c in json.loads(LISTA.read_text()):
+                if c.get("id") in ids:
+                    seguimiento.avisar_cliente_nuevo(c)
+        except Exception as e:  # noqa
+            log("[aviso] botones de seguimiento:", e)
     estado["dias"].append({"fecha": hoy, "propuestos": len(elegidos), "posibles_restantes": max(0, len(todos) - len(elegidos))})
     estado["dias"] = estado["dias"][-90:]
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1))

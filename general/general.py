@@ -64,6 +64,8 @@ BOTS = {
     "Investigador de KDP (temas de libros con demanda para la Fábrica)": {"wf": "kdp.yml", "archivos": ["kdp/kdp.py"]},
     "Detector de gastos (avisa si un servicio cobra o llega al límite gratis)": {"wf": "gastos.yml", "archivos": ["gastos/gastos.py"]},
     "Semanal (informe, claves y copia)": {"wf": "semanal.yml", "archivos": ["semanal/semanal.py"]},
+    "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)": {"wf": "seguimiento.yml", "archivos": ["seguimiento/seguimiento.py", "cotizador/cotizador.py"]},
+    "Plantillas de webs (1 por semana para vender en Etsy/Gumroad)": {"wf": "plantillas.yml", "archivos": ["plantillas/plantillas.py"]},
 }
 # Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
 FUERA = {
@@ -432,9 +434,48 @@ def leer_estado():
 
 def guardar_estado(e):
     e.pop("_resp", None)
+    e["descartadas"] = e.get("descartadas", [])[-80:]
     e["cambios"] = e["cambios"][-60:]
     e["historial"] = e["historial"][-30:]
     ESTADO.write_text(json.dumps(e, ensure_ascii=False, indent=1))
+
+
+# ---------------------------------------------------------------- Memoria de ideas descartadas (idea 24)
+_VACIAS = set("agregar ajustar mejorar cambiar hacer para como cada entre sobre desde hasta donde cuando porque bot bots "
+              "que los las del una uno unos unas con por más mas sus este esta estos estas the and "
+              "video videos guion guiones formato formatos estilo estilos tipo tipos diario diaria trading".split())
+
+
+def _raices(texto):
+    """Palabras importantes recortadas (para comparar ideas aunque estén dichas con otras palabras)."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (texto or "").lower()).encode("ascii", "ignore").decode()
+    return {w[:5] for w in re.findall(r"[a-z]{4,}", t) if w not in _VACIAS}
+
+
+def parecidas(a, b):
+    ra, rb = _raices(a), _raices(b)
+    return bool(ra and rb) and len(ra & rb) / min(len(ra), len(rb)) >= 0.5
+
+
+def descartar(estado, bot, que, motivo):
+    """Guarda una idea que no funcionó (o que Jeff no quiso) para no volver a proponerla."""
+    lista = estado.setdefault("descartadas", [])
+    if any(x.get("que") == que for x in lista):
+        return
+    lista.append({"fecha": f"{AHORA.astimezone(NY):%Y-%m-%d}", "bot": canon(bot), "que": que, "motivo": motivo[:300]})
+
+
+def repetida(estado, d):
+    """¿Esta decisión repite una idea descartada o una pregunta que Jeff aún no contesta? (mismo bot)"""
+    bot = canon(d.get("bot"))
+    for x in estado.get("descartadas", [])[-80:]:
+        if canon(x.get("bot")) == bot and parecidas(d.get("que", ""), x.get("que", "")):
+            return f"se parece a una idea descartada ({x.get('motivo', '')[:120]})"
+    for p in estado.get("pendientes", []):
+        if p.get("estado") == "esperando" and canon(p.get("bot")) == bot and parecidas(d.get("que", ""), p.get("que", "")):
+            return "ya te la pregunté y aún no contestas"
+    return None
 
 
 # ---------------------------------------------------------------- Avisos al teléfono
@@ -687,6 +728,10 @@ def informe(estado):
     if cambios:
         partes.append("TUS CAMBIOS RECIENTES Y CÓMO TERMINARON:\n" + "\n".join(
             f"- {c['fecha']} [{c['estado']}] {c['bot']}: {c['que']}" for c in cambios))
+    desc = estado.get("descartadas", [])[-25:]
+    if desc:
+        partes.append("IDEAS DESCARTADAS (NO las vuelvas a proponer, ni con otras palabras; se bloquean solas):\n" + "\n".join(
+            f"- {x['fecha']} {x['bot']}: {x['que'][:160]} → {x.get('motivo', '')[:120]}" for x in desc))
     abiertos = trabajos_claude_abiertos()
     if abiertos:
         partes.append("TRABAJOS QUE CLAUDE YA TIENE ABIERTOS (no los repitas):\n" + "\n".join(f"- {i['title']}" for i in abiertos))
@@ -969,6 +1014,9 @@ def hacer_mejora(d, cerebros, estado, ident):
     votos = consejo(revisores, d, el_diff)
     si = sum(1 for v in votos if v[1] == "si")
     VIVO.paso(f"🗳️ Votación: {si} a favor de {len(votos)}", "consejo")
+    if d.get("aprobada_por_jeff"):  # Jeff ya dijo que sí: "pregúntale a Jeff" cuenta como sí (los "no" siguen contando)
+        votos = [(v[0], "si" if v[1] == "preguntar" else v[1], v[2]) for v in votos]
+        si = sum(1 for v in votos if v[1] == "si")
     if any(v[1] == "preguntar" for v in votos):
         return "preguntar", "el consejo cree que debes aprobarlo: " + "; ".join(v[2] for v in votos if v[1] == "preguntar")
     if not votos or si * 2 <= len(votos):
@@ -1005,6 +1053,7 @@ def revisar_cambios_anteriores(estado):
                 if r.returncode == 0:
                     VIVO.paso(f"↩️ Deshice mi cambio a {c['bot']}: lo había hecho fallar", "deshacer", bot=c["bot"])
                     c["estado"] = "deshecho"
+                    descartar(estado, c["bot"], c["que"], "la deshice: hizo fallar al bot")
                     deshechos.append(f"{c['bot']}: {c['que']}")
                 else:
                     subprocess.run(["git", "revert", "--abort"], cwd=RAIZ, capture_output=True)
@@ -1049,8 +1098,11 @@ def main():
             p["estado"] = "aprobado" if resp[p["id"]] == "si" else "rechazado"
             if p["estado"] == "aprobado":
                 aprobadas.append(p)
+            else:
+                descartar(estado, p.get("bot"), p.get("que", ""), "Jeff dijo que no")
         elif p.get("estado") == "esperando" and AHORA - datetime.fromisoformat(p["t"]) > timedelta(days=10):
             p["estado"] = "vencido"
+            descartar(estado, p.get("bot"), p.get("que", ""), "Jeff no la contestó en 10 días")
     estado["pendientes"] = [p for p in estado["pendientes"] if p.get("estado") == "esperando"
                             or AHORA - datetime.fromisoformat(p["t"]) < timedelta(days=20)]
 
@@ -1114,7 +1166,13 @@ def main():
         if not isinstance(d, dict) or not d.get("que"):
             continue
         d["bot"] = canon(d.get("bot"))
-        ident = f"{AHORA:%y%m%d}{i}"
+        ident = f"{AHORA:%y%m%d%H%M}{i}"  # único por ronda: un Sí de Jeff nunca aprueba otra pregunta
+        orden_de_jeff = any(parecidas(d["que"], o.get("texto", "")) for o in nuevas)
+        rep_motivo = None if (d.get("aprobada_por_jeff") or orden_de_jeff or d.get("tipo") == "aviso") else repetida(estado, d)
+        if rep_motivo:
+            otras.append(f"{d['bot']}: {d['que']} → no la repetí: {rep_motivo}")
+            VIVO.paso(f"🧠 No repito: {d['que'][:150]} ({rep_motivo[:80]})", "aviso", bot=d["bot"])
+            continue
         tipo = d.get("tipo")
         if tipo == "aviso":
             avisos.append(f"{d['bot']}: {d['que']}")
@@ -1197,6 +1255,9 @@ def main():
             if not SOLO_INFORME:
                 preguntar_a_jeff(p)
             preguntas.append(f"{d['bot']}: {d['que']}")
+        elif resultado == "rechazado":
+            descartar(estado, d["bot"], d["que"], detalle)
+            otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
         elif resultado == "no_pude" and not d.get("_gemini_no"):
             # Las IAs gratis no pudieron con un cambio pequeño: primero se lo paso a Gemini (gratis)
             try:

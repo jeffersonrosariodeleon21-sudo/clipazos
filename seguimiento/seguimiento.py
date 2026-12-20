@@ -1,0 +1,231 @@
+"""Seguimiento de clientes de JR Web Studio (idea 2 del plan de 30).
+
+Cada pocas horas:
+  1. Lee los botones que Jeff tocó en el teléfono (ntfy): "Le escribí", "Ya respondió", "No insistir" y "Pidió precio".
+     También usa lo que Jeff anota con los botones de la Torre (estado/ventas.json, del Termómetro).
+  2. A los 3 días de escribirle a un negocio que no respondió, le manda a Jeff UN recordatorio con el mensaje de
+     seguimiento ya escrito (español e inglés). Jeff decide si lo manda: este bot NUNCA le escribe a nadie.
+  3. Si Jeff toca "Pidió precio", arma la propuesta en PDF con el Cotizador (si Jeff ya puso sus precios).
+Solo guarda el nombre del negocio y fechas (datos públicos). No usa Claude ni nada de pago.
+
+Variables: NTFY_TOPIC, GH_TOKEN, GITHUB_REPOSITORY, DIAS (default 3).
+"""
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+from datetime import date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "socio"))
+sys.path.insert(0, str(RAIZ / "cotizador"))
+import termometro  # noqa: E402
+
+ESTADO = RAIZ / "estado" / "seguimiento.json"
+VENTAS = RAIZ / "estado" / "ventas.json"
+LISTA = RAIZ / "clientes" / "lista.json"
+CLIENTES = RAIZ / "estado" / "clientes.json"
+NY = ZoneInfo("America/New_York")
+TEMA = os.environ.get("NTFY_TOPIC", "").strip()
+DIAS = int(os.environ.get("DIAS", "3") or 3)
+BOTON = re.compile(r"socio-(escribi|respondio|descartado|cotizar)\s+(\S+)(?:\s+(es|en))?")
+EVENTO = {"escribi": "contactado", "respondio": "respondio", "descartado": "descartado", "cotizar": "respondio"}
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def leer(ruta, defecto):
+    try:
+        return json.loads(Path(ruta).read_text(encoding="utf-8"))
+    except Exception:
+        return defecto
+
+
+def tema_botones():
+    """Los botones escriben en un tema aparte para que no le lleguen a Jeff como notificaciones."""
+    return f"{TEMA}-botones" if TEMA else ""
+
+
+def boton(label, accion, cid, idioma=""):
+    """Botón de ntfy que, al tocarlo, deja 'socio-<accion> <id>' en el tema de botones."""
+    return {"action": "http", "label": label, "url": f"https://ntfy.sh/{tema_botones()}", "method": "POST",
+            "body": f"socio-{accion} {cid} {idioma}".strip(), "clear": True}
+
+
+def whatsapp(telefono, texto):
+    num = re.sub(r"\D", "", telefono or "")
+    if len(num) == 10:
+        num = "1" + num
+    if len(num) < 11:
+        return None
+    return f"https://wa.me/{num}?text={urllib.parse.quote(texto, safe='')}"
+
+
+def enviar(titulo, texto, acciones=None, prioridad=3, click=None):
+    log(f"AVISO [{titulo}]:", texto.replace("\n", " | ")[:400])
+    if not TEMA:
+        return
+    msg = {"topic": TEMA, "title": titulo, "message": texto[:3900], "priority": prioridad, "tags": ["moneybag"]}
+    if acciones:
+        msg["actions"] = acciones[:3]
+    if click:
+        msg["click"] = click
+    try:
+        req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(msg).encode(),
+                                     headers={"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=20)
+    except Exception as e:  # noqa
+        log("[aviso] ntfy:", e)
+
+
+def leer_botones(est):
+    """Devuelve los botones nuevos [(accion, id, idioma)] (ntfy los guarda ~12 h; por eso corro seguido)."""
+    if not TEMA:
+        return []
+    try:
+        with urllib.request.urlopen(f"https://ntfy.sh/{tema_botones()}/json?poll=1&since=12h", timeout=30) as r:
+            texto = r.read().decode("utf-8", "replace")
+    except Exception as e:  # noqa
+        log("[aviso] no pude leer los botones:", e)
+        return []
+    vistos = set(est.setdefault("ntfy_vistos", []))
+    nuevos = []
+    for linea in texto.splitlines():
+        try:
+            ev = json.loads(linea)
+        except ValueError:
+            continue
+        m = BOTON.match((ev.get("message") or "").strip())
+        if ev.get("event") == "message" and m and ev.get("id") not in vistos:
+            vistos.add(ev["id"])
+            nuevos.append((m[1], m[2], m[3] or ""))
+    est["ntfy_vistos"] = sorted(vistos)[-300:]
+    return nuevos
+
+
+def buscar_cliente(cid=None, nombre=None):
+    lista = leer(LISTA, [])
+    clave = " ".join((nombre or "").lower().split())
+    for c in lista:
+        if (cid and c.get("id") == cid) or (clave and " ".join(c.get("nombre", "").lower().split()) == clave):
+            return c
+    if cid:
+        v = leer(CLIENTES, {}).get("vistos", {}).get(cid)
+        if v:
+            return {"id": cid, "nombre": v.get("nombre", "")}
+    return None
+
+
+def mensajes_seguimiento(c):
+    n = c.get("nombre", "")
+    demo = c.get("demo") or ""
+    es = (f"¡Hola, {n}! Soy Jefferson de JR Web Studio otra vez. Hace unos días les escribí sobre una página web "
+          f"para su negocio. " + (f"Aquí está el ejemplo que les preparé: {demo} " if demo else
+                                   "Sigo con gusto de hacerles un ejemplo gratis, sin compromiso. ")
+          + "Si ahora no es buen momento, no hay problema. ¡Que tengan buen día!")
+    en = (f"Hi {n}! Jefferson from JR Web Studio again. I reached out a few days ago about a website for your "
+          f"business. " + (f"Here's the sample I made for you: {demo} " if demo else
+                           "I'd still be happy to make you a free sample, no strings attached. ")
+          + "If now isn't a good time, no worries at all. Have a great day!")
+    return es, en
+
+
+def avisar_cliente_nuevo(c):
+    """Notificación silenciosa por cada cliente nuevo de Socio, con los botones WhatsApp y 'Le escribí'."""
+    acciones = []
+    wa = whatsapp(c.get("telefono"), c.get("es", ""))
+    if wa:
+        acciones.append({"action": "view", "label": "WhatsApp (español)", "url": wa})
+    wa_en = whatsapp(c.get("telefono"), c.get("en", ""))
+    if wa_en:
+        acciones.append({"action": "view", "label": "WhatsApp (inglés)", "url": wa_en})
+    acciones.append(boton("✅ Le escribí", "escribi", c["id"]))
+    enviar(f"Cliente: {c.get('nombre', '')}"[:80],
+           f"{c.get('tipo', '')} · {c.get('pueblo') or c.get('direccion', '')} · {c.get('telefono') or 'sin teléfono'}\n"
+           "Cuando le escribas, toca \"Le escribí\" y en 3 días te recuerdo el seguimiento.",
+           acciones, prioridad=2, click=c.get("mapa"))
+
+
+def main():
+    hoy = datetime.now(NY).date()
+    est = leer(ESTADO, {})
+    est.setdefault("recordados", {})
+    est.setdefault("cotizar", [])
+    ventas = leer(VENTAS, {"negocios": {}})
+
+    # 1) Botones del teléfono
+    for accion, cid, idioma in leer_botones(est):
+        c = buscar_cliente(cid)
+        if not c or not c.get("nombre"):
+            log(f"[aviso] botón {accion} de un cliente que no encuentro: {cid}")
+            continue
+        termometro.registrar(ventas, c["nombre"][:120], EVENTO[accion], idioma, hoy.isoformat())
+        log(f"Botón: {accion} · {c['nombre']}")
+        if accion == "cotizar" and c["nombre"] not in est["cotizar"]:
+            est["cotizar"].append(c["nombre"])
+
+    # 2) Propuestas pedidas (se quedan en espera hasta que Jeff ponga sus precios)
+    if est["cotizar"]:
+        try:
+            import cotizador
+            pendientes = []
+            for nombre in est["cotizar"]:
+                try:
+                    if not cotizador.cotizar(nombre):
+                        pendientes.append(nombre)
+                except Exception as e:  # noqa
+                    log(f"[aviso] cotización de {nombre}: {type(e).__name__} {e}")
+                    pendientes.append(nombre)
+            if pendientes and est.get("aviso_precios") != hoy.isoformat():
+                cotizador.recordar_precios()
+                est["aviso_precios"] = hoy.isoformat()
+            est["cotizar"] = pendientes
+        except ImportError as e:
+            log("[aviso] el cotizador necesita reportlab:", e)
+
+    # 3) Recordatorios de seguimiento (uno solo por negocio)
+    hechos = 0
+    for clave, n in ventas.get("negocios", {}).items():
+        if not n.get("contactado") or any(k in n for k in ("respondio", "compro", "descartado")):
+            continue
+        if clave in est["recordados"]:
+            continue
+        try:
+            dias = (hoy - date.fromisoformat(str(n["contactado"])[:10])).days
+        except ValueError:
+            continue
+        if dias < DIAS:
+            continue
+        c = buscar_cliente(nombre=n.get("nombre")) or {"nombre": n.get("nombre", clave)}
+        es, en = mensajes_seguimiento(c)
+        idioma = n.get("idioma") or ""
+        acciones = []
+        wa = whatsapp(c.get("telefono"), en if idioma == "en" else es)
+        if wa:
+            acciones.append({"action": "view", "label": "Mandar por WhatsApp", "url": wa})
+        if c.get("id"):
+            acciones += [boton("Ya respondió", "respondio", c["id"]), boton("Pidió precio", "cotizar", c["id"])]
+        texto = (f"Hace {dias} días le escribiste a {c['nombre']} y no ha respondido. Si quieres, mándale esto "
+                 "(tú decides, yo no envío nada):\n\n"
+                 + (f"🇺🇸 {en}" if idioma == "en" else f"🇪🇸 {es}" if idioma == "es" else f"🇪🇸 {es}\n\n🇺🇸 {en}"))
+        enviar("Seguimiento: " + c["nombre"][:60], texto, acciones, prioridad=3)
+        est["recordados"][clave] = hoy.isoformat()
+        hechos += 1
+    log(f"Recordatorios enviados: {hechos}")
+
+    VENTAS.write_text(json.dumps(ventas, ensure_ascii=False, indent=1), encoding="utf-8")
+    t = termometro.calcular(leer(CLIENTES, {}), ventas, hoy.isoformat())
+    (RAIZ / "estado" / "termometro.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
+    est["actualizado"] = datetime.now(NY).isoformat(timespec="minutes")
+    est["recordados"] = dict(list(est["recordados"].items())[-300:])
+    ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

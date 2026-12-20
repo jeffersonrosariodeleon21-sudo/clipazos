@@ -556,7 +556,8 @@ def elegir_gancho(est):
     pocos = [g for g in GANCHOS if usados[g] < 3]
     if pocos:
         return min(pocos, key=lambda g: usados[g])
-    con = {g: s["vistas"] for g, s in stats.items() if g in GANCHOS and s.get("videos", 0) >= 3}
+    # promedio de vistas por video (no el total: si no, gana el que más se usó y no el que mejor funciona)
+    con = {g: s["vistas"] / s["videos"] for g, s in stats.items() if g in GANCHOS and s.get("videos", 0) >= 3}
     if con and random.random() < 0.75:
         return max(con, key=con.get)
     return random.choice(list(GANCHOS))

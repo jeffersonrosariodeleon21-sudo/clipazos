@@ -1,0 +1,77 @@
+name: Seguimiento y cotizador (JR Web Studio)
+
+# Cada 3 horas lee los botones que tocaste en el teléfono ("Le escribí", "Ya respondió", "Pidió precio").
+# A los 3 días sin respuesta te recuerda el negocio con el mensaje de seguimiento ya escrito: TÚ decides si lo mandas.
+# Si tocaste "Pidió precio", arma la propuesta en PDF (cuando ya pusiste tus precios en estado/precios_jr.json).
+# NUNCA le escribe a nadie. No usa Claude.
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  push:
+    branches: [main]
+    paths: ["estado/precios_jr.json"]   # cuando pones tus precios, hace al momento las propuestas en espera
+  workflow_dispatch:
+    inputs:
+      negocio:
+        description: "Para hacer una propuesta a mano: nombre del negocio (vacío = solo seguimiento)"
+        required: false
+        default: ""
+      idioma:
+        description: "Idioma de la propuesta: es, en o vacío (los dos)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: socio
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  seguimiento:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: pip install -q reportlab
+      - name: Seguimiento de clientes
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+        run: python seguimiento/seguimiento.py
+      - name: Propuesta a mano
+        if: github.event.inputs.negocio != ''
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+          NEGOCIO: ${{ github.event.inputs.negocio }}
+          IDIOMA: ${{ github.event.inputs.idioma }}
+        run: python cotizador/cotizador.py
+      - name: Guardar
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain estado/seguimiento.json estado/ventas.json estado/termometro.json)" ]; then
+            git config user.name "Seguimiento"
+            git config user.email "clipazos-bot@users.noreply.github.com"
+            for f in estado/seguimiento.json estado/ventas.json estado/termometro.json; do [ -f "$f" ] && git add "$f"; done
+            git commit -q -m "Seguimiento: clientes"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

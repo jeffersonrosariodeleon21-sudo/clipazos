@@ -1,0 +1,63 @@
+name: Plantillas de webs para vender
+
+# Los sábados a las 11:20 AM (New York) hace 1 plantilla de página web para un tipo de negocio:
+# .zip listo para vender en Etsy o Gumroad + foto + ficha (título, descripción, etiquetas). La deja en un release
+# de GitHub y avisa al teléfono. NUNCA crea cuentas ni publica: eso lo hace Jeff. No usa Claude.
+on:
+  schedule:
+    - cron: "20 16 * * 6"   # 11:20 AM New York (16:20 UTC en invierno)
+  workflow_dispatch:
+    inputs:
+      nicho:
+        description: "Tipo de negocio (vacío = el siguiente de la lista): barber, nails, restaurant, cleaning, plumber..."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plantillas
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  plantilla:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar (navegador para la foto de la plantilla)
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - name: Hacer la plantilla
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+          NICHO: ${{ github.event.inputs.nicho }}
+        run: python plantillas/plantillas.py
+      - name: Guardar memoria
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain estado/plantillas.json)" ]; then
+            git config user.name "Plantillas"; git config user.email "clipazos-bot@users.noreply.github.com"
+            git add estado/plantillas.json && git commit -qm "Plantillas: plantilla de la semana"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

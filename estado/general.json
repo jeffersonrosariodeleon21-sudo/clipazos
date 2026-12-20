@@ -74,7 +74,7 @@
   {
    "id": "2612200",
    "t": "2026-12-20T16:14:17.354267+00:00",
-   "estado": "esperando",
+   "estado": "descartado",
    "bot": "Director (videos de trading)",
    "que": "Priorizar el formato de gancho tipo pregunta y reducir ganchos tipo error en la generación del guion diario",
    "por_que": "el consejo cree que debes aprobarlo: El cambio introduce pesos fijos y devuelve valores que pueden no estar en GANCHOS, alterando la lógica de exploración y potencialmente provocando errores; requiere aprobación de Jeff; Reemplaza la lógica de prueba A/B dinámica con pesos estáticos, forzando 'pregunta' un 60% del tiempo sin considerar si los datos reales favorecen otros estilos, lo cual podría dañar el rendimiento si la hipótesis es incorrecta.",
@@ -85,7 +85,7 @@
   {
    "id": "2612200",
    "t": "2026-12-20T19:25:28.308363+00:00",
-   "estado": "esperando",
+   "estado": "descartado",
    "bot": "trading",
    "que": "Ajustar la selección de ganchos en los guiones de trading para dar preferencia a formatos de promesa y pregunta frente a los de error.",
    "por_que": "el consejo cree que debes aprobarlo: El cambio introduce un posible KeyError al acceder a s[\"vistas\"] sin comprobar su existencia, lo que podría romper el bot; necesita revisión antes de aplicar.",
@@ -227,5 +227,13 @@
    "t": "2026-12-19T19:29:25.457563+00:00",
    "resumen": "Hice: Investigador KDP: Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal.; Se lo pasé a Gemini/Aider: Director (videos de trading): Implementar variaciones visuales aleatorias en la plantilla 3D (paletas de colores oscuros, ángulos y movimientos de cámara, transiciones, tipos de gráfico y orden de escenas) guardando un historial para evitar repetir estilos en los últimos 5 videos."
   }
- }
+ },
+ "descartadas": [
+  {
+   "fecha": "2026-12-20",
+   "bot": "Director (videos de trading)",
+   "que": "Priorizar a la fuerza el gancho tipo pregunta/promesa en los guiones de trading",
+   "motivo": "Claude lo revisó: hay solo 1 video por gancho. El bot ya elige solo el mejor gancho (por promedio) cuando cada uno tiene 3 videos. No forzar."
+  }
+ ]
 }

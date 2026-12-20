@@ -1,0 +1,89 @@
+{
+ "_instrucciones": "Jeff: cambia cada 'PON TU PRECIO' de los paquetes por el número en dólares (sin $ ni comillas, ejemplo: 450). Mientras un paquete no tenga precio, el Cotizador NO arma propuestas. El pago mensual es opcional: si lo dejas así o pones 0, no sale en la propuesta. Puedes cambiar nombres, lo que incluye y los días de entrega.",
+ "moneda": "USD",
+ "validez_dias": 15,
+ "contacto": {
+  "nombre": "Jefferson",
+  "telefono": "PON TU TELÉFONO (o déjalo vacío)",
+  "email": "PON TU EMAIL (o déjalo vacío)",
+  "instagram": "@jr_webstudio"
+ },
+ "paquetes": [
+  {
+   "id": "basico",
+   "nombre": {
+    "es": "Básico",
+    "en": "Basic"
+   },
+   "precio": "PON TU PRECIO",
+   "dias": 5,
+   "incluye": {
+    "es": [
+     "Página web de 1 sección (todo en una página)",
+     "Se ve bien en celular",
+     "Botón de llamar y de WhatsApp",
+     "Mapa de Google con tu dirección"
+    ],
+    "en": [
+     "One-page website",
+     "Mobile friendly",
+     "Call and WhatsApp buttons",
+     "Google Map with your address"
+    ]
+   }
+  },
+  {
+   "id": "negocio",
+   "nombre": {
+    "es": "Negocio",
+    "en": "Business"
+   },
+   "precio": "PON TU PRECIO",
+   "dias": 10,
+   "incluye": {
+    "es": [
+     "Hasta 5 páginas (inicio, servicios, fotos, opiniones, contacto)",
+     "Formulario de contacto",
+     "Aparece en Google (SEO básico)",
+     "Todo lo del paquete Básico"
+    ],
+    "en": [
+     "Up to 5 pages (home, services, gallery, reviews, contact)",
+     "Contact form",
+     "Shows up on Google (basic SEO)",
+     "Everything in Basic"
+    ]
+   }
+  },
+  {
+   "id": "pro",
+   "nombre": {
+    "es": "Pro",
+    "en": "Pro"
+   },
+   "precio": "PON TU PRECIO",
+   "dias": 15,
+   "incluye": {
+    "es": [
+     "Todo lo del paquete Negocio",
+     "Citas o pedidos en línea",
+     "Español e inglés",
+     "1 mes de cambios gratis"
+    ],
+    "en": [
+     "Everything in Business",
+     "Online booking or orders",
+     "Spanish and English",
+     "1 month of free changes"
+    ]
+   }
+  }
+ ],
+ "mensual": {
+  "nombre": {
+   "es": "Dominio, hosting y mantenimiento (opcional)",
+   "en": "Domain, hosting and maintenance (optional)"
+  },
+  "precio": "PON TU PRECIO"
+ }
+}
