@@ -23,16 +23,26 @@
    "gancho_texto": "Un domingo apagué mi laptop y mis *bots* continuaron.",
    "hora": 22,
    "modo": "si",
-   "id": "6b2810c0cdca2b4c2a9e81d1"
+   "id": "6b2810c0cdca2b4c2a9e81d1",
+   "vistas": 0
+  },
+  {
+   "fecha": "2026-12-21",
+   "tema": "errores",
+   "gancho": "secreto",
+   "gancho_texto": "El *secreto* para crear tus bots sin saber programar",
+   "hora": 22,
+   "modo": "si",
+   "id": "6b2997ec365ff227253ea2b4"
   }
  ],
  "ultimo": {
-  "fecha": "2026-12-20",
-  "tema": "libertad",
-  "gancho": "historia",
-  "gancho_texto": "Un domingo apagué mi laptop y mis *bots* continuaron.",
+  "fecha": "2026-12-21",
+  "tema": "errores",
+  "gancho": "secreto",
+  "gancho_texto": "El *secreto* para crear tus bots sin saber programar",
   "hora": 22,
   "modo": "si",
-  "id": "6b2810c0cdca2b4c2a9e81d1"
+  "id": "6b2997ec365ff227253ea2b4"
  }
 }
