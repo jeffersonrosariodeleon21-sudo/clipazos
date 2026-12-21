@@ -1,0 +1,34 @@
+name: Probador de Estrategias
+
+on:
+  workflow_dispatch:
+    inputs:
+      data_file:
+        description: 'Ruta al CSV con datos históricos'
+        required: true
+        default: 'data/historico.csv'
+      strategy:
+        description: 'Expresión Python de la estrategia'
+        required: true
+        default: "float(row['close']) > float(row['open'])"
+
+jobs:
+  pausa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias (solo estándar, nada extra)
+        run: python -m pip install --upgrade pip
+
+      - name: Ejecutar probador de estrategia
+        run: |
+          python probador_estrategias/probador.py \
+            --data "${{ github.event.inputs.data_file }}" \
+            --strategy "${{ github.event.inputs.strategy }}"
