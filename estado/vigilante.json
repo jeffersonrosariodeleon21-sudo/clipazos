@@ -1,29 +1,29 @@
 {
- "actualizado": 1797634727,
+ "actualizado": 1797814010,
  "bots": {
   "noticias": {
    "estado": "ok",
-   "detalle": "Trabajando (empezo hace 3 h)"
+   "detalle": "Trabajando (empezo hace 50 min)"
   },
   "cazaclips": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 12 h"
+   "detalle": "Corrio bien hace 14 h"
   },
   "trading": {
-   "estado": "pausa",
-   "detalle": "Vivo (hace 3 min) · saldo $10043.60 | equity $10043.60 | abiertas 0 | algo=ON | panico=OFF"
+   "estado": "falla",
+   "detalle": "Sin latido en 6 h: la PC o MetaTrader parecen apagados"
   },
   "frutinovela": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 21 h"
+   "detalle": "Corrio bien hace 23 h"
   },
   "videos": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 28 h"
+   "detalle": "Corrio bien hace 6 h"
   },
   "analista": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 113 h"
+   "detalle": "Corrio bien hace 5 h"
   }
  }
 }
