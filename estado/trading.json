@@ -2,43 +2,49 @@
  "temas": [
   "Qué es el Stop Loss"
  ],
- "ultimo_dia": "2026-12-20",
+ "ultimo_dia": "2026-12-21",
  "lentes": {
-  "fecha": "2026-12-20 12:56",
-  "videos": 3,
+  "fecha": "2026-12-21 17:31",
+  "videos": 4,
   "por_tipo": {
    "serie": {
-    "videos": 1,
-    "vistas": 201
+    "videos": 2,
+    "vistas": 221
    },
    "resumen": {
     "videos": 1,
-    "vistas": 63
+    "vistas": 65
    },
    "noticia": {
     "videos": 1,
-    "vistas": 194
+    "vistas": 195
    }
   },
-  "por_hora": {},
+  "por_hora": {
+   "13": 221
+  },
   "mejor": {
    "tipo": "serie",
-   "vistas": 201,
-   "inter": 10,
-   "fecha": "2026-12-19"
+   "vistas": 238,
+   "inter": 9,
+   "fecha": "2026-12-20"
   },
   "por_gancho": {
+   "dato": {
+    "videos": 1,
+    "vistas": 238
+   },
    "promesa": {
     "videos": 1,
-    "vistas": 201
+    "vistas": 204
    },
    "error": {
     "videos": 1,
-    "vistas": 63
+    "vistas": 65
    },
    "pregunta": {
     "videos": 1,
-    "vistas": 194
+    "vistas": 195
    }
   }
  },
@@ -74,15 +80,23 @@
    "titulo": "¿Qué es un mercado financiero? (Día 2 de 30)",
    "gancho": "dato",
    "hora": 13
+  },
+  {
+   "id": "6b29aa1aea0c81de375daaf7",
+   "tipo": "serie",
+   "fecha": "2026-12-21",
+   "titulo": "Día 3: ¿Por qué se mueven los precios en trading?",
+   "gancho": "pregunta",
+   "hora": 17
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261220-1256/trading-serie-20261220.mp4",
-  "titulo": "¿Qué es un mercado financiero? (Día 2 de 30)",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261221-1731/trading-serie-20261221.mp4",
+  "titulo": "Día 3: ¿Por qué se mueven los precios en trading?",
   "tipo": "serie",
-  "fecha": "2026-12-20",
-  "sale": "2026-12-20T13:16:29.499488-05:00",
+  "fecha": "2026-12-21",
+  "sale": "2026-12-21T17:52:13.985181-05:00",
   "borrador": false
  },
- "serie_dia": 3
+ "serie_dia": 4
 }
