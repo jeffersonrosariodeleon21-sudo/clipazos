@@ -1,0 +1,26 @@
+name: Radar de Noticias Fuertes
+
+# Se ejecuta cada hora para comprobar si hay eventos económicos importantes.
+on:
+  schedule:
+    - cron: '0 * * * *'   # minuto 0 de cada hora
+
+jobs:
+  pausa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Ejecutar radar de noticias fuertes
+        run: python radar_noticias/radar_noticias.py
