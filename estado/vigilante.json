@@ -1,29 +1,29 @@
 {
- "actualizado": 1797836068,
+ "actualizado": 1797892256,
  "bots": {
   "noticias": {
    "estado": "ok",
-   "detalle": "Trabajando (empezo hace 71 min)"
+   "detalle": "Trabajando (empezo hace 5 h)"
   },
   "cazaclips": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 20 h"
+   "detalle": "Corrio bien hace 10 h"
   },
   "trading": {
-   "estado": "falla",
-   "detalle": "Ultimo latido hace 2 h: la PC o MetaTrader parecen apagados"
+   "estado": "pausa",
+   "detalle": "Mercado cerrado"
   },
   "frutinovela": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 5 h"
+   "detalle": "Corrio bien hace 21 h"
   },
   "videos": {
-   "estado": "ok",
-   "detalle": "Corrio bien hace 12 h"
+   "estado": "falla",
+   "detalle": "La ultima corrida fallo (hace 37 min)"
   },
   "analista": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 11 h"
+   "detalle": "Corrio bien hace 27 h"
   }
  }
 }
