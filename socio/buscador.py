@@ -13,6 +13,7 @@ import json
 import os
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import sys
@@ -98,16 +99,42 @@ def log(*a):
     print(*a, flush=True)
 
 
-def http(url, data=None, headers=None, timeout=180):
+def http(url, data=None, headers=None, timeout=180, reintentos=1):
     h = {"User-Agent": "jr-web-studio-socio/1.0"}
     h.update(headers or {})
+    cuerpo = None
     if isinstance(data, (dict, list)):
-        data = json.dumps(data).encode()
+        cuerpo = json.dumps(data).encode()
         h["Content-Type"] = "application/json"
     elif isinstance(data, str):
-        data = data.encode()
-    with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace")
+        cuerpo = data.encode()
+    elif isinstance(data, bytes):
+        cuerpo = data
+    ultimo_error = None
+    for intento in range(reintentos + 1):
+        try:
+            req = urllib.request.Request(url, data=cuerpo, headers=h)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            ultimo_error = e
+            # Reintentar si el servidor está saturado o da error temporal
+            if e.code in (429, 500, 502, 503, 504) and intento < reintentos:
+                time.sleep(2 * (intento + 1))
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            ultimo_error = e
+            # Reintentar por corte de red o tiempo de respuesta lento
+            if intento < reintentos:
+                time.sleep(2 * (intento + 1))
+            else:
+                raise
+        except Exception as e:
+            ultimo_error = e
+            raise
+    if ultimo_error:
+        raise ultimo_error
 
 
 def leer_estado():
@@ -121,30 +148,70 @@ def leer_estado():
 
 
 # ---------------------------------------------------------------- 1) OpenStreetMap
-def buscar_osm():
-    regex = "|".join(CONDADOS)
+SERVIDORES_OSM = (
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+)
+
+
+def query_osm_condados(condados, timeout_seg=180):
+    regex = "|".join(condados)
     partes = []
     for clave, vals in TIPOS.items():
         v = "|".join(vals)
         partes.append(f'nwr(area.c)["name"]["{clave}"~"^({v})$"][!"website"][!"contact:website"][!"brand"][!"brand:wikidata"];')
-    q = f"""[out:json][timeout:150];
+    return f"""[out:json][timeout:{timeout_seg}];
 area["ISO3166-2"="US-NJ"]->.nj;
 rel["boundary"="administrative"]["admin_level"="6"]["name"~"^({regex}) County$"](area.nj);
 map_to_area->.c;
 ({chr(10).join(partes)});
 out center tags;"""
-    for servidor in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-                     "https://maps.mail.ru/osm/tools/overpass/api/interpreter"):
-        try:
-            t = http(servidor, data="data=" + urllib.parse.quote(q),
-                     headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=200)
-            el = json.loads(t).get("elements", [])
-            log(f"OpenStreetMap ({servidor.split('/')[2]}): {len(el)} negocios sin web")
-            return el
-        except Exception as e:  # noqa
-            log(f"[aviso] {servidor}: {type(e).__name__} {str(e)[:150]}")
-            time.sleep(5)
+
+
+def consultar_osm(q, timeout_http=220, reintentos_servidor=2):
+    """Consulta Overpass con reintentos y tolerancia a servidores lentos."""
+    for ronda in range(reintentos_servidor):
+        for servidor in SERVIDORES_OSM:
+            try:
+                # Tiempo de espera amplio para permitir respuestas lentas de Overpass
+                t = http(servidor, data="data=" + urllib.parse.quote(q),
+                         headers={"Content-Type": "application/x-www-form-urlencoded"},
+                         timeout=timeout_http, reintentos=1)
+                el = json.loads(t).get("elements", [])
+                if el:
+                    log(f"OpenStreetMap ({servidor.split('/')[2]}): {len(el)} negocios sin web")
+                    return el
+            except Exception as e:  # noqa
+                log(f"[aviso] {servidor} (intento {ronda + 1}): {type(e).__name__} {str(e)[:150]}")
+                time.sleep(3 * (ronda + 1))
     return []
+
+
+def buscar_osm():
+    # Intento 1: consultar todos los condados juntos con reintentos
+    q_global = query_osm_condados(CONDADOS, timeout_seg=180)
+    elementos = consultar_osm(q_global, timeout_http=220, reintentos_servidor=2)
+    if elementos:
+        return elementos
+
+    # Si la consulta global falla o expira por tiempos lentos, consultar por condado individual
+    log("[aviso] Consulta global lenta o sin resultados, reintentando por condado...")
+    vistos = set()
+    elementos = []
+    for condado in CONDADOS:
+        q_c = query_osm_condados([condado], timeout_seg=90)
+        sub = consultar_osm(q_c, timeout_http=120, reintentos_servidor=2)
+        for el in sub:
+            eid = f"{el.get('type', '')[0]}{el.get('id', '')}"
+            if eid not in vistos:
+                vistos.add(eid)
+                elementos.append(el)
+        time.sleep(2)  # Pausa breve entre condados
+    if elementos:
+        log(f"OpenStreetMap (total por condados): {len(elementos)} negocios sin web")
+    return elementos
 
 
 def ficha(el):
