@@ -1,0 +1,161 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 12,
+ "titulo": "Gran Final de Temporada 2",
+ "pregunta": "¿HABRÁ TEMPORADA 3?",
+ "descripcion": "El enfrentamiento definitivo en el muelle y el destino de la banda.",
+ "escenas": [
+  {
+   "fondo": "transicion",
+   "texto_grande": "GRAN FINAL TEMPORADA 2",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Gran Final: Todo se decide en el muelle bajo las estrellas.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "lineas": [
+    [
+     "fresa",
+     "Aquí es. El fin de la línea, Piña.",
+     "normal"
+    ],
+    [
+     "pina",
+     "O el comienzo de nuestra verdadera libertad.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "coco",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "platano",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "coco",
+     "Ríndanse, Fresa y Piña. ¡Están rodeados por toda la fuerza policial!",
+     "enojado"
+    ],
+    [
+     "platano",
+     "Y yo tengo las llaves del camión de escape. ¡Ups!",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "¿Qué hacemos ahora, jefe?",
+     "nervioso"
+    ],
+    [
+     "pina",
+     "Pisamos a fondo y nos despedimos de esta ciudad de jugos.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "persecucion",
+   "personajes": [
+    [
+     "fresa",
+     320,
+     920,
+     1.25
+    ],
+    [
+     "pina",
+     760,
+     900,
+     1.3
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "¡Nos vemos en la próxima temporada!",
+     "picara"
+    ],
+    [
+     "pina",
+     "Si los comentarios quieren más caos...",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Fin de la temporada dos. Deja tu comentario si quieres la tercera temporada.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "final_personajes": [
+  "fresa",
+  "pina"
+ ],
+ "cierre": "FIN DE LA TEMPORADA 2"
+}

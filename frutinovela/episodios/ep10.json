@@ -1,0 +1,131 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 10,
+ "titulo": "La Traición del Plátano",
+ "pregunta": "¿FUE EL PLÁTANO?",
+ "descripcion": "¿El plátano vendió la ubicación de Fresa y Piña al cartel?",
+ "escenas": [
+  {
+   "fondo": "transicion",
+   "texto_grande": "CAPITULO 10",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Capítulo 10: La duda destruye la banda desde adentro.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "platano",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "Explícame por qué el detective Coco tenía tu número marcado en su oficina, Plátano.",
+     "enojado"
+    ],
+    [
+     "platano",
+     "¡Yo solo le vendía fruta fresca! ¡Te lo juro por mi cáscara!",
+     "nervioso"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "coco",
+     "El plátano firmó su confesión esta mañana. Todo era parte del plan para atraparlos a los tres.",
+     "picara"
+    ],
+    [
+     "pina",
+     "Si le pasa algo a Fresa... te juro que no quedará una sola manzana entera en esta comisaría.",
+     "enojado"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "platano",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "Se acabó el juego, amigo. O nos dices dónde está el escondite secreto o...",
+     "enojado"
+    ],
+    [
+     "platano",
+     "¡Esperen! ¡El escondite no es de Coco... es de la Sandía!",
+     "triste"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "¿La Sandía? ¿El capo oculto? Mañana en Frutas del Crimen.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "final_personajes": [
+  "fresa",
+  "platano"
+ ],
+ "cierre": "CONTINUARA..."
+}

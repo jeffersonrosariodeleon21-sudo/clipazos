@@ -1,0 +1,132 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 11,
+ "titulo": "El Secreto de la Sandía",
+ "pregunta": "¿QUIÉN ES LA SANDÍA?",
+ "descripcion": "Fresa y Piña descubren quién está detrás de toda la red criminal.",
+ "escenas": [
+  {
+   "fondo": "transicion",
+   "texto_grande": "CAPITULO 11",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Capítulo 11: Las piezas del rompecabezas encajan de la peor manera.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "pina",
+     "La Sandía controla el puerto, la policía y el mercado negro de jugos.",
+     "normal"
+    ],
+    [
+     "fresa",
+     "Y pensar que creímos que éramos los criminales más listos de la ciudad.",
+     "triste"
+    ]
+   ]
+  },
+  {
+   "fondo": "persecucion",
+   "personajes": [
+    [
+     "coco",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "coco",
+     "¡Alto ahí! La Sandía ordenó que los traigan vivos... o exprimidos.",
+     "enojado"
+    ],
+    [
+     "pina",
+     "¡Pues dile a tu jefe que nos alcance si puede!",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "platano",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "lineas": [
+    [
+     "platano",
+     "Tengo el mapa del depósito central. Aquí es donde guardan el diamante original.",
+     "normal"
+    ],
+    [
+     "fresa",
+     "Es una trampa. Pero iremos de todos modos.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "El golpe final se acerca. No te pierdas el gran cierre mañana.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "final_personajes": [
+  "fresa",
+  "platano"
+ ],
+ "cierre": "CONTINUARA..."
+}

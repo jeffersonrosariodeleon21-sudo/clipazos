@@ -1,0 +1,129 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 9,
+ "titulo": "La Sombra del Cartel",
+ "pregunta": "¿QUIÉN ES EL NUEVO JEFE?",
+ "descripcion": "¿Quién es el misterioso jefe que persigue a Fresa y Piña?",
+ "escenas": [
+  {
+   "fondo": "transicion",
+   "texto_grande": "TEMPORADA 2: NUEVOS PELIGROS",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Temporada 2: Las vacaciones duraron poco. Alguien más reclama el territorio.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "pina",
+     "Pensé que habíamos dejado atrás a la policía y a los mafiosos.",
+     "normal"
+    ],
+    [
+     "fresa",
+     "Pues mira el sobre que acaban de deslizar bajo la puerta.",
+     "nervioso"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "platano",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "coco",
+     "¿Dices que viste a Fresa en el muelle norte?",
+     "enojado"
+    ],
+    [
+     "platano",
+     "Sí, detective Coco. Y no iban solos... un camión blindado los acompañaba.",
+     "nervioso"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "pina",
+   "lineas": [
+    [
+     "pina",
+     "El mensaje dice que el verdadero dueño del diamante nunca fue el Coco.",
+     "triste"
+    ],
+    [
+     "fresa",
+     "¿Entonces quién demonios nos contrató?",
+     "enojado"
+    ]
+   ]
+  },
+  {
+   "fondo": "final",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Capítulo 9 terminado. ¿Quién es el nuevo jefe? Descúbrelo mañana.",
+     "normal"
+    ]
+   ]
+  }
+ ],
+ "final_personajes": [
+  "fresa",
+  "pina"
+ ],
+ "cierre": "CONTINUARA..."
+}
