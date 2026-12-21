@@ -14,6 +14,46 @@
    "nombre": "Heaven Spa",
    "estado": "propuesto",
    "fecha": "2026-12-18"
+  },
+  "n13432928156": {
+   "nombre": "Franklin Towing",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n1749228798": {
+   "nombre": "Twin Towers Service Station",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n4305878191": {
+   "nombre": "Great Smiles of Elizabeth",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n5850086486": {
+   "nombre": "The Luchy's Style Beauty Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n5884713471": {
+   "nombre": "Dzemaludin Harba Family Dentistry",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n6192834712": {
+   "nombre": "Ecco Nails & Spa",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n6192834716": {
+   "nombre": "Family Hair Care",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n6778428357": {
+   "nombre": "Allendale Barber Shop",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
   }
  },
  "dias": [
@@ -21,6 +61,11 @@
    "fecha": "2026-12-18",
    "propuestos": 3,
    "posibles_restantes": 4086
+  },
+  {
+   "fecha": "2026-12-21",
+   "propuestos": 8,
+   "posibles_restantes": 4189
   }
  ]
 }
