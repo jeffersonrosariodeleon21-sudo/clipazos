@@ -105,7 +105,7 @@
   {
    "id": "26122022350",
    "t": "2026-12-20T22:35:38.568366+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Cazaclips",
    "que": "Ajustar las ponderaciones en streamers.json para priorizar a IlloJuan (puntaje 1.52) y Vegetta777 (1.50), reduciendo la frecuencia de Jynxzi (0.60) y Westcol (0.24).",
    "por_que": "el consejo cree que debes aprobarlo: Reducir el peso de todos los streamers disminuye la probabilidad de clips virales de los top, lo cual podría afectar las vistas y el negocio.",
@@ -256,21 +256,34 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-21 15:20",
+   "resumen": "Los bots en GitHub Actions siguen operando correctamente y sin costos. Noté que la PC con MetaTrader lleva 2 horas sin emitir latido, por lo que requieres encenderla para reanudar Trading Master; mientras tanto, apliqué una mejora a Socio para refinar la captura de prospectos locales para JR Web Studio.\n🆓 Le encargué a Gemini (gratis): Cazaclips: Ajustar las ponderaciones en streamers.json para priorizar a IlloJuan (puntaje 1.52) y Vegetta777 (1.50), reduciendo la frecuencia de Jynxzi (0.60) y Westcol (0.24).; Socio (clientes para JR Web Studio): Mejorar los filtros y validaciones de búsqueda de negocios locales en socio/buscador.py para evitar prospectos repetidos y maximizar la detección de clientes sin sitio web.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar la generación de guiones y llamadas a la acción en guia/guia.py para incluir nuevos enfoques persuasivos orientados a la venta de la guía de IA en Hotmart.\n📌 Para ti: Trading Master: Revisar si la PC o MetaTrader se apagaron, ya que el último latido se registró hace 2 horas.",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797818823,
-  "reporte": "Tus bots en GitHub Actions siguen operando según lo programado, pero la PC con MetaTrader (Trading Master) lleva 6 horas sin enviar latido. Apliqué una mejora en Socio para reforzar la búsqueda de clientes y le encargué a Gemini ampliar los rubros de negocios locales para JR Web Studio.\n✅ Mejoré: Socio (clientes para JR Web Studio): Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir los nichos de búsqueda de negocios locales (gimnasios, clínicas dentales, talleres mecánicos y jardinería) para multiplicar los prospectos sin sitio web.\n📌 Para ti: Trading Master: Avisar a Jeff que su PC o MetaTrader parecen apagados o sin conexión a internet."
+  "t": 1797884429,
+  "reporte": "Los bots en GitHub Actions siguen operando correctamente y sin costos. Noté que la PC con MetaTrader lleva 2 horas sin emitir latido, por lo que requieres encenderla para reanudar Trading Master; mientras tanto, apliqué una mejora a Socio para refinar la captura de prospectos locales para JR Web Studio.\n🆓 Le encargué a Gemini (gratis): Cazaclips: Ajustar las ponderaciones en streamers.json para priorizar a IlloJuan (puntaje 1.52) y Vegetta777 (1.50), reduciendo la frecuencia de Jynxzi (0.60) y Westcol (0.24).; Socio (clientes para JR Web Studio): Mejorar los filtros y validaciones de búsqueda de negocios locales en socio/buscador.py para evitar prospectos repetidos y maximizar la detección de clientes sin sitio web.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar la generación de guiones y llamadas a la acción en guia/guia.py para incluir nuevos enfoques persuasivos orientados a la venta de la guía de IA en Hotmart.\n📌 Para ti: Trading Master: Revisar si la PC o MetaTrader se apagaron, ya que el último latido se registró hace 2 horas."
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
-  "2026-12-20",
-  "2026-12-20",
-  "2026-12-20",
-  "2026-12-20"
+  "2026-12-21",
+  "2026-12-21",
+  "2026-12-21"
  ],
  "ordenes_resultado": {
   "j1797708304784": {
