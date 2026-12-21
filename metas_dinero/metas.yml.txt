@@ -1,0 +1,30 @@
+name: metas_dinero
+
+on:
+  schedule:
+    - cron: '0 9 * * *'   # Cada día a las 09:00 UTC
+  workflow_dispatch:
+
+jobs:
+  pausa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          # No hay dependencias externas para este bot
+
+      - name: Ejecutar bot de metas de dinero
+        env:
+          # Variables de entorno que el bot pueda necesitar
+          # (por ejemplo, NTFY_TOPIC para notificaciones)
+        run: |
+          python metas_dinero/metas.py
