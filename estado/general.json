@@ -35,6 +35,15 @@
    "que": "Agregar tiempo límite máximo y manejo de excepciones en la descarga de noticias para evitar ejecuciones colgadas.",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Agregar tiempo límite máximo y manejo de excepciones en la descarga de noticias para evitar ejecuciones colgadas. (lo escribió Aider/openai/glm-4.7-flash; consejo 5/5 a favor)"
+  },
+  {
+   "id": "26122102071",
+   "t": "2026-12-21T02:07:03.628974+00:00",
+   "fecha": "2026-12-20",
+   "bot": "Socio (clientes para JR Web Studio)",
+   "que": "Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)"
   }
  ],
  "pendientes": [
@@ -233,17 +242,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-20 21:07",
+   "resumen": "Tus bots en GitHub Actions siguen operando según lo programado, pero la PC con MetaTrader (Trading Master) lleva 6 horas sin enviar latido. Apliqué una mejora en Socio para reforzar la búsqueda de clientes y le encargué a Gemini ampliar los rubros de negocios locales para JR Web Studio.\n✅ Mejoré: Socio (clientes para JR Web Studio): Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir los nichos de búsqueda de negocios locales (gimnasios, clínicas dentales, talleres mecánicos y jardinería) para multiplicar los prospectos sin sitio web.\n📌 Para ti: Trading Master: Avisar a Jeff que su PC o MetaTrader parecen apagados o sin conexión a internet.",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797806138,
-  "reporte": "Tus bots operan con estabilidad en GitHub Actions y la cuenta de trading en tu PC mantiene su saldo seguro en $10,043.60 sin posiciones abiertas. Optimicé las ponderaciones de streamers en Cazaclips para darle más relevancia a los creadores con mejor rendimiento como IlloJuan y Vegetta777, y puse a Gemini a ampliar la prospección de clientes locales para JR Web Studio.\n❓ Te pregunté: Cazaclips: Ajustar las ponderaciones en streamers.json para priorizar a IlloJuan (puntaje 1.52) y Vegetta777 (1.50), reduciendo la frecuencia de Jynxzi (0.60) y Westcol (0.24).\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Ampliar los criterios de búsqueda en el detector de negocios locales para incluir clínicas dentales y talleres mecánicos sin sitio web responsivo.\n📌 Para ti: Trading Master: Informar a Jeff que Trading Master se encuentra en pausa de fin de semana con saldo constante en $10,043.60 y cero riesgo activo."
+  "t": 1797818823,
+  "reporte": "Tus bots en GitHub Actions siguen operando según lo programado, pero la PC con MetaTrader (Trading Master) lleva 6 horas sin enviar latido. Apliqué una mejora en Socio para reforzar la búsqueda de clientes y le encargué a Gemini ampliar los rubros de negocios locales para JR Web Studio.\n✅ Mejoré: Socio (clientes para JR Web Studio): Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir los nichos de búsqueda de negocios locales (gimnasios, clínicas dentales, talleres mecánicos y jardinería) para multiplicar los prospectos sin sitio web.\n📌 Para ti: Trading Master: Avisar a Jeff que su PC o MetaTrader parecen apagados o sin conexión a internet."
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-20",
   "2026-12-20",
   "2026-12-20",
   "2026-12-20"
