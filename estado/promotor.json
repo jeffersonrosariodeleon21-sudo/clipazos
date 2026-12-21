@@ -65,7 +65,7 @@
    "ab": "A",
    "hora": 14,
    "post_id": "6b26d242544619e160b5cb63",
-   "vistas": null
+   "vistas": 7.0
   },
   {
    "fecha": "2026-12-20",
@@ -92,13 +92,26 @@
    "hora": null,
    "post_id": null,
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-21",
+   "nicho": "barberia",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Is your barbershop *losing* clients?",
+   "voz": 0.9863013698630136,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261221-1715/jrwebstudio-barberia-en-20261221.mp4",
+   "ab": null,
+   "hora": 12,
+   "post_id": "6b29a53c715798936f808588",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "es",
+ "ultimo_idioma": "en",
  "ab": {
   "A": {
-   "videos": 0,
-   "vistas": 0
+   "videos": 1,
+   "vistas": 7.0
   },
   "B": {
    "videos": 0,
