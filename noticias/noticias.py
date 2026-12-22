@@ -132,7 +132,8 @@ def leer_fuentes(horas):
     noticias = []
     for nombre, url in FUENTES.items():
         try:
-            r = requests.get(url, headers=UA, timeout=15)
+            # Timeout de conexión (10s) y lectura (30s) para evitar cancelaciones
+            r = requests.get(url, headers=UA, timeout=(10, 30))
             r.raise_for_status()
             feed = feedparser.parse(r.content)
         except Exception as e:
@@ -181,7 +182,8 @@ def publicar(webhook, n, rol=None):
     datos = {"content": contenido.strip(), "embeds": [embed],
              "allowed_mentions": {"users": USUARIOS, "roles": ROLES}}
     for _ in range(3):
-        r = requests.post(webhook, json=datos, timeout=20)
+        # Timeout de conexión (10s) y lectura (30s) para evitar cancelaciones
+        r = requests.post(webhook, json=datos, timeout=(10, 30))
         if r.status_code == 429:
             time.sleep(float(r.json().get("retry_after", 2)) + 0.5)
             continue
