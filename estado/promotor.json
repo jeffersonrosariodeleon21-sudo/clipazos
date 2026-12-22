@@ -78,7 +78,7 @@
    "ab": "B",
    "hora": 12,
    "post_id": "6b2823f11ade8fa540b76d01",
-   "vistas": null
+   "vistas": 3.0
   },
   {
    "fecha": "2026-12-20",
@@ -105,17 +105,30 @@
    "hora": 12,
    "post_id": "6b29a53c715798936f808588",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-22",
+   "nicho": "taller",
+   "idioma": "es",
+   "modo": "si",
+   "gancho": "¿Tu taller mecánico pierde *autos* diarios?",
+   "voz": 0.9385964912280702,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261222-1533/jrwebstudio-taller-es-20261222.mp4",
+   "ab": "A",
+   "hora": 12,
+   "post_id": "6b2adf04e4cc67a486b9657b",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "en",
+ "ultimo_idioma": "es",
  "ab": {
   "A": {
    "videos": 1,
    "vistas": 7.0
   },
   "B": {
-   "videos": 0,
-   "vistas": 0
+   "videos": 1,
+   "vistas": 3.0
   }
  },
  "horas": {}
