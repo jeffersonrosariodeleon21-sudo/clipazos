@@ -51,8 +51,17 @@
    "fecha": "2026-12-21",
    "bot": "Radar (noticias)",
    "que": "Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias.",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias. (lo escribió Aider/openai/glm-4.7-flash; consejo 5/5 a favor)"
+  },
+  {
+   "id": "26122218021",
+   "t": "2026-12-22T18:02:35.833725+00:00",
+   "fecha": "2026-12-22",
+   "bot": "Socio (clientes para JR Web Studio)",
+   "que": "Incorporar nuevos sectores comerciales de alto valor por cliente (roofing, mudanzas y talleres de detallado) en las consultas de búsqueda de negocios sin sitio web",
+   "estado": "hecho",
+   "detalle": "Se agregaron categorías de alto valor comercial (roofing/techadores, empresas de mudanzas y talleres de auto detailing) a las consultas de OpenStreetMap y al mapeo de tipos de negocio con puntaje prioritario (5 puntos), para captar prospectos con mayor ticket promedio que tienen más solvencia para c (lo escribió Gemini/gemini-flash-latest; consejo 5/5 a favor)"
   }
  ],
  "pendientes": [
@@ -332,23 +341,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-22 13:02",
+   "resumen": "Tus bots en la nube continúan operando con total normalidad y sin costo, pero Trading Master lleva 6 horas sin enviar señal desde tu computadora. Para acelerar las metas de dinero, amplié los rubros de búsqueda en Socio con negocios de alto presupuesto y puse a Gemini a renovar los guiones de venta de tu guía en TikTok.\n✅ Mejoré: Socio (clientes para JR Web Studio): Incorporar nuevos sectores comerciales de alto valor por cliente (roofing, mudanzas y talleres de detallado) en las consultas de búsqueda de negocios sin sitio web\n🆓 Le encargué a Gemini (gratis): Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar y diversificar la biblioteca de ganchos y llamados a la acción de los guiones diarios de TikTok enfocados en cómo crear bots con IA sin programar\n📌 Para ti: Trading Master: Revisar que tu PC y MetaTrader estén encendidos y conectados a internet",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797911844,
-  "reporte": "Tus bots en GitHub Actions continúan operando con normalidad y sin generar costos. Detecté que la PC con Trading Master lleva 6 horas sin emitir latido, por lo que requiere verificación en tu equipo local. Optimicé el control de tiempos de espera en el bot de noticias y envié a Gemini a ampliar los nichos de búsqueda para captar más clientes para JR Web Studio.\n✅ Mejoré: Radar (noticias): Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Incorporar nuevos nichos de negocios locales (veterinarias, talleres mecánicos y contadores) y refinar los filtros para identificar negocios sin sitio web.\n📌 Para ti: Trading Master: Avisar a Jeff sobre la falta de latido de Trading Master desde hace 6 horas."
+  "t": 1797962555,
+  "reporte": "Tus bots en la nube continúan operando con total normalidad y sin costo, pero Trading Master lleva 6 horas sin enviar señal desde tu computadora. Para acelerar las metas de dinero, amplié los rubros de búsqueda en Socio con negocios de alto presupuesto y puse a Gemini a renovar los guiones de venta de tu guía en TikTok.\n✅ Mejoré: Socio (clientes para JR Web Studio): Incorporar nuevos sectores comerciales de alto valor por cliente (roofing, mudanzas y talleres de detallado) en las consultas de búsqueda de negocios sin sitio web\n🆓 Le encargué a Gemini (gratis): Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar y diversificar la biblioteca de ganchos y llamados a la acción de los guiones diarios de TikTok enfocados en cómo crear bots con IA sin programar\n📌 Para ti: Trading Master: Revisar que tu PC y MetaTrader estén encendidos y conectados a internet"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
-  "2026-12-21",
-  "2026-12-21",
-  "2026-12-21",
-  "2026-12-21",
-  "2026-12-21",
-  "2026-12-21"
+  "2026-12-22"
  ],
  "ordenes_resultado": {
   "j1797708304784": {
