@@ -71,6 +71,15 @@
    "que": "Actualizar los pesos de selección de streamers en streamers.json según el análisis reciente de Lentes",
    "estado": "hecho",
    "detalle": "Aumento el peso de selección de Westcol de 0.25 a 1.5 en streamers.json para priorizar a uno de los streamers con mayor potencial de viralidad en la comunidad hispana, maximizando las probabilidades de obtener más reproducciones y seguidores. (lo escribió Gemini/gemini-3.5-flash; consejo 4/4 a favor)"
+  },
+  {
+   "id": "26122223551",
+   "t": "2026-12-22T23:55:03.248155+00:00",
+   "fecha": "2026-12-22",
+   "bot": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
+   "que": "Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)"
   }
  ],
  "pendientes": [
@@ -378,17 +387,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-22 18:55",
+   "resumen": "Tus bots en GitHub Actions siguen operando con normalidad y sin costo alguno. Tu computadora con MetaTrader (Trading Master) lleva 6 horas sin enviar latido, por lo que convendría verificar que esté encendida. He optimizado los ganchos del bot de la guía para atraer compradores en Hotmart y puse a Gemini a generar argumentos de venta más persuasivos para los clientes de JR Web Studio.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Agregar en los reportes de auditoría una estimación de clientes y ventas que el negocio pierde al mes por no tener sitio web móvil ni presencia en Google Maps.\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader 5 se encuentren encendidos y con conexión a internet.",
+   "pensó": "Gemini/gemini-3.8-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797972890,
-  "reporte": "Tus bots en la nube siguen operando con total estabilidad y sin costo alguno, pero MetaTrader en tu PC lleva 6 horas sin enviar latido. Actualicé los pesos de los streamers en Cazaclips con los últimos datos de vistas para asegurar más reproducciones, y puse a Gemini a reforzar los llamados a la acción de Promotor para atraer clientes a JR Web Studio.\n✅ Mejoré: Cazaclips: Actualizar los pesos de selección de streamers en streamers.json según el análisis reciente de Lentes\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Reforzar los cierres y llamados a la acción (CTA) en los guiones de video para JR Web Studio\n📌 Para ti: Trading Master: Avisar a Jeff que verifique su computadora y abra MetaTrader\n⏸ No hice: Cazaclips: Actualizar los pesos de los streamers con las métricas más recientes del analista → mañana (ese bot ya cambió hoy; primero hay que medir)"
+  "t": 1797983703,
+  "reporte": "Tus bots en GitHub Actions siguen operando con normalidad y sin costo alguno. Tu computadora con MetaTrader (Trading Master) lleva 6 horas sin enviar latido, por lo que convendría verificar que esté encendida. He optimizado los ganchos del bot de la guía para atraer compradores en Hotmart y puse a Gemini a generar argumentos de venta más persuasivos para los clientes de JR Web Studio.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Agregar en los reportes de auditoría una estimación de clientes y ventas que el negocio pierde al mes por no tener sitio web móvil ni presencia en Google Maps.\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader 5 se encuentren encendidos y con conexión a internet."
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-22",
   "2026-12-22",
   "2026-12-22"
  ],
