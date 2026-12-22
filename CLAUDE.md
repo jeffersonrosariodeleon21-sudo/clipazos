@@ -18,6 +18,20 @@ Si un trabajo necesita algo de esto, comenta en el issue qué hace falta y por q
   (`estado/pausa.json`) ni este archivo. Eso solo lo cambia Jeff (o Claude cuando Jeff lo pide en el chat).
 - Si ves que el General se repite, se equivoca seguido o pide cosas raras, avísalo en el issue para la reunión semanal.
 
+## Ahorrar tokens (Jeff lo pidió el 22 dic 2026)
+- **Mapa primero.** No leas archivos grandes enteros. Si no existe `.mapa/`, corre `bash mapa/mapa.sh` (gratis, sin IA) y usa:
+  `.mapa/bin/graphify outline ARCHIVO` (sus partes con número de línea), `callers FUNCION` (quién la usa) o
+  `query "pregunta"`. Después lee solo esas líneas. El mapa orienta; antes de cambiar algo, lee esa parte del código.
+  Si cambiaste mucho código, vuelve a correr `bash mapa/mapa.sh`.
+- **IAs gratis primero.** Claude planea, hace lo difícil y revisa. Los trabajos medianos (cambios claros en 1 a 3 archivos
+  de un bot) se los encarga a Gemini: abre un issue con la etiqueta `gemini` que diga qué hacer, en qué archivos y cómo
+  saber que quedó bien, y lánzalo con `gh workflow run gemini.yml -f issue=NUMERO -f cola=si`. Un encargo, un trabajo.
+- Claude lo hace directo si toca `.github/`, `general/`, `mapa/` o este archivo, si es urgente, si Gemini ya falló,
+  o si explicarlo cuesta más que hacerlo.
+- Revisa lo que hizo Gemini mirando solo el cambio (`git show`), no todo el archivo.
+- Si se acaba la cuota gratis del día, el trabajo queda abierto y se reintenta solo cada mañana.
+- Nada de esto cambia los permisos: lo que necesita el Sí de Jeff tampoco se le encarga a Gemini.
+
 ## Cómo trabajar
 - Cada bot nuevo: su script en una carpeta propia + su workflow en `.github/workflows/`, con el job `pausa`
   (botón de pánico de la Torre) igual que los demás, y avisos al teléfono por ntfy (`NTFY_TOPIC`).

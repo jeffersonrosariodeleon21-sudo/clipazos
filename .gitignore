@@ -7,3 +7,5 @@ salida_campana/
 salida_cotizaciones/
 salida_plantillas/
 .aider*
+.mapa/
+graphify-out/

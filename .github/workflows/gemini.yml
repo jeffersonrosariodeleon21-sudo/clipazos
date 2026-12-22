@@ -33,12 +33,14 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - run: |
           pausa=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
           [ "$pausa" = true ] && exit 0
-          sig=$(gh api "repos/${{ github.repository }}/issues?labels=plan-30&state=open&per_page=100" \
-            -q '[.[] | select([.labels[].name] | index("intentado") | not) | .number] | sort | .[0] // empty')
-          [ -n "$sig" ] && gh workflow run gemini.yml -R "${{ github.repository }}" --ref main -f issue="$sig" -f cola=si || echo "Nada pendiente"
+          sig=$(bash mapa/siguiente.sh)
+          [ -n "$sig" ] && gh workflow run gemini.yml -R "$GITHUB_REPOSITORY" --ref main -f issue="$sig" -f cola=si || echo "Nada pendiente"
 
   pausa:
     # Botón de pánico de la Torre
@@ -48,8 +50,13 @@ jobs:
       pausa: ${{ steps.p.outputs.pausa }}
     steps:
       - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.inputs.issue }}
         run: |
           v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          # Si el trabajo ya se hizo (issue cerrado), no se repite
+          if [ -n "$ISSUE" ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" -q .state 2>/dev/null)" = closed ]; then v=true; fi
           echo "pausa=$v" >> "$GITHUB_OUTPUT"
 
   gemini:
@@ -89,6 +96,13 @@ jobs:
         continue-on-error: true
         run: aider --version 2>/dev/null || { pipx install "aider-chat==0.86.2" --python "$(which python)" >/dev/null 2>&1 && aider --version; } || echo "Sin Aider"
 
+      - name: Mapa del proyecto (Graphify, gratis y sin IA)
+        continue-on-error: true   # si el mapa falla, se trabaja como siempre
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ""
+        run: bash mapa/mapa.sh
+
       - name: Leer la tarea
         run: |
           gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" -q '"# " + .title + "\n\n" + .body' > /tmp/tarea.md
@@ -110,7 +124,10 @@ jobs:
           Primero lee CLAUDE.md: sus reglas también son para ti y no se pueden romper.
           La tarea está al final de este mensaje (después de "TAREA:"). Hazla cambiando solo los archivos necesarios.
           Reglas extra:
-          - No toques .github/, general/, fuentes/, estado/, CLAUDE.md ni GEMINI.md (se rechazan solos).
+          - Para gastar menos cuota, no leas archivos grandes enteros. Busca primero en el mapa del proyecto:
+            .mapa/bin/graphify outline ARCHIVO (sus partes con número de línea), .mapa/bin/graphify callers FUNCION
+            (quién la usa). Luego lee solo esas líneas. Si el mapa no existe, trabaja normal.
+          - No toques .github/, general/, fuentes/, estado/, mapa/, CLAUDE.md ni GEMINI.md (se rechazan solos).
           - No borres archivos. No pongas claves ni contraseñas en archivos.
           - No uses git (ni commit ni push): este robot revisa y sube tus cambios.
           - Si un bot nuevo necesita su workflow, escríbelo como CARPETA/NOMBRE.yml.txt (no en .github/), con el job
@@ -126,6 +143,7 @@ jobs:
             echo "Probando $m"
             if timeout 30m gemini -m "$m" --yolo -p "$(cat /tmp/prompt.txt)" > /tmp/gemini.txt 2>/tmp/gemini_err.txt; then ok=si; break; fi
             grep -E "critical error" /tmp/gemini_err.txt | tail -1
+            if grep -q "daily quota\|exhausted\|exceeded" /tmp/gemini_err.txt; then touch /tmp/cuota; fi   # Aider borra este archivo después
             git checkout -- . 2>/dev/null; git clean -fdq 2>/dev/null
             grep -q "per minute\|retry in" /tmp/gemini_err.txt && sleep 70
           done
@@ -143,7 +161,7 @@ jobs:
             || { [ -n "$CLOUDFLARE_AI_TOKEN" ] && probar Cloudflare "openai/@cf/openai/gpt-oss-120b" OPENAI_API_BASE="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/v1" OPENAI_API_KEY="$CLOUDFLARE_AI_TOKEN"; } || true
             rm -rf .aider* 2>/dev/null
           fi
-          if [ "$ok" != si ] && grep -q "daily quota\|exhausted\|exceeded" /tmp/gemini_err.txt; then
+          if [ "$ok" != si ] && [ -f /tmp/cuota ]; then
             echo "Gemini sin cuota gratis por ahora" > /tmp/sin_cuota
           fi
           tail -40 /tmp/gemini.txt
@@ -162,7 +180,7 @@ jobs:
             gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY"; exit 0
           fi
           motivo=""
-          prohibidos=$(echo "$cambios" | grep -E '^\.github/|^\.git/|^general/|^fuentes/|^estado/|^CLAUDE\.md$|^GEMINI\.md$|\.\.' || true)
+          prohibidos=$(echo "$cambios" | grep -E '^\.github/|^\.git/|^general/|^fuentes/|^estado/|^mapa/|^CLAUDE\.md$|^GEMINI\.md$|\.\.' || true)
           [ -n "$prohibidos" ] && motivo="tocó archivos que no puede tocar: $prohibidos"
           borrados=$(git diff --cached --name-only --diff-filter=D)
           [ -n "$borrados" ] && motivo="$motivo quería borrar: $borrados"
@@ -188,8 +206,8 @@ jobs:
           if grep -q . /tmp/sin_cuota 2>/dev/null; then echo "Sin cuota: sigue mañana"; exit 0; fi
           gh label create intentado -R "$GITHUB_REPOSITORY" --color cccccc --description "Ya se trabajó" 2>/dev/null || true
           gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/labels" -f 'labels[]=intentado' >/dev/null 2>&1 || true
-          sig=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=plan-30&state=open&per_page=100" \
-            -q '[.[] | select([.labels[].name] | index("intentado") | not) | .number] | sort | .[0] // empty')
+          git checkout -q HEAD -- mapa   # la versión del repositorio, no la que haya tocado Gemini
+          sig=$(bash mapa/siguiente.sh "$ISSUE")
           [ -n "$sig" ] && gh workflow run gemini.yml -R "$GITHUB_REPOSITORY" --ref main -f issue="$sig" -f cola=si || echo "Terminé la fila"
 
       - name: Avisar al teléfono

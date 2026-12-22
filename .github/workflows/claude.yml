@@ -87,6 +87,14 @@ jobs:
         run: |
           echo "Falta el secreto CLAUDE_CODE_OAUTH_TOKEN; el issue numero $ISSUE queda para la reunion semanal con Claude."
 
+      - name: Mapa del proyecto (Graphify, gratis y sin IA)
+        if: env.T != ''
+        continue-on-error: true   # si el mapa falla, se trabaja como siempre
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ""
+        run: bash mapa/mapa.sh
+
       - name: Claude trabaja
         if: env.T != ''
         uses: anthropics/claude-code-action@v1
@@ -97,6 +105,7 @@ jobs:
           prompt: |
             Eres Claude trabajando para Jeff en su repositorio de bots. Lee CLAUDE.md y síguelo al pie de la letra.
             Haz el trabajo del issue #${{ env.ISSUE }}. Léelo con sus comentarios: `gh issue view ${{ env.ISSUE }} --comments`.
+            Para gastar menos, busca primero en el mapa del proyecto (sección "Ahorrar tokens" de CLAUDE.md).
             Configura git con: git config user.name "Claude"; git config user.email "noreply@anthropic.com".
             Al terminar: sube los cambios a main (git pull --rebase antes de git push), comenta en el issue
             en español sencillo qué hiciste y qué debe hacer Jeff, y ciérralo (`gh issue close`).
