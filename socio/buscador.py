@@ -47,12 +47,14 @@ TIPOS = {
              "car_detailing": 5, "auto_repair": 5, "mechanic": 5, "hardware": 3, "locksmith": 4,
              "beauty_salon": 5, "hair_salon": 5, "nail_salon": 4, "spa": 4,
              "workshop": 5, "metal_construction": 5, "joinery": 5, "cabinet_maker": 5,
-             "upholsterer": 4, "auto_body": 5, "dental_clinic": 5, "dentist": 5},
+             "upholsterer": 4, "auto_body": 5, "dental_clinic": 5, "dentist": 5,
+             "car_workshop": 5, "repair": 5, "body_repair": 5},
     "amenity": {"restaurant": 4, "cafe": 3, "fast_food": 3, "dentist": 5, "dental_clinic": 5, "car_wash": 4, "driving_school": 3,
                 "veterinary": 3, "ice_cream": 2, "gym": 3, "daycare": 3, "laundry": 3,
                 "mexican_restaurant": 4, "colombian_restaurant": 4, "peruvian_restaurant": 4,
                 "salvadoran_restaurant": 4, "dominican_restaurant": 4, "cuban_restaurant": 4,
-                "puerto_rican_restaurant": 4, "latin_restaurant": 4, "pupuseria": 4, "taqueria": 4},
+                "puerto_rican_restaurant": 4, "latin_restaurant": 4, "pupuseria": 4, "taqueria": 4,
+                "doctors": 5, "clinic": 5, "dentists": 5},
     "craft": {"electrician": 5, "plumber": 5, "hvac": 5, "carpenter": 4, "painter": 4, "roofer": 5,
               "photographer": 3, "caterer": 3, "cleaning": 5, "contractor": 5, "landscaping": 5,
               "builder": 5, "handyman": 5, "masonry": 4, "flooring": 4, "paving": 4, "pest_control": 4,
@@ -60,9 +62,9 @@ TIPOS = {
               "roofing_contractor": 5, "plumbing_contractor": 5, "electrical_contractor": 5,
               "remodeling": 5, "home_improvement": 5, "deck_builder": 5, "siding": 5,
               "concrete": 4, "fence": 4, "paving_contractor": 4, "masonry_contractor": 4,
-              "workshop": 5, "blacksmith": 5},
+              "workshop": 5, "blacksmith": 5, "taller": 5, "mechanic": 5},
     "office": {"insurance": 3, "accountant": 4, "tax_advisor": 4, "lawyer": 3, "estate_agent": 3,
-               "architect": 4, "consulting": 3, "security": 3, "dental_clinic": 5},
+               "architect": 4, "consulting": 3, "security": 3, "dental_clinic": 5, "dentist": 5},
 }
 NOMBRE_TIPO = {"hairdresser": "peluquería", "beauty": "salón de belleza", "barber": "barbería", "nails": "uñas",
                "car_repair": "taller mecánico", "restaurant": "restaurante", "cafe": "cafetería", "fast_food": "comida rápida",
@@ -92,7 +94,9 @@ NOMBRE_TIPO = {"hairdresser": "peluquería", "beauty": "salón de belleza", "bar
                "workshop": "taller", "metal_construction": "taller de metal", "joinery": "taller de carpintería y ebanistería",
                "cabinet_maker": "ebanistería y talleres de muebles", "upholsterer": "tapicería",
                "auto_body": "taller de chapistería y pintura", "blacksmith": "herrería y taller",
-               "dentist": "dentista"}
+               "dentist": "dentista", "car_workshop": "taller mecánico", "repair": "taller de reparación",
+               "body_repair": "taller de carrocería", "doctors": "clínica médica", "clinic": "clínica",
+               "dentists": "dentista", "taller": "taller"}
 
 
 def log(*a):
