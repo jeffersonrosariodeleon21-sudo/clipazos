@@ -171,13 +171,16 @@ def limpio_ok(g):
 
 def guion(tema, gancho, est):
     previos = " | ".join(h.get("gancho_texto", "") for h in est["hechos"][-12:] if h.get("gancho_texto"))
-    p = ("Eres creador de contenido para TikTok. Haz el guion de UN reel de 20-25 segundos, solo texto grande en pantalla, para promocionar "
-         "una guía gratis llamada \"cómo creé mis bots con IA sin saber programar\". Habla en primera persona de Jeff, en español latino, sencillo.\n"
+    # Petición a Gemini orientada a captar público no técnico que busca automatizar tareas y negocios
+    p = ("Eres creador de contenido para TikTok experto en conversión. Haz el guion de UN reel de 20-25 segundos, solo texto grande en pantalla, "
+         "para promocionar la guía \"cómo creé mis bots con IA sin saber programar\", dirigida a personas sin conocimientos técnicos que quieren "
+         "automatizar sus tareas, proyectos o negocios digitales. Habla en primera persona de Jeff, en español latino, claro y convincente.\n"
          f"TEMA de hoy: {TEMAS[tema]}.\nGANCHO: empieza con {GANCHOS[gancho]}.\n"
-         'Devuelve SOLO JSON: {"gancho":"frase gancho (máx 10 palabras, resalta 1-2 palabras con *asteriscos*)",'
-         '"frases":["3 a 5 frases cortas (máx 12 palabras cada una) que cuentan la historia"],'
-         f'"cierre":"cierre invitando a comentar BOT para recibir la guía gratis","caption":"texto del post (máx 200 caracteres) que incluya \'{GUION_FIJO}\'",'
-         '"hashtags":["6 hashtags sin #"]}\n'
+         'Devuelve SOLO JSON: {"gancho":"frase gancho de alto impacto (máx 10 palabras, resalta 1-2 palabras clave con *asteriscos*)",'
+         '"frases":["3 a 5 frases cortas (máx 12 palabras cada una) que muestran lo accesible de automatizar procesos con IA sin programar"],'
+         f'"cierre":"llamado a la acción claro y persuasivo para comentar {GUION_FIJO.upper()} y recibir la guía paso a paso",'
+         f'"caption":"texto persuasivo del post (máx 200 caracteres) enfocado en automatización práctica para no programadores, incluyendo \'{GUION_FIJO}\'",'
+         '"hashtags":["6 hashtags de alta búsqueda sin # sobre automatizacion, negociosonline, nocode, emprendimiento, bots, ia"]}\n'
          "REGLAS: historias reales y generales, sin mostrar código. NO inventes ganancias, cifras de dinero ni promesas de dinero. "
          "NO menciones precios (la reserva de la guía es gratis). Nada de consejos financieros. No repitas estos ganchos usados: "
          f"{previos or 'ninguno'}." + P.sugerencias_virales("guia"))
@@ -190,11 +193,12 @@ def guion(tema, gancho, est):
             log("guion descartado (corto o con promesas de dinero)")
         except Exception as e:  # noqa
             log("gemini:", str(e)[:150])
-    return {"gancho": "No sé programar y tengo *bots* trabajando por mí",
-            "frases": [TEMAS[tema].split(": ", 1)[-1][:90], "Todo lo hice hablándole a una IA", "Sin código y sin pagar servidores"],
-            "cierre": "Comenta *BOT* y te paso la guía gratis",
-            "caption": f"Cómo creé mis bots con IA sin saber programar. {GUION_FIJO} y te paso la guía gratis.",
-            "hashtags": ["ia", "bots", "automatizacion", "sinprogramar", "emprender", "tiktokespanol"]}
+    # Guion de respaldo enfocado en automatización para principiantes
+    return {"gancho": "Aprende a crear tus propios *bots* sin saber programar",
+            "frases": [TEMAS[tema].split(": ", 1)[-1][:90], "Automatiza procesos hablando con la IA", "Cero código y listo para tus proyectos"],
+            "cierre": "Comenta *BOT* para enviarte la guía paso a paso",
+            "caption": f"Aprende a automatizar tus proyectos sin saber programar. {GUION_FIJO} y te envío la guía paso a paso.",
+            "hashtags": ["automatizacion", "negociosonline", "sinprogramar", "nocode", "emprendimiento", "inteligenciaartificial"]}
 
 
 # ---------------------------------------------------------------- video
@@ -284,11 +288,12 @@ def hora_post(hora):
 
 
 def texto_post(g):
+    # Etiquetas de búsqueda de alta intención para personas sin conocimientos técnicos
     tags = " ".join("#" + t.lstrip("#") for t in (g.get("hashtags") or [])[:8])
     cap = (g.get("caption") or "").strip()
     if GUION_FIJO.lower() not in cap.lower():
-        cap = f"{cap}\nGuía gratis: {GUION_FIJO}".strip()
-    return re.sub(r"[<>]", "", f"{cap}\n{tags}")[:2000]
+        cap = f"{cap}\nComenta {GUION_FIJO} para enviarte la guía y aprender a automatizar tus proyectos paso a paso.".strip()
+    return re.sub(r"[<>]", "", f"{cap}\n\n{tags}")[:2000]
 
 
 def publicar_en_buffer(video, g, cuando, borrador):
