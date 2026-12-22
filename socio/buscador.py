@@ -15,6 +15,7 @@ import re
 import time
 import urllib.error
 import urllib.parse
+import unicodedata
 import urllib.request
 import sys
 from datetime import datetime, timezone
@@ -153,6 +154,19 @@ def leer_estado():
     return e
 
 
+def normalizar(nombre):
+    """Nombre en minúsculas, sin acentos ni signos, para comparar: "José's 7-Eleven" -> "joses 7 eleven"."""
+    n = unicodedata.normalize("NFKD", nombre or "").encode("ascii", "ignore").decode().lower().replace("-", " ")
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", "", n)).strip()
+
+
+# Cadenas grandes: se comparan como palabras completas ("mobil" no descarta "Mobile Car Wash")
+CADENAS = re.compile(r"\b(walgreens|cvs|subway|mcdonalds?|starbucks|dunkin|7 ?eleven|target|walmart|costco|aldi|lidl|"
+                     r"trader joes?|whole foods|popeyes|wendys?|burger king|taco bell|dominos?|pizza hut|papa johns?|"
+                     r"chipotle|bank of america|chase bank|wells fargo|td bank|pnc|citibank|us postal|ups store|fedex|"
+                     r"wawa|sheetz|speedway|shell|bp|exxon|mobil|chevron)\b")
+
+
 def cargar_ids_existentes():
     """Carga IDs y nombres ya vistos o ya en lista para evitar prospectos repetidos."""
     ids = set()
@@ -161,7 +175,7 @@ def cargar_ids_existentes():
     for vid, info in estado.get("vistos", {}).items():
         ids.add(vid)
         if isinstance(info, dict) and info.get("nombre"):
-            nombres.add(info["nombre"].strip().lower())
+            nombres.add(normalizar(info["nombre"]))
     
     # También revisar lista.json si existe
     try:
@@ -171,7 +185,7 @@ def cargar_ids_existentes():
                 if item.get("id"):
                     ids.add(item["id"])
                 if item.get("nombre"):
-                    nombres.add(item["nombre"].strip().lower())
+                    nombres.add(normalizar(item["nombre"]))
     except Exception:
         pass
     return ids, nombres
@@ -417,22 +431,16 @@ def main():
     todos = [ficha(e) for e in buscar_osm()]
     
     # Filtrar repetidos por ID, nombre normalizado, sin nombre, o cadenas/franquicias comunes
-    cadenas_prohibidas = {"walgreens", "cvs", "subway", "mcdonald", "starbucks", "dunkin", "7-eleven", "7 eleven",
-                          "target", "walmart", "costco", "aldi", "lidl", "trader joe", "whole foods", "popeyes",
-                          "wendy", "burger king", "taco bell", "domino", "pizza hut", "papa john", "chipotle",
-                          "bank of america", "chase", "wells fargo", "td bank", "pnc", "citibank", "us postal",
-                          "ups store", "fedex", "wawa", "sheetz", "speedway", "shell", "bp", "exxon", "mobil", "chevron"}
-    
     filtrados = []
     for c in todos:
         nombre = c["nombre"]
         if not nombre or c["id"] in ids_vistos:
             continue
-        nombre_norm = re.sub(r'[^a-z0-9 ]', '', nombre.lower()).strip()
+        nombre_norm = normalizar(nombre)
         if not nombre_norm or nombre_norm in nombres_vistos:
             continue
         # Verificar si es cadena o franquicia grande
-        if any(cad in nombre_norm for cad in cadenas_prohibidas):
+        if CADENAS.search(nombre_norm):
             continue
         # Evitar nombres genéricos muy cortos o sospechosos
         if len(nombre_norm) < 3:
