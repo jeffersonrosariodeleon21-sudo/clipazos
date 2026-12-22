@@ -153,6 +153,30 @@ def leer_estado():
     return e
 
 
+def cargar_ids_existentes():
+    """Carga IDs y nombres ya vistos o ya en lista para evitar prospectos repetidos."""
+    ids = set()
+    nombres = set()
+    estado = leer_estado()
+    for vid, info in estado.get("vistos", {}).items():
+        ids.add(vid)
+        if isinstance(info, dict) and info.get("nombre"):
+            nombres.add(info["nombre"].strip().lower())
+    
+    # También revisar lista.json si existe
+    try:
+        if LISTA.exists():
+            lista = json.loads(LISTA.read_text())
+            for item in lista:
+                if item.get("id"):
+                    ids.add(item["id"])
+                if item.get("nombre"):
+                    nombres.add(item["nombre"].strip().lower())
+    except Exception:
+        pass
+    return ids, nombres
+
+
 # ---------------------------------------------------------------- 1) OpenStreetMap
 SERVIDORES_OSM = (
     "https://overpass-api.de/api/interpreter",
@@ -388,11 +412,38 @@ def guardar_lista(elegidos, hoy):
 
 def main():
     estado = leer_estado()
+    ids_vistos, nombres_vistos = cargar_ids_existentes()
     hoy = f"{datetime.now(NY):%Y-%m-%d}"
     todos = [ficha(e) for e in buscar_osm()]
-    todos = [c for c in todos if c["nombre"] and c["id"] not in estado["vistos"]]
+    
+    # Filtrar repetidos por ID, nombre normalizado, sin nombre, o cadenas/franquicias comunes
+    cadenas_prohibidas = {"walgreens", "cvs", "subway", "mcdonald", "starbucks", "dunkin", "7-eleven", "7 eleven",
+                          "target", "walmart", "costco", "aldi", "lidl", "trader joe", "whole foods", "popeyes",
+                          "wendy", "burger king", "taco bell", "domino", "pizza hut", "papa john", "chipotle",
+                          "bank of america", "chase", "wells fargo", "td bank", "pnc", "citibank", "us postal",
+                          "ups store", "fedex", "wawa", "sheetz", "speedway", "shell", "bp", "exxon", "mobil", "chevron"}
+    
+    filtrados = []
+    for c in todos:
+        nombre = c["nombre"]
+        if not nombre or c["id"] in ids_vistos:
+            continue
+        nombre_norm = re.sub(r'[^a-z0-9 ]', '', nombre.lower()).strip()
+        if not nombre_norm or nombre_norm in nombres_vistos:
+            continue
+        # Verificar si es cadena o franquicia grande
+        if any(cad in nombre_norm for cad in cadenas_prohibidas):
+            continue
+        # Evitar nombres genéricos muy cortos o sospechosos
+        if len(nombre_norm) < 3:
+            continue
+        filtrados.append(c)
+        nombres_vistos.add(nombre_norm)
+        ids_vistos.add(c["id"])
+
+    todos = filtrados
     todos.sort(key=lambda c: -c["puntos"])
-    log(f"Nuevos posibles clientes: {len(todos)}")
+    log(f"Nuevos posibles clientes (tras filtros de duplicados/cadenas): {len(todos)}")
 
     elegidos, por_tipo = [], {}
     for c in todos[:POR_DIA * 40]:
