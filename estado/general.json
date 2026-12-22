@@ -42,7 +42,7 @@
    "fecha": "2026-12-20",
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales.",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)"
   },
   {
@@ -62,6 +62,15 @@
    "que": "Incorporar nuevos sectores comerciales de alto valor por cliente (roofing, mudanzas y talleres de detallado) en las consultas de búsqueda de negocios sin sitio web",
    "estado": "hecho",
    "detalle": "Se agregaron categorías de alto valor comercial (roofing/techadores, empresas de mudanzas y talleres de auto detailing) a las consultas de OpenStreetMap y al mapeo de tipos de negocio con puntaje prioritario (5 puntos), para captar prospectos con mayor ticket promedio que tienen más solvencia para c (lo escribió Gemini/gemini-flash-latest; consejo 5/5 a favor)"
+  },
+  {
+   "id": "26122220540",
+   "t": "2026-12-22T20:54:50.949988+00:00",
+   "fecha": "2026-12-22",
+   "bot": "Cazaclips",
+   "que": "Actualizar los pesos de selección de streamers en streamers.json según el análisis reciente de Lentes",
+   "estado": "hecho",
+   "detalle": "Aumento el peso de selección de Westcol de 0.25 a 1.5 en streamers.json para priorizar a uno de los streamers con mayor potencial de viralidad en la comunidad hispana, maximizando las probabilidades de obtener más reproducciones y seguidores. (lo escribió Gemini/gemini-3.5-flash; consejo 4/4 a favor)"
   }
  ],
  "pendientes": [
@@ -134,7 +143,7 @@
   {
    "id": "26122122410",
    "t": "2026-12-21T22:41:12.551896+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Cazaclips",
    "que": "Actualizar los pesos de selección de streamers en streamers.json según el análisis reciente de Lentes",
    "por_que": "el consejo cree que debes aprobarlo: Cambia pesos de selección sin verificar el análisis ni restricciones, y podría alterar el bot.; Bajar el peso de los streamers más grandes reduce drásticamente la probabilidad de generar clips virales. Necesito ver el análisis de Lentes para asegurar que esto no dañe las vistas y el dinero antes de aplicar el cambio.",
@@ -355,17 +364,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-22 15:54",
+   "resumen": "Tus bots en la nube siguen operando con total estabilidad y sin costo alguno, pero MetaTrader en tu PC lleva 6 horas sin enviar latido. Actualicé los pesos de los streamers en Cazaclips con los últimos datos de vistas para asegurar más reproducciones, y puse a Gemini a reforzar los llamados a la acción de Promotor para atraer clientes a JR Web Studio.\n✅ Mejoré: Cazaclips: Actualizar los pesos de selección de streamers en streamers.json según el análisis reciente de Lentes\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Reforzar los cierres y llamados a la acción (CTA) en los guiones de video para JR Web Studio\n📌 Para ti: Trading Master: Avisar a Jeff que verifique su computadora y abra MetaTrader\n⏸ No hice: Cazaclips: Actualizar los pesos de los streamers con las métricas más recientes del analista → mañana (ese bot ya cambió hoy; primero hay que medir)",
+   "pensó": "Gemini/gemini-3.8-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797962555,
-  "reporte": "Tus bots en la nube continúan operando con total normalidad y sin costo, pero Trading Master lleva 6 horas sin enviar señal desde tu computadora. Para acelerar las metas de dinero, amplié los rubros de búsqueda en Socio con negocios de alto presupuesto y puse a Gemini a renovar los guiones de venta de tu guía en TikTok.\n✅ Mejoré: Socio (clientes para JR Web Studio): Incorporar nuevos sectores comerciales de alto valor por cliente (roofing, mudanzas y talleres de detallado) en las consultas de búsqueda de negocios sin sitio web\n🆓 Le encargué a Gemini (gratis): Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar y diversificar la biblioteca de ganchos y llamados a la acción de los guiones diarios de TikTok enfocados en cómo crear bots con IA sin programar\n📌 Para ti: Trading Master: Revisar que tu PC y MetaTrader estén encendidos y conectados a internet"
+  "t": 1797972890,
+  "reporte": "Tus bots en la nube siguen operando con total estabilidad y sin costo alguno, pero MetaTrader en tu PC lleva 6 horas sin enviar latido. Actualicé los pesos de los streamers en Cazaclips con los últimos datos de vistas para asegurar más reproducciones, y puse a Gemini a reforzar los llamados a la acción de Promotor para atraer clientes a JR Web Studio.\n✅ Mejoré: Cazaclips: Actualizar los pesos de selección de streamers en streamers.json según el análisis reciente de Lentes\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Reforzar los cierres y llamados a la acción (CTA) en los guiones de video para JR Web Studio\n📌 Para ti: Trading Master: Avisar a Jeff que verifique su computadora y abra MetaTrader\n⏸ No hice: Cazaclips: Actualizar los pesos de los streamers con las métricas más recientes del analista → mañana (ese bot ya cambió hoy; primero hay que medir)"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-22",
   "2026-12-22"
  ],
  "ordenes_resultado": {
