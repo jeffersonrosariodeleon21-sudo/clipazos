@@ -39,7 +39,7 @@ MODO = os.environ.get("PUBLICAR", "no").strip().lower()
 W, H, FPS = V.W, V.H, V.FPS
 GUION_FIJO = "comenta BOT"
 
-# Historias reales (sin código ni cifras inventadas) que se pueden contar para Hotmart
+# Historias reales (sin código ni cifras inventadas) que se pueden contar
 TEMAS = {
     "cazaclips": "Cazaclips: un bot que busca los mejores momentos de streamers de GTA 6, los corta y los publica solo todos los días",
     "general": "El General: un bot jefe que revisa a todos los demás bots, avisa al teléfono cuando algo falla y propone mejoras",
@@ -48,7 +48,7 @@ TEMAS = {
     "frutinovela": "Frutinovela: una novela de frutas con personajes y capítulos que se crea sola con IA cada día",
     "vigilante": "El Vigilante: un bot que repara a otros bots cuando se caen, sin que Jeff tenga que tocar nada",
     "sin_codigo": "Cómo Jeff, sin saber programar, le pide las cosas a la IA en palabras normales y los bots aparecen",
-    "gratis": "Cómo todos estos bots corren gratis en GitHub y con IAs gratuitas, sin pagar servidores caros",
+    "gratis": "Cómo todos estos bots corren gratis en GitHub y con IAs gratuitas, sin pagar servidores",
     "frenos": "Las reglas de seguridad de los bots: nunca gastan dinero, nunca borran cuentas ni escriben a desconocidos sin permiso",
     "director": "El Director: un bot que hace solo videos de trading con 3D y los programa en TikTok cada día",
     "errores": "Lo que salió mal al principio (bots que se caían, videos feos) y cómo la IA ayudó a arreglarlo",
@@ -58,10 +58,8 @@ TEMAS = {
     "miedo": "Perderle el miedo a la tecnología: no necesitas estudiar años de programación para crear tus propias herramientas",
     "libertad": "Recuperar tu tiempo libre diseñando pequeños ayudantes digitales que trabajan por ti en piloto automático",
     "paso_a_paso": "El método exacto sin rodeos para construir tu primer bot conversando con la IA como si fuera un asistente",
-    "hotmart_metodo": "El sistema paso a paso disponible en Hotmart para que cualquiera cree su primer ecosistema de bots desde cero",
     "ahorro_tiempo": "Cómo automatizar tareas aburridas de tu día a día usando asistentes de IA sin escribir una sola línea de código",
     "mentalidad_ia": "Dejar de ver la IA como un juguete y empezar a usarla como tu empleado virtual 24/7 que nunca duerme",
-    "caso_real_hotmart": "La historia real de cómo pasé de no saber nada de tecnología a tener bots automatizando proyectos gracias a la guía de Hotmart",
 }
 GANCHOS = {
     "pregunta": "una pregunta directa (ej. '¿Y si un bot hiciera tu trabajo repetitivo mientras duermes?')",
@@ -166,15 +164,15 @@ def limpio_ok(g):
 
 def guion(tema, gancho, est):
     previos = " | ".join(h.get("gancho_texto", "") for h in est["hechos"][-12:] if h.get("gancho_texto"))
-    p = ("Eres un experto creador de contenido y copywriter especializado en infoproductos y automatización con IA. "
-         "Haz el guion de UN reel de 20-25 segundos, solo texto grande en pantalla, altamente persuasivo, enfocado en mostrar la transformación de no saber programar a crear bots propios, y orientando al espectador a adquirir la guía oficial en Hotmart mediante llamado a la acción con la palabra clave 'BOT'. Habla en primera persona de Jeff, en español latino, claro y magnético.\n"
-         f"TEMA de hoy: {TEMAS[tema]}.\nGANCHO persuasivo: empieza con {GANCHOS[gancho]}.\n"
+    p = ("Eres creador de contenido para TikTok. Haz el guion de UN reel de 20-25 segundos, solo texto grande en pantalla, para promocionar "
+         "una guía gratis llamada \"cómo creé mis bots con IA sin saber programar\". Habla en primera persona de Jeff, en español latino, sencillo.\n"
+         f"TEMA de hoy: {TEMAS[tema]}.\nGANCHO: empieza con {GANCHOS[gancho]}.\n"
          'Devuelve SOLO JSON: {"gancho":"frase gancho (máx 10 palabras, resalta 1-2 palabras con *asteriscos*)",'
-         '"frases":["3 a 5 frases cortas (máx 12 palabras cada una) que transmiten valor, autoridad y curiosidad sobre la guía de Hotmart"],'
-         f'"cierre":"cierre potente invitando a comentar BOT para recibir el acceso a la guía en Hotmart","caption":"texto del post persuasivo (máx 200 caracteres) que incluya \'{GUION_FIJO}\'",'
+         '"frases":["3 a 5 frases cortas (máx 12 palabras cada una) que cuentan la historia"],'
+         f'"cierre":"cierre invitando a comentar BOT para recibir la guía gratis","caption":"texto del post (máx 200 caracteres) que incluya \'{GUION_FIJO}\'",'
          '"hashtags":["6 hashtags sin #"]}\n'
          "REGLAS: historias reales y generales, sin mostrar código. NO inventes ganancias, cifras de dinero ni promesas de dinero. "
-         "NO menciones precios exactos. Nada de consejos financieros. Destaca cómo la guía en Hotmart acelera el proceso paso a paso. No repitas estos ganchos usados: "
+         "NO menciones precios (la reserva de la guía es gratis). Nada de consejos financieros. No repitas estos ganchos usados: "
          f"{previos or 'ninguno'}." + P.sugerencias_virales("guia"))
     for _ in range(3):
         try:
