@@ -1,15 +1,16 @@
 {
  "temas": [
-  "Qué es el Stop Loss"
+  "Qué es el Stop Loss",
+  "Mito de ganar siempre en trading"
  ],
- "ultimo_dia": "2026-12-21",
+ "ultimo_dia": "2026-12-22",
  "lentes": {
-  "fecha": "2026-12-21 17:31",
-  "videos": 4,
+  "fecha": "2026-12-22 15:01",
+  "videos": 5,
   "por_tipo": {
    "serie": {
-    "videos": 2,
-    "vistas": 221
+    "videos": 3,
+    "vistas": 204
    },
    "resumen": {
     "videos": 1,
@@ -30,6 +31,10 @@
    "fecha": "2026-12-20"
   },
   "por_gancho": {
+   "pregunta": {
+    "videos": 2,
+    "vistas": 97
+   },
    "dato": {
     "videos": 1,
     "vistas": 238
@@ -41,10 +46,6 @@
    "error": {
     "videos": 1,
     "vistas": 65
-   },
-   "pregunta": {
-    "videos": 1,
-    "vistas": 195
    }
   }
  },
@@ -88,14 +89,22 @@
    "titulo": "Día 3: ¿Por qué se mueven los precios en trading?",
    "gancho": "pregunta",
    "hora": 17
+  },
+  {
+   "id": "6b2ad80312a5a7357cf6b405",
+   "tipo": "mito",
+   "fecha": "2026-12-22",
+   "titulo": "Mito del trading: ¿Debes acertar siempre?",
+   "gancho": "error",
+   "hora": 18
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261221-1731/trading-serie-20261221.mp4",
-  "titulo": "Día 3: ¿Por qué se mueven los precios en trading?",
-  "tipo": "serie",
-  "fecha": "2026-12-21",
-  "sale": "2026-12-21T17:52:13.985181-05:00",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-mito-20261222-1501/trading-mito-20261222.mp4",
+  "titulo": "Mito del trading: ¿Debes acertar siempre?",
+  "tipo": "mito",
+  "fecha": "2026-12-22",
+  "sale": "2026-12-22T18:07:00-05:00",
   "borrador": false
  },
  "serie_dia": 4
