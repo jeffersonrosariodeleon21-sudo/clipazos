@@ -44,6 +44,15 @@
    "que": "Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales.",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)"
+  },
+  {
+   "id": "26122203571",
+   "t": "2026-12-22T03:57:24.336696+00:00",
+   "fecha": "2026-12-21",
+   "bot": "Radar (noticias)",
+   "que": "Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias. (lo escribió Aider/openai/glm-4.7-flash; consejo 5/5 a favor)"
   }
  ],
  "pendientes": [
@@ -309,17 +318,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-21 22:57",
+   "resumen": "Tus bots en GitHub Actions continúan operando con normalidad y sin generar costos. Detecté que la PC con Trading Master lleva 6 horas sin emitir latido, por lo que requiere verificación en tu equipo local. Optimicé el control de tiempos de espera en el bot de noticias y envié a Gemini a ampliar los nichos de búsqueda para captar más clientes para JR Web Studio.\n✅ Mejoré: Radar (noticias): Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Incorporar nuevos nichos de negocios locales (veterinarias, talleres mecánicos y contadores) y refinar los filtros para identificar negocios sin sitio web.\n📌 Para ti: Trading Master: Avisar a Jeff sobre la falta de latido de Trading Master desde hace 6 horas.",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797903566,
-  "reporte": "Tus bots en GitHub Actions siguen operando con normalidad y sin generar costos. Noté que la PC con Trading Master lleva 6 horas sin enviar latido, por lo que es necesario verificar si MetaTrader está encendido. Hoy amplié las búsquedas de Socio y asigné mejoras para potenciar las ventas de tu guía en Hotmart.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Agregar nuevos rubros de negocios locales (dentistas y talleres) a la búsqueda de clientes para JR Web Studio.\n📌 Para ti: Trading Master: Informar a Jeff que la PC o MetaTrader llevan 6 horas sin emitir latido."
+  "t": 1797911844,
+  "reporte": "Tus bots en GitHub Actions continúan operando con normalidad y sin generar costos. Detecté que la PC con Trading Master lleva 6 horas sin emitir latido, por lo que requiere verificación en tu equipo local. Optimicé el control de tiempos de espera en el bot de noticias y envié a Gemini a ampliar los nichos de búsqueda para captar más clientes para JR Web Studio.\n✅ Mejoré: Radar (noticias): Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Incorporar nuevos nichos de negocios locales (veterinarias, talleres mecánicos y contadores) y refinar los filtros para identificar negocios sin sitio web.\n📌 Para ti: Trading Master: Avisar a Jeff sobre la falta de latido de Trading Master desde hace 6 horas."
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-21",
   "2026-12-21",
   "2026-12-21",
   "2026-12-21",
