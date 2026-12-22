@@ -54,6 +54,46 @@
    "nombre": "Allendale Barber Shop",
    "estado": "propuesto",
    "fecha": "2026-12-21"
+  },
+  "n13307317237": {
+   "nombre": "NJC Global Service",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n13918599231": {
+   "nombre": "Elite Smile",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14062296834": {
+   "nombre": "Kathleen Sauchelli, DMD",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14086301762": {
+   "nombre": "Onpoint Mobile Tech LLC",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14086301770": {
+   "nombre": "Gen To Rev Barbershop & Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14089002352": {
+   "nombre": "Thread & Lash Lounge",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14089093892": {
+   "nombre": "Hanna Nails",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14098050084": {
+   "nombre": "ERIC",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
   }
  },
  "dias": [
@@ -66,6 +106,11 @@
    "fecha": "2026-12-21",
    "propuestos": 8,
    "posibles_restantes": 4189
+  },
+  {
+   "fecha": "2026-12-22",
+   "propuestos": 8,
+   "posibles_restantes": 5094
   }
  ]
 }
