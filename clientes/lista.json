@@ -1,54 +1,113 @@
 [
  {
-  "id": "n13307317237",
+  "id": "n5838904576",
   "fecha": "2026-12-22",
-  "nombre": "NJC Global Service",
-  "tipo": "contador e impuestos",
-  "confirmado": false,
-  "direccion": "779 Bergen Avenue Jersey City",
-  "telefono": "+1 201 332 7738",
-  "redes": "NJCGlobalService",
-  "mapa": "https://www.google.com/maps/search/NJC%20Global%20Service%20779%20Bergen%20Avenue%20Jersey%20City%20NJ",
+  "nombre": "Figueredo Auto Repair",
+  "tipo": "taller mecánico",
+  "confirmado": true,
+  "direccion": "403 14th Street Union City",
+  "telefono": "+1-201-348-0478",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Figueredo%20Auto%20Repair%20403%2014th%20Street%20Union%20City%20NJ",
   "demo": "",
-  "en": "Hi team at NJC Global Service! I’m Jefferson from JR Web Studio, right here in New Jersey. I love helping local accounting and tax professionals shine online. I’d be happy to create a free web design sample for your business with no commitment at all. Let me know if you’d like to see it! Best regards, Jefferson.",
-  "es": "¡Hola al equipo de NJC Global Service! Soy Jefferson de JR Web Studio, vecino de New Jersey. Me encanta apoyar a contadores locales a destacar en internet. Me gustaría prepararte un ejemplo gratuito para la página web de tu negocio, sin ningún compromiso. ¿Te gustaría verlo? Un saludo, Jefferson.",
-  "tipo_osm": "tax_advisor",
-  "pueblo": "Jersey City",
-  "calle": "779 Bergen Avenue"
+  "en": "Hi Figueredo Auto Repair! I'm Jefferson from JR Web Studio, here in New Jersey. I noticed that when I looked you up I couldn't find a website of your own, and that can cost you customers. I wrote down four things you could improve. Want me to send them over? It's free, no strings attached.",
+  "es": "¡Hola, Figueredo Auto Repair! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que al buscarlos no encontré una página web suya, y por ahí se les pueden ir clientes. Anoté cuatro detalles que se pueden mejorar. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "car_repair",
+  "pueblo": "Union City",
+  "calle": "403 14th Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/figueredo-auto-repair-6bfdc-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/figueredo-auto-repair-6bfdc-es.pdf"
+  },
+  "investigado": "2026-12-23",
+  "estado_web": "sin_web",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   },
+   {
+    "es": "No encontramos su horario con facilidad.",
+    "en": "We couldn't easily find the opening hours."
+   }
+  ]
  },
  {
-  "id": "n13918599231",
+  "id": "n6192834715",
   "fecha": "2026-12-22",
-  "nombre": "Elite Smile",
-  "tipo": "dentista",
+  "nombre": "Emmy's Beauty Supplies",
+  "tipo": "salón de belleza",
   "confirmado": false,
-  "direccion": "324 Morris Avenue Elizabeth",
-  "telefono": "+1-908-355-0300",
-  "redes": "newton@celerionIT.com",
-  "mapa": "https://www.google.com/maps/search/Elite%20Smile%20324%20Morris%20Avenue%20Elizabeth%20NJ",
+  "direccion": "222 Godwin Avenue Midland Park",
+  "telefono": "+1-201-652-8130",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Emmy%27s%20Beauty%20Supplies%20222%20Godwin%20Avenue%20Midland%20Park%20NJ",
   "demo": "",
-  "en": "Hi Elite Smile team! I'm Jefferson from JR Web Studio, right here in New Jersey. I love helping local Elizabeth businesses. I'd glad to create a free, no-obligation website draft for your dental practice so you can see how it looks. If you like it, awesome; if not, no worries! Would you be open to taking a look?",
-  "es": "¡Hola equipo de Elite Smile! Soy Jefferson de JR Web Studio, aquí en New Jersey. Me gusta apoyar a los negocios de Elizabeth. Me encantaría crearles un diseño de página web gratis y sin compromiso para su clínica dental. Si les gusta, excelente; si no, no hay problema. ¿Les gustaría ver una muestra sin compromiso?",
-  "tipo_osm": "dentist",
-  "pueblo": "Elizabeth",
-  "calle": "324 Morris Avenue"
+  "en": "Hi Emmy's Beauty Supplies! I'm Jefferson from JR Web Studio, here in New Jersey. I saw your customers rate you really well. But the website listed online wouldn't open for me, and that can cost you customers. I wrote down three things you could improve. Want me to send them over? It's free, no strings attached.",
+  "es": "¡Hola, Emmy's Beauty Supplies! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Pero la página web que sale en internet no me abrió, y por ahí se les pueden ir clientes. Anoté tres detalles que se pueden mejorar. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "beauty",
+  "pueblo": "Midland Park",
+  "calle": "222 Godwin Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/emmy-s-beauty-supplies-bb23b-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/emmy-s-beauty-supplies-bb23b-es.pdf"
+  },
+  "investigado": "2026-12-23",
+  "estado_web": "con_fallas",
+  "web": "http://www.familyhaircaremidlandpark.com",
+  "facebook": "https://www.facebook.com/familyhaircarenj",
+  "calificacion": 5.0,
+  "resenas": 32,
+  "fuente_resenas": "https://exa.ai/library/places?ids=vs2fmt21f74",
+  "elogios": [
+   "friendly staff",
+   "great service",
+   "high quality"
+  ],
+  "hallazgos": [
+   {
+    "es": "La página web que aparece en internet no abre.",
+    "en": "The website listed online doesn't open."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
  },
  {
-  "id": "n14062296834",
+  "id": "n7055567838",
   "fecha": "2026-12-22",
-  "nombre": "Kathleen Sauchelli, DMD",
-  "tipo": "dentista",
+  "nombre": "German Auto Tech",
+  "tipo": "taller mecánico",
   "confirmado": false,
-  "direccion": "1378 Broad Street Clifton",
-  "telefono": "+1-973-574-1498",
-  "redes": "https://www.drsauchelli.com/",
-  "mapa": "https://www.google.com/maps/search/Kathleen%20Sauchelli%2C%20DMD%201378%20Broad%20Street%20Clifton%20NJ",
+  "direccion": "348 Grand Avenue Englewood",
+  "telefono": "+1-201-567-5910",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/German%20Auto%20Tech%20348%20Grand%20Avenue%20Englewood%20NJ",
   "demo": "",
-  "en": "Hi Dr. Sauchelli, I’m Jefferson from JR Web Studio here in New Jersey. I love supporting local Clifton businesses and wanted to reach out. I'd be happy to create a free website sample for your dental practice, with no obligation at all. Just wanted to show you what's possible. Let me know if you'd like to see it!",
-  "es": "Hola Dra. Sauchelli, soy Jefferson de JR Web Studio, aquí en New Jersey. Me gusta apoyar a los negocios de Clifton y quería saludarla. Me encantaría hacerle un ejemplo gratuito de página web para su clínica dental, sin ningún compromiso. Solo para que vea cómo podría lucir. ¡Avíseme si le interesa echarle un vistazo!",
-  "tipo_osm": "dentist",
-  "pueblo": "Clifton",
-  "calle": "1378 Broad Street"
+  "en": "Hi German Auto Tech! I'm Jefferson from JR Web Studio, here in New Jersey. I build websites for local businesses. Would you like a free check of how your business looks online?",
+  "es": "¡Hola, German Auto Tech! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Hago páginas web para negocios locales. ¿Le gustaría que revise gratis cómo se ve su negocio en internet?",
+  "tipo_osm": "car_repair",
+  "pueblo": "Englewood",
+  "calle": "348 Grand Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/german-auto-tech-9f92c-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/german-auto-tech-9f92c-es.pdf"
+  },
+  "estado_web": "por_confirmar"
  },
  {
   "id": "n14086301762",
@@ -61,11 +120,41 @@
   "redes": "https://www.facebook.com/people/Onpoint-mobile-tech-llc/100086261732083/",
   "mapa": "https://www.google.com/maps/search/Onpoint%20Mobile%20Tech%20LLC%20170%20Bloomfield%20Avenue%20Montclair%20NJ",
   "demo": "",
-  "en": "Hi team at Onpoint Mobile Tech LLC! I’m Jefferson from JR Web Studio, right here in New Jersey. I love supporting local Montclair businesses and would glad to create a free, no-obligation website demo for your auto repair shop so you can see how it looks. Let me know if you're interested!",
-  "es": "¡Hola al equipo de Onpoint Mobile Tech LLC! Soy Jefferson, de JR Web Studio aquí en New Jersey. Me gusta apoyar a los negocios locales de Montclair y me encantaría hacerles una muestra gratis y sin compromiso de una página web para su taller mecánico. ¿Les gustaría verla? ¡Un saludo!",
+  "en": "Hi Onpoint Mobile Tech LLC! I'm Jefferson from JR Web Studio, here in New Jersey. I saw your customers rate you really well. But the website listed online wouldn't open for me, and that can cost you customers. I wrote down three things you could improve. Want me to send them over? It's free, no strings attached.",
+  "es": "¡Hola, Onpoint Mobile Tech LLC! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Pero la página web que sale en internet no me abrió, y por ahí se les pueden ir clientes. Anoté tres detalles que se pueden mejorar. ¿Se los mando? Es gratis y sin compromiso.",
   "tipo_osm": "car_repair",
   "pueblo": "Montclair",
-  "calle": "170 Bloomfield Avenue"
+  "calle": "170 Bloomfield Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/onpoint-mobile-tech-llc-b0cc4-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/onpoint-mobile-tech-llc-b0cc4-es.pdf"
+  },
+  "investigado": "2026-12-23",
+  "estado_web": "con_fallas",
+  "web": "https://www.onpointmobiletech.com/",
+  "facebook": "https://facebook.com/101443412736334",
+  "calificacion": 4.7,
+  "resenas": 42,
+  "fuente_resenas": "https://mechanicrank.com/m/onpoint-mobile-tech-llc/",
+  "elogios": [
+   "Fair pricing",
+   "Trustworthy mechanic",
+   "Fast repair"
+  ],
+  "hallazgos": [
+   {
+    "es": "La página web que aparece en internet no abre.",
+    "en": "The website listed online doesn't open."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
  },
  {
   "id": "n14086301770",
@@ -78,28 +167,37 @@
   "redes": "https://www.instagram.com/gentorevbarbershopandsalon/",
   "mapa": "https://www.google.com/maps/search/Gen%20To%20Rev%20Barbershop%20%26%20Salon%20154%20Bloomfield%20Avenue%20Montclair%20NJ",
   "demo": "",
-  "en": "Hi Gen To Rev team! I’m Jefferson from JR Web Studio, right here in New Jersey. I love supporting local Montclair spots. I’d be happy to build a free mock-up website for Gen To Rev Barbershop & Salon, with zero obligation. If you like it, awesome; if not, no worries! Let me know if you'd like a look.",
-  "es": "¡Hola al equipo de Gen To Rev! Soy Jefferson, de JR Web Studio aquí en New Jersey. Me gusta apoyar a los negocios locales de Montclair. Me encantaría diseñarles un ejemplo gratuito de página web para su peluquería, totalmente sin compromiso. Si les gusta, genial; si no, sin problema. ¿Les gustaría echarle un vistazo?",
+  "en": "Hello Gen To Rev Barbershop & Salon, this is Jefferson from JR Web Studio. I’ve heard your clients rave about your great and accommodating barber and stylist cuts—truly top-tier service. Unfortunately, the website currently doesn’t load. I noted two more points for improvement. Shall I send them?",
+  "es": "Hola Gen To Rev Barbershop & Salon, soy Jefferson de JR Web Studio. He escuchado que sus clientes elogian sus cortes de barbería y estilismo, siempre de primera categoría. Lamentablemente, la página web no abre. Anoté dos detalles más para mejorar. ¿Se los mando?",
   "tipo_osm": "hairdresser",
   "pueblo": "Montclair",
-  "calle": "154 Bloomfield Avenue"
- },
- {
-  "id": "n14089002352",
-  "fecha": "2026-12-22",
-  "nombre": "Thread & Lash Lounge",
-  "tipo": "salón de belleza",
-  "confirmado": false,
-  "direccion": "547 Valley Road Montclair",
-  "telefono": "+1 856-376-5042",
-  "redes": "https://www.instagram.com/threadandlashlounge",
-  "mapa": "https://www.google.com/maps/search/Thread%20%26%20Lash%20Lounge%20547%20Valley%20Road%20Montclair%20NJ",
-  "demo": "",
-  "en": "Hi Thread & Lash Lounge team! I’m Jefferson from JR Web Studio, right here in New Jersey. I love helping Montclair businesses stand out online. I'd like to create a free web demo for your salon, with no obligation at all. If you like it, great; if not, no worries. Could I send you a quick preview?",
-  "es": "¡Hola al equipo de Thread & Lash Lounge! Soy Jefferson de JR Web Studio, aquí en New Jersey. Me encanta apoyar a los negocios de Montclair. Me gustaría diseñar una muestra de página web gratis para su salón, sin ningún compromiso. Si les gusta, genial; si no, no hay problema. ¿Les gustaría ver un diseño inicial?",
-  "tipo_osm": "beauty",
-  "pueblo": "Montclair",
-  "calle": "547 Valley Road"
+  "calle": "154 Bloomfield Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/gen-to-rev-barbershop-salon-96208-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/gen-to-rev-barbershop-salon-96208-es.pdf"
+  },
+  "investigado": "2026-12-23",
+  "estado_web": "con_fallas",
+  "web": "http://www.gentorevbarbershopsalon.com/",
+  "instagram": "https://www.instagram.com/gentorevbarbershopandsalon/",
+  "calificacion": 5.0,
+  "resenas": 11,
+  "fuente_resenas": "https://reviews.birdeye.com/gen-to-rev-barbershop-salon-170242665625223",
+  "elogios": [
+   "Great and accommodating services for barber and stylist cuts",
+   "Land... experts at their craft",
+   "Top tier service every time"
+  ],
+  "hallazgos": [
+   {
+    "es": "La página web que aparece en internet no abre.",
+    "en": "The website listed online doesn't open."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
  },
  {
   "id": "n14089093892",
