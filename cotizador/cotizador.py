@@ -41,6 +41,9 @@ T = {
            "dias": "Entrega en unos {} días", "mes": "/ mes", "pasos": "Próximos pasos",
            "paso": ["Elija el paquete que más le guste.", "Me manda fotos, logo y datos de su negocio.",
                     "Le muestro la página antes de publicarla y hacemos los cambios que quiera."],
+           "arg_techo": "Una buena cubierta protege su inversión y aumenta el valor de su propiedad.",
+           "arg_mudanza": "Una web profesional ayuda a atraer clientes locales y facilita la coordinación de fechas.",
+           "arg_taller": "Un sitio web moderno genera confianza y muestra sus servicios de detallado al mundo.",
            "contacto": "Contacto", "nota": "Precios en dólares (USD). Sin compromiso hasta que usted apruebe."},
     "en": {"titulo": "Website proposal", "para": "Prepared for", "fecha": "Date", "valida": "Valid until",
            "intro": "Thank you for your interest. These are the packages to get a website for your business. "
@@ -48,6 +51,9 @@ T = {
            "dias": "Delivered in about {} days", "mes": "/ month", "pasos": "Next steps",
            "paso": ["Pick the package you like best.", "Send me photos, logo and your business details.",
                     "I show you the website before it goes live and we make any changes you want."],
+           "arg_techo": "A good roof protects your investment and increases property value.",
+           "arg_mudanza": "A professional website helps attract local clients and facilitates scheduling.",
+           "arg_taller": "A modern website builds trust and showcases detailing services globally.",
            "contacto": "Contact", "nota": "Prices in US dollars (USD). No commitment until you approve."},
 }
 
@@ -117,6 +123,21 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
     if not precios_listos(p):
         raise ValueError("faltan precios")
     t = T[idioma]
+    
+    # Detectar sector del negocio para argumentos personalizados
+    sector = None
+    negocio_lower = negocio.lower()
+    if "techo" in negocio_lower or "roof" in negocio_lower:
+        sector = "techo"
+    elif "mudanza" in negocio_lower or "moving" in negocio_lower:
+        sector = "mudanza"
+    elif "taller" in negocio_lower or "detail" in negocio_lower:
+        sector = "taller"
+
+    # Agregar argumento específico si se detectó un sector
+    if sector:
+        t["paso"].append(f"Argumento específico para {sector}: {t.get(f'arg_{sector}', '')}")
+
     fn, fb = _fuente()
     hoy = datetime.now(NY)
     carpeta.mkdir(parents=True, exist_ok=True)
