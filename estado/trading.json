@@ -3,18 +3,22 @@
   "Qué es el Stop Loss",
   "Mito de ganar siempre en trading"
  ],
- "ultimo_dia": "2026-12-22",
+ "ultimo_dia": "2026-12-23",
  "lentes": {
-  "fecha": "2026-12-22 15:01",
-  "videos": 5,
+  "fecha": "2026-12-23 14:42",
+  "videos": 6,
   "por_tipo": {
+   "mito": {
+    "videos": 1,
+    "vistas": 0
+   },
    "serie": {
     "videos": 3,
-    "vistas": 204
+    "vistas": 206
    },
    "resumen": {
     "videos": 1,
-    "vistas": 65
+    "vistas": 66
    },
    "noticia": {
     "videos": 1,
@@ -22,30 +26,30 @@
    }
   },
   "por_hora": {
-   "13": 221
+   "13": 224
   },
   "mejor": {
    "tipo": "serie",
-   "vistas": 238,
+   "vistas": 242,
    "inter": 9,
    "fecha": "2026-12-20"
   },
   "por_gancho": {
+   "error": {
+    "videos": 2,
+    "vistas": 33
+   },
    "pregunta": {
     "videos": 2,
-    "vistas": 97
+    "vistas": 183
    },
    "dato": {
     "videos": 1,
-    "vistas": 238
+    "vistas": 242
    },
    "promesa": {
     "videos": 1,
-    "vistas": 204
-   },
-   "error": {
-    "videos": 1,
-    "vistas": 65
+    "vistas": 206
    }
   }
  },
@@ -97,15 +101,23 @@
    "titulo": "Mito del trading: ¿Debes acertar siempre?",
    "gancho": "error",
    "hora": 18
+  },
+  {
+   "id": "6b2c262cee91708c6ecaaa22",
+   "tipo": "serie",
+   "fecha": "2026-12-23",
+   "titulo": "Aprende Trading Día 4: Las Velas Japonesas",
+   "gancho": "promesa",
+   "hora": 15
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-mito-20261222-1501/trading-mito-20261222.mp4",
-  "titulo": "Mito del trading: ¿Debes acertar siempre?",
-  "tipo": "mito",
-  "fecha": "2026-12-22",
-  "sale": "2026-12-22T18:07:00-05:00",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261223-1442/trading-serie-20261223.mp4",
+  "titulo": "Aprende Trading Día 4: Las Velas Japonesas",
+  "tipo": "serie",
+  "fecha": "2026-12-23",
+  "sale": "2026-12-23T15:06:07.827153-05:00",
   "borrador": false
  },
- "serie_dia": 4
+ "serie_dia": 5
 }
