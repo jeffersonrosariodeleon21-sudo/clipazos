@@ -104,7 +104,7 @@
    "ab": null,
    "hora": 12,
    "post_id": "6b29a53c715798936f808588",
-   "vistas": null
+   "vistas": 7.0
   },
   {
    "fecha": "2026-12-22",
@@ -118,9 +118,22 @@
    "hora": 12,
    "post_id": "6b2adf04e4cc67a486b9657b",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-23",
+   "nicho": "general",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Local clients choose *competitors* with websites.",
+   "voz": 1.0,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261223-1511/jrwebstudio-general-en-20261223.mp4",
+   "ab": "B",
+   "hora": 17,
+   "post_id": "6b2c2b83a67e7d5caa497152",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "es",
+ "ultimo_idioma": "en",
  "ab": {
   "A": {
    "videos": 1,
@@ -131,5 +144,10 @@
    "vistas": 3.0
   }
  },
- "horas": {}
+ "horas": {
+  "12": {
+   "videos": 2,
+   "vistas": 5
+  }
+ }
 }
