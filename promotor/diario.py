@@ -88,6 +88,16 @@ NICHOS = [
             ["Fugas", "Calentadores", "Destapes"]),
      "en": ("plumbing business", "AquaPro Plumbing", "Plumbers when you need them", "Call or book online", "Request service",
             ["Leaks", "Water heaters", "Drains"])},
+    {"id": "mudanzas", "color": NARANJA, "color2": AZUL,
+     "es": ("empresa de mudanzas", "Nova Moving", "Mudanzas seguras y sin estrés", "Cotiza tu mudanza local en minutos", "Cotizar gratis",
+            ["Mudanzas locales", "Embalaje pro", "Carga pesada"]),
+     "en": ("moving company", "Nova Moving", "Safe, stress-free moving", "Get your local moving quote in minutes", "Free quote",
+            ["Local moving", "Pro packing", "Heavy lifting"])},
+    {"id": "remodelacion", "color": AZUL, "color2": NARANJA,
+     "es": ("empresa de remodelación", "Apex Remodeling", "Transformamos tu hogar o negocio", "Pide tu estimado gratis en línea", "Pedir estimado",
+            ["Cocinas y baños", "Pintura y pisos", "Remodelación total"]),
+     "en": ("remodeling contractor", "Apex Remodeling", "Transforming homes and businesses", "Request your free estimate online", "Free estimate",
+            ["Kitchen & bath", "Flooring & paint", "Full renovation"])},
 ]
 HORARIOS = {"es": "9:00 AM – 7:00 PM", "en": "9:00 AM – 7:00 PM"}
 
