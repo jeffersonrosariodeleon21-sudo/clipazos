@@ -8,7 +8,7 @@ Cada día de semana:
   4. Te manda al teléfono los mejores del día y deja la lista completa en clientes/HOY.md.
 Nunca escribe a nadie por ti: tú decides a quién le mandas el mensaje.
 
-Variables: GROQ_API_KEY, NTFY_TOPIC, POR_DIA (default 8), PENDIENTES (cuántos viejos sin investigar repasa, default 4), CONDADOS (default Essex,Passaic,Hudson,Union,Bergen).
+Variables: GROQ_API_KEY, NTFY_TOPIC, POR_DIA (default 5), PENDIENTES (cuántos viejos sin investigar repasa, default 3), CONDADOS (default Essex,Passaic,Hudson,Union,Bergen).
 """
 import json
 import os
@@ -33,8 +33,8 @@ DEMOS = RAIZ / "clientes" / "demos"
 AUDITORIAS = RAIZ / "clientes" / "auditorias"
 NY = ZoneInfo("America/New_York")
 TEMA = os.environ.get("NTFY_TOPIC", "").strip()
-POR_DIA = int(os.environ.get("POR_DIA") or 8)
-PENDIENTES = int(os.environ.get("PENDIENTES") or 4)
+POR_DIA = int(os.environ.get("POR_DIA") or 5)
+PENDIENTES = int(os.environ.get("PENDIENTES") or 3)
 PRUEBA = os.environ.get("PRUEBA", "") == "si"  # no avisa al teléfono
 CONDADOS = [c.strip() for c in os.environ.get("CONDADOS", "Essex,Passaic,Hudson,Union,Bergen").split(",") if c.strip()]
 REPO = os.environ.get("GITHUB_REPOSITORY", "jeffersonrosariodeleon21-sudo/clipazos")
@@ -311,7 +311,7 @@ LISTA = RAIZ / "clientes" / "lista.json"  # la Torre la muestra con botones (cop
 
 
 DATOS = ("investigado", "estado_web", "web", "instagram", "facebook", "tiktok", "youtube", "calificacion", "resenas",
-         "fuente_resenas", "elogios", "seguidores", "hallazgos")
+         "fuente_resenas", "elogios", "elogios_en", "seguidores", "hallazgos")
 
 
 def leer_lista():
@@ -338,6 +338,8 @@ def estudiar(c):
     """Investiga el negocio y le prepara mensaje y PDF. Devuelve False si no conviene escribirle."""
     r = investigar.investigar(c)
     c["estado_web"] = r or "por_confirmar"
+    if r is None:
+        return False  # sin prueba no se le escribe a nadie
     c["confirmado"] = r == "sin_web"
     if r in ("web_bien", "cerrado"):
         return False
@@ -374,7 +376,13 @@ def repasar_pendientes(estado, hoy):
              "direccion": x.get("calle") or x.get("direccion") or "", "pueblo": x.get("pueblo") or "", "redes": x.get("redes") or ""}
         sirve = estudiar(c)
         log(f"  repaso: {x['nombre']} -> {c['estado_web']}")
-        if not sirve:
+        if c["estado_web"] == "por_confirmar":
+            if investigar.SIN_CUPO[0]:
+                break
+            x["estado_web"] = "por_confirmar"  # no se pudo comprobar: mensaje general, sin afirmar nada
+            x["en"], x["es"] = investigar.mensajes(c)
+            x["investigado"] = hoy
+        elif not sirve:
             lista.remove(x)
             quitados.append(x["nombre"])
             estado["vistos"][x["id"]] = {"nombre": x["nombre"], "estado": "cerrado" if c["estado_web"] == "cerrado" else "ya_tiene_web", "fecha": hoy}
@@ -418,15 +426,18 @@ def main():
 
     elegidos, por_tipo = [], {}
     for c in todos[:POR_DIA * 40]:
-        if len(elegidos) >= POR_DIA or (elegidos and investigar.USADAS[0] >= investigar.MAX_BUSQUEDAS):
+        if len(elegidos) >= POR_DIA:
             break
         if por_tipo.get(c["tipo_es"], 0) >= 2:
             continue  # variedad: máximo 2 del mismo tipo por día
         por_tipo[c["tipo_es"]] = por_tipo.get(c["tipo_es"], 0) + 1
         if not estudiar(c):
-            estado["vistos"][c["id"]] = {"nombre": c["nombre"], "estado": "cerrado" if c["estado_web"] == "cerrado" else "ya_tiene_web", "fecha": hoy}
-            log(f"  - {c['nombre']}: {c['estado_web']}, lo salto")
             por_tipo[c["tipo_es"]] -= 1
+            if investigar.SIN_CUPO[0]:
+                log("Se acabó el cupo gratis de búsqueda por hoy: mañana sigo")
+                break
+            estado["vistos"][c["id"]] = {"nombre": c["nombre"], "estado": {"cerrado": "cerrado", "por_confirmar": "dudoso"}.get(c["estado_web"], "ya_tiene_web"), "fecha": hoy}
+            log(f"  - {c['nombre']}: {c['estado_web']}, lo salto")
             continue
         # La web de ejemplo ya NO se hace de entrada: Jeff la pide desde la Torre cuando el negocio está interesado
         # (socio/demo_pedido.py). Así no se trabaja para quien no contesta.

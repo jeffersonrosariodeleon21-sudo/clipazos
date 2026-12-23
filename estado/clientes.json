@@ -57,17 +57,17 @@
   },
   "n13307317237": {
    "nombre": "NJC Global Service",
-   "estado": "ya_tiene_web",
+   "estado": "propuesto",
    "fecha": "2026-12-22"
   },
   "n13918599231": {
    "nombre": "Elite Smile",
-   "estado": "ya_tiene_web",
+   "estado": "propuesto",
    "fecha": "2026-12-22"
   },
   "n14062296834": {
    "nombre": "Kathleen Sauchelli, DMD",
-   "estado": "ya_tiene_web",
+   "estado": "propuesto",
    "fecha": "2026-12-22"
   },
   "n14086301762": {
@@ -82,7 +82,7 @@
   },
   "n14089002352": {
    "nombre": "Thread & Lash Lounge",
-   "estado": "cerrado",
+   "estado": "propuesto",
    "fecha": "2026-12-22"
   },
   "n14089093892": {
@@ -92,36 +92,6 @@
   },
   "n14098050084": {
    "nombre": "ERIC",
-   "estado": "propuesto",
-   "fecha": "2026-12-22"
-  },
-  "w400833688": {
-   "nombre": "Gargi's Beauty Clinic",
-   "estado": "ya_tiene_web",
-   "fecha": "2026-12-22"
-  },
-  "n5838904576": {
-   "nombre": "Figueredo Auto Repair",
-   "estado": "propuesto",
-   "fecha": "2026-12-22"
-  },
-  "n6192834715": {
-   "nombre": "Emmy's Beauty Supplies",
-   "estado": "propuesto",
-   "fecha": "2026-12-22"
-  },
-  "n6192834723": {
-   "nombre": "Tip Toe Nail & Spa",
-   "estado": "cerrado",
-   "fecha": "2026-12-22"
-  },
-  "n6192834738": {
-   "nombre": "Nail Symphony",
-   "estado": "cerrado",
-   "fecha": "2026-12-22"
-  },
-  "n7055567838": {
-   "nombre": "German Auto Tech",
    "estado": "propuesto",
    "fecha": "2026-12-22"
   }
@@ -141,11 +111,6 @@
    "fecha": "2026-12-22",
    "propuestos": 8,
    "posibles_restantes": 5094
-  },
-  {
-   "fecha": "2026-12-22",
-   "propuestos": 3,
-   "posibles_restantes": 5089
   }
  ]
 }

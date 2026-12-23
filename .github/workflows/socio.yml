@@ -10,11 +10,11 @@ on:
       por_dia:
         description: "Cuántos clientes buscar"
         required: false
-        default: "8"
+        default: "5"
       pendientes:
         description: "Cuántos de la lista vieja repasar"
         required: false
-        default: "4"
+        default: "3"
       prueba:
         description: "si = no avisa al teléfono"
         required: false
@@ -53,9 +53,9 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          PENDIENTES: ${{ github.event.inputs.pendientes || '4' }}
+          PENDIENTES: ${{ github.event.inputs.pendientes || '3' }}
           PRUEBA: ${{ github.event.inputs.prueba || 'no' }}
-          POR_DIA: ${{ github.event.inputs.por_dia || vars.SOCIO_POR_DIA || '8' }}
+          POR_DIA: ${{ github.event.inputs.por_dia || vars.SOCIO_POR_DIA || '5' }}
         run: python socio/buscador.py
       - name: Guardar la lista
         if: always()

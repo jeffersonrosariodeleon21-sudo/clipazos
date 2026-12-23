@@ -21,8 +21,9 @@ import urllib.request
 from datetime import datetime
 
 CLAVE = os.environ.get("GROQ_API_KEY", "").strip()
-MODELOS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b")
-MAX_BUSQUEDAS = int(os.environ.get("SOCIO_MAX_BUSQUEDAS", "45") or 45)  # Groq gratis deja unas 100 al día y el General también usa
+MODELOS = ("openai/gpt-oss-20b", "openai/gpt-oss-120b")  # el 20b va primero: el 120b lo usa el General y su cupo es aparte
+SIN_CUPO = [False]
+MAX_BUSQUEDAS = int(os.environ.get("SOCIO_MAX_BUSQUEDAS", "30") or 30)  # el cupo gratis de Groq es por día y el General también lo usa
 USADAS = [0]
 CELULAR = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) "
            "Version/18.0 Mobile/15E148 Safari/604.1")
@@ -46,6 +47,7 @@ def _plano(t):
 def groq(prompt, buscar=False, modelos=MODELOS):
     """Devuelve (texto, todo lo que leyó en internet). (None, '') si no hay cupo."""
     if not CLAVE or (buscar and USADAS[0] >= MAX_BUSQUEDAS):
+        SIN_CUPO[0] = True
         return None, ""
     for m in modelos:
         cuerpo = {"model": m, "temperature": 0.2 if buscar else 0.6, "max_completion_tokens": 3000, "reasoning_effort": "low",
@@ -55,12 +57,12 @@ def groq(prompt, buscar=False, modelos=MODELOS):
         else:
             cuerpo["response_format"] = {"type": "json_object"}
         for intento in range(2):
-            USADAS[0] += bool(buscar)
             try:
                 r = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=json.dumps(cuerpo).encode(),
                                            headers={"Authorization": f"Bearer {CLAVE}", "Content-Type": "application/json", "User-Agent": "jr-web-studio-socio/2.0"})
                 with urllib.request.urlopen(r, timeout=120) as x:
                     msj = json.loads(x.read())["choices"][0]["message"]
+                USADAS[0] += bool(buscar)
                 return msj.get("content") or "", json.dumps(msj.get("executed_tools") or [], ensure_ascii=False)
             except urllib.error.HTTPError as e:
                 espera = float(e.headers.get("retry-after") or 20)
@@ -71,6 +73,7 @@ def groq(prompt, buscar=False, modelos=MODELOS):
             except Exception as e:  # noqa
                 log(f"[aviso] groq {m}: {type(e).__name__} {str(e)[:100]}")
                 break
+    SIN_CUPO[0] = SIN_CUPO[0] or bool(buscar)
     return None, ""
 
 
@@ -99,6 +102,27 @@ def _url(v, leido, dominio=None):
 
 
 # ---------------------------------------------------------------- Su página web (se revisa de verdad, sin IA)
+def no_existe(host):
+    """True solo si el dominio (con y sin www) no existe, según el DNS público de Google. En la duda, False."""
+    host = host.removeprefix("www.")
+    for h in (host, "www." + host):
+        try:
+            with urllib.request.urlopen(f"https://dns.google/resolve?name={urllib.parse.quote(h)}&type=A", timeout=15) as r:
+                if json.loads(r.read()).get("Status") != 3:  # 3 = no existe
+                    return False
+        except Exception:
+            return False
+    return True
+
+
+def es_su_dominio(host, nombre):
+    """El dominio se parece al nombre del negocio (para no culparlo de la web de otro)."""
+    h = _plano(host.removeprefix("www.").rsplit(".", 1)[0])
+    palabras = [_plano(p) for p in re.findall(r"[\w']{3,}", nombre)]
+    juntas = sum(len(p) for p in palabras if p and p in h)
+    return _plano(nombre) in h or (len(h) > 0 and juntas >= 0.6 * len(h))
+
+
 def revisar_web(url, c):
     """Abre la página como un celular. Devuelve {'url', 'suya', 'fallas': [clave...]} o None si no se pudo mirar."""
     url = url if "://" in url else "http://" + url
@@ -109,12 +133,11 @@ def revisar_web(url, c):
                 html, final = r.read(1_500_000).decode("utf-8", "replace"), r.geturl()
             break
         except urllib.error.HTTPError as e:
-            if e.code in (404, 410):
-                return {"url": url, "suya": None, "fallas": ["web_rota"]}
-            return None  # 403, 429, 5xx: puede ser que no quiera robots; no se puede afirmar nada
+            return None  # 403, 404, 429, 5xx: muchas páginas contestan así a los robots; no se puede afirmar nada
         except (urllib.error.URLError, socket.timeout, ssl.SSLError, OSError) as e:
             razon = str(getattr(e, "reason", e))
-            if "Name or service not known" in razon or "No address associated" in razon:
+            host = urllib.parse.urlparse(url).hostname or ""
+            if es_su_dominio(host, c["nombre"]) and no_existe(host):
                 return {"url": url, "suya": None, "fallas": ["web_rota"]}
             if "CERTIFICATE" in razon.upper() and url.startswith("https://"):
                 fallas.append("web_insegura")
@@ -124,7 +147,7 @@ def revisar_web(url, c):
     if not html:
         return None
     if re.search(r"(domain (name )?is (for sale|parked)|buy this domain|this domain may be for sale)", html, re.I):
-        return {"url": final, "suya": None, "fallas": ["web_rota"]}
+        return {"url": final, "suya": None, "fallas": ["web_rota"]} if es_su_dominio(urllib.parse.urlparse(url).hostname or "", c["nombre"]) else None
     plano = _plano(re.sub(r"<[^>]+>", " ", html))
     tel = re.sub(r"\D", "", c.get("telefono") or "")[-10:]
     palabras = [p for p in re.findall(r"\w{4,}", c["nombre"].lower()) if p not in ("salon", "shop", "nails", "barber", "service", "center", "dental")]
@@ -168,21 +191,28 @@ HALLAZGOS = {  # clave: (español, inglés). En orden de importancia.
 ORDEN = list(HALLAZGOS)
 
 
+def _frase(t, idioma):
+    """Elogio usable dentro de una oración: 2 a 6 palabras, empieza con artículo y en su idioma."""
+    if not isinstance(t, str) or not 2 <= len(t.split()) <= 6 or not re.fullmatch(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ,' -]+", t.strip()):
+        return False
+    return bool(re.match(r"(el|la|los|las|su|sus) " if idioma == "es" else r"(the|their|your) ", t.strip(), re.I))
+
+
 def investigar(c):
     """Llena la ficha 'c'. Devuelve 'sin_web', 'con_fallas', 'web_bien', 'cerrado' o None (no se pudo investigar)."""
     donde = f"{c.get('direccion', '')} {c.get('pueblo', '')}".strip()
     base = f"\"{c['nombre']}\" ({str(c.get('tipo', '')).replace('_', ' ')}), {donde}, New Jersey, phone {c.get('telefono') or 'unknown'}"
     t, leido = groq(f"""Research this local business on the web: {base}.
 Find: its OWN website (own domain, not a directory or booking app), Instagram, Facebook, TikTok, YouTube; its star rating and
-number of reviews (Google, Yelp or a review site) and what customers praise; whether opening hours are easy to find; if it closed for good.
+number of reviews (Google, Yelp or a review site) and what customers praise; whether opening hours are easy to find; if it closed for good (only if a page says "permanently closed"; "closed now" just means outside opening hours).
 Make sure it is the same business (same town, address or phone). Use only what you saw on pages; use null when not found. Do not guess.
 Reply ONLY JSON: {{"website": url|null, "instagram": url|null, "facebook": url|null, "tiktok": url|null, "youtube": url|null,
-"rating": number|null, "reviews": number|null, "rating_source": url|null, "praise": ["max 8 words each, max 3"], "hours_found": true|false,
+"rating": number|null, "reviews": number|null, "rating_source": url|null, "praise": [{{"en": "what customers praise, as a noun phrase of 2-5 words in English, e.g. the friendly staff", "es": "the same in Spanish, e.g. el trato amable"}}] (max 3, [] if none), "hours_found": true|false,
 "permanently_closed": true|false}}""", buscar=True)
     j = _json(t)
     if not j or not leido:
         return None
-    if j.get("permanently_closed") is True:
+    if j.get("permanently_closed") is True and re.search(r"permanently closed|closed permanently|cerrado permanentemente", leido, re.I):
         return "cerrado"
     c["investigado"] = f"{datetime.now():%Y-%m-%d}"
     for red, dom in (("instagram", "instagram.com"), ("facebook", "facebook.com"), ("tiktok", "tiktok.com"), ("youtube", "youtube.com")):
@@ -193,7 +223,11 @@ Reply ONLY JSON: {{"website": url|null, "instagram": url|null, "facebook": url|n
         c["calificacion"] = round(float(nota), 1)
         c["resenas"] = int(n) if isinstance(n, (int, float)) and str(int(n)) in leido else None
         c["fuente_resenas"] = fuente
-    c["elogios"] = [str(x)[:90] for x in (j.get("praise") or []) if isinstance(x, str) and x.strip()][:3] if leido else []
+    c["elogios"], c["elogios_en"] = [], []
+    for x in (j.get("praise") or [])[:3]:
+        if isinstance(x, dict) and _frase(x.get("en"), "en") and _frase(x.get("es"), "es"):
+            c["elogios"].append(x["es"].strip().lower())
+            c["elogios_en"].append(x["en"].strip().lower())
 
     fallas, web = [], str(j.get("website") or "")
     host = (urllib.parse.urlparse(web if "://" in web else "http://" + web).hostname or "").lower() if web else ""
@@ -215,7 +249,9 @@ Reply ONLY JSON: {{"website": url|null, "instagram": url|null, "facebook": url|n
     elif host and not rev:
         c["web"], estado = web[:300], "web_bien"  # tiene web pero no nos dejó mirarla: no se le dice nada
     elif host and rev and rev["suya"] is False:
-        return None  # apareció una web que quizá es de otro: mejor no afirmar nada
+        if es_su_dominio(host, c["nombre"]):
+            return None  # se parece a la suya pero no se pudo comprobar: mejor no afirmar nada
+        c["web"], fallas, estado = "", ["sin_web"], "sin_web"  # era la web de otro negocio
     else:
         c["web"], fallas, estado = "", ["sin_web"], "sin_web"
     if estado == "web_bien":
@@ -226,7 +262,7 @@ Reply ONLY JSON: {{"website": url|null, "instagram": url|null, "facebook": url|n
         t2, l2 = groq(f"""Open or search this Instagram profile and tell me only what you can actually see: {c['instagram']}
 Business: {base}. Also check if it has videos on TikTok or YouTube.
 Reply ONLY JSON: {{"profile_seen": true|false, "followers": number|null, "link_in_bio": true|false|null, "videos": true|false|null,
-"tiktok": url|null, "youtube": url|null}}""", buscar=True, modelos=MODELOS[:1])
+"tiktok": url|null, "youtube": url|null}}""", buscar=True)
         k = _json(t2) or {}
         if k.get("profile_seen") is True:
             if isinstance(k.get("followers"), (int, float)) and re.search(r"follower", l2, re.I):
@@ -249,70 +285,46 @@ Reply ONLY JSON: {{"profile_seen": true|false, "followers": number|null, "link_i
 
 
 # ---------------------------------------------------------------- El mensaje
-FRASE = {  # el gancho de cada falla, dicho con tacto
-    "sin_web": ("al buscarlos no encontré una página web suya", "when I looked you up I couldn't find a website of your own"),
-    "web_rota": ("la página web que sale en internet no me abrió", "the website listed online wouldn't open for me"),
-    "web_celular": ("su página cuesta leerla en el celular", "your website is hard to read on a phone"),
-    "web_insegura": ("su página puede salir como \"no segura\"", "your website can show up as \"not secure\""),
-    "web_llamar": ("en su página no encontré un botón para llamar", "I couldn't find a tap-to-call button on your website"),
-    "web_google": ("a su página le falta la descripción que sale en Google", "your website is missing the description Google shows"),
-    "web_vieja": ("su página muestra un año viejo", "your website shows an old year"),
+# Se arma con frases fijas y datos comprobados: la IA ya no lo escribe, porque cambiaba los números y exageraba.
+GANCHO = {
+    "sin_web": ("Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros.",
+                "I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page."),
+    "web_rota": ("Intenté entrar a su página web y no abre, así que quien los busca se queda sin verlos.",
+                 "I tried to visit your website and it doesn't open, so people who look you up can't see what you do."),
+    "web_celular": ("Entré a su página desde el celular y cuesta leerla, y por ahí llega casi todo el mundo hoy.",
+                    "I opened your website on my phone and it's hard to read, and that's how most people visit today."),
+    "web_insegura": ("Entré a su página y el navegador puede marcarla como \"no segura\", y eso espanta a cualquiera.",
+                     "I visited your website and browsers can flag it as \"not secure\", which scares people away."),
+    "web_llamar": ("Entré a su página y no encontré cómo llamarles con un toque desde el celular.",
+                   "I visited your website and couldn't find a way to call you with one tap from my phone."),
+    "web_google": ("Vi que a su página le falta la descripción que Google muestra debajo del nombre.",
+                   "I noticed your website is missing the description Google shows under your name."),
+    "web_vieja": ("Entré a su página y muestra un año viejo, y más de uno puede pensar que ya cerraron.",
+                  "I visited your website and it shows an old year, so some people may think you've closed."),
 }
-NUM = {2: ("dos", "two"), 3: ("tres", "three"), 4: ("cuatro", "four"), 5: ("cinco", "five"), 6: ("seis", "six"), 7: ("siete", "seven")}
-
-
-def plantilla(c):
-    """Mensaje seguro, armado solo con datos comprobados."""
-    n, f = c["nombre"], c.get("fallas") or []
-    g = next((FRASE[x] for x in f if x in FRASE), None)
-    bueno = c.get("calificacion") and c["calificacion"] >= 4.3
-    es = f"¡Hola, {n}! Soy Jefferson, de JR Web Studio, aquí en New Jersey. "
-    en = f"Hi {n}! I'm Jefferson from JR Web Studio, here in New Jersey. "
-    if bueno:
-        es += "Vi que sus clientes los califican muy bien. "
-        en += "I saw your customers rate you really well. "
-    if g:
-        es += f"Pero {g[0]}, y por ahí se les pueden ir clientes. " if bueno else f"Vi que {g[0]}, y por ahí se les pueden ir clientes. "
-        en += f"But {g[1]}, and that can cost you customers. " if bueno else f"I noticed that {g[1]}, and that can cost you customers. "
-        k = NUM.get(len(f))
-        es += (f"Anoté {k[0]} detalles que se pueden mejorar. " if k else "") + "¿Se los mando? Es gratis y sin compromiso."
-        en += (f"I wrote down {k[1]} things you could improve. " if k else "") + "Want me to send them over? It's free, no strings attached."
-    else:
-        es += "Hago páginas web para negocios locales. ¿Le gustaría que revise gratis cómo se ve su negocio en internet?"
-        en += "I build websites for local businesses. Would you like a free check of how your business looks online?"
-    return en, es
-
-
-def _sirve(t, c, idioma):
-    """Revisa lo que escribió la IA: corto, firmado, sin números ni promesas inventadas y en un solo idioma."""
-    if not isinstance(t, str) or not 20 <= len(t.split()) <= 75 or "Jefferson" not in t or "JR Web Studio" not in t:
-        return False
-    if re.search(r"[$%]|https?://|garant|guarantee|\[|\{", t, re.I):
-        return False
-    permitidos = set(re.findall(r"\d+", c["nombre"]))
-    if set(re.findall(r"\d+", t)) - permitidos:
-        return False
-    otro = r"\b(the|your|you|website|with|free)\b" if idioma == "es" else r"\b(página|para|sus|los|gratis|clientes|negocio)\b"
-    return not re.search(otro, t.replace(c["nombre"], "").replace("JR Web Studio", ""), re.I)
+NUM = {2: ("dos detalles más", "two more things"), 3: ("tres detalles más", "three more things"), 4: ("cuatro detalles más", "four more things"),
+       5: ("cinco detalles más", "five more things"), 6: ("seis detalles más", "six more things")}
 
 
 def mensajes(c):
-    """(inglés, español). La IA lo escribe con los datos comprobados; si algo no cuadra, sale la plantilla."""
-    en, es = plantilla(c)
-    if not c.get("hallazgos"):
-        return en, es
-    gancho = next((x for x in c["fallas"] if x in FRASE), None)
-    t, _ = groq(f"""Escribe dos mensajes de texto para el dueño de un negocio local. Los manda Jefferson, de JR Web Studio (páginas web en New Jersey).
-Negocio: {c['nombre']} ({c.get('tipo_es', '')}) en {c.get('pueblo') or 'New Jersey'}.
-Lo que elogian sus clientes: {'; '.join(c.get('elogios') or []) or 'no se sabe'}
-Falla principal que vimos: {HALLAZGOS[gancho][0] if gancho else c['hallazgos'][0]['es']}
-En total anotamos {len(c['hallazgos'])} detalles por mejorar.
-Estructura: saludo con el nombre del negocio y quién es Jefferson; un elogio concreto y sincero (solo si se sabe); la falla principal en una
-frase, con tacto; di que anotaste más detalles SIN decir cuáles, para dar curiosidad; termina con una pregunta fácil de contestar ("¿se los mando?").
-Reglas: entre 35 y 60 palabras cada uno. Tono de vecino amable, no de vendedor. Nada de precios, porcentajes, enlaces, números en cifras,
-promesas ni datos que no estén aquí. No digas "no tiene": di "no encontré". Trata al dueño de "ustedes".
-El inglés 100% en inglés y el español 100% en español, sin mezclar.
-Responde SOLO con JSON: {{"en": "...", "es": "..."}}""")
-    j = _json(t) or {}
-    a, b = str(j.get("en") or "").strip(), str(j.get("es") or "").strip()
-    return (a if _sirve(a, c, "en") else en), (b if _sirve(b, c, "es") else es)
+    """(inglés, español)."""
+    n, f = c["nombre"], c.get("fallas") or []
+    es = [f"¡Hola, {n}! Soy Jefferson, de JR Web Studio, aquí en New Jersey."]
+    en = [f"Hi {n}! I'm Jefferson from JR Web Studio, here in New Jersey."]
+    if c.get("elogios") and (c.get("calificacion") or 0) >= 4.3:
+        es.append(f"Sus clientes hablan muy bien de {c['elogios'][0]}.".replace(" de el ", " del "))
+        en.append(f"Your customers speak highly of {c['elogios_en'][0]}.")
+    elif (c.get("calificacion") or 0) >= 4.3:
+        es.append("Vi que sus clientes los califican muy bien.")
+        en.append("I saw that your customers rate you really well.")
+    g = next((x for x in f if x in GANCHO), None)
+    if not g:
+        es.append("Hago páginas web para negocios locales. ¿Les gustaría que revise gratis cómo se ve su negocio en internet?")
+        en.append("I build websites for local businesses. Would you like a free check of how your business looks online?")
+        return " ".join(en), " ".join(es)
+    es.append(GANCHO[g][0])
+    en.append(GANCHO[g][1])
+    mas = NUM.get(len(f) - 1)
+    es.append(f"Anoté {mas[0]} que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso." if mas else "Tengo una idea para arreglarlo. ¿Se la mando? Es gratis y sin compromiso.")
+    en.append(f"I wrote down {mas[1]} that are easy to fix. Want me to send them? It's free, no strings attached." if mas else "I have an idea to fix it. Want me to send it? It's free, no strings attached.")
+    return " ".join(en), " ".join(es)
