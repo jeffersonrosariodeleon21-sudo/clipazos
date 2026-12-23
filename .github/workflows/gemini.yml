@@ -192,8 +192,30 @@ jobs:
             gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" -b "⛔ No subí lo que hizo Gemini: $motivo. Queda abierto para que el General o Claude lo vean."
             exit 1
           fi
+          # Freno de textos públicos: si toca textos que salen a nombre de Jeff, no sube a main; espera a Claude.
+          # Se usa la versión del repositorio (HEAD), y si el freno falla, el cambio también espera.
+          git show HEAD:.github/scripts/textos_publicos.py > /tmp/freno.py
+          publicos=$(git diff --cached -U0 | python3 -I /tmp/freno.py 2>&1) || publicos="el freno no pudo revisar el cambio: $publicos"
           git commit -qm "Gemini (del General): $(gh issue view "$ISSUE" -R "$GITHUB_REPOSITORY" --json title -q .title)"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if [ -n "$publicos" ]; then
+            git push -q -f origin "HEAD:refs/heads/revision/$ISSUE"
+            gh label create revisar-claude -R "$GITHUB_REPOSITORY" --color d97757 --description "Texto público de Gemini que Claude debe revisar" 2>/dev/null || true
+            gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" -b "✋ Gemini terminó, pero cambió textos que salen a nombre de Jeff. No está puesto: espera a que Claude lo revise.
+
+          Rama: \`revision/$ISSUE\` (un solo commit). Claude: sigue la sección \"Textos públicos\" de CLAUDE.md.
+
+          Dónde: $publicos
+
+          Lo que dijo Gemini: $resumen"
+            # Máximo 3 revisiones automáticas por semana; las demás quedan para la reunión del domingo
+            desde=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+            usadas=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=revisar-claude&state=all&since=$desde&per_page=100" -q length || echo 99)
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/labels" -f 'labels[]=revisar-claude' >/dev/null
+            if [ "$usadas" -lt 3 ]; then gh workflow run claude.yml -R "$GITHUB_REPOSITORY" --ref main -f issue="$ISSUE"; else echo "Tope de la semana: queda para el domingo"; fi
+            touch /tmp/en_revision
+            exit 0
+          fi
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
           gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" -b "🤖 Gemini terminó (gratis). Archivos: $(echo $cambios)
 
@@ -214,6 +236,7 @@ jobs:
         if: always() && env.NTFY_TOPIC != ''
         run: |
           titulo=$(gh issue view "$ISSUE" -R "$GITHUB_REPOSITORY" --json title -q .title 2>/dev/null || echo "issue #$ISSUE")
-          if [ "${{ job.status }}" = success ]; then m="Trabajo mediano terminado (gratis): $titulo"; else m="Gemini no pudo: $titulo (queda para el General)"; fi
+          if [ -f /tmp/en_revision ]; then m="Gemini terminó, pero cambió textos públicos: espera la revisión de Claude: $titulo"
+          elif [ "${{ job.status }}" = success ]; then m="Trabajo mediano terminado (gratis): $titulo"; else m="Gemini no pudo: $titulo (queda para el General)"; fi
           curl -fsS -H "Title: Gemini + el General" -H "Tags: robot" \
             -H "Click: https://github.com/${{ github.repository }}/issues/$ISSUE" -d "$m" "https://ntfy.sh/$NTFY_TOPIC" || true

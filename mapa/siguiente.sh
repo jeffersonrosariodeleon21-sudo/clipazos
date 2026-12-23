@@ -9,7 +9,7 @@ for etiqueta in plan-30 gemini; do
 import json, os, sys
 for i in sorted(json.load(sys.stdin), key=lambda x: x["number"]):
     nombres = {e["name"] for e in i["labels"]}
-    if nombres & {"intentado", "espera-a-jeff"} or str(i["number"]) == os.environ["SALTA"] or "debes aprobarlo" in (i.get("body") or ""):
+    if nombres & {"intentado", "espera-a-jeff", "revisar-claude"} or str(i["number"]) == os.environ["SALTA"] or "debes aprobarlo" in (i.get("body") or ""):
         continue
     print(i["number"]); break')
   if [ -n "$sig" ]; then echo "$sig"; exit 0; fi

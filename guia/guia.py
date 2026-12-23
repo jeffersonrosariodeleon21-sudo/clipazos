@@ -61,7 +61,7 @@ TEMAS = {
     "ahorro_tiempo": "Cómo automatizar tareas aburridas de tu día a día usando asistentes de IA sin escribir una sola línea de código",
     "mentalidad_ia": "Dejar de ver la IA como un juguete y empezar a usarla como tu empleado virtual 24/7 que nunca duerme",
     "empleado_virtual": "Tener un asistente digital trabajando para ti las 24 horas del día sin quejas ni sueldos mensuales",
-    "sin_experiencia": "Crear tu primer sistema automatizado en menos de una hora aunque nunca hayas visto una línea de código",
+    "sin_experiencia": "Crear tu primer bot sencillo aunque nunca hayas visto una línea de código",
     "autonomia": "Cómo lograr que tus proyectos digitales avancen solos mientras tú duermes o viajas",
     "curiosidad_ia": "Lo que pasa cuando tratas a la IA como a un compañero de equipo en lugar de un simple buscador",
 }
@@ -74,7 +74,7 @@ GANCHOS = {
     "curiosidad": "un dato curioso que genera intriga inmediata (ej. 'Nadie cree que creé este bot sin saber programar hasta que ven cómo lo hice')",
     "urgencia": "un llamado a la acción temporal o enfoque de oportunidad (ej. 'El momento exacto para aprender a crear tus propios agentes de IA es ahora')",
     "dolor": "tocar un problema cotidiano real (ej. '¿Cansado de pasar horas haciendo tareas manuales que la IA podría resolver en segundos?')",
-    "revelacion": "revelar un contraste impactante (ej. 'Pensé que necesitaba meses de estudio para tener un bot, y lo armé en una tarde hablando con la IA')",
+    "revelacion": "revelar un contraste impactante (ej. 'Pensé que necesitaba estudiar programación para tener un bot, y lo hice hablando con la IA')",
     "prueba": "mostrar un resultado tangible sin rodeos (ej. 'Este bot corre solo todos los días y yo no muevo un solo dedo')",
     "incredulidad": "romper una creencia limitante (ej. 'El mito de que necesitas saber programar para montar tus propios sistemas con inteligencia artificial')",
 }

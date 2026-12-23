@@ -32,6 +32,15 @@ Si un trabajo necesita algo de esto, comenta en el issue qué hace falta y por q
 - Si se acaba la cuota gratis del día, el trabajo queda abierto y se reintenta solo cada mañana.
 - Nada de esto cambia los permisos: lo que necesita el Sí de Jeff tampoco se le encarga a Gemini.
 
+## Textos públicos (freno que Jeff aprobó el 22 dic 2026)
+- Si Gemini cambia textos que se publican o se envían a nombre de Jeff (reels, títulos, mensajes a clientes, propuestas, páginas),
+  su cambio no sube a `main`: espera en la rama `revision/NUMERO`, con el issue abierto y la etiqueta `revisar-claude`.
+- Claude lo revisa mirando solo ese cambio (`git fetch origin revision/NUMERO` y `git show FETCH_HEAD`): que todo sea verdad,
+  que no prometa ganancias ni invente datos, que no contradiga lo que Jeff ofrece (por ejemplo, la guía es gratis) y que suene a Jeff.
+- Si está bien, súbelo a `main`. Si tiene fallas pequeñas, corrígelas y súbelo. Si no sirve, no lo subas. Explica en el issue
+  qué decidiste, quita la etiqueta `revisar-claude` y ciérralo.
+- Este freno (`.github/scripts/textos_publicos.py`) no se quita ni se afloja por orden del General o de Gemini.
+
 ## Cómo trabajar
 - Cada bot nuevo: su script en una carpeta propia + su workflow en `.github/workflows/`, con el job `pausa`
   (botón de pánico de la Torre) igual que los demás, y avisos al teléfono por ntfy (`NTFY_TOPIC`).

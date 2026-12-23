@@ -344,7 +344,7 @@ Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "..
             {"tipo": "telefono", "pantalla": "Te escriben por *WhatsApp*", "voz": "Ahora sus clientes ven todos sus servicios y les escriben por WhatsApp desde el celular."},
             {"tipo": "lista", "pantalla": "Sus *servicios*", "items": ["Notary public", "Traducciones", "Taxes", "Envíos y FedEx"], "voz": "Notario público, traducciones, taxes, envíos de dinero y FedEx, todo en un mismo lugar."},
             {"tipo": "cta", "pantalla": "", "voz": "¿Necesitas notario o taxes en Bloomfield? Visita De Leon Document Solutions. ¿Quieres más clientes? Pide tu auditoría web gratuita por mensaje directo."}],
-            "caption": "📍 ¿Necesitas notario, traducciones, taxes, envíos de dinero o FedEx in Bloomfield, NJ? Visita De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\n¿Quieres más clientes para tu negocio? Pide hoy tu auditoría web gratuita escribiéndonos por DM 📩",
+            "caption": "📍 ¿Necesitas notario, traducciones, taxes, envíos de dinero o FedEx en Bloomfield, NJ? Visita De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\n¿Quieres más clientes para tu negocio? Pide hoy tu auditoría web gratuita escribiéndonos por DM 📩",
             "hashtags": "#bloomfieldnj #newjersey #notarypublic #taxes #negocioslocales #paginaweb #diseñoweb #jrwebstudio"}
     return {"escenas": [
         {"tipo": "gancho", "pantalla": "We built this for a *real* business", "voz": "We built this website for a real local business in Bloomfield, New Jersey."},
