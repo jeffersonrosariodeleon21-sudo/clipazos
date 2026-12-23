@@ -72,8 +72,8 @@
   },
   "n14086301762": {
    "nombre": "Onpoint Mobile Tech LLC",
-   "estado": "propuesto",
-   "fecha": "2026-12-22"
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-23"
   },
   "n14086301770": {
    "nombre": "Gen To Rev Barbershop & Salon",
@@ -94,6 +94,36 @@
    "nombre": "ERIC",
    "estado": "propuesto",
    "fecha": "2026-12-22"
+  },
+  "w400833688": {
+   "nombre": "Gargi's Beauty Clinic",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-23"
+  },
+  "n5838904576": {
+   "nombre": "Figueredo Auto Repair",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n6192834715": {
+   "nombre": "Emmy's Beauty Supplies",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-23"
+  },
+  "n6192834723": {
+   "nombre": "Tip Toe Nail & Spa",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n6192834738": {
+   "nombre": "Nail Symphony",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n7055567838": {
+   "nombre": "German Auto Tech",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
   }
  },
  "dias": [
@@ -111,6 +141,11 @@
    "fecha": "2026-12-22",
    "propuestos": 8,
    "posibles_restantes": 5094
+  },
+  {
+   "fecha": "2026-12-23",
+   "propuestos": 4,
+   "posibles_restantes": 5088
   }
  ]
 }

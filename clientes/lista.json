@@ -1,21 +1,170 @@
 [
  {
-  "id": "n14086301762",
-  "fecha": "2026-12-22",
-  "nombre": "Onpoint Mobile Tech LLC",
+  "id": "n5838904576",
+  "fecha": "2026-12-23",
+  "nombre": "Figueredo Auto Repair",
+  "tipo": "taller mecánico",
+  "confirmado": true,
+  "direccion": "403 14th Street Union City",
+  "telefono": "+1-201-348-0478",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Figueredo%20Auto%20Repair%20403%2014th%20Street%20Union%20City%20NJ",
+  "demo": "",
+  "en": "Hi Figueredo Auto Repair! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Figueredo Auto Repair! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "car_repair",
+  "pueblo": "Union City",
+  "calle": "403 14th Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/figueredo-auto-repair-6bfdc-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/figueredo-auto-repair-6bfdc-es.pdf"
+  },
+  "investigado": "2026-12-23",
+  "estado_web": "sin_web",
+  "calificacion": 4.1,
+  "resenas": 11,
+  "fuente_resenas": "https://exa.ai/library/place/zknm5h55ylh",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   },
+   {
+    "es": "No encontramos su horario con facilidad.",
+    "en": "We couldn't easily find the opening hours."
+   }
+  ]
+ },
+ {
+  "id": "n6192834723",
+  "fecha": "2026-12-23",
+  "nombre": "Tip Toe Nail & Spa",
+  "tipo": "salón de belleza",
+  "confirmado": true,
+  "direccion": "227 Godwin Avenue Midland Park",
+  "telefono": "+1-201-444-7629",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Tip%20Toe%20Nail%20%26%20Spa%20227%20Godwin%20Avenue%20Midland%20Park%20NJ",
+  "demo": "",
+  "en": "Hi Tip Toe Nail & Spa! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Tip Toe Nail & Spa! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "beauty",
+  "pueblo": "Midland Park",
+  "calle": "227 Godwin Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/tip-toe-nail-spa-ea955-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/tip-toe-nail-spa-ea955-es.pdf"
+  },
+  "investigado": "2026-12-23",
+  "estado_web": "sin_web",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   },
+   {
+    "es": "No encontramos su horario con facilidad.",
+    "en": "We couldn't easily find the opening hours."
+   }
+  ]
+ },
+ {
+  "id": "n6192834738",
+  "fecha": "2026-12-23",
+  "nombre": "Nail Symphony",
+  "tipo": "salón de belleza",
+  "confirmado": true,
+  "direccion": "7 Wyckoff Avenue Wyckoff",
+  "telefono": "+1-201-447-1177",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Nail%20Symphony%207%20Wyckoff%20Avenue%20Wyckoff%20NJ",
+  "demo": "",
+  "en": "Hi Nail Symphony! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Nail Symphony! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "beauty",
+  "pueblo": "Wyckoff",
+  "calle": "7 Wyckoff Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/nail-symphony-97f0c-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/nail-symphony-97f0c-es.pdf"
+  },
+  "investigado": "2026-12-23",
+  "estado_web": "sin_web",
+  "calificacion": 4.2,
+  "resenas": 10,
+  "fuente_resenas": "https://reviews.birdeye.com/nail-symphony-170154970621041",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n7055567838",
+  "fecha": "2026-12-23",
+  "nombre": "German Auto Tech",
   "tipo": "taller mecánico",
   "confirmado": false,
-  "direccion": "170 Bloomfield Avenue Montclair",
-  "telefono": "+1 862-704-3989",
-  "redes": "https://www.facebook.com/people/Onpoint-mobile-tech-llc/100086261732083/",
-  "mapa": "https://www.google.com/maps/search/Onpoint%20Mobile%20Tech%20LLC%20170%20Bloomfield%20Avenue%20Montclair%20NJ",
+  "direccion": "348 Grand Avenue Englewood",
+  "telefono": "+1-201-567-5910",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/German%20Auto%20Tech%20348%20Grand%20Avenue%20Englewood%20NJ",
   "demo": "",
-  "en": "Hi Onpoint Mobile Tech LLC! I'm Jefferson from JR Web Studio, here in New Jersey. I build websites for local businesses. Would you like a free check of how your business looks online?",
-  "es": "¡Hola, Onpoint Mobile Tech LLC! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Hago páginas web para negocios locales. ¿Les gustaría que revise gratis cómo se ve su negocio en internet?",
+  "en": "Hi German Auto Tech! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I tried to visit your website and it doesn't open, so people who look you up can't see what you do. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, German Auto Tech! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Intenté entrar a su página web y no abre, así que quien los busca se queda sin verlos. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
   "tipo_osm": "car_repair",
-  "pueblo": "Montclair",
-  "calle": "170 Bloomfield Avenue",
-  "estado_web": "por_confirmar"
+  "pueblo": "Englewood",
+  "calle": "348 Grand Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/german-auto-tech-9f92c-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/german-auto-tech-9f92c-es.pdf"
+  },
+  "investigado": "2026-12-23",
+  "estado_web": "con_fallas",
+  "web": "http://www.germanautotechnj.com/",
+  "facebook": "https://facebook.com/172089460049389",
+  "calificacion": 4.7,
+  "resenas": 124,
+  "fuente_resenas": "https://exa.ai/library/place/217f38v1nnl",
+  "hallazgos": [
+   {
+    "es": "La página web que aparece en internet no abre.",
+    "en": "The website listed online doesn't open."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
  },
  {
   "id": "n14086301770",
@@ -28,30 +177,69 @@
   "redes": "https://www.instagram.com/gentorevbarbershopandsalon/",
   "mapa": "https://www.google.com/maps/search/Gen%20To%20Rev%20Barbershop%20%26%20Salon%20154%20Bloomfield%20Avenue%20Montclair%20NJ",
   "demo": "",
-  "en": "Hi Gen To Rev Barbershop & Salon! I'm Jefferson from JR Web Studio, here in New Jersey. I build websites for local businesses. Would you like a free check of how your business looks online?",
-  "es": "¡Hola, Gen To Rev Barbershop & Salon! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Hago páginas web para negocios locales. ¿Les gustaría que revise gratis cómo se ve su negocio en internet?",
+  "en": "Hi Gen To Rev Barbershop & Salon! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I tried to visit your website and it doesn't open, so people who look you up can't see what you do. I have an idea to fix it. Want me to send it? It's free, no strings attached.",
+  "es": "¡Hola, Gen To Rev Barbershop & Salon! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Intenté entrar a su página web y no abre, así que quien los busca se queda sin verlos. Tengo una idea para arreglarlo. ¿Se la mando? Es gratis y sin compromiso.",
   "tipo_osm": "hairdresser",
   "pueblo": "Montclair",
   "calle": "154 Bloomfield Avenue",
-  "estado_web": "por_confirmar"
+  "estado_web": "con_fallas",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/gen-to-rev-barbershop-salon-96208-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/gen-to-rev-barbershop-salon-96208-es.pdf"
+  },
+  "investigado": "2026-12-23",
+  "web": "http://www.gentorevbarbershopsalon.com/",
+  "instagram": "https://www.instagram.com/gentorevbarbershopandsalon/",
+  "calificacion": 5.0,
+  "resenas": 8,
+  "fuente_resenas": "https://wanderboat.ai/local-businesses/united-states/montclair/gen-to-rev-barbershop-%26-salon/Ssc0qBDUSbmOZIDnl95H6A",
+  "hallazgos": [
+   {
+    "es": "La página web que aparece en internet no abre.",
+    "en": "The website listed online doesn't open."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
  },
  {
   "id": "n14089002352",
   "fecha": "2026-12-22",
   "nombre": "Thread & Lash Lounge",
   "tipo": "salón de belleza",
-  "confirmado": false,
+  "confirmado": true,
   "direccion": "547 Valley Road Montclair",
   "telefono": "+1 856-376-5042",
   "redes": "https://www.instagram.com/threadandlashlounge",
   "mapa": "https://www.google.com/maps/search/Thread%20%26%20Lash%20Lounge%20547%20Valley%20Road%20Montclair%20NJ",
   "demo": "",
-  "en": "Hi Thread & Lash Lounge! I'm Jefferson from JR Web Studio, here in New Jersey. I build websites for local businesses. Would you like a free check of how your business looks online?",
-  "es": "¡Hola, Thread & Lash Lounge! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Hago páginas web para negocios locales. ¿Les gustaría que revise gratis cómo se ve su negocio en internet?",
+  "en": "Hi Thread & Lash Lounge! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I have an idea to fix it. Want me to send it? It's free, no strings attached.",
+  "es": "¡Hola, Thread & Lash Lounge! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Tengo una idea para arreglarlo. ¿Se la mando? Es gratis y sin compromiso.",
   "tipo_osm": "beauty",
   "pueblo": "Montclair",
   "calle": "547 Valley Road",
-  "estado_web": "por_confirmar"
+  "estado_web": "sin_web",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/thread-lash-lounge-1496d-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/thread-lash-lounge-1496d-es.pdf"
+  },
+  "investigado": "2026-12-23",
+  "instagram": "https://www.instagram.com/threadandlashlounge",
+  "calificacion": 5.0,
+  "resenas": 573,
+  "fuente_resenas": "https://exa.ai/library/place/zzy6kjkp19p",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
  },
  {
   "id": "n14089093892",
