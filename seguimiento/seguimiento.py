@@ -142,9 +142,10 @@ def avisar_cliente_nuevo(c):
     wa = whatsapp(c.get("telefono"), c.get("es", ""))
     if wa:
         acciones.append({"action": "view", "label": "WhatsApp (español)", "url": wa})
-    wa_en = whatsapp(c.get("telefono"), c.get("en", ""))
-    if wa_en:
-        acciones.append({"action": "view", "label": "WhatsApp (inglés)", "url": wa_en})
+    num = re.sub(r"\D", "", c.get("telefono") or "")
+    if len(num) in (10, 11):  # muchos no tienen WhatsApp: abre un mensaje de texto normal, ya escrito
+        acciones.append({"action": "view", "label": "Texto (inglés)",
+                         "url": f"sms:+{'1' if len(num) == 10 else ''}{num}?&body={urllib.parse.quote(c.get('en', ''), safe='')}"})
     acciones.append(boton("✅ Le escribí", "escribi", c["id"]))
     enviar(f"Cliente: {c.get('nombre', '')}"[:80],
            f"{c.get('tipo', '')} · {c.get('pueblo') or c.get('direccion', '')} · {c.get('telefono') or 'sin teléfono'}\n"

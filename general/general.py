@@ -53,7 +53,7 @@ BOTS = {
     "Radar (noticias)": {"wf": "noticias.yml", "archivos": ["noticias/noticias.py"]},
     "Centinela y Tuercas (vigilante)": {"wf": "vigilante.yml", "archivos": ["vigilante/vigilante.py"]},
     "Campañas pagadas": {"wf": "campanas.yml", "archivos": ["campana.py"]},
-    "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py", "socio/demo.py", "socio/auditoria.py", "socio/resena.py", "socio/termometro.py", "socio/demo_pedido.py"]},
+    "Socio (clientes para JR Web Studio)": {"wf": "socio.yml", "archivos": ["socio/buscador.py", "socio/investigar.py", "socio/demo.py", "socio/auditoria.py", "socio/resena.py", "socio/termometro.py", "socio/demo_pedido.py"]},
     "Promotor (videos de JR Web Studio)": {"wf": "promotor.yml", "archivos": ["promotor/diario.py", "promotor/video.py"]},
     "Copiador de virales (tendencias de TikTok/Instagram)": {"wf": "virales.yml", "archivos": ["virales/virales.py"]},
     "Reciclador (carruseles e historias de JR Web Studio)": {"wf": "reciclador.yml", "archivos": ["reciclador/reciclador.py"]},
@@ -786,7 +786,7 @@ INFORME DE HOY:
 """ + texto_informe + """
 
 Responde SOLO con este JSON:
-{"resumen": "2-3 frases sencillas en español para Jeff sobre cómo van sus bots",
+{"resumen": "2 frases cortas y sencillas en español para Jeff: lo más importante primero, con la fecha del dato si das un número",
  "decisiones": [
    {"tipo": "mejora" | "gemini" | "claude" | "preguntar" | "aviso",
     "bot": "nombre del bot",
@@ -1323,6 +1323,9 @@ def main():
         lineas.append("⏸ No hice: " + "; ".join(otras))
     if not (hechas or preguntas or avisos or deshechos or a_claude or a_gemini):
         lineas.append("Hoy no hacía falta cambiar nada.")
+    esperan = [p for p in estado["pendientes"] if p.get("estado") == "esperando"]
+    if esperan:  # siempre al final: lo que le toca a Jeff
+        lineas.append(f"👉 Te toca a ti ({len(esperan)}): " + "; ".join(p.get("que", "")[:90] for p in esperan[-3:]))
     if SOLO_INFORME:
         lineas.insert(0, "(PRUEBA: no cambié nada)")
     if frenado:

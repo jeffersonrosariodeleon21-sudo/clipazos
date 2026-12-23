@@ -1,7 +1,7 @@
 name: Socio (clientes para JR Web Studio)
 
-# De lunes a viernes a las 9:13 AM (New York) busca negocios de North Jersey sin página web,
-# te prepara el mensaje y te avisa al teléfono. Nunca escribe a nadie por ti. No usa Claude.
+# De lunes a viernes a las 9:13 AM (New York) busca negocios de North Jersey, los investiga a fondo
+# (web, redes, videos, reseñas), te prepara el mensaje y te avisa al teléfono. Nunca escribe a nadie por ti. No usa Claude.
 on:
   schedule:
     - cron: "13 14 * * 1-5"   # 9:13 AM New York (14:13 UTC en invierno)
@@ -10,7 +10,15 @@ on:
       por_dia:
         description: "Cuántos clientes buscar"
         required: false
-        default: "8"
+        default: "4"
+      pendientes:
+        description: "Cuántos de la lista vieja repasar"
+        required: false
+        default: "3"
+      prueba:
+        description: "si = no avisa al teléfono"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
@@ -35,7 +43,7 @@ jobs:
     needs: pausa
     if: needs.pausa.outputs.pausa != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,9 +51,11 @@ jobs:
           python-version: "3.12"
       - name: Buscar clientes
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          POR_DIA: ${{ github.event.inputs.por_dia || vars.SOCIO_POR_DIA || '8' }}
+          PENDIENTES: ${{ github.event.inputs.pendientes || '3' }}
+          PRUEBA: ${{ github.event.inputs.prueba || 'no' }}
+          POR_DIA: ${{ github.event.inputs.por_dia || vars.SOCIO_POR_DIA || '4' }}
         run: python socio/buscador.py
       - name: Guardar la lista
         if: always()

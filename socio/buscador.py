@@ -1,13 +1,14 @@
 """Socio - buscador de clientes para JR Web Studio.
 
 Cada día de semana:
-  1. Busca en OpenStreetMap (gratis) negocios locales de North Jersey que NO tienen página web.
-  2. Con Gemini + Google (gratis) confirma que de verdad no tienen web (solo Facebook/Instagram cuenta como "sin web").
-  3. Escribe un mensaje corto para cada uno (uno en inglés y otro en español, sin mezclar).
+  1. Busca en OpenStreetMap (gratis) negocios locales de North Jersey.
+  2. Los investiga a fondo en internet (socio/investigar.py, con Groq gratis): si tienen web y qué fallas se le ven, redes,
+     videos, calificación y qué elogian sus clientes. Los que ya tienen una web buena se saltan.
+  3. Escribe un mensaje corto que llame la atención (uno en inglés y otro en español, sin mezclar).
   4. Te manda al teléfono los mejores del día y deja la lista completa en clientes/HOY.md.
 Nunca escribe a nadie por ti: tú decides a quién le mandas el mensaje.
 
-Variables: GEMINI_API_KEY, NTFY_TOPIC, POR_DIA (default 8), CONDADOS (default Essex,Passaic,Hudson,Union,Bergen).
+Variables: GROQ_API_KEY, NTFY_TOPIC, POR_DIA (default 4), PENDIENTES (cuántos viejos sin investigar repasa, default 3), CONDADOS (default Essex,Passaic,Hudson,Union,Bergen).
 """
 import json
 import os
@@ -18,22 +19,23 @@ import urllib.parse
 import unicodedata
 import urllib.request
 import sys
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auditoria  # noqa: E402
-import demo  # noqa: E402
+import investigar  # noqa: E402
 ESTADO = RAIZ / "estado" / "clientes.json"
 HOY_MD = RAIZ / "clientes" / "HOY.md"
 DEMOS = RAIZ / "clientes" / "demos"
 AUDITORIAS = RAIZ / "clientes" / "auditorias"
 NY = ZoneInfo("America/New_York")
 TEMA = os.environ.get("NTFY_TOPIC", "").strip()
-CLAVE = os.environ.get("GEMINI_API_KEY", "").strip()
-POR_DIA = int(os.environ.get("POR_DIA", "8") or 8)
+POR_DIA = int(os.environ.get("POR_DIA") or 4)
+PENDIENTES = int(os.environ.get("PENDIENTES") or 3)
+PRUEBA = os.environ.get("PRUEBA", "") == "si"  # no avisa al teléfono
 CONDADOS = [c.strip() for c in os.environ.get("CONDADOS", "Essex,Passaic,Hudson,Union,Bergen").split(",") if c.strip()]
 REPO = os.environ.get("GITHUB_REPOSITORY", "jeffersonrosariodeleon21-sudo/clipazos")
 _DUENO, _, _NOMBRE_REPO = REPO.partition("/")
@@ -273,7 +275,12 @@ def ficha(el):
     tel = t.get("phone") or t.get("contact:phone") or ""
     pueblo = t.get("addr:city") or t.get("addr:town") or ""
     calle = " ".join(x for x in (t.get("addr:housenumber"), t.get("addr:street")) if x)
-    redes = t.get("contact:facebook") or t.get("facebook") or t.get("contact:instagram") or t.get("instagram") or ""
+    redes = ""
+    for clave, base in (("facebook", "https://www.facebook.com/"), ("instagram", "https://www.instagram.com/")):
+        v = (t.get(f"contact:{clave}") or t.get(clave) or "").strip()
+        if v and "@" not in v.lstrip("@") and " " not in v:
+            redes = v if v.startswith("http") else base + v.lstrip("@/").removeprefix(f"{clave}.com/")
+            break
     if tel:
         puntos += 3
     if calle:
@@ -285,121 +292,10 @@ def ficha(el):
             "pueblo": pueblo, "redes": redes, "puntos": puntos}
 
 
-# ---------------------------------------------------------------- 2) Gemini
-MODELOS = []
-SIN_BUSQUEDA = []  # si la búsqueda de Google se queda sin cupo, se deja de intentar en esta corrida
-
-
-def modelos():
-    if MODELOS:
-        return MODELOS
-    hay = []
-    try:
-        t = http(f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key={CLAVE}", timeout=30)
-        hay = [m["name"].replace("models/", "") for m in json.loads(t).get("models", [])
-               if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in m["name"]
-               and not any(x in m["name"] for x in ("image", "tts", "audio", "live"))]
-    except Exception as e:  # noqa
-        log("[aviso] modelos:", e)
-    hay.sort(key=lambda n: ("lite" in n, "preview" in n or "exp" in n, [-int(x) for x in re.findall(r"\d+", n)][:2]))
-    MODELOS.extend(hay + ["gemini-flash-latest", "gemini-flash-lite-latest"])
-    return MODELOS
-
-
-def gemini(prompt, buscar=False):
-    if not CLAVE or (buscar and SIN_BUSQUEDA):
-        return None
-    cuerpo = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.4}}
-    if buscar:
-        cuerpo["tools"] = [{"google_search": {}}]
-    else:
-        cuerpo["generationConfig"]["responseMimeType"] = "application/json"
-    llenos = 0
-    for intento in range(2):
-        for m in modelos()[:4]:
-            try:
-                t = http(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={CLAVE}",
-                         data=cuerpo, timeout=90)
-                partes = json.loads(t)["candidates"][0]["content"]["parts"]
-                return "".join(p.get("text", "") for p in partes)
-            except Exception as e:  # noqa
-                llenos += "429" in str(e)
-                log(f"[aviso] gemini {m}: {str(e)[:120]}")
-        if buscar:
-            SIN_BUSQUEDA.append(1)
-            log("[aviso] la búsqueda de Google no tiene cupo ahora: sigo sin confirmar")
-            return None
-        time.sleep(40)  # cupo por minuto: esperar y reintentar una vez
-    return None
-
-
-def sacar_json(t):
-    if not t:
-        return None
-    a, b = t.find("{"), t.rfind("}")
-    try:
-        return json.loads(t[a:b + 1]) if a >= 0 else None
-    except ValueError:
-        return None
-
-
-REDES_SOCIALES = re.compile(r"(facebook|instagram|yelp|google\.|tiktok|linktr|doordash|ubereats|grubhub|seamless|"
-                            r"mapquest|yellowpages|bbb\.org|nextdoor|tripadvisor|booksy|vagaro|styleseat|square\.site)", re.I)
-
-
-def confirmar(c):
-    """¿Tiene web propia? Pregunta a Gemini con búsqueda de Google."""
-    t = gemini(f"""Busca en Google si este negocio tiene PÁGINA WEB PROPIA (su propio dominio):
-Negocio: {c['nombre']} ({c['tipo'].replace('_', ' ')})
-Lugar: {c['direccion']} {c['pueblo']}, New Jersey
-Responde SOLO con JSON: {{"web": "url de su web propia o null", "abierto": true/false,
-"telefono": "teléfono si lo ves o null", "redes": "url de su Facebook/Instagram si lo ves o null",
-"dato": "un detalle real del negocio para personalizar un mensaje (máximo 15 palabras) o null"}}
-Facebook, Instagram, Yelp, Google Maps, Booksy, etc. NO cuentan como web propia.""", buscar=True)
-    j = sacar_json(t)
-    if not j:
-        return c, None  # no se pudo confirmar: se queda como posible
-    web = j.get("web")
-    if web and isinstance(web, str) and web.lower() not in ("null", "none", "") and not REDES_SOCIALES.search(web):
-        return c, False
-    if j.get("abierto") is False:
-        return c, False
-    for k in ("telefono", "redes", "dato"):
-        v = j.get(k)
-        if v and isinstance(v, str) and v.lower() != "null":
-            if k == "telefono" and not c["telefono"]:
-                c["telefono"] = v
-                c["puntos"] += 3
-            elif k == "redes" and not c["redes"]:
-                c["redes"] = v
-            elif k == "dato":
-                c["dato"] = v
-    return c, True
-
-
-def mensajes(c):
-    j = sacar_json(gemini(f"""Escribe dos mensajes cortos (máximo 60 palabras cada uno) para ofrecerle una página web a este
-negocio local. Los firma Jefferson, de JR Web Studio (hace páginas web para negocios de New Jersey).
-Negocio: {c['nombre']} ({c['tipo_es']}) en {c['pueblo'] or 'New Jersey'}.
-Detalle real del negocio: {c.get('dato') or 'ninguno'}
-Tono: amable, de vecino, nada de vendedor agresivo. Ofrece hacerle un ejemplo de su web gratis, sin compromiso.
-No inventes precios ni datos. Uno 100% en inglés y otro 100% en español (no mezcles idiomas).
-Responde SOLO con JSON: {{"en": "mensaje en inglés", "es": "mensaje en español"}}"""))
-    if j and j.get("en") and j.get("es"):
-        return j["en"].strip(), j["es"].strip()
-    n = c["nombre"]
-    return (f"Hi {n}! I'm Jefferson from JR Web Studio, I build websites for local New Jersey businesses. "
-            f"I noticed you don't have your own website yet, so I'd love to make you a free sample, no strings attached. "
-            f"Want me to send it over?",
-            f"¡Hola, {n}! Soy Jefferson de JR Web Studio y hago páginas web para negocios de New Jersey. "
-            f"Vi que todavía no tienen web propia y me encantaría hacerles un ejemplo gratis, sin compromiso. "
-            f"¿Se lo mando?")
-
-
 # ---------------------------------------------------------------- 3) Aviso
 def avisar(texto, url=None):
     log("AVISO:", texto)
-    if not TEMA:
+    if not TEMA or PRUEBA:
         return
     h = {"Title": "Socio: clientes nuevos para JR Web Studio", "Tags": "moneybag", "Priority": "default"}
     if url:
@@ -414,25 +310,95 @@ def avisar(texto, url=None):
 LISTA = RAIZ / "clientes" / "lista.json"  # la Torre la muestra con botones (copiar, WhatsApp, llamar)
 
 
-def guardar_lista(elegidos, hoy):
+DATOS = ("investigado", "estado_web", "web", "instagram", "facebook", "tiktok", "youtube", "calificacion", "resenas",
+         "fuente_resenas", "elogios", "elogios_en", "hallazgos")
+
+
+def leer_lista():
     try:
-        lista = json.loads(LISTA.read_text())
+        return json.loads(LISTA.read_text())
     except Exception:
-        lista = []
+        return []
+
+
+def guardar_lista(elegidos, hoy):
+    lista = leer_lista()
     ids = {c["id"] for c in elegidos}
     nuevos = [{"id": c["id"], "fecha": hoy, "nombre": c["nombre"], "tipo": c["tipo_es"], "confirmado": bool(c.get("confirmado")),
                "direccion": f"{c['direccion']} {c['pueblo']}".strip(), "telefono": c["telefono"], "redes": c["redes"],
                "mapa": "https://www.google.com/maps/search/" + urllib.parse.quote(f"{c['nombre']} {c['direccion']} {c['pueblo']} NJ"),
                "demo": c.get("demo") or "", "en": c["en"], "es": c["es"],
-               "tipo_osm": c["tipo"], "pueblo": c["pueblo"], "calle": c["direccion"]} for c in elegidos]
+               "tipo_osm": c["tipo"], "pueblo": c["pueblo"], "calle": c["direccion"],
+               "pdf": c.get("pdf") or {}, **{k: c[k] for k in DATOS if c.get(k)}} for c in elegidos]
     lista = (nuevos + [x for x in lista if x.get("id") not in ids])[:60]
     LISTA.write_text(json.dumps(lista, ensure_ascii=False, indent=1))
+
+
+def estudiar(c):
+    """Investiga el negocio y le prepara mensaje y PDF. Devuelve False si no conviene escribirle."""
+    r = investigar.investigar(c)
+    c["estado_web"] = r or "por_confirmar"
+    if r is None:
+        return False  # sin prueba no se le escribe a nadie
+    c["confirmado"] = r == "sin_web"
+    if r in ("web_bien", "cerrado"):
+        return False
+    c["en"], c["es"] = investigar.mensajes(c)
+    try:
+        c["pdf"] = {k: URL_PDFS + v for k, v in auditoria.crear(c, AUDITORIAS).items()}
+    except Exception as e:  # noqa
+        log(f"[aviso] auditoría de {c['nombre']}: {type(e).__name__} {e}")
+    return True
+
+
+def ya_tocados():
+    """Negocios a los que Jeff ya les escribió o descartó: a esos no se les cambia nada."""
+    out = set()
+    for f in ("ventas.json", "ventas_torre.json"):
+        try:
+            d = json.loads((RAIZ / "estado" / f).read_text())
+            out |= {normalizar(k) for k in d.get("negocios", {})} | {normalizar(e.get("negocio")) for e in d.get("eventos", [])}
+        except Exception:
+            pass
+    return out
+
+
+def repasar_pendientes(estado, hoy):
+    """Investiga los de la lista que se guardaron sin investigar. Quita los que ya tienen buena web o cerraron."""
+    lista, tocados, hechos, quitados = leer_lista(), ya_tocados(), 0, []
+    for x in list(lista):
+        if hechos >= PENDIENTES:
+            break
+        if x.get("investigado") or x.get("demo") or normalizar(x["nombre"]) in tocados:
+            continue
+        hechos += 1
+        c = {"id": x["id"], "nombre": x["nombre"], "tipo": x.get("tipo_osm") or "", "tipo_es": x.get("tipo") or "", "telefono": x.get("telefono") or "",
+             "direccion": x.get("calle") or x.get("direccion") or "", "pueblo": x.get("pueblo") or "", "redes": x.get("redes") or ""}
+        sirve = estudiar(c)
+        log(f"  repaso: {x['nombre']} -> {c['estado_web']}")
+        if c["estado_web"] == "por_confirmar":
+            if investigar.SIN_CUPO[0]:
+                break
+            x["estado_web"] = "por_confirmar"  # no se pudo comprobar: mensaje general, sin afirmar nada
+            x["en"], x["es"] = investigar.mensajes(c)
+            x["investigado"] = hoy
+        elif not sirve:
+            lista.remove(x)
+            quitados.append(x["nombre"])
+            estado["vistos"][x["id"]] = {"nombre": x["nombre"], "estado": "cerrado" if c["estado_web"] == "cerrado" else "ya_tiene_web", "fecha": hoy}
+        else:
+            x.update(en=c["en"], es=c["es"], confirmado=c["confirmado"], pdf=c.get("pdf") or {}, **{k: c[k] for k in DATOS if c.get(k)})
+    LISTA.write_text(json.dumps(lista, ensure_ascii=False, indent=1))
+    return hechos, quitados
 
 
 def main():
     estado = leer_estado()
     ids_vistos, nombres_vistos = cargar_ids_existentes()
     hoy = f"{datetime.now(NY):%Y-%m-%d}"
+    repasados, quitados = repasar_pendientes(estado, hoy)
+    if quitados:
+        log("Quité de la lista:", ", ".join(quitados))
     todos = [ficha(e) for e in buscar_osm()]
     
     # Filtrar repetidos por ID, nombre normalizado, sin nombre, o cadenas/franquicias comunes
@@ -465,39 +431,46 @@ def main():
         if por_tipo.get(c["tipo_es"], 0) >= 2:
             continue  # variedad: máximo 2 del mismo tipo por día
         por_tipo[c["tipo_es"]] = por_tipo.get(c["tipo_es"], 0) + 1
-        c, sin_web = confirmar(c)
-        if sin_web is False:
-            estado["vistos"][c["id"]] = {"nombre": c["nombre"], "estado": "ya_tiene_web", "fecha": hoy}
-            log(f"  - {c['nombre']}: ya tiene web, lo salto")
+        if not estudiar(c):
+            por_tipo[c["tipo_es"]] -= 1
+            if investigar.SIN_CUPO[0]:
+                log("Se acabó el cupo gratis de búsqueda por hoy: mañana sigo")
+                break
+            estado["vistos"][c["id"]] = {"nombre": c["nombre"], "estado": {"cerrado": "cerrado", "por_confirmar": "dudoso"}.get(c["estado_web"], "ya_tiene_web"), "fecha": hoy}
+            log(f"  - {c['nombre']}: {c['estado_web']}, lo salto")
             continue
-        c["confirmado"] = sin_web is True
-        c["en"], c["es"] = mensajes(c)
         # La web de ejemplo ya NO se hace de entrada: Jeff la pide desde la Torre cuando el negocio está interesado
         # (socio/demo_pedido.py). Así no se trabaja para quien no contesta.
-        try:
-            c["pdf"] = {k: URL_PDFS + v for k, v in auditoria.crear(c, AUDITORIAS).items()}
-        except Exception as e:  # noqa
-            log(f"[aviso] auditoría de {c['nombre']}: {e}")
         elegidos.append(c)
         estado["vistos"][c["id"]] = {"nombre": c["nombre"], "estado": "propuesto", "fecha": hoy}
-        log(f"  + {c['nombre']} ({c['tipo_es']}, {c['pueblo']}) {c['telefono']}")
-        time.sleep(2)
+        log(f"  + {c['nombre']} ({c['tipo_es']}, {c['pueblo']}) {c['telefono']} · {c['estado_web']} · {len(c.get('hallazgos') or [])} detalles")
+        time.sleep(5)
 
     if not elegidos:
-        avisar("Hoy no encontré clientes nuevos sin web. Mañana busco otra vez.")
+        avisar(("Se acabó el cupo gratis de investigación por hoy. Mañana sigo solo." if investigar.SIN_CUPO[0] else "Hoy no encontré clientes nuevos. Mañana busco otra vez.")
+               + (f" Repasé {repasados} de la lista" + (f" y quité {len(quitados)} que ya tienen buena web o cerraron." if quitados else ".") if repasados else ""))
     else:
         HOY_MD.parent.mkdir(exist_ok=True)
         lineas = [f"# Clientes nuevos para JR Web Studio — {hoy}", "",
-                  "Negocios de North Jersey que **no tienen página web propia**. Elige a quién escribirle "
+                  "Negocios de North Jersey sin página web propia, o con una página que se puede mejorar. Elige a quién escribirle "
                   "(WhatsApp, llamada o sus redes) y copia el mensaje. Socio nunca escribe por ti.", ""]
         for i, c in enumerate(elegidos, 1):
             maps = "https://www.google.com/maps/search/" + urllib.parse.quote(f"{c['nombre']} {c['direccion']} {c['pueblo']} NJ")
             lineas += [f"## {i}. {c['nombre']}",
-                       f"- **Tipo:** {c['tipo_es']}" + (" · ✅ confirmado sin web" if c["confirmado"] else " · posible sin web"),
+                       f"- **Tipo:** {c['tipo_es']}" + {"sin_web": " · ✅ sin web", "con_fallas": " · 🔧 su web tiene fallas"}.get(c["estado_web"], " · por confirmar"),
                        f"- **Dónde:** {c['direccion']} {c['pueblo']} — [ver en el mapa]({maps})",
                        f"- **Teléfono:** {c['telefono'] or 'no aparece (búscalo en el mapa)'}"]
-            if c["redes"]:
-                lineas.append(f"- **Redes:** {c['redes']}")
+            if c.get("web"):
+                lineas.append(f"- **Su web:** {c['web']}")
+            redes = [c[k] for k in ("instagram", "facebook", "tiktok", "youtube") if c.get(k)] or ([c["redes"]] if c["redes"] else [])
+            if redes:
+                lineas.append(f"- **Redes:** {' · '.join(redes)}")
+            if c.get("calificacion"):
+                lineas.append(f"- **Calificación:** {c['calificacion']} ⭐" + (f" ({c['resenas']} reseñas)" if c.get("resenas") else "") + f" — [de dónde salió]({c['fuente_resenas']})")
+            if c.get("elogios"):
+                lineas.append("- **Sus clientes elogian:** " + "; ".join(c["elogios"]))
+            if c.get("hallazgos"):
+                lineas.append("- **Qué le podemos mejorar:** " + " ".join(h["es"] for h in c["hallazgos"]))
             if c.get("demo"):
                 lineas.append(f"- **Web de ejemplo (para mandar):** {c['demo']}")
             if c.get("pdf"):
@@ -508,10 +481,12 @@ def main():
         url = f"https://github.com/{REPO}/blob/main/clientes/HOY.md"
         resumen = "\n".join(f"{i}. {c['nombre']} ({c['tipo_es']}, {c['pueblo'] or 'NJ'}) {c['telefono']}"
                             for i, c in enumerate(elegidos[:6], 1))
-        avisar(f"Encontré {len(elegidos)} negocios sin página web. Los mejores:\n{resumen}\n\n"
+        avisar(f"Investigué y encontré {len(elegidos)} negocios a los que podemos ayudar. Los mejores:\n{resumen}\n\n"
                f"Toca para ver los mensajes listos para copiar.", url)
         # Una notificación silenciosa por cliente con botones: WhatsApp y "Le escribí" (para el Seguimiento a los 3 días)
         try:
+            if PRUEBA:
+                raise RuntimeError("prueba: no mando avisos")
             sys.path.insert(0, str(RAIZ / "seguimiento"))
             import seguimiento  # noqa: E402
             ids = {c["id"] for c in elegidos}

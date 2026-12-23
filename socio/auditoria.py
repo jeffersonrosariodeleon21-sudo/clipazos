@@ -18,6 +18,7 @@ TEXTOS = {
         "por": "by Jefferson, JR Web Studio",
         "hallazgo_si": "What we found: we could not find a website of its own for this business.",
         "hallazgo_no": "What we found: we could not find a website of its own for this business (to be double-checked).",
+        "revisado": "What we saw that could work better",
         "sub": "What a business without its own website usually misses",
         "puntos": [
             ("No online booking or ordering.", "Customers cannot book, order or ask for a quote at night or on weekends, when the phone is not answered."),
@@ -40,6 +41,7 @@ TEXTOS = {
         "por": "por Jefferson, JR Web Studio",
         "hallazgo_si": "Lo que encontramos: no vimos una página web propia de este negocio.",
         "hallazgo_no": "Lo que encontramos: no vimos una página web propia de este negocio (por confirmar).",
+        "revisado": "Lo que vimos que puede funcionar mejor",
         "sub": "Lo que suele perder un negocio sin web propia",
         "puntos": [
             ("Sin reservas ni pedidos en línea.", "Los clientes no pueden reservar, pedir o cotizar de noche o en fin de semana, cuando nadie contesta el teléfono."),
@@ -99,18 +101,22 @@ def hacer_pdf(c, idioma="en"):
     sub = " - ".join(x for x in (c.get("tipo_es"), c.get("pueblo")) if x)
     if sub:
         texto(sub, 10.5, color=(0.35, 0.35, 0.35), sube=20)
-    texto(T["hallazgo_si"] if c.get("confirmado") else T["hallazgo_no"], 11.5, True, sube=26)
-    texto(T["sub"], 13, True, color=(0.36, 0.24, 0.77), sube=20)
+    encontrado = [h[idioma] for h in c.get("hallazgos") or []]
+    if not encontrado:
+        texto(T["hallazgo_si"] if c.get("confirmado") else T["hallazgo_no"], 11.5, True, sube=26)
+    texto(T["revisado"] if encontrado else T["sub"], 13, True, color=(0.36, 0.24, 0.77), sube=20)
     tipo_osm = str(c.get("tipo", "")).lower()
     tipo_es = str(c.get("tipo_es", "")).lower()
     if "dentist" in tipo_osm or "dental" in tipo_es or "clínica dental" in tipo_es:
-        puntos_a_usar = T["puntos_dental"]
+        puntos_a_usar = T.get("puntos_dental", T["puntos"])
     elif any(k in tipo_osm or k in tipo_es for k in ("workshop", "taller", "mechanic", "auto", "carpenter", "cabinet", "upholsterer", "blacksmith", "metal", "joinery", "chapistería")):
-        puntos_a_usar = T["puntos_taller"]
+        puntos_a_usar = T.get("puntos_taller", T["puntos"])
     else:
         puntos_a_usar = T["puntos"]
 
-    for tit, det in puntos_a_usar:
+    for h in encontrado[:7]:  # lo que Socio vio de verdad en este negocio
+        texto("- " + h, 11, sube=20)
+    for tit, det in puntos_a_usar if not encontrado else []:
         texto("- " + tit, 11, True, sube=15)
         texto(det, 10.5, x=62, ancho=480, sube=20)
     datos = [(T["dir"], " ".join(x for x in (c.get("direccion"), c.get("pueblo")) if x)),
