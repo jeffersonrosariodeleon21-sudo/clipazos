@@ -80,6 +80,15 @@
    "que": "Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos.",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)"
+  },
+  {
+   "id": "26122317581",
+   "t": "2026-12-23T17:58:22.661743+00:00",
+   "fecha": "2026-12-23",
+   "bot": "Promotor (videos de JR Web Studio)",
+   "que": "Alinear los temas de video de JR Web Studio con los rubros comerciales de alto ticket agregados en Socio",
+   "estado": "hecho",
+   "detalle": "Se agregaron dos nuevos nichos de alto ticket a NICHOS en promotor/diario.py: 'mudanzas' y 'remodelacion'. Esto alinea los videos generados para Instagram con los negocios de servicios locales detectados por el bot Socio. (lo escribió Gemini/gemini-flash-latest; consejo 4/5 a favor)"
   }
  ],
  "pendientes": [
@@ -415,21 +424,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-23 12:58",
+   "resumen": "Tus bots en la nube siguen funcionando perfectamente y acumulas 19 negocios detectados para JR Web Studio al 23 de diciembre, pero Trading Master lleva 6 horas sin enviar latido desde tu computadora. He sincronizado los videos promocionales con los nuevos nichos de negocio y puse a preparar las fichas de contacto directo para que puedas enviarles propuestas de inmediato.\n✅ Mejoré: Promotor (videos de JR Web Studio): Alinear los temas de video de JR Web Studio con los rubros comerciales de alto ticket agregados en Socio\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Crear fichas de contacto rápido y mensajes preformateados para WhatsApp con el diagnóstico de cada negocio\n📌 Para ti: Trading Master: Revisar la computadora personal y MetaTrader para reanudar el envío de latidos",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1797996069,
-  "reporte": "Tus bots en GitHub Actions siguen operando correctamente y sin costo alguno. Sin embargo, Trading Master en tu PC lleva 6 horas sin enviar latido por lo que conviene verificar que MetaTrader esté encendido. Apliqué una mejora directa al bot de la Guía para optimizar los textos de venta y le asigné a Gemini potenciar los llamados a la acción de Promotor.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Implementar variaciones dinámicas de llamados a la acción (CTA) y ofertas por sector en los videos promocionales de JR Web Studio\n📌 Para ti: Trading Master: Notificar a Jeff que la computadora local o MetaTrader llevan 6 horas sin enviar señal de latido\n⏸ No hice: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Ajustar la selección de ganchos persuasivos y etiquetas focalizadas en ingresos pasivos con IA para usuarios sin experiencia técnica → mañana (ese bot ya cambió hoy; primero hay que medir)"
+  "t": 1798048702,
+  "reporte": "Tus bots en la nube siguen funcionando perfectamente y acumulas 19 negocios detectados para JR Web Studio al 23 de diciembre, pero Trading Master lleva 6 horas sin enviar latido desde tu computadora. He sincronizado los videos promocionales con los nuevos nichos de negocio y puse a preparar las fichas de contacto directo para que puedas enviarles propuestas de inmediato.\n✅ Mejoré: Promotor (videos de JR Web Studio): Alinear los temas de video de JR Web Studio con los rubros comerciales de alto ticket agregados en Socio\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Crear fichas de contacto rápido y mensajes preformateados para WhatsApp con el diagnóstico de cada negocio\n📌 Para ti: Trading Master: Revisar la computadora personal y MetaTrader para reanudar el envío de latidos"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
-  "2026-12-22",
-  "2026-12-22",
-  "2026-12-22",
-  "2026-12-22"
+  "2026-12-23"
  ],
  "ordenes_resultado": {
   "j1797708304784": {
