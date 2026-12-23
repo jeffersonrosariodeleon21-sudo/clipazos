@@ -473,6 +473,8 @@ def main():
                 lineas.append("- **Qué le podemos mejorar:** " + " ".join(h["es"] for h in c["hallazgos"]))
             if c.get("demo"):
                 lineas.append(f"- **Web de ejemplo (para mandar):** {c['demo']}")
+            if c.get("maqueta"):
+                lineas.append(f"- **Maqueta (imagen para adjuntar):** {c['maqueta']}")
             if c.get("pdf"):
                 lineas.append(f"- **Mini-auditoría en PDF (1 página):** [en inglés]({c['pdf']['en']}) · [en español]({c['pdf']['es']})")
             lineas += ["", "**Mensaje en inglés:**", "", f"> {c['en']}", "", "**Mensaje en español:**", "", f"> {c['es']}", ""]

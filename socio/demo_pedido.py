@@ -14,6 +14,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "socio"))
 import demo  # noqa: E402
+import maqueta  # noqa: E402
 
 LISTA = RAIZ / "clientes" / "lista.json"
 PEDIDOS = RAIZ / "estado" / "demos_pedidos.json"
@@ -53,6 +54,7 @@ def main():
         datos = {"id": c["id"], "nombre": c["nombre"], "tipo": c.get("tipo_osm", ""), "tipo_es": c.get("tipo", "negocio"),
                  "pueblo": c.get("pueblo", ""), "direccion": c.get("calle") or c.get("direccion", ""), "telefono": c.get("telefono", "")}
         c["demo"] = URL_DEMOS + demo.crear(datos, DEMOS)
+        c["maqueta"] = URL_DEMOS + maqueta.crear(datos, DEMOS)  # imagen para adjuntar en el primer contacto
         hechos += 1
         avisar(f"Ya está la web de ejemplo de {c['nombre']}. Tarda 1-2 minutos en abrir. Mándale el link cuando quieras.", c["demo"])
     if hechos:
