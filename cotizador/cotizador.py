@@ -37,23 +37,25 @@ AZUL, CLARO, GRIS = HexColor("#1f3a5f"), HexColor("#eef3f9"), HexColor("#555555"
 T = {
     "es": {"titulo": "Propuesta de página web", "para": "Preparada para", "fecha": "Fecha", "valida": "Válida hasta",
            "intro": "Gracias por su interés. Estos son los paquetes para tener la página web de su negocio. "
-                    "Todos se ven bien en el celular y usted es dueño de su página.",
+                    "Todos se ven bien en el celular, incluyen dominio y hosting el primer año, y la página es suya.",
+           "o_mes": "o {} al mes por 12 meses", "camb": "Cambios gratis: {} el primer mes, o {} cada mes si paga mensual",
+           "formas": "Dos formas de pagar",
+           "forma": ["Pago completo: mitad para empezar y mitad antes de publicarla. La página es 100% suya desde el día en que se publica.",
+                     "Mensual: 12 pagos, el primero antes de empezar. Al completar los 12, la página es 100% suya."],
            "dias": "Entrega en unos {} días", "mes": "/ mes", "pasos": "Próximos pasos",
            "paso": ["Elija el paquete que más le guste.", "Me manda fotos, logo y datos de su negocio.",
-                    "Le muestro la página antes de publicarla y hacemos los cambios que quiera."],
-           "arg_techo": "Una buena cubierta protege su inversión y aumenta el valor de su propiedad.",
-           "arg_mudanza": "Una web profesional ayuda a atraer clientes locales y facilita la coordinación de fechas.",
-           "arg_taller": "Un sitio web moderno genera confianza y muestra sus servicios de detallado al mundo.",
+                    "Le muestro la página antes de publicarla y hacemos hasta dos rondas de cambios."],
            "contacto": "Contacto", "nota": "Precios en dólares (USD). Sin compromiso hasta que usted apruebe."},
     "en": {"titulo": "Website proposal", "para": "Prepared for", "fecha": "Date", "valida": "Valid until",
            "intro": "Thank you for your interest. These are the packages to get a website for your business. "
-                    "All of them look great on phones and you own your website.",
+                    "All of them look great on phones, include domain and hosting for the first year, and the website is yours.",
+           "o_mes": "or {}/month for 12 months", "camb": "Free changes: {} in the first month, or {} every month if you pay monthly",
+           "formas": "Two ways to pay",
+           "forma": ["Pay in full: half to start and half before it goes live. The website is 100% yours from the day it goes live.",
+                     "Monthly: 12 payments, the first one before we start. After all 12, the website is 100% yours."],
            "dias": "Delivered in about {} days", "mes": "/ month", "pasos": "Next steps",
            "paso": ["Pick the package you like best.", "Send me photos, logo and your business details.",
-                    "I show you the website before it goes live and we make any changes you want."],
-           "arg_techo": "A good roof protects your investment and increases property value.",
-           "arg_mudanza": "A professional website helps attract local clients and facilitates scheduling.",
-           "arg_taller": "A modern website builds trust and showcases detailing services globally.",
+                    "I show you the website before it goes live and we do up to two rounds of changes."],
            "contacto": "Contact", "nota": "Prices in US dollars (USD). No commitment until you approve."},
 }
 
@@ -124,20 +126,6 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
         raise ValueError("faltan precios")
     t = T[idioma]
     
-    # Detectar sector del negocio para argumentos personalizados
-    sector = None
-    negocio_lower = negocio.lower()
-    if "techo" in negocio_lower or "roof" in negocio_lower:
-        sector = "techo"
-    elif "mudanza" in negocio_lower or "moving" in negocio_lower:
-        sector = "mudanza"
-    elif "taller" in negocio_lower or "detail" in negocio_lower:
-        sector = "taller"
-
-    # Agregar argumento específico si se detectó un sector
-    if sector:
-        t["paso"].append(f"Argumento específico para {sector}: {t.get(f'arg_{sector}', '')}")
-
     fn, fb = _fuente()
     hoy = datetime.now(NY)
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -175,7 +163,7 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
     n = len(paquetes)
     gap = 14
     ancho = (W - 96 - gap * (n - 1)) / n
-    alto = 210
+    alto = 262
     for i, pq in enumerate(paquetes):
         x = 48 + i * (ancho + gap)
         c.setFillColor(CLARO)
@@ -187,11 +175,21 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
         c.drawString(x + 12, y - 56, dinero(numero(pq["precio"])))
         c.setFillColor(GRIS)
         c.setFont(fn, 9)
-        c.drawString(x + 12, y - 72, t["dias"].format(pq.get("dias", "")))
-        yy = y - 94
+        yy = y - 72
+        if numero(pq.get("mes12")):
+            c.setFillColor(AZUL)
+            c.setFont(fb, 8.8)
+            c.drawString(x + 12, yy, t["o_mes"].format(dinero(numero(pq["mes12"]))))
+            yy -= 15
+            c.setFillColor(GRIS)
+            c.setFont(fn, 9)
+        c.drawString(x + 12, yy, t["dias"].format(pq.get("dias", "")))
+        yy -= 20
         incluye = pq.get("incluye", {})
         incluye = incluye.get(idioma, []) if isinstance(incluye, dict) else incluye
         c.setFont(fn, 9.5)
+        if pq.get("cambios_completo") and pq.get("cambios_mensual"):
+            incluye = [*incluye[:6], t["camb"].format(pq["cambios_completo"], pq["cambios_mensual"])]
         for item in incluye[:7]:
             for k, ln in enumerate(_lineas(c, item, fn, 9.5, ancho - 34)):
                 if k == 0:
@@ -202,12 +200,25 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
                 yy -= 13
             yy -= 3
     y -= alto + 22
+    if any(numero(x.get("mes12")) for x in paquetes):
+        c.setFillColor(AZUL)
+        c.setFont(fb, 13)
+        c.drawString(48, y, t["formas"])
+        y -= 17
+        c.setFillColor(GRIS)
+        c.setFont(fn, 10)
+        for f in t["forma"]:
+            for k, ln in enumerate(_lineas(c, f, fn, 10, W - 112)):
+                c.drawString(56 if k == 0 else 66, y, ("• " if k == 0 else "") + ln)
+                y -= 13.5
+            y -= 2
+        y -= 8
     mensual = p.get("mensual") or {}
     if numero(mensual.get("precio")):
         nombre = mensual.get("nombre", {})
         nombre = nombre.get(idioma, "") if isinstance(nombre, dict) else str(nombre)
         c.setFillColor(AZUL)
-        c.setFont(fb, 11)
+        c.setFont(fb, 10)
         c.drawString(48, y, f"+ {nombre}: {dinero(numero(mensual['precio']))} {t['mes']}")
         y -= 26
     c.setFillColor(AZUL)
