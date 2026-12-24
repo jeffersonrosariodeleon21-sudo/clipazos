@@ -1,0 +1,114 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 14,
+ "titulo": "La Trampa del Muelle",
+ "pregunta": "¿CAERÁN EN LA EMBOSCADA?",
+ "descripcion": "Una pista falsa lleva a Fresa y Piña directamente hacia el territorio enemigo.",
+ "escenas": [
+  {
+   "fondo": "transicion",
+   "texto_grande": "CAPITULO 14",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Capítulo 14: Cada paso en falso puede costarles el pellejo y los jugos.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "Aquí dice la nota que estaría el cargamento de diamantes de mora.",
+     "normal"
+    ],
+    [
+     "pina",
+     "Esto huele a trampa desde tres cuadras a la redonda.",
+     "triste"
+    ]
+   ]
+  },
+  {
+   "fondo": "persecucion",
+   "personajes": [
+    [
+     "coco",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "platano",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "coco",
+     "¡Atrapados en su propia avaricia! Ríndanse ahora mismo.",
+     "enojado"
+    ],
+    [
+     "platano",
+     "¡Disparen primero y pregunten después!",
+     "enojado"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "pina",
+   "lineas": [
+    [
+     "fresa",
+     "¡Tenemos que correr antes de que nos conviertan en mermelada!",
+     "triste"
+    ],
+    [
+     "pina",
+     "¡Siganme por el callejón oscuro!",
+     "picara"
+    ]
+   ]
+  }
+ ]
+}
