@@ -131,13 +131,20 @@ def leer_fuentes(horas):
     limite = time.time() - horas * 3600
     noticias = []
     for nombre, url in FUENTES.items():
-        try:
-            # Timeout de conexión (10s) y lectura (30s) para evitar cancelaciones
-            r = requests.get(url, headers=UA, timeout=(10, 30))
-            r.raise_for_status()
-            feed = feedparser.parse(r.content)
-        except Exception as e:
-            print(f"[aviso] {nombre}: no se pudo leer ({e})")
+        feed = None
+        for intento in range(3):
+            try:
+                # Timeout corto y reintentos para reconexión rápida sin congelar la ejecución
+                r = requests.get(url, headers=UA, timeout=(5, 10))
+                r.raise_for_status()
+                feed = feedparser.parse(r.content)
+                break
+            except Exception as e:
+                if intento < 2:
+                    time.sleep(1)
+                    continue
+                print(f"[aviso] {nombre}: no se pudo leer ({e})")
+        if feed is None:
             continue
         n = 0
         for e in feed.entries:
@@ -233,8 +240,8 @@ def actualizar_alerta(nuevas):
     print(f"Alerta para Trading Master: pausa hasta {time.strftime('%H:%M UTC', time.gmtime(hasta))} por: {n['titulo'][:80]}")
 
 
-# Tiempo límite máximo de ejecución en segundos (3 horas)
-TIMEOUT_MAX = 3 * 3600
+# Tiempo límite máximo de ejecución en segundos (5 minutos)
+TIMEOUT_MAX = 5 * 60
 
 def timeout_handler(signum, frame):
     """Maneja la señal de timeout para cortar la ejecución."""
