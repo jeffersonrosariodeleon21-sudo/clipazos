@@ -117,7 +117,7 @@
    "ab": "A",
    "hora": 12,
    "post_id": "6b2adf04e4cc67a486b9657b",
-   "vistas": null
+   "vistas": 6.0
   },
   {
    "fecha": "2026-12-23",
@@ -131,13 +131,26 @@
    "hora": 17,
    "post_id": "6b2c2b83a67e7d5caa497152",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-24",
+   "nicho": "remodelacion",
+   "idioma": "es",
+   "modo": "si",
+   "gancho": "¿Tu remodeladora pierde *proyectos* valiosos?",
+   "voz": 0.9512195121951219,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261224-1516/jrwebstudio-remodelacion-es-20261224.mp4",
+   "ab": "A",
+   "hora": 20,
+   "post_id": "6b2d7e0e17c09749fe1b69c8",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "en",
+ "ultimo_idioma": "es",
  "ab": {
   "A": {
-   "videos": 1,
-   "vistas": 7.0
+   "videos": 2,
+   "vistas": 6.5
   },
   "B": {
    "videos": 1,
@@ -146,8 +159,8 @@
  },
  "horas": {
   "12": {
-   "videos": 2,
-   "vistas": 5
+   "videos": 3,
+   "vistas": 6
   }
  }
 }
