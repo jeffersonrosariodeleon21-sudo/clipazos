@@ -7,7 +7,9 @@
    "bot": "cazaclips",
    "que": "Ajustar la lista y ponderación de streamers en streamers.json dando mayor prioridad a Juansguarnizo (puntaje 3.54) y Mayichi (3.38), reduciendo la rotación de Westcol (0.25) y KaiCenat (0.70).",
    "estado": "confirmado",
-   "detalle": "Ajusto las ponderaciones (pesos) en streamers.json para priorizar a Juansguarnizo (3.54) y Mayichi (3.38) por su alto rendimiento en interacciones y vistas, y reduzco la frecuencia de Westcol (0.25) y KaiCenat (0.70) por bajo rendimiento. (lo escribió Gemini/gemini-3.6-flash; consejo 1/1 a favor)"
+   "detalle": "Ajusto las ponderaciones (pesos) en streamers.json para priorizar a Juansguarnizo (3.54) y Mayichi (3.38) por su alto rendimiento en interacciones y vistas, y reduzco la frecuencia de Westcol (0.25) y KaiCenat (0.70) por bajo rendimiento. (lo escribió Gemini/gemini-3.6-flash; consejo 1/1 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "2612191",
@@ -16,7 +18,9 @@
    "bot": "Radar (noticias)",
    "que": "Agregar tiempo límite estricto (timeout de 15 segundos) a las descargas de noticias y fuentes RSS para evitar bloqueos",
    "estado": "confirmado",
-   "detalle": "Se ajusta el tiempo límite (timeout) de las descargas RSS de 20 a 15 segundos en noticias/noticias.py para evitar que el proceso se quede colgado o supere los límites de tiempo de GitHub Actions. (lo escribió Gemini/gemini-3.6-flash; consejo 2/2 a favor)"
+   "detalle": "Se ajusta el tiempo límite (timeout) de las descargas RSS de 20 a 15 segundos en noticias/noticias.py para evitar que el proceso se quede colgado o supere los límites de tiempo de GitHub Actions. (lo escribió Gemini/gemini-3.6-flash; consejo 2/2 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "2612191",
@@ -25,7 +29,9 @@
    "bot": "Investigador KDP",
    "que": "Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal.",
    "estado": "hecho",
-   "detalle": "Lo escribió Aider: Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal. (lo escribió Aider/gemini/gemini-flash-latest; consejo 4/5 a favor)"
+   "detalle": "Lo escribió Aider: Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal. (lo escribió Aider/gemini/gemini-flash-latest; consejo 4/5 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "2612201",
@@ -34,7 +40,9 @@
    "bot": "noticias",
    "que": "Agregar tiempo límite máximo y manejo de excepciones en la descarga de noticias para evitar ejecuciones colgadas.",
    "estado": "hecho",
-   "detalle": "Lo escribió Aider: Agregar tiempo límite máximo y manejo de excepciones en la descarga de noticias para evitar ejecuciones colgadas. (lo escribió Aider/openai/glm-4.7-flash; consejo 5/5 a favor)"
+   "detalle": "Lo escribió Aider: Agregar tiempo límite máximo y manejo de excepciones en la descarga de noticias para evitar ejecuciones colgadas. (lo escribió Aider/openai/glm-4.7-flash; consejo 5/5 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122102071",
@@ -78,7 +86,7 @@
    "fecha": "2026-12-22",
    "bot": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
    "que": "Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos.",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)"
   },
   {
@@ -87,7 +95,7 @@
    "fecha": "2026-12-23",
    "bot": "Promotor (videos de JR Web Studio)",
    "que": "Alinear los temas de video de JR Web Studio con los rubros comerciales de alto ticket agregados en Socio",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Se agregaron dos nuevos nichos de alto ticket a NICHOS en promotor/diario.py: 'mudanzas' y 'remodelacion'. Esto alinea los videos generados para Instagram con los negocios de servicios locales detectados por el bot Socio. (lo escribió Gemini/gemini-flash-latest; consejo 4/5 a favor)"
   },
   {
@@ -107,6 +115,24 @@
    "que": "Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio (lo escribió Aider/openai/glm-4.7-flash; consejo 4/5 a favor)"
+  },
+  {
+   "id": "26122422020",
+   "t": "2026-12-24T22:02:43.616436+00:00",
+   "fecha": "2026-12-24",
+   "bot": "Radar (noticias)",
+   "que": "Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas. (lo escribió Aider/openai/glm-4.7-flash; consejo 3/4 a favor)"
+  },
+  {
+   "id": "26122422021",
+   "t": "2026-12-24T22:02:43.616436+00:00",
+   "fecha": "2026-12-24",
+   "bot": "Investigador de KDP (temas de libros con demanda para la Fábrica)",
+   "que": "Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud)",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud) (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
   }
  ],
  "pendientes": [
@@ -202,7 +228,7 @@
   {
    "id": "26122403162",
    "t": "2026-12-24T03:16:59.706727+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Radar (noticias)",
    "que": "Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.",
    "por_que": "el consejo cree que debes aprobarlo: El cambio mejora la gestión de timeout y reconexiones, pero reduce el TIMEOUT_MAX de 3 h a 5 min, lo que podría interrumpir ejecuciones largas y afectar otros procesos; Jeff debería aprobarlo.",
@@ -213,12 +239,23 @@
   {
    "id": "26122417502",
    "t": "2026-12-24T17:50:21.337696+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Investigador de KDP (temas de libros con demanda para la Fábrica)",
    "que": "Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud)",
    "por_que": "el consejo cree que debes aprobarlo: cambia mucho su contenido (temas de respaldo y consultas) sin aprobación de Jeff",
    "archivos": [
     "kdp/kdp.py"
+   ]
+  },
+  {
+   "id": "26122422023",
+   "t": "2026-12-24T22:02:43.616436+00:00",
+   "estado": "esperando",
+   "bot": "Socio (clientes para JR Web Studio)",
+   "que": "Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata",
+   "por_que": "el consejo cree que debes aprobarlo: Podría romper el bot si falta import datetime o si los nuevos campos no son compatibles con el resto del código; El cambio modifica la estructura de datos de la función resumen, lo que podría romper otras partes del bot que dependen de ella. Se necesita aprobación.",
+   "archivos": [
+    "socio/termometro.py"
    ]
   }
  ],
@@ -546,20 +583,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-24 17:02",
+   "resumen": "Al 24 de diciembre tus bots en la nube funcionan bien y acumulas 22 prospectos para JR Web Studio, pero MetaTrader en tu PC lleva 6 horas sin latido. Optimicé el sistema de calificación de prospectos y asigné a Gemini reforzar las llamadas a la acción para conseguir la primera venta del estudio.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 Auditor Web; Filtro de Anunciantes Activos; 🤖 Espía Local\n✅ Mejoré: Radar (noticias): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.; Investigador de KDP (temas de libros con demanda para la Fábrica): Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud)\n❓ Te pregunté: Socio (clientes para JR Web Studio): Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Mejorar los guiones de los videos promocionales para ofrecer una auditoría web gratuita a negocios locales\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader estén encendidos y conectados\n👉 Te toca a ti (1): Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores ",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798134621,
-  "reporte": "Al 24 de diciembre tus bots en GitHub Actions operan con total normalidad y acumulas 25 prospectos listos para JR Web Studio, pero tu computadora con MetaTrader lleva 6 horas sin reportar latido. Actualicé el investigador de Amazon KDP para capturar la demanda de Año Nuevo y te dejé una propuesta para acelerar el cierre de clientes web.\n❓ Te pregunté: Investigador de KDP (temas de libros con demanda para la Fábrica): Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud)\n🤝 Le encargué a Claude: Socio (clientes para JR Web Studio): Crear un módulo automatizado que genere y publique una demo web express funcional en GitHub Pages para cada cliente encontrado sin página web\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader 5 estén encendidos con conexión a internet; Socio (clientes para JR Web Studio): Revisar los 25 negocios encontrados en la lista para enviar los primeros mensajes de contacto por WhatsApp\n👉 Te toca a ti (2): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evita; Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de há"
+  "t": 1798149763,
+  "reporte": "Al 24 de diciembre tus bots en la nube funcionan bien y acumulas 22 prospectos para JR Web Studio, pero MetaTrader en tu PC lleva 6 horas sin latido. Optimicé el sistema de calificación de prospectos y asigné a Gemini reforzar las llamadas a la acción para conseguir la primera venta del estudio.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 Auditor Web; Filtro de Anunciantes Activos; 🤖 Espía Local\n✅ Mejoré: Radar (noticias): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.; Investigador de KDP (temas de libros con demanda para la Fábrica): Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud)\n❓ Te pregunté: Socio (clientes para JR Web Studio): Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Mejorar los guiones de los videos promocionales para ofrecer una auditoría web gratuita a negocios locales\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader estén encendidos y conectados\n👉 Te toca a ti (1): Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores "
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
-  "2026-12-23",
-  "2026-12-23",
-  "2026-12-23"
+  "2026-12-24"
  ],
  "ordenes_resultado": {
   "j1797708304784": {

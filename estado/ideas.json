@@ -1,0 +1,68 @@
+{
+ "ideas": [
+  {
+   "titulo": "Auditor Web",
+   "que": "Escanea gratis sitios web de negocios locales en New Jersey o revisa si carecen de optimización móvil y certificado SSL. Con esos datos genera un reporte visual en PDF titulado 'Diagnóstico de Salud Web' listo para entregar.",
+   "gana": "Jeff obtiene un gancho irresistible de costo cero para enviar a prospectos por WhatsApp y cerrar la primera venta de JR Web Studio.",
+   "cuesta": "Gratis (ejecución con Puppeteer y Lighthouse CLI en GitHub Actions).",
+   "fuente": "GitHub: small-business-ai-skills (Free AI skills: Website Health Check)",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear un workflow en GitHub Actions que reciba la URL o nombre del negocio capturado por Socio.",
+    "Ejecutar Lighthouse para analizar velocidad móvil, presencia de SSL y etiquetas SEO básicas.",
+    "Convertir los resultados en una ficha PDF amigable redactada en español sencillo.",
+    "Enviar la ficha PDF al bot de Telegram para que Jeff se la reenvíe directamente al cliente."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122422020",
+   "fecha": "2026-12-24",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Filtro de Anunciantes Activos",
+   "que": "Identifica negocios hispanos en New Jersey que están pagando anuncios en Facebook o Instagram pero no tienen sitio web propio o su enlace está roto. Prioriza estos contactos en el reporte diario de prospectos.",
+   "gana": "Jeff contacta a dueños de negocio que ya invierten dinero en marketing y entienden el valor de vender por internet.",
+   "cuesta": "Gratis (consulta pública a la Meta Ads Library desde GitHub Actions).",
+   "fuente": "Meta de la semana: Conseguir la primera venta de JR Web Studio",
+   "bot": "Socio",
+   "tipo": "mejora",
+   "pasos": [
+    "Consultar la biblioteca pública de anuncios de Meta filtrando por la ubicación New Jersey.",
+    "Verificar si la página de Facebook del anunciante incluye una URL web válida.",
+    "Etiquetar a los prospectos sin web con la marca 'Invirtiendo en Ads' en la base de datos de Socio.",
+    "Adaptar el guion de contacto especificando que están desperdiciando el tráfico de sus anuncios."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122422021",
+   "fecha": "2026-12-24",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Espía Local",
+   "que": "Compara la presencia en Google Maps de los negocios sin página web frente a sus competidores directos en New Jersey que sí tienen web. Genera una imagen comparativa simple mostrando cuántos clientes potenciales pierden al no aparecer en los primeros lugares.",
+   "gana": "Entrega a Jeff un argumento visual y directo para convencer al cliente de comprar la web de $249.",
+   "cuesta": "Gratis (Scraping público de Google Maps con Playwright en GitHub Actions).",
+   "fuente": "Show HN: A 1999 small-business website for a New Jersey collections crew",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Buscar el rubro comercial del prospecto y su ciudad en New Jersey mediante scraping público.",
+    "Identificar la posición en el mapa de los competidores con sitio web vs el prospecto sin web.",
+    "Generar una gráfica comparativa clara indicando la pérdida de visibilidad.",
+    "Enviar la gráfica con una plantilla de mensaje comercial al Telegram de Jeff."
+   ],
+   "dificultad": 2,
+   "nota": 7,
+   "id": "i26122422022",
+   "fecha": "2026-12-24",
+   "estado": "nueva",
+   "de": "Gemini"
+  }
+ ],
+ "dia": "2026-12-24"
+}
