@@ -1,0 +1,114 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 18,
+ "titulo": "Venganza Jugosa",
+ "pregunta": "¿QUIÉN GANARÁ EL ÚLTIMO ASALTO?",
+ "descripcion": "El enfrentamiento definitivo entre Fresa, Piña y los traidores en el corazón de la ciudad.",
+ "escenas": [
+  {
+   "fondo": "transicion",
+   "texto_grande": "CAPITULO 18",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Capítulo 18: El gran desenlace de la venganza más dulce y ácida.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "Se acabó el juego, Coco. Devuelve el oro o te hacemos puré.",
+     "enojado"
+    ],
+    [
+     "coco",
+     "¡Jamás me rendiré ante un par de frutas comunes!",
+     "enojado"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "platano",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "pina",
+     "¡Toma esto por la traición!",
+     "picara"
+    ],
+    [
+     "platano",
+     "¡Ayuda, me están exprimiendo!",
+     "triste"
+    ]
+   ]
+  },
+  {
+   "fondo": "transicion",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "pina",
+   "lineas": [
+    [
+     "fresa",
+     "Ganamos otra vez, compañero. La ciudad vuelve a ser nuestra.",
+     "normal"
+    ],
+    [
+     "pina",
+     "Y apenas estamos comenzando la temporada.",
+     "picara"
+    ]
+   ]
+  }
+ ]
+}

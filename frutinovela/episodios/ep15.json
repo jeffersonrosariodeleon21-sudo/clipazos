@@ -1,0 +1,114 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 15,
+ "titulo": "Alianza Inesperada",
+ "pregunta": "¿CON QUIÉN SE ALIAN?",
+ "descripcion": "Para sobrevivir al cerco policial, Fresa y Piña deben pactar con su peor rival.",
+ "escenas": [
+  {
+   "fondo": "transicion",
+   "texto_grande": "CAPITULO 15",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Capítulo 15: Los enemigos de ayer son los cómplices de hoy.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "coco",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "¿Proponernos una tregua a nosotros? Debes estar bromeando, Coco.",
+     "enojado"
+    ],
+    [
+     "coco",
+     "El jefe supremo nos quiere traicionar a todos. O nos unimos o nos exprimen.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "pina",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "platano",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "pina",
+     "Si aceptamos, más te vale no jugar sucio por la espalda.",
+     "picara"
+    ],
+    [
+     "platano",
+     "Entre criminales honorables, la palabra es sagrada.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "lineas": [
+    [
+     "fresa",
+     "Que comience el plan para derrocar al capo del mercado.",
+     "normal"
+    ],
+    [
+     "pina",
+     "Esta vez no habrá piedad para nadie.",
+     "picara"
+    ]
+   ]
+  }
+ ]
+}

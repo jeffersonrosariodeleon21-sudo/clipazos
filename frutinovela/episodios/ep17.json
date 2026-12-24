@@ -1,0 +1,114 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 17,
+ "titulo": "La Traición Final",
+ "pregunta": "¿QUIÉN TRAICIONÓ A LA BANDA?",
+ "descripcion": "En el momento de repartir el botín, las verdaderas intenciones salen a la luz.",
+ "escenas": [
+  {
+   "fondo": "transicion",
+   "texto_grande": "CAPITULO 17",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Capítulo 17: Entre ladrones y frutas, la lealtad es un artículo de lujo.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "¿Dónde está la mitad del oro que faltaba en el maletín, Piña?",
+     "triste"
+    ],
+    [
+     "pina",
+     "Yo no he tocado nada... Fue Coco quien nos tendió la cama.",
+     "enojado"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "coco",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "platano",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "coco",
+     "El botín es ahora todo mío y de la policía corrupta.",
+     "enojado"
+    ],
+    [
+     "platano",
+     "¡Te pasaste de listo, Coco!",
+     "enojado"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "lineas": [
+    [
+     "fresa",
+     "Vamos a recuperar lo que es nuestro por las malas.",
+     "enojado"
+    ],
+    [
+     "pina",
+     "¡Preparen los jugos ácidos!",
+     "picara"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 13,
+ "titulo": "El Regreso del Rey",
+ "pregunta": "¿QUIÉN VUELVE AL BARRIO?",
+ "descripcion": "Un viejo enemigo reaparece cuando Fresa y Piña creían que todo estaba tranquilo.",
+ "escenas": [
+  {
+   "fondo": "transicion",
+   "texto_grande": "CAPITULO 13",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Capítulo 13: Las cenizas nunca se apagan del todo en la ciudad de las frutas.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "Creí que habíamos terminado con los robos de alta gama, Piña.",
+     "normal"
+    ],
+    [
+     "pina",
+     "Nadie se retira de este negocio sin dejar un rastro jugoso.",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "comisaria",
+   "personajes": [
+    [
+     "coco",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "platano",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "coco",
+     "Hay movimiento sospechoso en el muelle este. Alguien ha vuelto.",
+     "enojado"
+    ],
+    [
+     "platano",
+     "¿Otro gángster o solo un distribuidor de jugos pasados?",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "fresa",
+   "lineas": [
+    [
+     "fresa",
+     "Vamos a investigar antes de que la policía nos gane el botín.",
+     "normal"
+    ],
+    [
+     "pina",
+     "¡Ese es mi socio favorito!",
+     "picara"
+    ]
+   ]
+  }
+ ]
+}

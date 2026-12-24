@@ -1,0 +1,114 @@
+{
+ "serie": "FRUTAS DEL CRIMEN",
+ "capitulo": 16,
+ "titulo": "El Robo del Siglo",
+ "pregunta": "¿LOGRARÁN EL GOLPE MAESTRO?",
+ "descripcion": "El plan para asaltar la cámara acorazada central de la ciudad de las frutas se pone en marcha.",
+ "escenas": [
+  {
+   "fondo": "transicion",
+   "texto_grande": "CAPITULO 16",
+   "sfx": [
+    "golpe"
+   ],
+   "lineas": [
+    [
+     "narrador",
+     "Capítulo 16: La hora cero ha llegado para el golpe más ambicioso de la historia.",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "fondo": "persecucion",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "lineas": [
+    [
+     "fresa",
+     "Desactiva las cámaras de seguridad antes de que suenen las alarmas.",
+     "enojado"
+    ],
+    [
+     "pina",
+     "Listo, sistema hackeado con éxito. ¡Entremos!",
+     "picara"
+    ]
+   ]
+  },
+  {
+   "fondo": "calle",
+   "personajes": [
+    [
+     "coco",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "platano",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "sfx": [
+    "sirena"
+   ],
+   "lineas": [
+    [
+     "coco",
+     "¡Cuidado! ¡Han activado el protocolo de seguridad pesado!",
+     "enojado"
+    ],
+    [
+     "platano",
+     "¡Corran por sus vidas y por los sacos de oro!",
+     "enojado"
+    ]
+   ]
+  },
+  {
+   "fondo": "playa",
+   "personajes": [
+    [
+     "fresa",
+     310,
+     1000,
+     1.2
+    ],
+    [
+     "pina",
+     790,
+     1000,
+     1.2
+    ]
+   ],
+   "diamante": "pina",
+   "lineas": [
+    [
+     "fresa",
+     "¡Tenemos el botín en nuestras manos! ¡Vámonos de aquí!",
+     "normal"
+    ],
+    [
+     "pina",
+     "¡Nadie nos atrapará jamás!",
+     "picara"
+    ]
+   ]
+  }
+ ]
+}
