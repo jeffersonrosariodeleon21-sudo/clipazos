@@ -522,10 +522,13 @@ def avisar(texto, titulo="General", prioridad="default", acciones=None):
         log("[aviso] ntfy:", e)
 
 
+def boton_ntfy(etiqueta, cuerpo):
+    return {"action": "http", "label": etiqueta, "url": f"https://ntfy.sh/{TEMA}", "method": "POST",
+            "headers": {"Title": "Respuesta al General"}, "body": cuerpo, "clear": True}
+
+
 def preguntar_a_jeff(p):
-    url = f"https://ntfy.sh/{TEMA}"
-    acciones = [{"action": "http", "label": etiqueta, "url": url, "method": "POST", "headers": {"Title": "Respuesta al General"},
-                 "body": f"general-{r} {p['id']}", "clear": True} for etiqueta, r in (("Sí, hazlo", "si"), ("No", "no"))]
+    acciones = [boton_ntfy("Sí, hazlo", f"general-si {p['id']}"), boton_ntfy("No", f"general-no {p['id']}")]
     avisar(f"Necesito tu permiso:\n{p['que']}\n\nPor qué: {p.get('por_que', '')}", "El General pregunta", "high", acciones)
 
 
@@ -1426,10 +1429,7 @@ def main():
     if frenado:
         lineas.insert(0, "⛔ Estoy FRENADO: solo observo. Toca 'Soltar al General' para que vuelva a trabajar.")
     reporte = "\n".join(x for x in lineas if x)
-    url = f"https://ntfy.sh/{TEMA}"
-    boton = (f"http, Soltar al General, {url}, method=POST, headers.Title=Respuesta al General, body=general-no freno, clear=true"
-             if frenado else
-             f"http, Frenar al General, {url}, method=POST, headers.Title=Respuesta al General, body=general-si freno, clear=true")
+    boton = boton_ntfy("Soltar al General", "general-no freno") if frenado else boton_ntfy("Frenar al General", "general-si freno")
     avisar(reporte, "Informe del General", acciones=[boton])
     estado["historial"].append({"fecha": f"{AHORA.astimezone(NY):%Y-%m-%d %H:%M}", "resumen": reporte[:1500],
                                 "pensó": quien_planeo, "consejo": [c.nombre for c in cerebros]})

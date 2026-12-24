@@ -244,6 +244,9 @@ Piensa 7 ideas y al menos 3 deben ser BOTS NUEVOS. Reglas:
 - Nunca escribir ni publicar a nombre de Jeff a desconocidos: el bot prepara y Jeff decide.
 - Concretas: que se entienda qué hace cada día y qué gana Jeff. Nada de "optimizar", "reforzar" ni "ajustar tiempos".
 - Sin prometer ventas ni inventar números. Si usas un dato, que salga de lo de arriba.
+- Los avisos a Jeff van a su teléfono por ntfy y a la Torre. No usa Telegram.
+- JR Web Studio vende a clientes de cualquier lugar del mundo, no solo de New Jersey.
+- No copies datos de Google Maps ni de redes con robots: sus reglas lo prohíben. Usa datos abiertos (OpenStreetMap, páginas públicas).
 - Español sencillo.
 
 Responde SOLO con este JSON:

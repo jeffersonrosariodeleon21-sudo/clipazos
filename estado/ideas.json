@@ -12,7 +12,7 @@
     "Crear un workflow en GitHub Actions que reciba la URL o nombre del negocio capturado por Socio.",
     "Ejecutar Lighthouse para analizar velocidad móvil, presencia de SSL y etiquetas SEO básicas.",
     "Convertir los resultados en una ficha PDF amigable redactada en español sencillo.",
-    "Enviar la ficha PDF al bot de Telegram para que Jeff se la reenvíe directamente al cliente."
+    "Avisar a Jeff al teléfono y dejar la ficha lista en la Torre, para que él la envíe."
    ],
    "dificultad": 2,
    "nota": 8,
@@ -44,17 +44,17 @@
   },
   {
    "titulo": "Espía Local",
-   "que": "Compara la presencia en Google Maps de los negocios sin página web frente a sus competidores directos en New Jersey que sí tienen web. Genera una imagen comparativa simple mostrando cuántos clientes potenciales pierden al no aparecer en los primeros lugares.",
-   "gana": "Entrega a Jeff un argumento visual y directo para convencer al cliente de comprar la web de $249.",
-   "cuesta": "Gratis (Scraping público de Google Maps con Playwright en GitHub Actions).",
+   "que": "Compara un negocio sin página web con los de su mismo tipo y zona que sí tienen. Genera una imagen sencilla con esa comparación, solo con datos reales.",
+   "gana": "Un argumento visual y verdadero para mostrarle al cliente.",
+   "cuesta": "Gratis (datos abiertos de OpenStreetMap).",
    "fuente": "Show HN: A 1999 small-business website for a New Jersey collections crew",
    "bot": "",
    "tipo": "bot",
    "pasos": [
-    "Buscar el rubro comercial del prospecto y su ciudad en New Jersey mediante scraping público.",
-    "Identificar la posición en el mapa de los competidores con sitio web vs el prospecto sin web.",
-    "Generar una gráfica comparativa clara indicando la pérdida de visibilidad.",
-    "Enviar la gráfica con una plantilla de mensaje comercial al Telegram de Jeff."
+    "Tomar el tipo de negocio y la ciudad del prospecto que encontró Socio.",
+    "Buscar en datos abiertos cuántos negocios parecidos de la zona tienen página web.",
+    "Generar una imagen clara con esa cuenta, sin calcular clientes ni ventas perdidas.",
+    "Avisar a Jeff al teléfono y dejarla lista en la Torre."
    ],
    "dificultad": 2,
    "nota": 7,
