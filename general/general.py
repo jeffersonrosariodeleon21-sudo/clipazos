@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -96,6 +97,9 @@ def log(*a):
 
 
 # ---------------------------------------------------------------- HTTP
+INICIO, MINUTOS_MEJORAS, VOTO_MAX = time.time(), 18, 100
+
+
 def http(url, data=None, headers=None, metodo=None, timeout=120):
     h = {"User-Agent": "general-bot"}
     h.update(headers or {})
@@ -240,8 +244,10 @@ class Cerebro:
         self.nombre, self.modelos, self._llamar = nombre, modelos, llamar
 
     def pensar(self, prompt, grande=False):
-        ultimo = ""
+        ultimo, empezo = "", time.time()
         for m in self.modelos[:6]:
+            if time.time() - empezo > 240:
+                break
             for intento in range(2):
                 try:
                     VIVO.pensando(f"{self.nombre}/{m}")
@@ -436,6 +442,12 @@ def leer_estado():
     return e
 
 
+def guardar_avance(e):
+    """Guarda la memoria a mitad de la ronda: si se corta, no olvida lo que hizo ni lo que preguntó."""
+    if not SOLO_INFORME:
+        ESTADO.write_text(json.dumps({k: v for k, v in e.items() if k != "_resp"}, ensure_ascii=False, indent=1))
+
+
 def guardar_estado(e):
     e.pop("_resp", None)
     e["descartadas"] = e.get("descartadas", [])[-80:]
@@ -499,19 +511,21 @@ def avisar(texto, titulo="General", prioridad="default", acciones=None):
     log(f"AVISO [{titulo}]:", texto)
     if not TEMA:
         return
-    h = {"Title": titulo.encode("utf-8").decode("latin-1", "ignore"), "Priority": prioridad, "Tags": "military_helmet"}
+    # Se manda como JSON: con encabezados, las comas y las tildes de los botones hacían que ntfy rechazara el aviso
+    m = {"topic": TEMA, "title": titulo, "message": texto.encode()[:3500].decode("utf-8", "ignore"), "tags": ["military_helmet"],
+         "priority": {"low": 2, "high": 4, "urgent": 5}.get(prioridad, 3)}
     if acciones:
-        h["Actions"] = "; ".join(acciones)
+        m["actions"] = acciones[:3]
     try:
-        http(f"https://ntfy.sh/{TEMA}", data=texto[:3900], headers=h, timeout=20)
+        http("https://ntfy.sh/", data=m, timeout=20)
     except Exception as e:  # noqa
         log("[aviso] ntfy:", e)
 
 
 def preguntar_a_jeff(p):
     url = f"https://ntfy.sh/{TEMA}"
-    acciones = [f"http, Sí, hazlo, {url}, method=POST, headers.Title=Respuesta al General, body=general-si {p['id']}, clear=true",
-                f"http, No, {url}, method=POST, headers.Title=Respuesta al General, body=general-no {p['id']}, clear=true"]
+    acciones = [{"action": "http", "label": etiqueta, "url": url, "method": "POST", "headers": {"Title": "Respuesta al General"},
+                 "body": f"general-{r} {p['id']}", "clear": True} for etiqueta, r in (("Sí, hazlo", "si"), ("No", "no"))]
     avisar(f"Necesito tu permiso:\n{p['que']}\n\nPor qué: {p.get('por_que', '')}", "El General pregunta", "high", acciones)
 
 
@@ -913,9 +927,19 @@ CAMBIO:
 Revísalo como un programador cuidadoso: ¿puede romper el bot? ¿rompe alguna regla? ¿mejora de verdad?
 Responde SOLO con JSON: {{"voto": "si" | "no" | "preguntar", "razon": "una frase"}}
 ("preguntar" = está bien, pero Jeff debería aprobarlo primero)."""
-    votos = []
+    # Todos votan a la vez y con reloj: una IA lenta ya no se come la ronda (una tardaba hasta 13 minutos)
+    votos, respuestas = [], {}
+    hilos = [threading.Thread(target=lambda c=c: respuestas.__setitem__(c.nombre, sacar_json(c.pensar(prompt)[0])), daemon=True) for c in cerebros]
+    for h in hilos:
+        h.start()
+    fin = time.time() + VOTO_MAX
+    for h in hilos:
+        h.join(max(0, fin - time.time()))
+    respuestas = dict(respuestas)
     for c in cerebros:
-        j = sacar_json(c.pensar(prompt)[0])
+        j = respuestas.get(c.nombre)
+        if c.nombre not in respuestas:
+            log(f"   {c.nombre} no votó a tiempo")
         if j and j.get("voto") in ("si", "no", "preguntar"):
             votos.append((c.nombre, j["voto"], j.get("razon", "")))
             VIVO.paso(f"   {c.nombre} vota {({'si': 'SÍ ✅', 'no': 'NO ❌', 'preguntar': 'PREGUNTAR A JEFF ❓'})[j['voto']]}: {j.get('razon', '')[:140]}", "voto")
@@ -1039,6 +1063,8 @@ def hacer_mejora(d, cerebros, estado, ident):
     if d.get("aprobada_por_jeff"):  # Jeff ya dijo que sí: "pregúntale a Jeff" cuenta como sí (los "no" siguen contando)
         votos = [(v[0], "si" if v[1] == "preguntar" else v[1], v[2]) for v in votos]
         si = sum(1 for v in votos if v[1] == "si")
+    if len(votos) < min(2, len(revisores)):
+        return "aplazado", "votaron muy pocas IAs; lo intento en otra ronda"
     if any(v[1] == "preguntar" for v in votos):
         return "preguntar", "el consejo cree que debes aprobarlo: " + "; ".join(v[2] for v in votos if v[1] == "preguntar")
     if not votos or si * 2 <= len(votos):
@@ -1263,6 +1289,13 @@ def main():
         if not es_arreglo and any(c.get("bot") == d["bot"] and c.get("fecha") == hoy_ny and c.get("estado") == "hecho" for c in estado["cambios"]):
             otras.append(f"{d['bot']}: {d['que']} → mañana (ese bot ya cambió hoy; primero hay que medir)")
             continue
+        if time.time() - INICIO > MINUTOS_MEJORAS * 60:
+            if d.get("aprobada_por_jeff"):
+                for p in estado["pendientes"]:
+                    if p["id"] == d.get("id"):
+                        p["estado"] = "esperando"  # su Sí sigue guardado: la hago en la próxima ronda
+            otras.append(f"{d['bot']}: {d['que']} → próxima ronda (se me acabó el tiempo de esta)")
+            continue
         mejoras += 1
         VIVO.paso(f"🔧 Voy con {d['bot']}: {d['que'][:200]}", "mejora", bot=d["bot"])
         try:
@@ -1275,10 +1308,12 @@ def main():
                    "preguntar": "❓ Esta necesita tu permiso", "rechazado": "❌ El consejo la rechazó",
                    "no_pude": "⚠️ No me salió"}.get(resultado, resultado) + f": {detalle[:200]}", "resultado")
         VIVO.poderes(estado)
+        guardar_avance(estado)
         if resultado == "hecho":
             estado["cambios"].append({"id": ident, "t": AHORA.isoformat(), "fecha": f"{AHORA.astimezone(NY):%Y-%m-%d}",
                                       "bot": d["bot"], "que": d["que"], "estado": "hecho", "detalle": detalle})
             hechas.append(f"{d['bot']}: {d['que']}")
+            guardar_avance(estado)
         elif resultado == "preguntar" and not d.get("aprobada_por_jeff"):
             p = {"id": ident, "t": AHORA.isoformat(), "estado": "esperando", "bot": d["bot"],
                  "que": d["que"], "por_que": detalle, "archivos": d.get("archivos")}
@@ -1286,6 +1321,11 @@ def main():
             if not SOLO_INFORME:
                 preguntar_a_jeff(p)
             preguntas.append(f"{d['bot']}: {d['que']}")
+        elif resultado == "aplazado" and d.get("aprobada_por_jeff"):
+            for p in estado["pendientes"]:
+                if p["id"] == d.get("id"):
+                    p["estado"] = "esperando"  # su Sí sigue guardado: la hago en la próxima ronda
+            otras.append(f"{d['bot']}: {d['que']} → próxima ronda: {detalle}")
         elif resultado == "rechazado":
             descartar(estado, d["bot"], d["que"], detalle)
             otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
@@ -1310,6 +1350,7 @@ def main():
         else:
             otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
 
+    guardar_avance(estado)
     # 4b) Taller y turno de ideas (una vez al día). Si algo falla aquí, el resto del trabajo no se pierde
     nuevas_ideas, del_taller = [], []
     try:
