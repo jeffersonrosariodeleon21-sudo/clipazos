@@ -153,9 +153,34 @@ def avisar_cliente_nuevo(c):
            acciones, prioridad=2, click=c.get("mapa"))
 
 
+def avisar_cobros(est, ahora):
+    """Mensualidades: avisa el día que toca cobrar y, si siguen sin pagar, a los 3, 7 y 22 días.
+    estado/cobros.json lo escribe la Torre y solo trae fechas (este repositorio es público): los nombres se ven allá."""
+    hoy = ahora.date()
+    if ahora.hour < 9 or est.get("cobros_avisado") == hoy.isoformat():
+        return
+    cuenta = {}
+    for f, n in (leer(RAIZ / "estado" / "cobros.json", {}).get("fechas") or {}).items():
+        try:
+            d = (hoy - date.fromisoformat(f)).days
+        except (TypeError, ValueError):
+            continue
+        if d in (0, 3, 7, 22):
+            cuenta[d] = cuenta.get(d, 0) + int(n)
+    est["cobros_avisado"] = hoy.isoformat()
+    if not cuenta:
+        return
+    dice = {0: "vence hoy", 3: "lleva 3 días de atraso", 7: "lleva 7 días de atraso: toca el aviso de 15 días",
+            22: "ya pasó los 15 días del aviso: decide si termina el servicio"}
+    texto = "\n".join(f"{n} {'mensualidad' if n == 1 else 'mensualidades'}: {dice[d]}." for d, n in sorted(cuenta.items()))
+    enviar("Toca cobrar", texto + "\nAbre la Torre, en COBRAR MENSUALIDADES. El mensaje ya está listo.", prioridad=4,
+           click="https://torre-jr.pages.dev/#cobros")
+
+
 def main():
     hoy = datetime.now(NY).date()
     est = leer(ESTADO, {})
+    avisar_cobros(est, datetime.now(NY))
     est.setdefault("recordados", {})
     est.setdefault("cotizar", [])
     ventas = leer(VENTAS, {"negocios": {}})
