@@ -813,6 +813,8 @@ Tienes permiso para mejorar los bots tú solo, SIN preguntarle, con estas reglas
 14. RESULTADOS: un cambio vale si subió vistas o clientes, no solo si no falló. Repite la idea de lo que dice "ayudo" y no
    insistas en lo que dice "igual" o "empeoro". No vuelvas a arreglar tiempos de espera ni reintentos de un bot que no falla.
 15. Las ideas grandes y los bots nuevos tienen su propio turno (Banco de ideas): aquí no los propongas como "claude".
+16. En mensajes a clientes, propuestas y páginas solo va la verdad: nada de clientes, reseñas, resultados, cupos u ofertas limitadas inventadas.
+   JR Web Studio todavía no ha vendido ninguna web: no digas que otros negocios ya compraron.
 """ % (MAX_MEJORAS, MAX_CLAUDE_SEMANA)
 
 
