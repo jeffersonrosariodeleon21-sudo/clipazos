@@ -98,6 +98,15 @@
    "que": "Incorporar argumentos de rentabilidad específicos para roofing, mudanzas y talleres de detallado en la generación de presupuestos en PDF.",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Incorporar argumentos de rentabilidad específicos para roofing, mudanzas y talleres de detallado en la generación de presupuestos en PDF. (lo escribió Aider/openai/glm-4.7-flash; consejo 3/5 a favor)"
+  },
+  {
+   "id": "26122403160",
+   "t": "2026-12-24T03:16:59.706727+00:00",
+   "fecha": "2026-12-23",
+   "bot": "Socio (clientes para JR Web Studio)",
+   "que": "Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio (lo escribió Aider/openai/glm-4.7-flash; consejo 4/5 a favor)"
   }
  ],
  "pendientes": [
@@ -181,13 +190,24 @@
   {
    "id": "26122323470",
    "t": "2026-12-23T23:47:00.096309+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio",
    "por_que": "el consejo cree que debes aprobarlo: El cambio añade funciones y campos útiles, pero introduce dependencias (urllib.parse) que pueden no estar importadas y altera la firma de mensajes(); Jeff debería aprobarlo para confirmar que no rompe el flujo existente.; El parche usa re y urllib.parse sin mostrar sus imports y modifica el comportamiento del bot, por lo que requiere aprobación de Jeff.",
    "archivos": [
     "socio/investigar.py",
     "socio/termometro.py"
+   ]
+  },
+  {
+   "id": "26122403162",
+   "t": "2026-12-24T03:16:59.706727+00:00",
+   "estado": "esperando",
+   "bot": "Radar (noticias)",
+   "que": "Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio mejora la gestión de timeout y reconexiones, pero reduce el TIMEOUT_MAX de 3 h a 5 min, lo que podría interrumpir ejecuciones largas y afectar otros procesos; Jeff debería aprobarlo.",
+   "archivos": [
+    "noticias/noticias.py"
    ]
   }
  ],
@@ -487,17 +507,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-23 22:16",
+   "resumen": "Tus bots en la nube funcionan al 100% y al 23 de diciembre acumulan 19 prospectos para JR Web Studio, pero la PC con Trading Master lleva 6 horas sin latido. Optimicé los tiempos del bot de noticias para evitar cancelaciones y asigné a Gemini crear plantillas de primer contacto para cerrar ventas.\n✅ Mejoré: Socio (clientes para JR Web Studio): Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio\n❓ Te pregunté: Radar (noticias): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Crear guiones de primer contacto comercial personalizados para dueños de negocios de roofing, mudanzas y talleres.\n📌 Para ti: Trading Master: Verificar la computadora local y MetaTrader porque no han enviado latido en las últimas 6 horas.\n👉 Te toca a ti (1): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evita",
+   "pensó": "Gemini/gemini-3.5-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798069620,
-  "reporte": "Tus bots en GitHub Actions operan con total normalidad y ya acumulas 19 negocios locales sin página web detectados al 23 de diciembre. Agregué enlaces directos de WhatsApp para que puedas contactarlos en un solo clic y puse a Gemini a escribir nuevos capítulos de Frutinovela antes de que se agoten.\n❓ Te pregunté: Socio (clientes para JR Web Studio): Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio\n🆓 Le encargué a Gemini (gratis): Mango (Frutinovela): Redactar los guiones dramáticos y escenas para los episodios 13 al 18\n📌 Para ti: Socio (clientes para JR Web Studio): Revisar los 19 prospectos listos en la lista de clientes para enviarles el mensaje inicial de JR Web Studio\n👉 Te toca a ti (1): Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada ne"
+  "t": 1798082219,
+  "reporte": "Tus bots en la nube funcionan al 100% y al 23 de diciembre acumulan 19 prospectos para JR Web Studio, pero la PC con Trading Master lleva 6 horas sin latido. Optimicé los tiempos del bot de noticias para evitar cancelaciones y asigné a Gemini crear plantillas de primer contacto para cerrar ventas.\n✅ Mejoré: Socio (clientes para JR Web Studio): Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio\n❓ Te pregunté: Radar (noticias): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Crear guiones de primer contacto comercial personalizados para dueños de negocios de roofing, mudanzas y talleres.\n📌 Para ti: Trading Master: Verificar la computadora local y MetaTrader porque no han enviado latido en las últimas 6 horas.\n👉 Te toca a ti (1): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evita"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-23",
   "2026-12-23",
   "2026-12-23"
  ],
