@@ -3,18 +3,18 @@
   "Qué es el Stop Loss",
   "Mito de ganar siempre en trading"
  ],
- "ultimo_dia": "2026-12-23",
+ "ultimo_dia": "2026-12-24",
  "lentes": {
-  "fecha": "2026-12-23 14:42",
-  "videos": 6,
+  "fecha": "2026-12-24 14:40",
+  "videos": 7,
   "por_tipo": {
+   "serie": {
+    "videos": 4,
+    "vistas": 189
+   },
    "mito": {
     "videos": 1,
     "vistas": 0
-   },
-   "serie": {
-    "videos": 3,
-    "vistas": 206
    },
    "resumen": {
     "videos": 1,
@@ -35,6 +35,10 @@
    "fecha": "2026-12-20"
   },
   "por_gancho": {
+   "promesa": {
+    "videos": 2,
+    "vistas": 103
+   },
    "error": {
     "videos": 2,
     "vistas": 33
@@ -46,10 +50,6 @@
    "dato": {
     "videos": 1,
     "vistas": 242
-   },
-   "promesa": {
-    "videos": 1,
-    "vistas": 206
    }
   }
  },
@@ -109,14 +109,22 @@
    "titulo": "Aprende Trading Día 4: Las Velas Japonesas",
    "gancho": "promesa",
    "hora": 15
+  },
+  {
+   "id": "6b2d779bbc1a406ff0bd28eb",
+   "tipo": "noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Wall Street sube por tregua entre EE. UU. y China",
+   "gancho": "dato",
+   "hora": 15
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261223-1442/trading-serie-20261223.mp4",
-  "titulo": "Aprende Trading Día 4: Las Velas Japonesas",
-  "tipo": "serie",
-  "fecha": "2026-12-23",
-  "sale": "2026-12-23T15:06:07.827153-05:00",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-noticia-20261224-1440/trading-noticia-20261224.mp4",
+  "titulo": "Wall Street sube por tregua entre EE. UU. y China",
+  "tipo": "noticia",
+  "fecha": "2026-12-24",
+  "sale": "2026-12-24T15:05:50.437149-05:00",
   "borrador": false
  },
  "serie_dia": 5
