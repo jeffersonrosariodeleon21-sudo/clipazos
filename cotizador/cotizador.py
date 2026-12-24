@@ -41,7 +41,8 @@ T = {
            "unico": "Instalación y creación (una vez)", "o_mes": "Después: {} al mes", "camb": "{} cambios gratis cada mes",
            "formas": "Cómo se paga",
            "forma": ["Instalación y creación: un solo pago, mitad para empezar y mitad antes de publicarla. Desde ese día la página es 100% suya.",
-                     "Mensualidad: empieza cuando la página se publica. Incluye dominio, hosting, seguridad y los cambios de cada mes. Puede cancelarla cuando quiera."],
+                     "Mensualidad: empieza cuando la página se publica. Incluye dominio, hosting, seguridad y los cambios de cada mes. Puede cancelarla cuando quiera.",
+                     "Formas de pago: transferencia bancaria, Zelle o Cash App."],
            "dias": "Entrega en unos {} días", "mes": "/ mes", "pasos": "Próximos pasos",
            "paso": ["Elija el paquete que más le guste.", "Me manda fotos, logo y datos de su negocio.",
                     "Le muestro la página antes de publicarla y hacemos hasta dos rondas de cambios."],
@@ -52,7 +53,8 @@ T = {
            "unico": "One-time: setup and creation", "o_mes": "Then: {} a month", "camb": "{} free changes every month",
            "formas": "How payment works",
            "forma": ["Setup and creation: one-time payment, half to start and half before it goes live. From that day the website is 100% yours.",
-                     "Monthly plan: starts when the website goes live. Covers domain, hosting, security and the changes for each month. Cancel anytime."],
+                     "Monthly plan: starts when the website goes live. Covers domain, hosting, security and the changes for each month. Cancel anytime.",
+                     "Ways to pay: bank transfer, Zelle or Cash App."],
            "dias": "Delivered in about {} days", "mes": "/ month", "pasos": "Next steps",
            "paso": ["Pick the package you like best.", "Send me photos, logo and your business details.",
                     "I show you the website before it goes live and we do up to two rounds of changes."],
@@ -235,7 +237,7 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
         y -= 16
     y -= 10
     contacto = p.get("contacto") or {}
-    datos = [v for k in ("nombre", "telefono", "email", "instagram")
+    datos = [v for k in ("nombre", "telefono", "email", "instagram", "web")
              if (v := str(contacto.get(k) or "").strip()) and "PON TU" not in v.upper()]
     if datos:
         c.setFillColor(AZUL)
