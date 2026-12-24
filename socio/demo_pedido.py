@@ -47,7 +47,12 @@ def avisar(texto, url):
 def main():
     lista = leer(LISTA, [])
     hechos = 0
-    for p in leer(PEDIDOS, {}).get("pedidos", []):
+    datos_pedidos = leer(PEDIDOS, {})
+    pedidos = datos_pedidos.get("pedidos", [])
+    todos = os.environ.get("TODOS") == "si" or bool(datos_pedidos.get("todos"))
+    if todos:  # Jeff lo activa a mano: webs de ejemplo para toda la lista que aún no tiene
+        pedidos = pedidos + [{"id": x.get("id")} for x in lista if x.get("id") and not x.get("demo")]
+    for p in pedidos:
         c = next((x for x in lista if x.get("id") == p.get("id")), None)
         if not c or c.get("demo"):
             continue  # ya tiene su web de ejemplo o no está en la lista
@@ -56,9 +61,12 @@ def main():
         c["demo"] = URL_DEMOS + demo.crear(datos, DEMOS)
         c["maqueta"] = URL_DEMOS + maqueta.crear(datos, DEMOS)  # imagen para adjuntar en el primer contacto
         hechos += 1
-        avisar(f"Ya está la web de ejemplo de {c['nombre']}. Tarda 1-2 minutos en abrir. Mándale el link cuando quieras.", c["demo"])
+        if not todos:
+            avisar(f"Ya está la web de ejemplo de {c['nombre']}. Tarda 1-2 minutos en abrir. Mándale el link cuando quieras.", c["demo"])
     if hechos:
         LISTA.write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
+    if hechos and todos:
+        avisar(f"Ya están listas {hechos} webs de ejemplo. Los links están en la lista de clientes. No se envió nada a nadie.", URL_DEMOS)
     print(f"Webs de ejemplo nuevas: {hechos}")
 
 

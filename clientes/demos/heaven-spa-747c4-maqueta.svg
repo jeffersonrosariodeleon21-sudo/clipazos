@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="Arial,Helvetica,sans-serif">
+<rect width="800" height="600" fill="#e9ecef"/>
+<rect x="20" y="20" width="760" height="560" rx="14" fill="#f3f0ff" stroke="#adb5bd"/>
+<path d="M20 34a14 14 0 0 1 14-14h732a14 14 0 0 1 14 14v26H20z" fill="#dee2e6"/>
+<circle cx="44" cy="40" r="6" fill="#ff5f56"/><circle cx="64" cy="40" r="6" fill="#ffbd2e"/><circle cx="84" cy="40" r="6" fill="#27c93f"/>
+<rect x="110" y="30" width="520" height="20" rx="10" fill="#fff"/>
+<text x="124" y="45" font-size="12" fill="#666">tunegocio.com</text>
+<rect x="20" y="60" width="760" height="250" fill="#5f3dc4"/>
+<text x="400" y="170" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">Heaven Spa</text>
+<text x="400" y="210" text-anchor="middle" font-size="20" fill="#fff" fill-opacity=".9">Bienvenido, estamos para servirte</text>
+<rect x="320" y="235" width="160" height="42" rx="21" fill="#fff"/>
+<text x="400" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#5f3dc4">Contáctanos</text>
+<text x="60" y="360" font-size="24" font-weight="700" fill="#5f3dc4">Lo que hacemos</text>
+<rect x="60" y="400" width="215" height="110" rx="14" fill="#fff" stroke="#0001"/><text x="167" y="448" text-anchor="middle" font-size="22" font-weight="700" fill="#5f3dc4">Servicios</text><rect x="100" y="470" width="135" height="8" rx="4" fill="#ddd"/><rect x="120" y="488" width="95" height="8" rx="4" fill="#e8e8e8"/><rect x="295" y="400" width="215" height="110" rx="14" fill="#fff" stroke="#0001"/><text x="402" y="448" text-anchor="middle" font-size="22" font-weight="700" fill="#5f3dc4">Precios</text><rect x="335" y="470" width="135" height="8" rx="4" fill="#ddd"/><rect x="355" y="488" width="95" height="8" rx="4" fill="#e8e8e8"/><rect x="530" y="400" width="215" height="110" rx="14" fill="#fff" stroke="#0001"/><text x="637" y="448" text-anchor="middle" font-size="22" font-weight="700" fill="#5f3dc4">Contacto</text><rect x="570" y="470" width="135" height="8" rx="4" fill="#ddd"/><rect x="590" y="488" width="95" height="8" rx="4" fill="#e8e8e8"/>
+<text x="400" y="552" text-anchor="middle" font-size="14" fill="#555">salón de belleza en New Jersey</text>
+<rect x="20" y="560" width="760" height="20" fill="#222"/>
+<text x="400" y="574" text-anchor="middle" font-size="11" fill="#fff">Maqueta de ejemplo gratis · JR Web Studio · sin compromiso</text>
+</svg>
