@@ -1,7 +1,8 @@
 """Investigador de Amazon KDP.
 
 Una vez por semana le pide a Gemini (gratis, con búsqueda de Google) que investigue qué temas de libros de
-sopas de letras y de mandalas/colorear en español tienen demanda y poca competencia en Amazon KDP.
+sopas de letras y de mandalas/colorear en español tienen demanda y poca competencia en Amazon KDP para Año Nuevo 2027
+(planificadores de hábitos, metas anuales y diarios de gratitud).
 Guarda las ideas en estado/kdp.json; la Fábrica de libros (libros/libros.py) las usa para elegir el tema
 del libro de la semana (solo si el archivo es reciente).
 
@@ -68,12 +69,12 @@ def lista(v, maximo, largo=80):
 # Temas de respaldo comprobados en caso de falla total en las consultas externas (nichos Año Nuevo 2027)
 TEMAS_RESPALDO = {
     "sopa": [
-        "Planificador de habitos saludables",
+        "Planificador de habitos saludables 2027",
         "Metas anuales y proyectos 2027",
         "Diario de gratitud y bienestar",
         "Resoluciones y habitos positivos 2027",
-        "Ciudades y monumentos del mundo",
-        "Naturaleza y animales del bosque",
+        "Planificador de habitos para adultos mayores",
+        "Sopa de letras letra grande para adultos",
     ],
     "mandalas": [
         "Mandalas para diario de gratitud",
