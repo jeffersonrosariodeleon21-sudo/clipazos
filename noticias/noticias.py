@@ -241,9 +241,9 @@ def actualizar_alerta(nuevas):
     print(f"Alerta para Trading Master: pausa hasta {time.strftime('%H:%M UTC', time.gmtime(hasta))} por: {n['titulo'][:80]}")
 
 
-# Tiempo límite máximo de ejecución en segundos (3 horas)
-# Se incrementa para permitir ejecuciones prolongadas sin interrupciones inesperadas.
-TIMEOUT_MAX = 3 * 60 * 60
+# Tiempo límite máximo de ejecución en segundos (5 minutos)
+# Reducido para evitar ejecuciones congeladas y mejorar la respuesta ante fallos.
+TIMEOUT_MAX = 5 * 60
 
 def timeout_handler(signum, frame):
     """Maneja la señal de timeout para cortar la ejecución."""
