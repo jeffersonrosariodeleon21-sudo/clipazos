@@ -298,14 +298,8 @@ NUM = {2: ("dos detalles más", "two more things"), 3: ("tres detalles más", "t
 
 
 def mensajes(c):
-    """Devuelve un enlace de WhatsApp con el diagnóstico."""
+    """(inglés, español): el texto del mensaje, nunca un enlace. La Torre arma el enlace de WhatsApp con su botón."""
     n, f = c["nombre"], c.get("fallas") or []
-    # Limpiar número de teléfono (quitar espacios, guiones, paréntesis)
-    telefono = re.sub(r"[^0-9]", "", c.get("telefono") or "")
-    if not telefono:
-        # Si no hay teléfono, devolver mensaje de error o vacío
-        return "", ""
-
     # Construir el mensaje en inglés y español
     es = [f"¡Hola, {n}! Soy Jefferson, de JR Web Studio, aquí en New Jersey."]
     en = [f"Hi {n}! I'm Jefferson from JR Web Studio, here in New Jersey."]
@@ -334,8 +328,4 @@ def mensajes(c):
         mensaje_es = " ".join(es)
         mensaje_en = " ".join(en)
 
-    # Crear el enlace de WhatsApp
-    # Codificar el mensaje para que sea seguro en la URL
-    enlace_whatsapp = f"https://wa.me/{telefono}?text={urllib.parse.quote(mensaje_en)}"
-
-    return enlace_whatsapp, urllib.parse.quote(mensaje_es)
+    return mensaje_en, mensaje_es
