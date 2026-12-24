@@ -190,6 +190,16 @@ HALLAZGOS = {  # clave: (español, inglés). En orden de importancia.
 }
 ORDEN = list(HALLAZGOS)
 
+# Guiones específicos por tipo de negocio
+GUIONES = {
+    "roofing": ("Soy Jefferson de JR Web Studio. Veo que es una empresa de techos en NJ. Hago páginas web para roofers y ayudo a que los clientes los encuentren cuando buscan 'roofing company near me'. ¿Quieres que revise gratis cómo se ve tu web?",
+                "Soy Jefferson de JR Web Studio. Veo que es una empresa de techos en NJ. Hago páginas web para roofers y ayudo a que los clientes los encuentren cuando buscan 'empresa de techos cerca de mí'. ¿Quieres que revise gratis cómo se ve tu web?"),
+    "mudanzas": ("Soy Jefferson de JR Web Studio. Veo que es una empresa de mudanzas en NJ. Hago páginas web para mudanzas y ayudo a que los clientes te encuentren cuando buscan 'moving company near me'. ¿Quieres que revise gratis cómo se ve tu web?",
+                "Soy Jefferson de JR Web Studio. Veo que es una empresa de mudanzas en NJ. Hago páginas web para mudanzas y ayudo a que los clientes te encuentren cuando buscan 'empresa de mudanzas cerca de mí'. ¿Quieres que revise gratis cómo se ve tu web?"),
+    "taller": ("Soy Jefferson de JR Web Studio. Veo que es un taller en NJ. Hago páginas web para talleres y ayudo a que los clientes te encuentren cuando buscan 'auto repair near me'. ¿Quieres que revise gratis cómo se ve tu web?",
+               "Soy Jefferson de JR Web Studio. Veo que es un taller en NJ. Hago páginas web para talleres y ayudo a que los clientes te encuentren cuando buscan 'taller mecánico cerca de mí'. ¿Quieres que revise gratis cómo se ve tu web?"),
+}
+
 
 def _frase(t, idioma):
     """Elogio usable dentro de una oración: 2 a 6 palabras, empieza con artículo y en su idioma."""
@@ -289,7 +299,7 @@ GANCHO = {
     "web_llamar": ("Entré a su página y no encontré cómo llamarles con un toque desde el celular.",
                    "I visited your website and couldn't find a way to call you with one tap from my phone."),
     "web_google": ("Vi que a su página le falta la descripción que Google muestra debajo del nombre.",
-                   "I noticed your website is missing the description Google shows under your name."),
+                   "I noticed your website is missing the description Google shows under its name."),
     "web_vieja": ("Entré a su página y muestra un año viejo, y más de uno puede pensar que ya cerraron.",
                   "I visited your website and it shows an old year, so some people may think you've closed."),
 }
@@ -300,8 +310,27 @@ NUM = {2: ("dos detalles más", "two more things"), 3: ("tres detalles más", "t
 def mensajes(c):
     """(inglés, español)."""
     n, f = c["nombre"], c.get("fallas") or []
+    
+    # Inferir tipo de negocio si no está explícito
+    tipo = c.get("tipo", "").lower()
+    if not tipo:
+        nombre = c.get("nombre", "").lower()
+        if "roof" in nombre or "techo" in nombre:
+            tipo = "roofing"
+        elif "mudanza" in nombre or "moving" in nombre:
+            tipo = "mudanzas"
+        elif "taller" in nombre or "mecanico" in nombre:
+            tipo = "taller"
+
     es = [f"¡Hola, {n}! Soy Jefferson, de JR Web Studio, aquí en New Jersey."]
     en = [f"Hi {n}! I'm Jefferson from JR Web Studio, here in New Jersey."]
+
+    # Script específico por tipo de negocio
+    if tipo in GUIONES:
+        es.append(GUIONES[tipo][0])
+        en.append(GUIONES[tipo][1])
+        return " ".join(en), " ".join(es)
+
     if c.get("elogios") and (c.get("calificacion") or 0) >= 4.3:
         es.append(f"Sus clientes hablan muy bien de {c['elogios'][0]}.".replace(" de el ", " del "))
         en.append(f"Your customers speak highly of {c['elogios_en'][0]}.")
