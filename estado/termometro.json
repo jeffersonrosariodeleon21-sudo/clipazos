@@ -1,16 +1,16 @@
 {
  "actualizado": "2026-12-24",
  "encontrados": 25,
- "contactados": 0,
+ "contactados": 1,
  "respondieron": 0,
  "compraron": 0,
  "descartados": 0,
- "pct_contacto": 0,
+ "pct_contacto": 4,
  "pct_respuesta": 0,
  "pct_compra": 0,
  "por_idioma": {
   "en": {
-   "contactados": 0,
+   "contactados": 1,
    "respondieron": 0,
    "compraron": 0,
    "pct_respuesta": 0

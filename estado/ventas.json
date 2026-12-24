@@ -1,3 +1,12 @@
 {
- "negocios": {}
+ "negocios": {
+  "figueredo auto repair": {
+   "nombre": "Figueredo Auto Repair",
+   "idioma": "en",
+   "contactado": "2026-12-24"
+  }
+ },
+ "torre_hechos": [
+  "tmy1vae0jhm6o"
+ ]
 }
