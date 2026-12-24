@@ -65,27 +65,34 @@ def lista(v, maximo, largo=80):
     return [re.sub(r"\s+", " ", str(x)).strip()[:largo] for x in v if str(x).strip()][:maximo]
 
 
-# Temas de respaldo comprobados en caso de falla total en las consultas externas
+# Temas de respaldo comprobados en caso de falla total en las consultas externas (incluye nichos de Año Nuevo 2027)
 TEMAS_RESPALDO = {
     "sopa": [
         "Ciudades y monumentos del mundo",
         "Naturaleza y animales del bosque",
         "Cocina tradicional y recetas caseras",
         "Dichos y recuerdos populares",
+        "Metas y habitos saludables 2027",
+        "Gratitud y pensamientos positivos",
     ],
     "mandalas": [
         "Mandalas de flores silvestres",
         "Mandalas de mariposas y jardines",
         "Patrones relajantes de la naturaleza",
         "Mandalas geometricos antiestres",
+        "Mandalas de gratitud y nuevos comienzos",
+        "Mandalas para planificacion y enfoque 2027",
     ],
     "palabras_clave": [
         "sopa de letras letra grande para adultos",
         "libros de mandalas para colorear adultos",
         "pasatiempos para adultos mayores letra grande",
         "libros para colorear antiestres flores",
+        "planificador de habitos y metas ano nuevo 2027",
+        "diario de gratitud y reflexion para adultos",
+        "resoluciones ano nuevo habitos positivos",
     ],
-    "por_que": "Temas perennes con demanda constante y busqueda organica estable en Amazon KDP.",
+    "por_que": "Temas perennes y de temporada de Ano Nuevo 2027 con alta demanda en metas, habitos y gratitud.",
 }
 
 
@@ -100,17 +107,19 @@ def main():
     except Exception:  # noqa
         usados = []
 
-    # Lista de consultas con palabras clave principales y alternativas
+    # Lista de consultas con palabras clave principales y alternativas (incluye Año Nuevo 2027: metas, hábitos y gratitud)
     consultas = [
         f"""Hoy es {hoy}. Investiga en la web qué temas de libros de PAPEL en español (Amazon KDP, mercado
-hispano: México, EE. UU. y España) tienen demanda y poca competencia en dos nichos: (1) sopas de letras con letra grande
-para adultos y abuelos, (2) libros de colorear con mandalas y flores. Fíjate en temporadas cercanas (fiestas, regalos),
-búsquedas frecuentes y huecos que casi nadie cubre. Da hechos observables; no inventes cifras ni nombres de autores.""",
-        f"""Investiga tendencias y palabras clave en Amazon KDP español: libros de sopas de letras temáticas letra grande
-para personas mayores (estimulación cognitiva, memoria, viajes) y libros para colorear mandalas de flores relajantes.
-Indica nichos específicos con demanda comprobada y baja competencia.""",
+hispano: México, EE. UU. y España) tienen demanda y poca competencia de cara a Año Nuevo 2027:
+(1) sopas de letras con letra grande para adultos orientadas a metas anuales, hábitos saludables y bienestar,
+(2) libros de colorear y mandalas con temática de gratitud, nuevos comienzos y antiestrés.
+Fíjate en tendencias de Año Nuevo 2027 (planificadores de hábitos, metas anuales, diarios de gratitud) y huecos sin cubrir. Da hechos observables.""",
+        f"""Investiga tendencias y palabras clave en Amazon KDP español para Año Nuevo 2027: libros de actividades,
+sopas de letras temáticas letra grande (metas, hábitos de vida, reflexión de fin de año) y mandalas relajantes
+asociados a gratitud y enfoque mental. Indica nichos específicos con demanda comprobada y baja competencia.""",
         f"""Analiza en Amazon KDP mercado hispanohablante: palabras clave con alta demanda para
-sopas de letras gigantes (naturaleza, cocina tradicional, historia) y mandalas botánicos antiestrés para adultos.""",
+sopas de letras gigantes (naturaleza, cocina tradicional, metas 2027, hábitos saludables) y mandalas botánicos
+y diarios de gratitud antiestrés para adultos.""",
     ]
 
     notas = None
