@@ -234,10 +234,14 @@ def main():
         acciones = []
         wa = whatsapp(c.get("telefono"), en if idioma == "en" else es)
         if wa:
+            # Botón principal para enviar el mensaje por WhatsApp
             acciones.append({"action": "view", "label": "Mandar por WhatsApp", "url": wa})
+            # Botón urgente que llama a la acción inmediata
+            acciones.append({"action": "view", "label": "⚡️ Responder ahora", "url": wa})
         if c.get("id"):
             acciones += [boton("Ya respondió", "respondio", c["id"]), boton("Pidió precio", "cotizar", c["id"])]
-        texto = (f"Hace {dias} días le escribiste a {c['nombre']} y no ha respondido. Si quieres, mándale esto "
+        texto = (f"⚡️ *¡Responde ahora!* ⚡️\n\n"
+                 f"Hace {dias} días le escribiste a {c['nombre']} y no ha respondido. Si quieres, mándale esto "
                  "(tú decides, yo no envío nada):\n\n"
                  + (f"🇺🇸 {en}" if idioma == "en" else f"🇪🇸 {es}" if idioma == "es" else f"🇪🇸 {es}\n\n🇺🇸 {en}"))
         enviar("Seguimiento: " + c["nombre"][:60], texto, acciones, prioridad=3)
