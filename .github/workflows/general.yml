@@ -110,8 +110,9 @@ jobs:
         run: |
           git config user.name "El General"
           git config user.email "clipazos-bot@users.noreply.github.com"
-          if [ -n "$(git status --porcelain estado/general.json)" ]; then
-            git add estado/general.json && git commit -q -m "General: memoria del día"
+          if [ -n "$(git status --porcelain estado/general.json estado/ideas.json)" ]; then
+            for f in estado/general.json estado/ideas.json; do [ -f "$f" ] && git add "$f"; done
+            git diff --cached --quiet || git commit -q -m "General: memoria del día"
           fi
           if [ -n "$(git log origin/main..HEAD --oneline)" ]; then
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

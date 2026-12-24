@@ -28,6 +28,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ideas  # noqa: E402  (turno de ideas, taller, boleta y meta)
+
 RAIZ = Path(__file__).resolve().parent.parent
 ESTADO = RAIZ / "estado" / "general.json"
 NY = ZoneInfo("America/New_York")
@@ -65,6 +68,7 @@ BOTS = {
     "Detector de gastos (avisa si un servicio cobra o llega al límite gratis)": {"wf": "gastos.yml", "archivos": ["gastos/gastos.py"]},
     "Semanal (informe, claves y copia)": {"wf": "semanal.yml", "archivos": ["semanal/semanal.py"]},
     "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)": {"wf": "seguimiento.yml", "archivos": ["seguimiento/seguimiento.py", "cotizador/cotizador.py"]},
+    "Guardián de webs (vigila que las webs de los clientes funcionen)": {"wf": "guardian.yml", "archivos": ["guardian/guardian.py"]},
     "Plantillas de webs (solo cuando Jeff las pide; no las lances solo)": {"wf": "plantillas.yml", "archivos": ["plantillas/plantillas.py"]},
 }
 # Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
@@ -453,6 +457,11 @@ def _raices(texto):
     return {w[:5] for w in re.findall(r"[a-z]{4,}", t) if w not in _VACIAS}
 
 
+# Todas estas son la misma idea dicha distinto: "que el bot aguante si la conexión falla"
+_AGUANTE = re.compile(r"time-?out|tiempos? (m[aá]ximos? )?(l[ií]mite|de espera|de conexi)|reintent|reconexi|toleran|colgad|congelad|manejo de (errores|excepciones)", re.I)
+FALLANDO = set()  # bots cuya última corrida falló (lo llena el informe)
+
+
 def parecidas(a, b):
     ra, rb = _raices(a), _raices(b)
     return bool(ra and rb) and len(ra & rb) / min(len(ra), len(rb)) >= 0.5
@@ -475,6 +484,13 @@ def repetida(estado, d):
     for p in estado.get("pendientes", []):
         if p.get("estado") == "esperando" and canon(p.get("bot")) == bot and parecidas(d.get("que", ""), p.get("que", "")):
             return "ya te la pregunté y aún no contestas"
+    # Memoria de verdad: lo que ya hizo en los últimos 14 días no se repite, salvo que ese bot esté fallando ahora
+    if bot not in FALLANDO:
+        for c in reversed(estado.get("cambios", [])):
+            if (canon(c.get("bot")) == bot and c.get("estado") in ("hecho", "confirmado")
+                    and AHORA - datetime.fromisoformat(c["t"]) < timedelta(days=14)
+                    and (parecidas(d.get("que", ""), c.get("que", "")) or (_AGUANTE.search(d.get("que", "")) and _AGUANTE.search(c.get("que", ""))))):
+                return f"ya lo hice el {c.get('fecha')}"
     return None
 
 
@@ -676,7 +692,7 @@ def resumen_trading():
 
 
 def informe(estado):
-    partes = [f"Fecha: {AHORA.astimezone(NY):%Y-%m-%d %H:%M} (New York)"]
+    partes = [f"Fecha: {AHORA.astimezone(NY):%Y-%m-%d %H:%M} (New York)", f"META DE LA SEMANA (todo apunta a esto): {ideas.meta()}"]
     partes.append("ESTADO DEL VIGILANTE:\n" + leer("estado/vigilante.json", 2500))
     errores = {}
     try:
@@ -694,6 +710,7 @@ def informe(estado):
         fallida = next((r for r in runs if r.get("conclusion") == "failure"), None)
         if fallida and runs and runs[0].get("conclusion") == "failure":
             errores[nombre] = error_de_corrida(fallida)
+            FALLANDO.add(nombre)
         partes.append(txt)
     for nombre, e in errores.items():
         partes.append(f"ERROR DE {nombre} (última corrida):\n{e}")
@@ -727,7 +744,8 @@ def informe(estado):
     cambios = [c for c in estado["cambios"][-15:]]
     if cambios:
         partes.append("TUS CAMBIOS RECIENTES Y CÓMO TERMINARON:\n" + "\n".join(
-            f"- {c['fecha']} [{c['estado']}] {c['bot']}: {c['que']}" for c in cambios))
+            f"- {c['fecha']} [{c['estado']}] {c['bot']}: {c['que']}"
+            + (f" → RESULTADO: {c['boleta']} ({c.get('boleta_txt', '')})" if c.get("boleta") else "") for c in cambios))
     desc = estado.get("descartadas", [])[-25:]
     if desc:
         partes.append("IDEAS DESCARTADAS (NO las vuelvas a proponer, ni con otras palabras; se bloquean solas):\n" + "\n".join(
@@ -777,6 +795,10 @@ Tienes permiso para mejorar los bots tú solo, SIN preguntarle, con estas reglas
    1 idea nueva para crecer (como "claude" si es grande, o como "aviso" para Jeff si necesita algo de él).
    Prueba cosas nuevas: ganchos, horarios, temas, formatos, streamers, tipos de negocio. Solo evita cambios sin
    ningún motivo en los datos.
+13. META: el informe trae la META DE LA SEMANA. Al menos la mitad de tus decisiones deben acercarla.
+14. RESULTADOS: un cambio vale si subió vistas o clientes, no solo si no falló. Repite la idea de lo que dice "ayudo" y no
+   insistas en lo que dice "igual" o "empeoro". No vuelvas a arreglar tiempos de espera ni reintentos de un bot que no falla.
+15. Las ideas grandes y los bots nuevos tienen su propio turno (Banco de ideas): aquí no los propongas como "claude".
 """ % (MAX_MEJORAS, MAX_CLAUDE_SEMANA)
 
 
@@ -1112,6 +1134,15 @@ def main():
     VIVO.paso("🔍 Revisando si algún cambio mío hizo fallar a un bot", "revisar")
     deshechos = revisar_cambios_anteriores(estado)
 
+    # 2b) Boleta: ¿los cambios de hace 5 días ayudaron?
+    notas_boleta = []
+    try:
+        notas_boleta = ideas.boleta(estado, sys.modules[__name__])
+        for n in notas_boleta:
+            VIVO.paso(n[:220], "revisar")
+    except Exception as e:  # noqa
+        log(f"[aviso] boleta: {type(e).__name__} {e}")
+
     # 3) Pensar
     VIVO.paso("📊 Revisando cómo van todos los bots (corridas, errores, vistas)", "revisar")
     texto = informe(estado)
@@ -1279,6 +1310,23 @@ def main():
         else:
             otras.append(f"{d['bot']}: {d['que']} → {resultado}: {detalle}")
 
+    # 4b) Taller y turno de ideas (una vez al día). Si algo falla aquí, el resto del trabajo no se pierde
+    nuevas_ideas, del_taller = [], []
+    try:
+        banco = ideas.banco()
+        del_taller = ideas.taller(estado, sys.modules[__name__], banco, frenado)
+        for x in del_taller:
+            VIVO.paso(x[:220], "mejora")
+        VIVO.paso("💡 Turno de ideas: pienso bots nuevos y miro lo que pasa afuera", "pensar")
+        nuevas_ideas = ideas.turno_de_ideas(estado, cerebros, sys.modules[__name__], texto, banco)
+        for i in nuevas_ideas:
+            log("IDEA:", json.dumps(i, ensure_ascii=False))
+            VIVO.paso(f"💡 {i['titulo']}: {i['que'][:180]}", "plan")
+        if not SOLO_INFORME:
+            ideas.guardar(banco)
+    except Exception as e:  # noqa
+        log(f"[aviso] ideas: {type(e).__name__} {e}")
+
     # Se le acabaron los trabajos de Claude de la semana: le pregunta a Jeff si le da más (una vez por semana)
     semana_id = f"extra-{AHORA:%G-W%V}"
     if any("ya usé los" in o for o in otras) and semana_id not in estado.setdefault("extra_pedidos", []) and resp.get(semana_id) != "si":
@@ -1305,6 +1353,10 @@ def main():
             res[o["id"]] = {"t": AHORA.isoformat(), "resumen": reporte_corto[:600]}
         estado["ordenes_resultado"] = dict(list(res.items())[-60:])
         lineas.append("📥 Tus órdenes que recibí: " + "; ".join(o.get("texto", "")[:80] for o in nuevas))
+    if nuevas_ideas:
+        lineas.append(f"💡 {len(nuevas_ideas)} ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): "
+                      + "; ".join(("🤖 " if i["tipo"] == "bot" else "") + i["titulo"] for i in nuevas_ideas))
+    lineas += del_taller + notas_boleta
     if deshechos:
         lineas.append("↩️ Deshice (había fallado): " + "; ".join(deshechos))
     if hechas:
@@ -1321,7 +1373,7 @@ def main():
         lineas.append("📌 Para ti: " + "; ".join(avisos))
     if otras:
         lineas.append("⏸ No hice: " + "; ".join(otras))
-    if not (hechas or preguntas or avisos or deshechos or a_claude or a_gemini):
+    if not (hechas or preguntas or avisos or deshechos or a_claude or a_gemini or nuevas_ideas or del_taller):
         lineas.append("Hoy no hacía falta cambiar nada.")
     esperan = [p for p in estado["pendientes"] if p.get("estado") == "esperando"]
     if esperan:  # siempre al final: lo que le toca a Jeff

@@ -1,0 +1,51 @@
+name: Guardián de webs (clientes de JR Web Studio)
+
+# Cada 2 horas revisa que las webs de los clientes funcionen y avisa al teléfono si una se cae. No usa IA ni Claude.
+on:
+  schedule:
+    - cron: "33 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guardian
+
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  guardian:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Revisar las webs
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python guardian/guardian.py
+      - name: Guardar
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain estado/guardian.json)" ]; then
+            git config user.name "Guardián"
+            git config user.email "clipazos-bot@users.noreply.github.com"
+            git add estado/guardian.json
+            git commit -q -m "Guardián: webs revisadas"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

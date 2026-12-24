@@ -61,7 +61,8 @@ TUERCAS_WF = {"noticias.yml": "Radar (noticias)", "clipazos.yml": "Cazaclips", "
               "reciclador.yml": "Reciclador de contenido", "tendencias.yml": "Tendencias del día",
               "calendario.yml": "Calendario de contenido", "guia.yml": "Vendedor de la guía", "libros.yml": "Fábrica de libros",
               "kdp.yml": "Investigador de KDP", "gastos.yml": "Detector de gastos",
-              "seguimiento.yml": "Seguimiento y Cotizador", "plantillas.yml": "Plantillas de webs"}
+              "seguimiento.yml": "Seguimiento y Cotizador", "plantillas.yml": "Plantillas de webs",
+              "guardian.yml": "Guardián de webs"}
 
 
 def tuercas(ahora):
@@ -202,6 +203,7 @@ TRABAJOS_WF = {
     "kdp.yml": ("general", "Investigó temas de libros con demanda para Amazon KDP"),
     "gastos.yml": ("general", "Revisó que los servicios sigan gratis y lejos del límite"),
     "seguimiento.yml": ("socio", "Revisó a quién toca darle seguimiento (y armó propuestas pedidas)"),
+    "guardian.yml": ("web", "Revisó que las webs de los clientes funcionen"),
     "plantillas.yml": ("general", "Hizo una plantilla de web para vender en Etsy/Gumroad"),
 }
 
