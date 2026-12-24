@@ -1,5 +1,134 @@
 [
  {
+  "id": "n7703979021",
+  "fecha": "2026-12-24",
+  "nombre": "Empire Repair Inc",
+  "tipo": "taller mecánico",
+  "confirmado": false,
+  "direccion": "118 Route 17 Upper Saddle River",
+  "telefono": "+1201-785-8870",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Empire%20Repair%20Inc%20118%20Route%2017%20Upper%20Saddle%20River%20NJ",
+  "demo": "",
+  "en": "Hi Empire Repair Inc! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I visited your website and couldn't find a way to call you with one tap from my phone. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Empire Repair Inc! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Entré a su página y no encontré cómo llamarles con un toque desde el celular. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "car_repair",
+  "pueblo": "Upper Saddle River",
+  "calle": "118 Route 17",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/empire-repair-inc-14e06-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/empire-repair-inc-14e06-es.pdf"
+  },
+  "investigado": "2026-12-24",
+  "estado_web": "con_fallas",
+  "web": "https://www.empirerepairinc.com/",
+  "calificacion": 5.0,
+  "resenas": 3,
+  "fuente_resenas": "https://reviews.birdeye.com/empire-repair-inc-167315476350495",
+  "hallazgos": [
+   {
+    "es": "En su página no encontramos un botón para llamar o escribir con un toque.",
+    "en": "We couldn't find a tap-to-call or message button on the website."
+   },
+   {
+    "es": "A su página le falta la descripción que Google muestra debajo del nombre.",
+    "en": "The website is missing the description Google shows under its name."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n8260705160",
+  "fecha": "2026-12-24",
+  "nombre": "One Hudson Medical Associates",
+  "tipo": "clínica médica",
+  "confirmado": false,
+  "direccion": "235 Old River Road Edgewater",
+  "telefono": "+1 201 941 4111",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/One%20Hudson%20Medical%20Associates%20235%20Old%20River%20Road%20Edgewater%20NJ",
+  "demo": "",
+  "en": "Hi One Hudson Medical Associates! I'm Jefferson from JR Web Studio, here in New Jersey. I visited your website and couldn't find a way to call you with one tap from my phone. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, One Hudson Medical Associates! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Entré a su página y no encontré cómo llamarles con un toque desde el celular. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "doctors",
+  "pueblo": "Edgewater",
+  "calle": "235 Old River Road",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/one-hudson-medical-associates-57da6-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/one-hudson-medical-associates-57da6-es.pdf"
+  },
+  "investigado": "2026-12-24",
+  "estado_web": "con_fallas",
+  "web": "https://www.onehudsonmed.com/",
+  "facebook": "https://facebook.com/663256407472059",
+  "hallazgos": [
+   {
+    "es": "En su página no encontramos un botón para llamar o escribir con un toque.",
+    "en": "We couldn't find a tap-to-call or message button on the website."
+   },
+   {
+    "es": "A su página le falta la descripción que Google muestra debajo del nombre.",
+    "en": "The website is missing the description Google shows under its name."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n8272446750",
+  "fecha": "2026-12-24",
+  "nombre": "New Visions Hair Studio",
+  "tipo": "peluquería",
+  "confirmado": true,
+  "direccion": "505 Saddle River Road Saddle Brook",
+  "telefono": "+1-201-587-1881",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/New%20Visions%20Hair%20Studio%20505%20Saddle%20River%20Road%20Saddle%20Brook%20NJ",
+  "demo": "",
+  "en": "Hi New Visions Hair Studio! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, New Visions Hair Studio! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "hairdresser",
+  "pueblo": "Saddle Brook",
+  "calle": "505 Saddle River Road",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/new-visions-hair-studio-b3299-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/new-visions-hair-studio-b3299-es.pdf"
+  },
+  "investigado": "2026-12-24",
+  "estado_web": "sin_web",
+  "facebook": "https://facebook.com/915698128458182",
+  "calificacion": 4.3,
+  "resenas": 37,
+  "fuente_resenas": "https://exa.ai/library/place/7zv1l46vpwc",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
   "id": "n5838904576",
   "fecha": "2026-12-23",
   "nombre": "Figueredo Auto Repair",

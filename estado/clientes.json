@@ -124,6 +124,26 @@
    "nombre": "German Auto Tech",
    "estado": "propuesto",
    "fecha": "2026-12-23"
+  },
+  "n7100938565": {
+   "nombre": "Northeast Collision Inc.",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-24"
+  },
+  "n7703979021": {
+   "nombre": "Empire Repair Inc",
+   "estado": "propuesto",
+   "fecha": "2026-12-24"
+  },
+  "n8260705160": {
+   "nombre": "One Hudson Medical Associates",
+   "estado": "propuesto",
+   "fecha": "2026-12-24"
+  },
+  "n8272446750": {
+   "nombre": "New Visions Hair Studio",
+   "estado": "propuesto",
+   "fecha": "2026-12-24"
   }
  },
  "dias": [
@@ -146,6 +166,11 @@
    "fecha": "2026-12-23",
    "propuestos": 4,
    "posibles_restantes": 5088
+  },
+  {
+   "fecha": "2026-12-24",
+   "propuestos": 3,
+   "posibles_restantes": 5083
   }
  ]
 }
