@@ -134,14 +134,15 @@ def leer_fuentes(horas):
         feed = None
         for intento in range(3):
             try:
-                # Timeout corto y reintentos para reconexión rápida sin congelar la ejecución
-                r = requests.get(url, headers=UA, timeout=(5, 10))
+                # Timeout ajustado y reintentos con backoff exponencial para reconexión rápida sin congelar la ejecución
+                r = requests.get(url, headers=UA, timeout=(3, 10))
                 r.raise_for_status()
                 feed = feedparser.parse(r.content)
                 break
             except Exception as e:
                 if intento < 2:
-                    time.sleep(1)
+                    # Espera exponencial (1, 2, 4 segundos) limitada a 5 segundos
+                    time.sleep(min(2 ** intento, 5))
                     continue
                 print(f"[aviso] {nombre}: no se pudo leer ({e})")
         if feed is None:
@@ -240,8 +241,9 @@ def actualizar_alerta(nuevas):
     print(f"Alerta para Trading Master: pausa hasta {time.strftime('%H:%M UTC', time.gmtime(hasta))} por: {n['titulo'][:80]}")
 
 
-# Tiempo límite máximo de ejecución en segundos (5 minutos)
-TIMEOUT_MAX = 5 * 60
+# Tiempo límite máximo de ejecución en segundos (3 horas)
+# Se incrementa para permitir ejecuciones prolongadas sin interrupciones inesperadas.
+TIMEOUT_MAX = 3 * 60 * 60
 
 def timeout_handler(signum, frame):
     """Maneja la señal de timeout para cortar la ejecución."""
