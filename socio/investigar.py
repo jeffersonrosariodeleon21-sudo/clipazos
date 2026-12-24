@@ -298,24 +298,44 @@ NUM = {2: ("dos detalles más", "two more things"), 3: ("tres detalles más", "t
 
 
 def mensajes(c):
-    """(inglés, español)."""
+    """Devuelve un enlace de WhatsApp con el diagnóstico."""
     n, f = c["nombre"], c.get("fallas") or []
+    # Limpiar número de teléfono (quitar espacios, guiones, paréntesis)
+    telefono = re.sub(r"[^0-9]", "", c.get("telefono") or "")
+    if not telefono:
+        # Si no hay teléfono, devolver mensaje de error o vacío
+        return "", ""
+
+    # Construir el mensaje en inglés y español
     es = [f"¡Hola, {n}! Soy Jefferson, de JR Web Studio, aquí en New Jersey."]
     en = [f"Hi {n}! I'm Jefferson from JR Web Studio, here in New Jersey."]
+
+    # Lógica existente para elogios
     if c.get("elogios") and (c.get("calificacion") or 0) >= 4.3:
         es.append(f"Sus clientes hablan muy bien de {c['elogios'][0]}.".replace(" de el ", " del "))
         en.append(f"Your customers speak highly of {c['elogios_en'][0]}.")
     elif (c.get("calificacion") or 0) >= 4.3:
         es.append("Vi que sus clientes los califican muy bien.")
         en.append("I saw that your customers rate you really well.")
+
+    # Lógica existente para diagnóstico
     g = next((x for x in f if x in GANCHO), None)
     if not g:
         es.append("Hago páginas web para negocios locales. ¿Les gustaría que revise gratis cómo se ve su negocio en internet?")
         en.append("I build websites for local businesses. Would you like a free check of how your business looks online?")
-        return " ".join(en), " ".join(es)
-    es.append(GANCHO[g][0])
-    en.append(GANCHO[g][1])
-    mas = NUM.get(len(f) - 1)
-    es.append(f"Anoté {mas[0]} que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso." if mas else "Tengo una idea para arreglarlo. ¿Se la mando? Es gratis y sin compromiso.")
-    en.append(f"I wrote down {mas[1]} that are easy to fix. Want me to send them? It's free, no strings attached." if mas else "I have an idea to fix it. Want me to send it? It's free, no strings attached.")
-    return " ".join(en), " ".join(es)
+        mensaje_es = " ".join(es)
+        mensaje_en = " ".join(en)
+    else:
+        es.append(GANCHO[g][0])
+        en.append(GANCHO[g][1])
+        mas = NUM.get(len(f) - 1)
+        es.append(f"Anoté {mas[0]} que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso." if mas else "Tengo una idea para arreglarlo. ¿Se la mando? Es gratis y sin compromiso.")
+        en.append(f"I wrote down {mas[1]} that are easy to fix. Want me to send them? It's free, no strings attached." if mas else "I have an idea to fix it. Want me to send it? It's free, no strings attached.")
+        mensaje_es = " ".join(es)
+        mensaje_en = " ".join(en)
+
+    # Crear el enlace de WhatsApp
+    # Codificar el mensaje para que sea seguro en la URL
+    enlace_whatsapp = f"https://wa.me/{telefono}?text={urllib.parse.quote(mensaje_en)}"
+
+    return enlace_whatsapp, urllib.parse.quote(mensaje_es)
