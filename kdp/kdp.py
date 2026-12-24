@@ -65,34 +65,37 @@ def lista(v, maximo, largo=80):
     return [re.sub(r"\s+", " ", str(x)).strip()[:largo] for x in v if str(x).strip()][:maximo]
 
 
-# Temas de respaldo comprobados en caso de falla total en las consultas externas (incluye nichos de Año Nuevo 2027)
+# Temas de respaldo comprobados en caso de falla total en las consultas externas (nichos Año Nuevo 2027)
 TEMAS_RESPALDO = {
     "sopa": [
+        "Planificador de habitos saludables",
+        "Metas anuales y proyectos 2027",
+        "Diario de gratitud y bienestar",
+        "Resoluciones y habitos positivos 2027",
         "Ciudades y monumentos del mundo",
         "Naturaleza y animales del bosque",
-        "Cocina tradicional y recetas caseras",
-        "Dichos y recuerdos populares",
-        "Metas y habitos saludables 2027",
-        "Gratitud y pensamientos positivos",
     ],
     "mandalas": [
+        "Mandalas para diario de gratitud",
+        "Mandalas de metas anuales y vision 2027",
+        "Mandalas para planificacion y habitos",
+        "Mandalas de nuevos comienzos y calma",
         "Mandalas de flores silvestres",
-        "Mandalas de mariposas y jardines",
-        "Patrones relajantes de la naturaleza",
         "Mandalas geometricos antiestres",
-        "Mandalas de gratitud y nuevos comienzos",
-        "Mandalas para planificacion y enfoque 2027",
     ],
     "palabras_clave": [
+        "planificador de habitos ano nuevo 2027",
+        "metas anuales libro de actividades 2027",
+        "diario de gratitud y reflexion para adultos",
+        "planificador de habitos y metas anuales",
+        "sopa de letras metas anuales y habitos",
+        "libro de mandalas diario de gratitud",
+        "resoluciones ano nuevo habitos positivos 2027",
         "sopa de letras letra grande para adultos",
         "libros de mandalas para colorear adultos",
         "pasatiempos para adultos mayores letra grande",
-        "libros para colorear antiestres flores",
-        "planificador de habitos y metas ano nuevo 2027",
-        "diario de gratitud y reflexion para adultos",
-        "resoluciones ano nuevo habitos positivos",
     ],
-    "por_que": "Temas perennes y de temporada de Ano Nuevo 2027 con alta demanda en metas, habitos y gratitud.",
+    "por_que": "Temas de alta demanda de Ano Nuevo 2027 enfocados en planificadores de habitos, metas anuales y diarios de gratitud con baja competencia.",
 }
 
 
@@ -107,19 +110,19 @@ def main():
     except Exception:  # noqa
         usados = []
 
-    # Lista de consultas con palabras clave principales y alternativas (incluye Año Nuevo 2027: metas, hábitos y gratitud)
+    # Lista de consultas con palabras clave principales y alternativas (planificadores de hábitos, metas anuales y diarios de gratitud)
     consultas = [
         f"""Hoy es {hoy}. Investiga en la web qué temas de libros de PAPEL en español (Amazon KDP, mercado
 hispano: México, EE. UU. y España) tienen demanda y poca competencia de cara a Año Nuevo 2027:
-(1) sopas de letras con letra grande para adultos orientadas a metas anuales, hábitos saludables y bienestar,
-(2) libros de colorear y mandalas con temática de gratitud, nuevos comienzos y antiestrés.
+(1) planificadores de hábitos y sopas de letras letra grande orientadas a metas anuales y bienestar,
+(2) diarios de gratitud y mandalas para colorear sobre nuevos comienzos y enfoque.
 Fíjate en tendencias de Año Nuevo 2027 (planificadores de hábitos, metas anuales, diarios de gratitud) y huecos sin cubrir. Da hechos observables.""",
-        f"""Investiga tendencias y palabras clave en Amazon KDP español para Año Nuevo 2027: libros de actividades,
-sopas de letras temáticas letra grande (metas, hábitos de vida, reflexión de fin de año) y mandalas relajantes
-asociados a gratitud y enfoque mental. Indica nichos específicos con demanda comprobada y baja competencia.""",
-        f"""Analiza en Amazon KDP mercado hispanohablante: palabras clave con alta demanda para
-sopas de letras gigantes (naturaleza, cocina tradicional, metas 2027, hábitos saludables) y mandalas botánicos
-y diarios de gratitud antiestrés para adultos.""",
+        f"""Investiga tendencias y palabras clave en Amazon KDP español para Año Nuevo 2027:
+nichos de alta demanda en planificadores de hábitos, metas anuales y diarios de gratitud combinados
+con sopas de letras temáticas letra grande y mandalas relajantes antiestrés. Indica nichos específicos con demanda comprobada y baja competencia.""",
+        f"""Analiza en Amazon KDP mercado hispanohablante: palabras clave con alta demanda para Año Nuevo 2027
+enriquecidas con planificadores de hábitos, metas anuales, diarios de gratitud, sopas de letras gigantes
+y mandalas de reflexión y nuevos comienzos.""",
     ]
 
     notas = None
@@ -144,13 +147,15 @@ y diarios de gratitud antiestrés para adultos.""",
         # Reintento para estructurar el JSON si el primer intento no es válido
         for intento in range(2):
             t = gemini(f"""Con estas notas, propone temas concretos de libros, en español.
+Prioriza nichos de alta demanda de Año Nuevo 2027: planificadores de hábitos, metas anuales y diarios de gratitud,
+junto con sopas de letras y mandalas antiestrés.
 NOTAS:\n{notas[:6000]}\n
 Temas ya usados (no repetir): {', '.join(usados[-15:]) or 'ninguno'}.
 Responde SOLO JSON:
-{{"sopa": ["4 a 6 temas generales para un libro de sopas de letras letra grande (2 a 5 palabras cada uno)"],
- "mandalas": ["4 a 6 temas para un libro de mandalas/colorear (2 a 5 palabras cada uno, p. ej. 'Mandalas de mariposas')"],
- "palabras_clave": ["8 a 12 frases que la gente busca en Amazon para estos nichos"],
- "por_que": "una o dos frases sencillas: por qué estos temas tienen demanda y poca competencia"}}
+{{"sopa": ["4 a 6 temas para sopas de letras letra grande sobre habitos, metas anuales 2027 y gratitud (2 a 5 palabras cada uno)"],
+ "mandalas": ["4 a 6 temas para colorear/mandalas sobre gratitud, planificacion y nuevos comienzos (2 a 5 palabras cada uno)"],
+ "palabras_clave": ["8 a 12 frases de busqueda en Amazon sobre planificadores de habitos, metas anuales 2027 y diarios de gratitud"],
+ "por_que": "una o dos frases sencillas: por qué estos temas de Año Nuevo 2027 tienen demanda y poca competencia"}}
 Sin derechos de autor (nada de personajes, marcas ni películas), sin promesas de salud ni de dinero.""", buscar=False)
             if t:
                 try:
