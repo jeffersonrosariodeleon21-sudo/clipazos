@@ -1,5 +1,5 @@
 {
- "_instrucciones": "Jeff: 'precio' es el pago completo y 'mes12' es el pago mensual por 12 meses (en dólares, sin $ ni comillas). Los cambios son los que van gratis: en pago completo solo el primer mes, en mensual cada mes. Precios de lanzamiento para los primeros 5 clientes; después: 249, 449 y 749.",
+ "_instrucciones": "Jeff: 'precio' es la instalación y creación de la web (un solo pago) y 'mes' es la mensualidad con dominio, hosting y cambios (en dólares, sin $ ni comillas). 'cambios_mes' son los cambios gratis cada mes; 'cambios_sin_mes' son los del primer mes si el cliente no quiere mensualidad. Precios de lanzamiento para los primeros 5 clientes.",
  "moneda": "USD",
  "validez_dias": 15,
  "contacto": {
@@ -15,7 +15,7 @@
     "es": "Básico",
     "en": "Basic"
    },
-   "precio": 199,
+   "precio": 249,
    "dias": 5,
    "incluye": {
     "es": [
@@ -31,9 +31,9 @@
      "Google Map with your address"
     ]
    },
-   "mes12": 25,
-   "cambios_completo": 2,
-   "cambios_mensual": 2
+   "mes": 25,
+   "cambios_mes": 2,
+   "cambios_sin_mes": 2
   },
   {
    "id": "negocio",
@@ -57,9 +57,9 @@
      "Everything in Basic"
     ]
    },
-   "mes12": 39,
-   "cambios_completo": 3,
-   "cambios_mensual": 2
+   "mes": 39,
+   "cambios_mes": 2,
+   "cambios_sin_mes": 3
   },
   {
    "id": "pro",
@@ -81,17 +81,17 @@
      "Spanish and English"
     ]
    },
-   "mes12": 55,
-   "cambios_completo": 4,
-   "cambios_mensual": 3
+   "mes": 55,
+   "cambios_mes": 3,
+   "cambios_sin_mes": 4
   }
  ],
  "mensual": {
   "nombre": {
-   "es": "Después del primer año (opcional): dominio, hosting y 1 cambio al mes",
-   "en": "After the first year (optional): domain, hosting and 1 change a month"
+   "es": "",
+   "en": ""
   },
-  "precio": 15
+  "precio": 0
  },
  "cliente_oferta": 5,
  "cambio_extra": 20

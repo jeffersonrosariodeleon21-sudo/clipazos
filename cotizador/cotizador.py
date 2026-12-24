@@ -37,22 +37,22 @@ AZUL, CLARO, GRIS = HexColor("#1f3a5f"), HexColor("#eef3f9"), HexColor("#555555"
 T = {
     "es": {"titulo": "Propuesta de página web", "para": "Preparada para", "fecha": "Fecha", "valida": "Válida hasta",
            "intro": "Gracias por su interés. Estos son los paquetes para tener la página web de su negocio. "
-                    "Todos se ven bien en el celular, incluyen dominio y hosting el primer año, y la página es suya.",
-           "o_mes": "o {} al mes por 12 meses", "camb": "Cambios gratis: {} el primer mes, o {} cada mes si paga mensual",
-           "formas": "Dos formas de pagar",
-           "forma": ["Pago completo: mitad para empezar y mitad antes de publicarla. La página es 100% suya desde el día en que se publica.",
-                     "Mensual: 12 pagos, el primero antes de empezar. Al completar los 12, la página es 100% suya."],
+                    "Todos se ven bien en el celular, y la página es 100% suya.",
+           "unico": "Instalación y creación (una vez)", "o_mes": "Después: {} al mes", "camb": "{} cambios gratis cada mes",
+           "formas": "Cómo se paga",
+           "forma": ["Instalación y creación: un solo pago, mitad para empezar y mitad antes de publicarla. Desde ese día la página es 100% suya.",
+                     "Mensualidad: empieza cuando la página se publica. Incluye dominio, hosting, seguridad y los cambios de cada mes. Puede cancelarla cuando quiera."],
            "dias": "Entrega en unos {} días", "mes": "/ mes", "pasos": "Próximos pasos",
            "paso": ["Elija el paquete que más le guste.", "Me manda fotos, logo y datos de su negocio.",
                     "Le muestro la página antes de publicarla y hacemos hasta dos rondas de cambios."],
            "contacto": "Contacto", "nota": "Precios en dólares (USD). Sin compromiso hasta que usted apruebe."},
     "en": {"titulo": "Website proposal", "para": "Prepared for", "fecha": "Date", "valida": "Valid until",
            "intro": "Thank you for your interest. These are the packages to get a website for your business. "
-                    "All of them look great on phones, include domain and hosting for the first year, and the website is yours.",
-           "o_mes": "or {}/month for 12 months", "camb": "Free changes: {} in the first month, or {} every month if you pay monthly",
-           "formas": "Two ways to pay",
-           "forma": ["Pay in full: half to start and half before it goes live. The website is 100% yours from the day it goes live.",
-                     "Monthly: 12 payments, the first one before we start. After all 12, the website is 100% yours."],
+                    "All of them look great on phones, and the website is 100% yours.",
+           "unico": "One-time: setup and creation", "o_mes": "Then: {} a month", "camb": "{} free changes every month",
+           "formas": "How payment works",
+           "forma": ["Setup and creation: one-time payment, half to start and half before it goes live. From that day the website is 100% yours.",
+                     "Monthly plan: starts when the website goes live. Covers domain, hosting, security and the changes for each month. Cancel anytime."],
            "dias": "Delivered in about {} days", "mes": "/ month", "pasos": "Next steps",
            "paso": ["Pick the package you like best.", "Send me photos, logo and your business details.",
                     "I show you the website before it goes live and we do up to two rounds of changes."],
@@ -176,10 +176,13 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
         c.setFillColor(GRIS)
         c.setFont(fn, 9)
         yy = y - 72
-        if numero(pq.get("mes12")):
+        if numero(pq.get("mes")):
+            c.setFont(fn, 8.5)
+            c.drawString(x + 12, yy, t["unico"])
+            yy -= 17
             c.setFillColor(AZUL)
-            c.setFont(fb, 8.8)
-            c.drawString(x + 12, yy, t["o_mes"].format(dinero(numero(pq["mes12"]))))
+            c.setFont(fb, 11)
+            c.drawString(x + 12, yy, t["o_mes"].format(dinero(numero(pq["mes"]))))
             yy -= 15
             c.setFillColor(GRIS)
             c.setFont(fn, 9)
@@ -188,8 +191,8 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
         incluye = pq.get("incluye", {})
         incluye = incluye.get(idioma, []) if isinstance(incluye, dict) else incluye
         c.setFont(fn, 9.5)
-        if pq.get("cambios_completo") and pq.get("cambios_mensual"):
-            incluye = [*incluye[:6], t["camb"].format(pq["cambios_completo"], pq["cambios_mensual"])]
+        if pq.get("cambios_mes"):
+            incluye = [*incluye[:6], t["camb"].format(pq["cambios_mes"])]
         for item in incluye[:7]:
             for k, ln in enumerate(_lineas(c, item, fn, 9.5, ancho - 34)):
                 if k == 0:
@@ -200,7 +203,7 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
                 yy -= 13
             yy -= 3
     y -= alto + 22
-    if any(numero(x.get("mes12")) for x in paquetes):
+    if any(numero(x.get("mes")) for x in paquetes):
         c.setFillColor(AZUL)
         c.setFont(fb, 13)
         c.drawString(48, y, t["formas"])
