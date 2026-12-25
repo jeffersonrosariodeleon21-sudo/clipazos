@@ -25,17 +25,15 @@ def texto_correo(nombre, empresa):
     return f"""
     Hola {nombre},
 
-    Espero que estés muy bien.
+    Te busqué en Google Maps estos días y noté que {empresa} podría estar perdiendo llamadas de clientes buscando sus servicios en la zona.
 
-    Te escribo porque {empresa} tiene un proyecto interesante y queremos ayudarte a llevarlo al siguiente nivel.
+    Para ayudarles, preparé una propuesta web optimizada para captar esos clientes directo a su WhatsApp.
 
-    Adjunto te envío nuestra propuesta personalizada para ti.
-
-    ¡Quedamos a la espera de tus comentarios!
+    ¿Lo revisamos en 2 minutos?
 
     Un saludo,
-    Jeff
+    Jefferson - JR Web Studio
     """
 
 def texto_whatsapp(nombre, empresa):
-    return f"Hola {nombre}, soy Jeff de {empresa}. Te escribo para ofrecerte una oportunidad especial. 🚀"
+    return f"¡Hola {nombre}! Jefferson de {empresa}. Te busqué en Google Maps y creo que están perdiendo llamadas de clientes buscando sus servicios. ¿Les muestro en 2 min una web para solucionarlo? 🚀"

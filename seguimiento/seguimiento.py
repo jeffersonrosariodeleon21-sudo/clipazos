@@ -125,16 +125,11 @@ def buscar_cliente(cid=None, nombre=None):
 def mensajes_seguimiento(c):
     n = c.get("nombre", "")
     demo = c.get("demo") or ""
-    es = (f"¡Hola, {n}! Soy Jefferson de JR Web Studio otra vez. Hace unos días les escribí sobre una página web "
-          f"para su negocio. " + (f"Aquí está el ejemplo que les preparé: {demo} " if demo else
-                                   "Sigo con gusto de hacerles un ejemplo gratis, sin compromiso. ")
-          + "¿Prefieren que les envíe más detalles por WhatsApp o una llamada rápida de 2 minutos? "
-          "Y si ahora no es buen momento, no hay problema. ¡Que tengan buen día!")
-    en = (f"Hi {n}! Jefferson from JR Web Studio again. I reached out a few days ago about a website for your "
-          f"business. " + (f"Here's the sample I made for you: {demo} " if demo else
-                           "I'd still be happy to make you a free sample, no strings attached. ")
-          + "Would you prefer more details here on WhatsApp or a quick 2-minute call? "
-          "And if now isn't a good time, no worries at all. Have a great day!")
+    # Variantes ultra-cortas que resaltan llamadas perdidas por búsquedas en Google Maps
+    es = (f"¡Hola, {n}! Jefferson de JR Web Studio. Te busqué en Google Maps estos días y creo que perdieron varias llamadas de clientes buscando sus servicios. "
+          f"Les armé un ejemplo rápido de web moderna: {demo if demo else '[ver ejemplo]'}. ¿Lo revisamos en 2 minutos?")
+    en = (f"Hi {n}! Jefferson from JR Web Studio. I found you on Google Maps recently and noticed you might be missing calls from clients searching for your services. "
+          f"I put together a quick modern website sample for you: {demo if demo else '[see sample]'}. Want to check it out in 2 mins?")
     return es, en
 
 
