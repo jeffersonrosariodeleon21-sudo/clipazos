@@ -144,6 +144,41 @@
    "nombre": "New Visions Hair Studio",
    "estado": "propuesto",
    "fecha": "2026-12-24"
+  },
+  "n9374704230": {
+   "nombre": "Prestige Dental",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  },
+  "n9538728534": {
+   "nombre": "New Aurora's Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  },
+  "n9815281992": {
+   "nombre": "Top Barber Shop",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-25"
+  },
+  "n9823669397": {
+   "nombre": "Pink Nails",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-25"
+  },
+  "n9934396968": {
+   "nombre": "Brookside Family Dental",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  },
+  "n10078964008": {
+   "nombre": "Grove Medical Associates",
+   "estado": "dudoso",
+   "fecha": "2026-12-25"
+  },
+  "n10127620393": {
+   "nombre": "Budico Corp",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
   }
  },
  "dias": [
@@ -171,6 +206,11 @@
    "fecha": "2026-12-24",
    "propuestos": 3,
    "posibles_restantes": 5083
+  },
+  {
+   "fecha": "2026-12-25",
+   "propuestos": 4,
+   "posibles_restantes": 5078
   }
  ]
 }

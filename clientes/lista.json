@@ -1,5 +1,173 @@
 [
  {
+  "id": "n9374704230",
+  "fecha": "2026-12-25",
+  "nombre": "Prestige Dental",
+  "tipo": "dentista",
+  "confirmado": false,
+  "direccion": "1030 Clifton Avenue",
+  "telefono": "+1-973-828-8397",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Prestige%20Dental%201030%20Clifton%20Avenue%20%20NJ",
+  "demo": "",
+  "en": "Hi Prestige Dental! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I noticed your website is missing the description Google shows under your name. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Prestige Dental! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Vi que a su página le falta la descripción que Google muestra debajo del nombre. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "dentist",
+  "pueblo": "",
+  "calle": "1030 Clifton Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/prestige-dental-abaac-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/prestige-dental-abaac-es.pdf"
+  },
+  "investigado": "2026-12-25",
+  "estado_web": "con_fallas",
+  "web": "https://prestigedentalincn.wixsite.com/prestigeinc05",
+  "calificacion": 5.0,
+  "resenas": 1,
+  "fuente_resenas": "https://www.yelp.com/biz/prestige-dental-clifton",
+  "hallazgos": [
+   {
+    "es": "A su página le falta la descripción que Google muestra debajo del nombre.",
+    "en": "The website is missing the description Google shows under its name."
+   },
+   {
+    "es": "El pie de su página tiene un año viejo, y eso hace dudar si sigue abierto.",
+    "en": "The footer shows an old year, which can make people wonder if the business is still open."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n9538728534",
+  "fecha": "2026-12-25",
+  "nombre": "New Aurora's Salon",
+  "tipo": "peluquería",
+  "confirmado": true,
+  "direccion": "530D Newark Avenue Jersey City",
+  "telefono": "+1-201-792-9719",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/New%20Aurora%27s%20Salon%20530D%20Newark%20Avenue%20Jersey%20City%20NJ",
+  "demo": "",
+  "en": "Hi New Aurora's Salon! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, New Aurora's Salon! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "hairdresser",
+  "pueblo": "Jersey City",
+  "calle": "530D Newark Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/new-aurora-s-salon-20fe4-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/new-aurora-s-salon-20fe4-es.pdf"
+  },
+  "investigado": "2026-12-25",
+  "estado_web": "sin_web",
+  "facebook": "https://facebook.com/109985138349044",
+  "calificacion": 4.2,
+  "resenas": 12,
+  "fuente_resenas": "https://shearpopularity.com/business/new-aurora-s-salon-jersey-city-nj",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n9934396968",
+  "fecha": "2026-12-25",
+  "nombre": "Brookside Family Dental",
+  "tipo": "dentista",
+  "confirmado": true,
+  "direccion": "399 Hoover Avenue Bloomfield",
+  "telefono": "+19735666161",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Brookside%20Family%20Dental%20399%20Hoover%20Avenue%20Bloomfield%20NJ",
+  "demo": "",
+  "en": "Hi Brookside Family Dental! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Brookside Family Dental! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "dentist",
+  "pueblo": "Bloomfield",
+  "calle": "399 Hoover Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/brookside-family-dental-a52b5-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/brookside-family-dental-a52b5-es.pdf"
+  },
+  "investigado": "2026-12-25",
+  "estado_web": "sin_web",
+  "facebook": "https://facebook.com/119240748793623",
+  "calificacion": 4.2,
+  "resenas": 37,
+  "fuente_resenas": "https://exa.ai/library/place/h71dj59pbw2",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n10127620393",
+  "fecha": "2026-12-25",
+  "nombre": "Budico Corp",
+  "tipo": "electricista",
+  "confirmado": true,
+  "direccion": "Pembroke Lane Fort Lee",
+  "telefono": "+1 646-972-4231",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Budico%20Corp%20Pembroke%20Lane%20Fort%20Lee%20NJ",
+  "demo": "",
+  "en": "Hi Budico Corp! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Budico Corp! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "electrician",
+  "pueblo": "Fort Lee",
+  "calle": "Pembroke Lane",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/budico-corp-0250b-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/budico-corp-0250b-es.pdf"
+  },
+  "investigado": "2026-12-25",
+  "estado_web": "sin_web",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   },
+   {
+    "es": "No encontramos su horario con facilidad.",
+    "en": "We couldn't easily find the opening hours."
+   }
+  ]
+ },
+ {
   "id": "n7703979021",
   "fecha": "2026-12-24",
   "nombre": "Empire Repair Inc",
