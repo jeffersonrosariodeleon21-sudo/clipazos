@@ -67,10 +67,33 @@ def calcular(clientes, ventas, hoy):
         mejor = "empate entre inglés y español"
     else:
         mejor = "inglés" if en["pct_respuesta"] > es["pct_respuesta"] else "español"
+
+    # Clasificar y priorizar prospectos con mayores posibilidades de conversión inmediata:
+    # Alta prioridad: respondieron pero aún no compran ni están descartados.
+    inmediatos = [
+        {"nombre": n.get("nombre", ""), "prioridad": "alta", "etapa": "respondio",
+         "fecha": n.get("respondio", ""), "idioma": n.get("idioma", "")}
+        for n in negocios
+        if "respondio" in n and "compro" not in n and "descartado" not in n
+    ]
+    # Se priorizan ordenando por fecha de respuesta más reciente
+    inmediatos.sort(key=lambda x: str(x.get("fecha", "")), reverse=True)
+
+    # Media prioridad: contactados en espera de respuesta
+    en_espera = [
+        {"nombre": n.get("nombre", ""), "prioridad": "media", "etapa": "contactado",
+         "fecha": n.get("contactado", ""), "idioma": n.get("idioma", "")}
+        for n in negocios
+        if "contactado" in n and "respondio" not in n and "compro" not in n and "descartado" not in n
+    ]
+    en_espera.sort(key=lambda x: str(x.get("fecha", "")), reverse=True)
+
     return {"actualizado": hoy, "encontrados": encontrados, "contactados": len(cont), "respondieron": len(resp),
             "compraron": len(comp), "descartados": sum(1 for n in ventas.get("negocios", {}).values() if "descartado" in n),
             "pct_contacto": tasa(len(cont), encontrados), "pct_respuesta": tasa(len(resp), len(cont)),
-            "pct_compra": tasa(len(comp), len(cont)), "por_idioma": por_idioma, "mejor_mensaje": mejor}
+            "pct_compra": tasa(len(comp), len(cont)), "por_idioma": por_idioma, "mejor_mensaje": mejor,
+            "prioritarios": inmediatos, "conversion_inmediata": inmediatos,
+            "clasificacion": {"alta_prioridad": len(inmediatos), "media_prioridad": len(en_espera)}}
 
 
 def main():
