@@ -63,16 +63,28 @@
    "gancho_texto": "El *momento exacto* para automatizar tu trabajo es ahora",
    "hora": 20,
    "modo": "si",
-   "id": "6b2d6f1a9b795f9a8dbc7dd1"
+   "id": "6b2d6f1a9b795f9a8dbc7dd1",
+   "vistas": 0
+  },
+  {
+   "fecha": "2026-12-25",
+   "tema": "frenos",
+   "gancho": "dolor",
+   "gancho_texto": "10 bots trabajando para mí mientras duermo",
+   "hora": 16,
+   "modo": "si",
+   "variante": "10 bots trabajando para mí mientras duermo",
+   "id": "6b2ebcfa9150bd720a5c1f12"
   }
  ],
  "ultimo": {
-  "fecha": "2026-12-24",
-  "tema": "delegar",
-  "gancho": "urgencia",
-  "gancho_texto": "El *momento exacto* para automatizar tu trabajo es ahora",
-  "hora": 20,
+  "fecha": "2026-12-25",
+  "tema": "frenos",
+  "gancho": "dolor",
+  "gancho_texto": "10 bots trabajando para mí mientras duermo",
+  "hora": 16,
   "modo": "si",
-  "id": "6b2d6f1a9b795f9a8dbc7dd1"
+  "variante": "10 bots trabajando para mí mientras duermo",
+  "id": "6b2ebcfa9150bd720a5c1f12"
  }
 }
