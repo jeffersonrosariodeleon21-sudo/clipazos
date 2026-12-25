@@ -130,7 +130,7 @@
    "ab": "B",
    "hora": 17,
    "post_id": "6b2c2b83a67e7d5caa497152",
-   "vistas": null
+   "vistas": 4.0
   },
   {
    "fecha": "2026-12-24",
@@ -144,17 +144,30 @@
    "hora": 20,
    "post_id": "6b2d7e0e17c09749fe1b69c8",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-25",
+   "nicho": "unas",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Clients choose other *salons* every day.",
+   "voz": 0.9696969696969697,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261225-1506/jrwebstudio-unas-en-20261225.mp4",
+   "ab": "B",
+   "hora": 17,
+   "post_id": "6b2ecdde73b72b98a4d0d127",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "es",
+ "ultimo_idioma": "en",
  "ab": {
   "A": {
    "videos": 2,
    "vistas": 6.5
   },
   "B": {
-   "videos": 1,
-   "vistas": 3.0
+   "videos": 2,
+   "vistas": 3.5
   }
  },
  "horas": {
