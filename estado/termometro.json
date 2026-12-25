@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24",
+ "actualizado": "2026-12-25",
  "encontrados": 29,
  "contactados": 16,
  "respondieron": 0,
@@ -22,5 +22,11 @@
    "pct_respuesta": 0
   }
  },
- "mejor_mensaje": "pocos datos todavía (hacen falta al menos 5 contactos por idioma)"
+ "mejor_mensaje": "pocos datos todavía (hacen falta al menos 5 contactos por idioma)",
+ "prioritarios": [],
+ "conversion_inmediata": [],
+ "clasificacion": {
+  "alta_prioridad": 0,
+  "media_prioridad": 16
+ }
 }
