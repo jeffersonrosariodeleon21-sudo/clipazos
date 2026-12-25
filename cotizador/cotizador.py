@@ -37,7 +37,8 @@ AZUL, CLARO, GRIS = HexColor("#1f3a5f"), HexColor("#eef3f9"), HexColor("#555555"
 T = {
     "es": {"titulo": "Propuesta de página web", "para": "Preparada para", "fecha": "Fecha", "valida": "Válida hasta",
            "intro": "Gracias por su interés. Estos son los paquetes para tener la página web de su negocio. "
-                    "Todos se ven bien en el celular, y la página es 100% suya.",
+                    "Todos se ven bien en el celular, y la página es 100% suya. "
+                    "¿Prefiere que comencemos con el paquete esencial o tiene alguna duda sobre cuál le conviene más?",
            "unico": "Instalación y creación (una vez)", "o_mes": "Después: {} al mes", "camb": "{} cambios gratis cada mes",
            "formas": "Cómo se paga",
            "forma": ["Instalación y creación: un solo pago, mitad para empezar y mitad antes de publicarla. Desde ese día la página es 100% suya.",
@@ -49,7 +50,8 @@ T = {
            "contacto": "Contacto", "nota": "Precios en dólares (USD). Sin compromiso hasta que usted apruebe."},
     "en": {"titulo": "Website proposal", "para": "Prepared for", "fecha": "Date", "valida": "Valid until",
            "intro": "Thank you for your interest. These are the packages to get a website for your business. "
-                    "All of them look great on phones, and the website is 100% yours.",
+                    "All of them look great on phones, and the website is 100% yours. "
+                    "Would you prefer to start with the essential package, or do you have any questions about which one fits best?",
            "unico": "One-time: setup and creation", "o_mes": "Then: {} a month", "camb": "{} free changes every month",
            "formas": "How payment works",
            "forma": ["Setup and creation: one-time payment, half to start and half before it goes live. From that day the website is 100% yours.",

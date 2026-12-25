@@ -128,11 +128,13 @@ def mensajes_seguimiento(c):
     es = (f"¡Hola, {n}! Soy Jefferson de JR Web Studio otra vez. Hace unos días les escribí sobre una página web "
           f"para su negocio. " + (f"Aquí está el ejemplo que les preparé: {demo} " if demo else
                                    "Sigo con gusto de hacerles un ejemplo gratis, sin compromiso. ")
-          + "Si ahora no es buen momento, no hay problema. ¡Que tengan buen día!")
+          + "¿Prefieren que les envíe más detalles por WhatsApp o una llamada rápida de 2 minutos? "
+          "Y si ahora no es buen momento, no hay problema. ¡Que tengan buen día!")
     en = (f"Hi {n}! Jefferson from JR Web Studio again. I reached out a few days ago about a website for your "
           f"business. " + (f"Here's the sample I made for you: {demo} " if demo else
                            "I'd still be happy to make you a free sample, no strings attached. ")
-          + "If now isn't a good time, no worries at all. Have a great day!")
+          + "Would you prefer more details here on WhatsApp or a quick 2-minute call? "
+          "And if now isn't a good time, no worries at all. Have a great day!")
     return es, en
 
 
