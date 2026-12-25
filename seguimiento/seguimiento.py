@@ -124,18 +124,9 @@ def buscar_cliente(cid=None, nombre=None):
 
 def mensajes_seguimiento(c):
     n = c.get("nombre", "")
-    demo = c.get("demo") or ""
-    # Variantes cortas: sin inventar datos (no afirmamos llamadas perdidas ni búsquedas que no verificamos)
-    es = (f"¡Hola, {n}! Jefferson de JR Web Studio otra vez. Cuando un cliente busca sus servicios en Google Maps, "
-          f"¿les resulta fácil encontrarlos y llamarles? "
-          + (f"Les preparé este ejemplo de página: {demo} " if demo else
-             "Con gusto les hago un ejemplo gratis, sin compromiso. ")
-          + "¿Lo vemos en 2 minutos? Si ahora no es buen momento, no hay problema.")
-    en = (f"Hi {n}! Jefferson from JR Web Studio again. When a customer searches for your services on Google Maps, "
-          f"is it easy for them to find you and call? "
-          + (f"I made this sample page for you: {demo} " if demo else
-             "I'd be happy to make you a free sample, no strings attached. ")
-          + "Want to look at it in 2 minutes? If now isn't a good time, no worries.")
+    # Mensaje corto y directo para exigir respuesta rápida
+    es = f"¡Hola, {n}! Jefferson de JR Web Studio otra vez. ¿Lo ves en 2 minutos?"
+    en = f"Hi {n}! Jefferson from JR Web Studio again. Want to look at it in 2 minutes?"
     return es, en
 
 
@@ -244,8 +235,7 @@ def main():
         if c.get("id"):
             acciones += [boton("Ya respondió", "respondio", c["id"]), boton("Pidió precio", "cotizar", c["id"])]
         texto = (f"⚡️ *¡Responde ahora!* ⚡️\n\n"
-                 f"Hace {dias} días le escribiste a {c['nombre']} y no ha respondido. Si quieres, mándale esto "
-                 "(tú decides, yo no envío nada):\n\n"
+                 f"Hace {dias} días le escribiste a {c['nombre']} y no ha respondido.\n\n"
                  + (f"🇺🇸 {en}" if idioma == "en" else f"🇪🇸 {es}" if idioma == "es" else f"🇪🇸 {es}\n\n🇺🇸 {en}"))
         enviar("Seguimiento: " + c["nombre"][:60], texto, acciones, prioridad=3)
         est["recordados"][clave] = hoy.isoformat()
