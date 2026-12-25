@@ -65,6 +65,12 @@ TEMAS = {
     "autonomia": "Cómo lograr que tus proyectos digitales avancen solos mientras tú duermes o viajas",
     "curiosidad_ia": "Lo que pasa cuando tratas a la IA como a un compañero de equipo en lugar de un simple buscador",
 }
+# Variante A/B para probar diferentes títulos y CTAs
+VARIANTE_COPY = {
+    "A": {"titulo": "Cómo creé mis bots con IA sin saber programar", "cta": "Comenta BOT para enviarme la guía"},
+    "B": {"titulo": "10 bots trabajando para mí mientras duermo", "cta": "Deja un comentario para ver cómo"},
+    "C": {"titulo": "Automatiza tu vida con IA sin código", "cta": "Responde BOT para empezar"},
+}
 GANCHOS = {
     "pregunta": "una pregunta directa (ej. '¿Y si un bot hiciera tu trabajo repetitivo mientras duermes?')",
     "afirmacion": "una afirmación fuerte sin pregunta (ej. 'No sé programar y tengo 10 bots trabajando por mí')",
@@ -133,6 +139,16 @@ def elegir_gancho(est):
     return random.choice(list(GANCHOS))
 
 
+def elegir_variante(est):
+    """Elige una variante de copy (título y CTA) para el test A/B."""
+    # Evitar repetir la misma variante consecutivamente
+    hechos = est.get("hechos", [])
+    usadas = [h.get("variante") for h in hechos[-3:]]
+    opciones = [v for v in VARIANTE_COPY.values() if v["titulo"] not in usadas]
+    if opciones:
+        return random.choice(opciones)
+    return random.choice(list(VARIANTE_COPY.values()))
+
 def elegir_hora(est):
     por = {}
     for h in est["hechos"]:
@@ -169,7 +185,7 @@ def limpio_ok(g):
     return not PROHIBIDO.search(texto)
 
 
-def guion(tema, gancho, est):
+def guion(tema, gancho, est, variante=None):
     previos = " | ".join(h.get("gancho_texto", "") for h in est["hechos"][-12:] if h.get("gancho_texto"))
     # Petición a Gemini orientada a captar público no técnico que busca automatizar tareas y negocios
     p = ("Eres creador de contenido para TikTok experto en conversión. Haz el guion de UN reel de 20-25 segundos, solo texto grande en pantalla, "
@@ -189,6 +205,11 @@ def guion(tema, gancho, est):
             g = json.loads(re.sub(r"^```(?:json)?|```$", "", (P.gemini(p) or "").strip()))
             if g.get("gancho") and len(g.get("frases", [])) >= 3 and limpio_ok(g):
                 g["frases"] = [str(x) for x in g["frases"][:5]]
+                # Sobrescribir con variante A/B si existe
+                if variante and variante.get("titulo"):
+                    g["gancho"] = variante["titulo"]
+                if variante and variante.get("cta"):
+                    g["cierre"] = variante["cta"]
                 return g
             log("guion descartado (corto o con promesas de dinero)")
         except Exception as e:  # noqa
@@ -339,8 +360,9 @@ def main():
     if os.environ.get("BUFFER_API_KEY"):
         medir(est)
     tema, gancho, hora = elegir_tema(est), elegir_gancho(est), elegir_hora(est)
-    log(f"Tema: {tema} · gancho: {gancho} · hora: {hora}:37")
-    g = guion(tema, gancho, est)
+    variante = elegir_variante(est)
+    log(f"Tema: {tema} · gancho: {gancho} · hora: {hora}:37 · variante: {variante['titulo'][:30]}...")
+    g = guion(tema, gancho, est, variante)
     SALIDA.mkdir(exist_ok=True)
     (SALIDA / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
     video = SALIDA / f"guia-{hoy}.mp4"
@@ -350,7 +372,7 @@ def main():
         sys.exit(1)
     (SALIDA / "textos.txt").write_text(f"{g['gancho']}\n\n{texto_post(g)}\n", encoding="utf-8")
     log(f"Video listo ({dur:.0f} s)")
-    hecho = {"fecha": hoy, "tema": tema, "gancho": gancho, "gancho_texto": g["gancho"], "hora": hora, "modo": MODO}
+    hecho = {"fecha": hoy, "tema": tema, "gancho": gancho, "gancho_texto": g["gancho"], "hora": hora, "modo": MODO, "variante": variante["titulo"]}
     if MODO in ("si", "borrador") and os.environ.get("BUFFER_API_KEY"):
         try:
             cuando = hora_post(hora)
