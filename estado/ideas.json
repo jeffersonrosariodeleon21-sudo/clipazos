@@ -62,7 +62,70 @@
    "fecha": "2026-12-24",
    "estado": "nueva",
    "de": "Gemini"
+  },
+  {
+   "titulo": "Resucitador Web",
+   "que": "Revisa negocios en OpenStreetMap que tienen un enlace web registrado para detectar cuáles dan error 404, están caídos o tienen el dominio vencido. Prepara una ficha con el nombre del negocio, su enlace roto y un borrador amable para que Jeff les avise que su web no abre.",
+   "gana": "Jeff contacta a clientes que ya invirtieron en una web en el pasado y tienen la urgencia real de arreglarla hoy.",
+   "cuesta": "gratis (corre en GitHub Actions con consultas HTTP y Overpass API)",
+   "fuente": "Herramienta open source small-business-ai-skills (Website Health Check) y titular de Lumin Studio sobre webs caídas.",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear un script en GitHub Actions que consulte en Overpass API comercios con la etiqueta 'website'.",
+    "Hacer una verificación rápida mediante peticiones HTTP para detectar códigos de error 404, 500 o dominios no resueltos.",
+    "Generar un reporte en texto con el enlace roto y un mensaje sugerido en español e inglés.",
+    "Enviar el aviso a Jeff por ntfy y registrar el negocio en la Torre."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122517510",
+   "fecha": "2026-12-25",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Garantía de Lanzamiento en 48 Horas",
+   "que": "Jeff agrega una insignia en su sitio web y en sus propuestas ofreciendo entregar el Plan Básico ($249) en menos de 48 horas tras recibir la información del cliente. Si no cumple el plazo, Jeff le bonifica dos meses de mantenimiento gratis ($50 de ahorro).",
+   "gana": "Elimina el miedo del cliente a que el trabajo quede abandonado o tarde semanas, acelerando la decisión de compra.",
+   "cuesta": "gratis (requiere 20 minutos de Jeff para agregar el texto en su página web)",
+   "fuente": "Meta semanal de conseguir la primera venta y noticia de Lumin Studio sobre la importancia de generar confianza rápida.",
+   "bot": "",
+   "tipo": "negocio",
+   "pasos": [
+    "Redactar una frase directa en 'Tu sitio listo en 48 horas o tus primeros dos meses de mantenimiento son gratis'.",
+    "Tener preparadas las plantillas aprobadas para vaciar el contenido de inmediato en cuanto llegue el pago.",
+    "Mencionar esta garantía exprés al final de las conversaciones con prospectos tibios de esta semana.",
+    "Publicar la actualización en Cloudflare Pages."
+   ],
+   "dificultad": 1,
+   "nota": 8,
+   "id": "i26122517511",
+   "fecha": "2026-12-25",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Radar de Aperturas",
+   "que": "Monitorea semanalmente en OpenStreetMap los locales y oficios registrados durante los últimos 14 días que aún no tienen página web. Filtra únicamente los que publicaron teléfono o correo público y le envía el listado ordenado a Jeff.",
+   "gana": "Jeff aborda a dueños de negocios en pleno lanzamiento, momento en que están decidiendo activamente su presencia digital.",
+   "cuesta": "gratis (GitHub Actions y consulta filtrada por fecha de creación en Overpass API)",
+   "fuente": "Noticia de Mastercard sobre nuevos emprendimientos abriendo operaciones y buscando herramientas comerciales.",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Configurar una consulta en Overpass API que extraiga negocios creados en las últimas dos semanas sin etiqueta 'website'.",
+    "Descartar entradas sin número telefónico para asegurar un canal de contacto accesible para Jeff.",
+    "Clasificar los prospectos por categoría comercial (talleres, restaurantes, construcción).",
+    "Mandar el resumen semanal a la Torre y una notificación a ntfy."
+   ],
+   "dificultad": 1,
+   "nota": 7,
+   "id": "i26122517512",
+   "fecha": "2026-12-25",
+   "estado": "nueva",
+   "de": "Gemini"
   }
  ],
- "dia": "2026-12-24"
+ "dia": "2026-12-25"
 }

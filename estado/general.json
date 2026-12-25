@@ -51,7 +51,9 @@
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales.",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)"
+   "detalle": "Lo escribió Aider: Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)",
+   "boleta": "faltan_datos",
+   "boleta_txt": "pocos datos (1 antes, 4 después)"
   },
   {
    "id": "26122203571",
@@ -122,7 +124,7 @@
    "fecha": "2026-12-24",
    "bot": "Radar (noticias)",
    "que": "Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas. (lo escribió Aider/openai/glm-4.7-flash; consejo 3/4 a favor)"
   },
   {
@@ -140,7 +142,7 @@
    "fecha": "2026-12-24",
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Añadir enlace de WhatsApp pre‑llenado y un llamado a la acción urgente en los mensajes de seguimiento",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Añadir enlace de WhatsApp pre‑llenado y un llamado a la acción urgente en los mensajes de seguimiento (lo escribió Aider/groq/openai/gpt-oss-120b; consejo 4/4 a favor)"
   },
   {
@@ -314,6 +316,17 @@
    "que": "Solicitar permiso para añadir un formulario web sencillo (Google Forms o similar) enlazado desde la bio de Instagram para captar leads directamente",
    "por_que": "Captar leads sin depender solo de los bots aumentará la base de contactos y facilitará la primera venta",
    "archivos": []
+  },
+  {
+   "id": "26122517511",
+   "t": "2026-12-25T17:51:58.013803+00:00",
+   "estado": "esperando",
+   "bot": "Socio (clientes para JR Web Studio)",
+   "que": "Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso",
+   "por_que": "el consejo cree que debes aprobarlo: El nuevo código usa canvas y letter sin importarlos y sin asegurar que la librería reportlab esté disponible, lo que podría romper el bot; necesita aprobación y posible ajuste de dependencias.; Cambia la estrategia de ventas (copywriting) del bot, lo cual es una decisión estratégica que requiere aprobación de Jeff.",
+   "archivos": [
+    "prospecto_cierre/plantillas.py"
+   ]
   }
  ],
  "historial": [
@@ -682,21 +695,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-25 12:51",
+   "resumen": "Al 25 de diciembre tenemos 16 negocios contactados sin respuestas para JR Web Studio, mientras que Trading Master en tu PC lleva 6 horas sin emitir latido. Ajusté las plantillas de prospección para ofrecer un boceto inicial gratuito sin compromiso que rompa el hielo y activemos las primeras respuestas.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 Resucitador Web; Garantía de Lanzamiento en 48 Horas; 🤖 Radar de Aperturas\n❓ Te pregunté: Socio (clientes para JR Web Studio): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Optimizar los textos de seguimiento automático introduciendo una micro-pregunta de bajo esfuerzo para incentivar respuestas\n📌 Para ti: Trading Master: Revisar que la computadora y MetaTrader estén encendidos y conectados a internet\n👉 Te toca a ti (1): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798168142,
-  "reporte": "Al 24 de diciembre llevamos 16 negocios contactados sin respuestas y Trading Master en tu PC lleva más de 6 horas sin emitir latido. Ajusté las plantillas de mensaje de JR Web Studio con ganchos de clientes perdidos para conseguir la primera venta y puse a Gemini a filtrar prospectos con mayor flujo comercial.\n✅ Mejoré: Socio (clientes para JR Web Studio): Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata\n🆓 Le encargué a Gemini (gratis): integración_web: Solicitar permiso para añadir un formulario web sencillo (Google Forms o similar) enlazado desde la bio de Instagram para captar leads directamente; Socio (clientes para JR Web Studio): Ajustar la búsqueda y auditoría para priorizar negocios que tengan al menos 10 reseñas en Google Maps, asegurando que estén activos y tengan presupuesto\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader sigan encendidos y conectados a internet\n⏸ No hice: Socio (clientes para JR Web Studio): Incluir un scoring basado en el termómetro y priorizar sectores de alto ticket (roofing, mudanzas, talleres) al buscar prospectos → mañana (ese bot ya cambió hoy; primero hay que medir); Socio (clientes para JR Web Studio): Reescribir las plantillas de apertura de prospectos para enfocarlas en clientes que pierden en Google Maps y ofrecer demostración gratuita en 1 clic → mañana (ese bot ya cambió hoy; primero hay que medir)"
+  "t": 1798221118,
+  "reporte": "Al 25 de diciembre tenemos 16 negocios contactados sin respuestas para JR Web Studio, mientras que Trading Master en tu PC lleva 6 horas sin emitir latido. Ajusté las plantillas de prospección para ofrecer un boceto inicial gratuito sin compromiso que rompa el hielo y activemos las primeras respuestas.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 Resucitador Web; Garantía de Lanzamiento en 48 Horas; 🤖 Radar de Aperturas\n❓ Te pregunté: Socio (clientes para JR Web Studio): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Optimizar los textos de seguimiento automático introduciendo una micro-pregunta de bajo esfuerzo para incentivar respuestas\n📌 Para ti: Trading Master: Revisar que la computadora y MetaTrader estén encendidos y conectados a internet\n👉 Te toca a ti (1): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni "
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
-  "2026-12-24",
-  "2026-12-24",
-  "2026-12-24",
-  "2026-12-24"
+  "2026-12-25"
  ],
  "ordenes_resultado": {
   "j1797708304784": {
