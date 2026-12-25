@@ -1,16 +1,16 @@
 {
- "fecha": "2026-12-24T18:45:42+00:00",
+ "fecha": "2026-12-25T18:45:05+00:00",
  "todo_gratis": true,
  "servicios": [
   {
    "servicio": "GitHub",
    "estado": "ok",
-   "nota": "Repositorio público: las Actions son gratis. Cupo de la API: 4999/5000."
+   "nota": "Repositorio público: las Actions son gratis. Cupo de la API: 4998/5000."
   },
   {
    "servicio": "Gemini",
-   "estado": "ok",
-   "nota": "Funciona y todavía hay cupo gratis."
+   "estado": "duda",
+   "nota": "Respuesta rara de Gemini (código 0)."
   },
   {
    "servicio": "Buffer",
