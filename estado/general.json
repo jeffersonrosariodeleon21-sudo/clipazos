@@ -160,6 +160,15 @@
    "que": "Implementar test A/B de copy en los reels diarios (variar título y CTA) y registrar métricas de clics",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Implementar test A/B de copy en los reels diarios (variar título y CTA) y registrar métricas de clics (lo escribió Aider/openai/glm-4.7-flash; consejo 3/3 a favor)"
+  },
+  {
+   "id": "26122503090",
+   "t": "2026-12-25T03:09:02.665381+00:00",
+   "fecha": "2026-12-24",
+   "bot": "Socio (clientes para JR Web Studio)",
+   "que": "Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)"
   }
  ],
  "pendientes": [
@@ -277,7 +286,7 @@
   {
    "id": "26122422023",
    "t": "2026-12-24T22:02:43.616436+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata",
    "por_que": "el consejo cree que debes aprobarlo: Podría romper el bot si falta import datetime o si los nuevos campos no son compatibles con el resto del código; El cambio modifica la estructura de datos de la función resumen, lo que podría romper otras partes del bot que dependen de ella. Se necesita aprobación.",
@@ -288,7 +297,7 @@
   {
    "id": "26122423372",
    "t": "2026-12-24T23:37:43.736845+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Incluir un scoring basado en el termómetro y priorizar sectores de alto ticket (roofing, mudanzas, talleres) al buscar prospectos",
    "por_que": "el consejo cree que debes aprobarlo: El cambio introduce lógica que puede eliminar tipos de TIPOS no ajustados y producir valores flotantes donde se esperaban enteros, lo que podría romper el flujo del bot; necesita revisión y posible aprobación de Jeff.; El cambio es complejo y puede afectar la lógica del bot, por lo que sería prudente obtener la aprobación de Jeff antes de implementarlo.",
@@ -300,7 +309,7 @@
   {
    "id": "26122423376",
    "t": "2026-12-24T23:37:43.736845+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "integración_web",
    "que": "Solicitar permiso para añadir un formulario web sencillo (Google Forms o similar) enlazado desde la bio de Instagram para captar leads directamente",
    "por_que": "Captar leads sin depender solo de los bots aumentará la base de contactos y facilitará la primera venta",
@@ -659,17 +668,33 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-24 22:09",
+   "resumen": "Al 24 de diciembre llevamos 16 negocios contactados sin respuestas y Trading Master en tu PC lleva más de 6 horas sin emitir latido. Ajusté las plantillas de mensaje de JR Web Studio con ganchos de clientes perdidos para conseguir la primera venta y puse a Gemini a filtrar prospectos con mayor flujo comercial.\n✅ Mejoré: Socio (clientes para JR Web Studio): Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata\n🆓 Le encargué a Gemini (gratis): integración_web: Solicitar permiso para añadir un formulario web sencillo (Google Forms o similar) enlazado desde la bio de Instagram para captar leads directamente; Socio (clientes para JR Web Studio): Ajustar la búsqueda y auditoría para priorizar negocios que tengan al menos 10 reseñas en Google Maps, asegurando que estén activos y tengan presupuesto\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader sigan encendidos y conectados a internet\n⏸ No hice: Socio (clientes para JR Web Studio): Incluir un scoring basado en el termómetro y priorizar sectores de alto ticket (roofing, mudanzas, talleres) al buscar prospectos → mañana (ese bot ya cambió hoy; primero hay que medir); Socio (clientes para JR Web Studio): Reescribir las plantillas de apertura de prospectos para enfocarlas en clientes que pierden en Google Maps y ofrecer demostración gratuita en 1 clic → mañana (ese bot ya cambió hoy; primero hay que medir)",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798155463,
-  "reporte": "Hoy 2026-12-24: 0 ventas y 0 respuestas de prospectos. Necesitamos mejorar la conversión y la atracción de clips.\n✅ Mejoré: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir enlace de WhatsApp pre‑llenado y un llamado a la acción urgente en los mensajes de seguimiento; Cazaclips: Re‑ponderar streamers.json para dar mayor peso a Juansguarnizo y AuronPlay (los que generan más vistas); guia: Implementar test A/B de copy en los reels diarios (variar título y CTA) y registrar métricas de clics\n❓ Te pregunté: Socio (clientes para JR Web Studio): Incluir un scoring basado en el termómetro y priorizar sectores de alto ticket (roofing, mudanzas, talleres) al buscar prospectos; integración_web: Solicitar permiso para añadir un formulario web sencillo (Google Forms o similar) enlazado desde la bio de Instagram para captar leads directamente\n🆓 Le encargué a Gemini (gratis): prospecto_cierre: Crear un nuevo bot que envíe correos y mensajes de WhatsApp personalizados a prospectos calificados, con plantillas PDF adjuntas\n📌 Para ti: trading_master: Informar a Jeff que MetaTrader en su PC no ha enviado latido en 6 h; debe encender la PC o revisar la conexión\n👉 Te toca a ti (3): Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores ; Incluir un scoring basado en el termómetro y priorizar sectores de alto ticket (roofing, m; Solicitar permiso para añadir un formulario web sencillo (Google Forms o similar) enlazado"
+  "t": 1798168142,
+  "reporte": "Al 24 de diciembre llevamos 16 negocios contactados sin respuestas y Trading Master en tu PC lleva más de 6 horas sin emitir latido. Ajusté las plantillas de mensaje de JR Web Studio con ganchos de clientes perdidos para conseguir la primera venta y puse a Gemini a filtrar prospectos con mayor flujo comercial.\n✅ Mejoré: Socio (clientes para JR Web Studio): Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata\n🆓 Le encargué a Gemini (gratis): integración_web: Solicitar permiso para añadir un formulario web sencillo (Google Forms o similar) enlazado desde la bio de Instagram para captar leads directamente; Socio (clientes para JR Web Studio): Ajustar la búsqueda y auditoría para priorizar negocios que tengan al menos 10 reseñas en Google Maps, asegurando que estén activos y tengan presupuesto\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader sigan encendidos y conectados a internet\n⏸ No hice: Socio (clientes para JR Web Studio): Incluir un scoring basado en el termómetro y priorizar sectores de alto ticket (roofing, mudanzas, talleres) al buscar prospectos → mañana (ese bot ya cambió hoy; primero hay que medir); Socio (clientes para JR Web Studio): Reescribir las plantillas de apertura de prospectos para enfocarlas en clientes que pierden en Google Maps y ofrecer demostración gratuita en 1 clic → mañana (ese bot ya cambió hoy; primero hay que medir)"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-24",
+  "2026-12-24",
   "2026-12-24",
   "2026-12-24"
  ],
