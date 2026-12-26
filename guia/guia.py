@@ -65,11 +65,11 @@ TEMAS = {
     "autonomia": "Cómo lograr que tus proyectos digitales avancen solos mientras tú duermes o viajas",
     "curiosidad_ia": "Lo que pasa cuando tratas a la IA como a un compañero de equipo en lugar de un simple buscador",
 }
-# Variante A/B para probar diferentes títulos y CTAs
+# Variante A/B para probar diferentes títulos y CTAs orientados a emprendedores
 VARIANTE_COPY = {
-    "A": {"titulo": "Cómo creé mis bots con IA sin saber programar", "cta": "Comenta BOT para enviarme la guía"},
-    "B": {"titulo": "10 bots trabajando para mí mientras duermo", "cta": "Deja un comentario para ver cómo"},
-    "C": {"titulo": "Automatiza tu vida con IA sin código", "cta": "Responde BOT para empezar"},
+    "A": {"titulo": "Cómo creé mis bots con IA sin saber programar", "cta": "Comenta BOT y recibe la guía paso a paso"},
+    "B": {"titulo": "Cómo generar ingresos pasivos con bots de IA", "cta": "Comenta BOT para ver el caso de éxito"},
+    "C": {"titulo": "Automatiza tu negocio con IA sin saber programar", "cta": "Comenta BOT para la guía completa"},
 }
 GANCHOS = {
     "pregunta": "una pregunta directa (ej. '¿Y si un bot hiciera tu trabajo repetitivo mientras duermes?')",
@@ -189,13 +189,12 @@ def guion(tema, gancho, est, variante=None):
     previos = " | ".join(h.get("gancho_texto", "") for h in est["hechos"][-12:] if h.get("gancho_texto"))
     # Petición a Gemini orientada a captar público no técnico que busca automatizar tareas y negocios
     p = ("Eres creador de contenido para TikTok experto en conversión. Haz el guion de UN reel de 20-25 segundos, solo texto grande en pantalla, "
-         "para promocionar la guía \"cómo creé mis bots con IA sin saber programar\", dirigida a personas sin conocimientos técnicos que quieren "
-         "automatizar sus tareas, proyectos o negocios digitales. Habla en primera persona de Jeff, en español latino, claro y convincente.\n"
+         "para promocionar la guía \"cómo creé mis bots con IA sin saber programar\", dirigida a **emprendedores que buscan monetizar sus negocios con IA sin saber programar**. Habla en primera persona de Jeff, en español latino, claro y convincente.\n"
          f"TEMA de hoy: {TEMAS[tema]}.\nGANCHO: empieza con {GANCHOS[gancho]}.\n"
          'Devuelve SOLO JSON: {"gancho":"frase gancho de alto impacto (máx 10 palabras, resalta 1-2 palabras clave con *asteriscos*)",'
-         '"frases":["3 a 5 frases cortas (máx 12 palabras cada una) que muestran lo accesible de automatizar procesos con IA sin programar"],'
+         '"frases":["3 a 5 frases cortas (máx 12 palabras cada una) que muestran lo accesible de automatizar procesos de negocio con IA sin programar"],'
          f'"cierre":"llamado a la acción claro y persuasivo para comentar {GUION_FIJO.upper()} y recibir la guía paso a paso",'
-         f'"caption":"texto persuasivo del post (máx 200 caracteres) enfocado en automatización práctica para no programadores, incluyendo \'{GUION_FIJO}\'",'
+         f'"caption":"texto persuasivo del post (máx 200 caracteres) enfocado en automatización de negocio para emprendedores, incluyendo \'{GUION_FIJO}\'",'
          '"hashtags":["6 hashtags de alta búsqueda sin # sobre automatizacion, negociosonline, nocode, emprendimiento, bots, ia"]}\n'
          "REGLAS: historias reales y generales, sin mostrar código. NO inventes ganancias, cifras de dinero ni promesas de dinero. "
          "NO menciones precios (la reserva de la guía es gratis). Nada de consejos financieros. No repitas estos ganchos usados: "
@@ -214,11 +213,11 @@ def guion(tema, gancho, est, variante=None):
             log("guion descartado (corto o con promesas de dinero)")
         except Exception as e:  # noqa
             log("gemini:", str(e)[:150])
-    # Guion de respaldo enfocado en automatización para principiantes
-    return {"gancho": "Aprende a crear tus propios *bots* sin saber programar",
-            "frases": [TEMAS[tema].split(": ", 1)[-1][:90], "Automatiza procesos hablando con la IA", "Cero código y listo para tus proyectos"],
+    # Guion de respaldo enfocado en automatización de negocio para emprendedores
+    return {"gancho": "Cómo crear tu primer bot de negocio con IA",
+            "frases": ["Genera ingresos pasivos con IA sin programar", "Automatiza tu negocio hablando con la IA", "Cero código y listo para tus proyectos"],
             "cierre": "Comenta *BOT* para enviarte la guía paso a paso",
-            "caption": f"Aprende a automatizar tus proyectos sin saber programar. {GUION_FIJO} y te envío la guía paso a paso.",
+            "caption": f"Aprende a automatizar tu negocio sin saber programar. {GUION_FIJO} y te envío la guía paso a paso.",
             "hashtags": ["automatizacion", "negociosonline", "sinprogramar", "nocode", "emprendimiento", "inteligenciaartificial"]}
 
 
