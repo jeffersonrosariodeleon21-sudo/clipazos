@@ -62,7 +62,9 @@
    "bot": "Radar (noticias)",
    "que": "Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias.",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias. (lo escribió Aider/openai/glm-4.7-flash; consejo 5/5 a favor)"
+   "detalle": "Lo escribió Aider: Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias. (lo escribió Aider/openai/glm-4.7-flash; consejo 5/5 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122218021",
@@ -151,7 +153,7 @@
    "fecha": "2026-12-24",
    "bot": "Cazaclips",
    "que": "Re‑ponderar streamers.json para dar mayor peso a Juansguarnizo y AuronPlay (los que generan más vistas)",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Re‑ponderar streamers.json para dar mayor peso a Juansguarnizo y AuronPlay (los que generan más vistas) (lo escribió Aider/openai/glm-4.7-flash; consejo 3/3 a favor)"
   },
   {
@@ -178,8 +180,26 @@
    "fecha": "2026-12-25",
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Simplificar la pregunta de cierre en las plantillas de seguimiento a los 3 días para exigir una respuesta rápida de sí/no.",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Simplificar la pregunta de cierre en las plantillas de seguimiento a los 3 días para exigir una respuesta rápida de sí/no. (lo escribió Aider/openai/glm-4.7-flash; consejo 2/3 a favor)"
+  },
+  {
+   "id": "26122616540",
+   "t": "2026-12-26T16:54:55.085788+00:00",
+   "fecha": "2026-12-26",
+   "bot": "Promotor (videos de JR Web Studio)",
+   "que": "Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)"
+  },
+  {
+   "id": "26122616541",
+   "t": "2026-12-26T16:54:55.085788+00:00",
+   "fecha": "2026-12-26",
+   "bot": "trading",
+   "que": "Fijar las 13:00 NY como hora preferente de publicación y priorizar el formato serie",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Fijar las 13:00 NY como hora preferente de publicación y priorizar el formato serie (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
   }
  ],
  "pendientes": [
@@ -350,17 +370,6 @@
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-19 10:57",
-   "resumen": "Tus bots operan estables este fin de semana: Frutinovela y Cazaclips siguen sumando vistas y Trading Master cerró la semana con saldo positivo en $10,043.60. Aprovechamos el cierre de mercados para preparar contenido educativo y expandir la búsqueda de clientes locales para JR Web Studio.\n🆓 Le encargué a Gemini (gratis): Director (videos de trading): Ajustar la selección de guiones de fin de semana para priorizar conceptos educativos (como gestión de riesgo y psicología) mientras los mercados están cerrados.; Socio (clientes para JR Web Studio): Ampliar los términos y categorías de búsqueda local en Nueva Jersey incluyendo contratistas, landscaping y talleres de detallado automotriz sin sitio web.\n📌 Para ti: Socio (clientes para JR Web Studio): Tienes 3 prospectos locales listos en el registro para revisar y validar el envío del primer mensaje de auditoría web gratuita.",
-   "pensó": "Gemini/gemini-flash-latest",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Mistral"
-   ]
-  },
   {
    "fecha": "2026-12-19 11:15",
    "resumen": "Tus bots siguen activos este sábado y la cuenta de trading cerró la semana con saldo a favor de $10,043.60 sin riesgo abierto. Noté que el bot de noticias se queda pegado consumiendo tiempo en GitHub, así que le aplico un límite de espera para que no se trabe. Además, puse a Gemini a ampliar los tipos de negocios locales para que Socio encuentre más prospectos para JR Web Studio.\n✅ Mejoré: Radar (noticias): Agregar tiempo límite estricto (timeout de 15 segundos) a las descargas de noticias y fuentes RSS para evitar bloqueos\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Ampliar las categorías y términos de búsqueda en Nueva Jersey (incluyendo contratistas, talleres de detallado automotriz, jardinería y servicios de limpieza)\n📌 Para ti: Trading Master: Fin de semana tranquilo: Trading Master cerró con $43.93 de ganancia acumulada y 0 operaciones abiertas. Además, tienes 3 negocios sin web listos en Socio para contactar cuando gustes\n⏸ No hice: Promotor (videos de JR Web Studio): Incorporar ganchos con llamado a la acción enfocado en negocios locales de New Jersey y oferta de diagnóstico web gratuito en los guiones diarios. → preguntar: el consejo cree que debes aprobarlo: Cambia gran parte del contenido del bot (prompt, CTA y plantillas), lo que la regla 3 requiere aprobación de Jeff.",
@@ -763,21 +772,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-26 11:54",
+   "resumen": "Al 26 de diciembre sumamos 36 negocios detectados para JR Web Studio con 16 contactados y 0 respuestas, por lo que concentramos esfuerzos en validar canales directos de WhatsApp para conseguir la primera venta. Todos los bots funcionan correctamente en GitHub Actions mientras el mercado de trading se encuentra en pausa de fin de semana.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 Maquetador Express; 🤖 Cazador de Registros; Bono de Cliente Fundador\n✅ Mejoré: Promotor (videos de JR Web Studio): Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial; trading: Fijar las 13:00 NY como hora preferente de publicación y priorizar el formato serie\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Filtrar la búsqueda e investigación de prospectos para verificar que dispongan de línea de teléfono o WhatsApp activo antes de registrarlos\n📌 Para ti: Socio (clientes para JR Web Studio): Revisar los 3 prospectos con mayor puntaje de la lista para enviarles un mensaje de voz personalizado por WhatsApp este fin de semana\n👉 Te toca a ti (2): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798254141,
-  "reporte": "El 2026-12-25 la meta sigue siendo conseguir la primera venta de JR Web Studio, con 36 prospectos detectados pero 0 respuestas de 16 contactados. Voy a ajustar los bots de Socio, Seguimiento y Promotor, crear contenido para Reciclador, cambiar horarios de Cazaclips y videos de trading, repetir la guía, y avisar que MetaTrader no reporta latido.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Crear videos para los servicios de JR Web Studio con mejor voz (voz alta) y programarlos en la hora 12\n📌 Para ti: Trading Master: Informar a Jeff que en la PC de MetaTrader no hay latido (6+ horas) y el mercado está cerrado (trading pausa)\n⏸ No hice: Socio (clientes para JR Web Studio): Ajustar el termómetro para priorizar prospectos por idioma (para alcanzar al menos 5 contactos por idioma) → próxima ronda (se me acabó el tiempo de esta); Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ajustar los mensajes de seguimiento para segmentar por idioma (Spanish, English, etc.) → mañana (ese bot ya cambió hoy; primero hay que medir); Reciclador (carruseles e historias de JR Web Studio): Crear carruseles e historias que muestren los servicios de JR Web Studio (remodelación, barbería, taller, etc.) → próxima ronda (se me acabó el tiempo de esta); Cazaclips: Ajustar el horario de publicación de clips a las horas sugeridas (12, 15, 18) y priorizar TikTok (más vistas promedio: tiktok 163 vs instagram 76) → próxima ronda (se me acabó el tiempo de esta); Director (videos de trading): Cambiar el horario de los videos de trading a la hora 13, donde hay 224 vistas (vs 0 en la hora 15) → próxima ronda (se me acabó el tiempo de esta); Vendedor de la guía (reels diarios en TikTok para la guía de bots): Repetir la variante ganadora del test A/B de copy (título y CTA) en los reels diarios → próxima ronda (se me acabó el tiempo de esta)\n👉 Te toca a ti (2): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio"
+  "t": 1798304095,
+  "reporte": "Al 26 de diciembre sumamos 36 negocios detectados para JR Web Studio con 16 contactados y 0 respuestas, por lo que concentramos esfuerzos en validar canales directos de WhatsApp para conseguir la primera venta. Todos los bots funcionan correctamente en GitHub Actions mientras el mercado de trading se encuentra en pausa de fin de semana.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 Maquetador Express; 🤖 Cazador de Registros; Bono de Cliente Fundador\n✅ Mejoré: Promotor (videos de JR Web Studio): Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial; trading: Fijar las 13:00 NY como hora preferente de publicación y priorizar el formato serie\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Filtrar la búsqueda e investigación de prospectos para verificar que dispongan de línea de teléfono o WhatsApp activo antes de registrarlos\n📌 Para ti: Socio (clientes para JR Web Studio): Revisar los 3 prospectos con mayor puntaje de la lista para enviarles un mensaje de voz personalizado por WhatsApp este fin de semana\n👉 Te toca a ti (2): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
-  "2026-12-25",
-  "2026-12-25",
-  "2026-12-25",
-  "2026-12-25"
+  "2026-12-26"
  ],
  "ordenes_resultado": {
   "j1797708304784": {

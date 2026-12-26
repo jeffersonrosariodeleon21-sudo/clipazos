@@ -125,7 +125,67 @@
    "fecha": "2026-12-25",
    "estado": "nueva",
    "de": "Gemini"
+  },
+  {
+   "titulo": "Maquetador Express",
+   "que": "Toma los prospectos sin web encontrados por Socio y genera automáticamente una página web de muestra de una sola sección con el nombre, teléfono y servicios del negocio sobre una plantilla limpia. Sube la demostración a Cloudflare Pages y envía el enlace a Jeff por ntfy para que pueda mostrársela al dueño antes de venderle.",
+   "gana": "Jeff puede escribirle al cliente con un enlace real ya funcionando de su negocio, lo que elimina la desconfianza y acelera el cierre de la primera venta.",
+   "cuesta": "Gratis; corre en GitHub Actions y aloja las páginas de muestra en Cloudflare Pages sin costo.",
+   "fuente": "GitHub: mubarmeg (websites, stores and automation for small businesses)",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear una plantilla HTML móvil básica en el repositorio con espacios para nombre, rubro, teléfono y 3 servicios.",
+    "Programar un script en Python que lea el último prospecto de Socio y reemplace los datos en la plantilla.",
+    "Configurar una GitHub Action que publique la maqueta en Cloudflare Pages y mande el enlace por ntfy a Jeff."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122616540",
+   "fecha": "2026-12-26",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Cazador de Registros",
+   "que": "Descarga semanalmente el archivo público de nuevas empresas y contratistas inscritos en el portal de datos abiertos del estado (data.nj.gov). Filtra los registros recientes de servicios para el hogar y talleres, verifica que no tengan dominio registrado y los entrega en una lista limpia a Jeff.",
+   "gana": "Jeff obtiene contactos de dueños que acaban de legalizar su empresa esta misma semana y necesitan una presencia web básica de inmediato para empezar a operar.",
+   "cuesta": "Gratis; los conjuntos de datos del portal oficial de New Jersey son de acceso público sin registro de pago.",
+   "fuente": "Noticias: 2027 Small Business AI Outlook Report y portales abiertos de New Jersey",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Identificar el endpoint CSV público de nuevas incorporaciones comerciales en data.nj.gov.",
+    "Crear un script en Python que descargue los registros de los últimos 7 días y filtre por actividades de servicios.",
+    "Configurar una acción semanal que envíe los 5 mejores prospectos a la Torre y a Jeff por ntfy."
+   ],
+   "dificultad": 2,
+   "nota": 7,
+   "id": "i26122616541",
+   "fecha": "2026-12-26",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Bono de Cliente Fundador",
+   "que": "Jeff agrega una franja destacada en anunciando que los próximos 3 clientes obtienen el primer mes de mantenimiento incluido sin costo ($0 en vez de $25 o $39). Jeff menciona este beneficio en los mensajes de contacto de esta semana como oferta por tiempo limitado.",
+   "gana": "Crea una razón real de urgencia para que el primer interesado tome la decisión hoy sin que Jeff tenga que rebajar el precio principal de $249.",
+   "cuesta": "Gratis; requiere únicamente editar unas líneas de texto en la web de Cloudflare Pages y aplicarlo en los mensajes.",
+   "fuente": "Meta semanal: Conseguir la primera venta de JR Web Studio",
+   "bot": "",
+   "tipo": "negocio",
+   "pasos": [
+    "Abrir el repositorio de jr-web-studio.pages.dev y colocar un banner superior con el texto del bono de lanzamiento.",
+    "Anotar la condición en las notas de propuesta para recordarla al hablar con prospectos.",
+    "Enviar los mensajes de seguimiento de esta semana mencionando que solo quedan cupos para el mantenimiento bonificado."
+   ],
+   "dificultad": 1,
+   "nota": 7,
+   "id": "i26122616542",
+   "fecha": "2026-12-26",
+   "estado": "nueva",
+   "de": "Gemini"
   }
  ],
- "dia": "2026-12-25"
+ "dia": "2026-12-26"
 }
