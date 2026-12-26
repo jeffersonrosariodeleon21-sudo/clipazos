@@ -3,11 +3,15 @@
   "Qué es el Stop Loss",
   "Mito de ganar siempre en trading"
  ],
- "ultimo_dia": "2026-12-24",
+ "ultimo_dia": "2026-12-25",
  "lentes": {
-  "fecha": "2026-12-24 14:40",
-  "videos": 7,
+  "fecha": "2026-12-25 20:26",
+  "videos": 8,
   "por_tipo": {
+   "noticia": {
+    "videos": 2,
+    "vistas": 98
+   },
    "serie": {
     "videos": 4,
     "vistas": 189
@@ -19,13 +23,10 @@
    "resumen": {
     "videos": 1,
     "vistas": 66
-   },
-   "noticia": {
-    "videos": 1,
-    "vistas": 195
    }
   },
   "por_hora": {
+   "15": 0,
    "13": 224
   },
   "mejor": {
@@ -35,6 +36,10 @@
    "fecha": "2026-12-20"
   },
   "por_gancho": {
+   "dato": {
+    "videos": 2,
+    "vistas": 121
+   },
    "promesa": {
     "videos": 2,
     "vistas": 103
@@ -46,10 +51,6 @@
    "pregunta": {
     "videos": 2,
     "vistas": 183
-   },
-   "dato": {
-    "videos": 1,
-    "vistas": 242
    }
   }
  },
@@ -117,14 +118,22 @@
    "titulo": "Wall Street sube por tregua entre EE. UU. y China",
    "gancho": "dato",
    "hora": 15
+  },
+  {
+   "id": "6b2f19bf3b7750b7eac9bec2",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "titulo": "Así cerró la semana el mercado de valores",
+   "gancho": "pregunta",
+   "hora": 20
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-noticia-20261224-1440/trading-noticia-20261224.mp4",
-  "titulo": "Wall Street sube por tregua entre EE. UU. y China",
-  "tipo": "noticia",
-  "fecha": "2026-12-24",
-  "sale": "2026-12-24T15:05:50.437149-05:00",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-resumen-20261225-2026/trading-resumen-20261225.mp4",
+  "titulo": "Así cerró la semana el mercado de valores",
+  "tipo": "resumen",
+  "fecha": "2026-12-25",
+  "sale": "2026-12-25T20:49:55.295917-05:00",
   "borrador": false
  },
  "serie_dia": 5
