@@ -1,0 +1,140 @@
+{
+ "temas": [
+  "Qué es el Stop Loss",
+  "Mito de ganar siempre en trading"
+ ],
+ "ultimo_dia": "2026-12-25",
+ "lentes": {
+  "fecha": "2026-12-25 20:26",
+  "videos": 8,
+  "por_tipo": {
+   "noticia": {
+    "videos": 2,
+    "vistas": 98
+   },
+   "serie": {
+    "videos": 4,
+    "vistas": 189
+   },
+   "mito": {
+    "videos": 1,
+    "vistas": 0
+   },
+   "resumen": {
+    "videos": 1,
+    "vistas": 66
+   }
+  },
+  "por_hora": {
+   "15": 0,
+   "13": 224
+  },
+  "mejor": {
+   "tipo": "serie",
+   "vistas": 242,
+   "inter": 9,
+   "fecha": "2026-12-20"
+  },
+  "por_gancho": {
+   "dato": {
+    "videos": 2,
+    "vistas": 121
+   },
+   "promesa": {
+    "videos": 2,
+    "vistas": 103
+   },
+   "error": {
+    "videos": 2,
+    "vistas": 33
+   },
+   "pregunta": {
+    "videos": 2,
+    "vistas": 183
+   }
+  }
+ },
+ "posts": [
+  {
+   "id": "6b242fc2311b9dd075de6176",
+   "tipo": "noticia",
+   "fecha": "2026-12-17",
+   "titulo": "OpenAI abre la puerta a minoristas para su IPO",
+   "gancho": "pregunta",
+   "hora": 14
+  },
+  {
+   "id": "6b25d6480f5247b3d5a21934",
+   "tipo": "resumen",
+   "fecha": "2026-12-18",
+   "titulo": "Cierre Semanal: El rally imparable del mercado",
+   "gancho": "error",
+   "hora": 20
+  },
+  {
+   "id": "6b26c656ba690c34a1ecfa50",
+   "tipo": "serie",
+   "fecha": "2026-12-19",
+   "titulo": "Día 1: ¿Trading o Invertir? La diferencia explicada",
+   "gancho": "promesa",
+   "hora": 13
+  },
+  {
+   "id": "6b2817facdca2b4c2aa0ebf1",
+   "tipo": "serie",
+   "fecha": "2026-12-20",
+   "titulo": "¿Qué es un mercado financiero? (Día 2 de 30)",
+   "gancho": "dato",
+   "hora": 13
+  },
+  {
+   "id": "6b29aa1aea0c81de375daaf7",
+   "tipo": "serie",
+   "fecha": "2026-12-21",
+   "titulo": "Día 3: ¿Por qué se mueven los precios en trading?",
+   "gancho": "pregunta",
+   "hora": 17
+  },
+  {
+   "id": "6b2ad80312a5a7357cf6b405",
+   "tipo": "mito",
+   "fecha": "2026-12-22",
+   "titulo": "Mito del trading: ¿Debes acertar siempre?",
+   "gancho": "error",
+   "hora": 18
+  },
+  {
+   "id": "6b2c262cee91708c6ecaaa22",
+   "tipo": "serie",
+   "fecha": "2026-12-23",
+   "titulo": "Aprende Trading Día 4: Las Velas Japonesas",
+   "gancho": "promesa",
+   "hora": 15
+  },
+  {
+   "id": "6b2d779bbc1a406ff0bd28eb",
+   "tipo": "noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Wall Street sube por tregua entre EE. UU. y China",
+   "gancho": "dato",
+   "hora": 15
+  },
+  {
+   "id": "6b2f19bf3b7750b7eac9bec2",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "titulo": "Así cerró la semana el mercado de valores",
+   "gancho": "pregunta",
+   "hora": 20
+  }
+ ],
+ "ultimo_video": {
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-resumen-20261225-2026/trading-resumen-20261225.mp4",
+  "titulo": "Así cerró la semana el mercado de valores",
+  "tipo": "resumen",
+  "fecha": "2026-12-25",
+  "sale": "2026-12-25T20:49:55.295917-05:00",
+  "borrador": false
+ },
+ "serie_dia": 5
+}

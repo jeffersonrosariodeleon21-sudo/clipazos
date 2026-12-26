@@ -1,0 +1,187 @@
+{
+ "ops": [
+  {
+   "id": "HgQTr8pRQBQA",
+   "t": 1797408000,
+   "tipo": "abre",
+   "simbolo": "XAUUSD.sim",
+   "lado": "VENTA",
+   "estrategia": "A",
+   "lotes": 0.04,
+   "entrada": 3675.85,
+   "sl": 3713.587,
+   "tp": 3562.638,
+   "riesgo": 151.0
+  },
+  {
+   "id": "scoxec40BnNh",
+   "t": 1797426612,
+   "tipo": "cierra",
+   "simbolo": "XAUUSD.sim",
+   "estrategia": "A",
+   "resultado": 72.67,
+   "saldo": 10072.57,
+   "parcial": true
+  },
+  {
+   "id": "hGJ1AiaNGu4H",
+   "t": 1797426612,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "XAUUSD.sim: parcial tomada (0.02 lotes) a 1.0R"
+  },
+  {
+   "id": "7EIU6OMSvKWf",
+   "t": 1797454259,
+   "tipo": "cierra",
+   "simbolo": "XAUUSD.sim",
+   "estrategia": "A",
+   "resultado": 39.51,
+   "saldo": 10112.08
+  },
+  {
+   "id": "SZcyINi9Q96M",
+   "t": 1797458400,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Resumen Trading Master 2026.12.16 | saldo $10112.08 (equity $10112.08) | reto +1.12% de 10% | entradas hoy: 1 | abiertas: 0 | Activas: A B C D E F G H J K L N O P Q R S T V | ultima pausa: Goldman Sachs trims 2027 US GDP forecast to 2.0% from 2.3%"
+  },
+  {
+   "id": "ETJbrITaGdQL",
+   "t": 1797459571,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Trading Master iniciado en XAUUSD.sim,XAGUSD.sim,US100.sim,US500.sim,US30.sim,EURUSD.sim | Activas: A B C D E F G H J K L N O P Q R S T V"
+  },
+  {
+   "id": "npa0wgCFIujk",
+   "t": 1797459601,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Resumen Trading Master 2026.12.16 | saldo $10112.08 (equity $10112.08) | reto +1.12% de 10% | entradas hoy: 0 | abiertas: 0 | Activas: A B C D E F G H J K L N O P Q R S T V | ultima pausa: New Zealand Q3 GDP grows just 0.3%, half the RBNZ's estimate, as Q2 is revised to zero"
+  },
+  {
+   "id": "lViObok0IMMs",
+   "t": 1797469200,
+   "tipo": "abre",
+   "simbolo": "XAUUSD.sim",
+   "lado": "VENTA",
+   "estrategia": "A",
+   "lotes": 0.06,
+   "entrada": 3656.7,
+   "sl": 3683.178,
+   "tp": 3577.267,
+   "riesgo": 159.0
+  },
+  {
+   "id": "l5mOwlaN6Rjf",
+   "t": 1797473575,
+   "tipo": "cierra",
+   "simbolo": "XAUUSD.sim",
+   "estrategia": "A",
+   "resultado": -159.03,
+   "saldo": 9952.9
+  },
+  {
+   "id": "52VJYgL1CJ1I",
+   "t": 1797512042,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Trading Master iniciado en XAUUSD.sim,XAGUSD.sim,US100.sim,US500.sim,US30.sim,EURUSD.sim | Activas: A B C D E F G H J K L N O P Q R S T V"
+  },
+  {
+   "id": "z8UJJcDfq5EC",
+   "t": 1797544803,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Resumen Trading Master 2026.12.17 | saldo $9952.90 (equity $9952.90) | reto -0.47% de 10% | entradas hoy: 1 | abiertas: 0 | Activas: A B C D E F G H J K L N O P Q R S T V | ultima pausa: New Zealand Q3 GDP grows just 0.3%, half the RBNZ's estimate, as Q2 is revised to zero"
+  },
+  {
+   "id": "3igTwuyT8Fiq",
+   "t": 1797552900,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Pausa por noticia roja hasta 19:32: Japan November core CPI rises 2.6% y/y, as expected, the fastest pace in a year"
+  },
+  {
+   "id": "z555UXsoQZUE",
+   "t": 1797562801,
+   "tipo": "abre",
+   "simbolo": "XAUUSD.sim",
+   "lado": "VENTA",
+   "estrategia": "A",
+   "lotes": 0.03,
+   "entrada": 3679.36,
+   "sl": 3722.618,
+   "tp": 3549.586,
+   "riesgo": 130.0
+  },
+  {
+   "id": "KLspvMoazsVD",
+   "t": 1797575400,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Pausa por noticia roja hasta 02:04: La inflación del IPC de Malasia se mantiene en el 1,9% en noviembre"
+  },
+  {
+   "id": "yvBwpOS2qqoe",
+   "t": 1797600923,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "XAUUSD.sim: parcial tomada (0.01 lotes) a 1.0R"
+  },
+  {
+   "id": "yOhk0tkcaaWZ",
+   "t": 1797600923,
+   "tipo": "cierra",
+   "simbolo": "XAUUSD.sim",
+   "estrategia": "A",
+   "resultado": 43.36,
+   "saldo": 9996.18,
+   "parcial": true
+  },
+  {
+   "id": "4tyC1OYiz6yj",
+   "t": 1797616799,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "XAUUSD.sim: cerrada antes del fin de semana"
+  },
+  {
+   "id": "guh5QWoOvt0F",
+   "t": 1797616799,
+   "tipo": "cierra",
+   "simbolo": "XAUUSD.sim",
+   "estrategia": "A",
+   "resultado": 47.42,
+   "saldo": 10043.6
+  },
+  {
+   "id": "WJjgKaGMKfqK",
+   "t": 1797631201,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Resumen Trading Master 2026.12.18 | saldo $10043.60 (equity $10043.60) | reto +0.44% de 10% | entradas hoy: 1 | abiertas: 0 | Activas: A B C D E F G H J K L N O P Q R S T V | ultima pausa: La inflación del IPC de Malasia se mantiene en el 1,9% en noviembre"
+  },
+  {
+   "id": "WzGw8gSWnNqi",
+   "t": 1797828681,
+   "tipo": "aviso",
+   "simbolo": "",
+   "lado": "",
+   "texto": "Trading Master iniciado en XAUUSD.sim,XAGUSD.sim,US100.sim,US500.sim,US30.sim,EURUSD.sim | Activas: A B C D E F G H J K L N O P Q R S T V"
+  }
+ ],
+ "resumen_semana": "2026-W52"
+}

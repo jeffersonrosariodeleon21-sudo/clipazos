@@ -1,0 +1,286 @@
+{
+ "actualizado": 1798298569,
+ "bots": {
+  "noticias": {
+   "estado": "ok",
+   "detalle": "Trabajando (empezo hace 2 h)"
+  },
+  "cazaclips": {
+   "estado": "ok",
+   "detalle": "Corrio bien hace 4 h"
+  },
+  "trading": {
+   "estado": "pausa",
+   "detalle": "Mercado cerrado"
+  },
+  "frutinovela": {
+   "estado": "ok",
+   "detalle": "Corrio bien hace 13 h"
+  },
+  "videos": {
+   "estado": "ok",
+   "detalle": "Corrio bien hace 13 h"
+  },
+  "analista": {
+   "estado": "ok",
+   "detalle": "Corrio bien hace 139 h"
+  }
+ },
+ "trabajos": [
+  {
+   "t": 1798215142,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798216001,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798218758,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798219716,
+   "bot": "general",
+   "txt": "Buscó los temas y audios de moda de hoy"
+  },
+  {
+   "t": 1798221770,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1798222384,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798224312,
+   "bot": "general",
+   "txt": "Revisó que los servicios sigan gratis y lejos del límite"
+  },
+  {
+   "t": 1798224911,
+   "bot": "web",
+   "txt": "Revisó que las webs de los clientes funcionen"
+  },
+  {
+   "t": 1798225125,
+   "bot": "socio",
+   "txt": "Revisó a quién toca darle seguimiento (y armó propuestas pedidas)"
+  },
+  {
+   "t": 1798225156,
+   "bot": "videos",
+   "txt": "Hizo un reel para vender la guía de bots"
+  },
+  {
+   "t": 1798226001,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798228079,
+   "bot": "socio",
+   "txt": "Buscó clientes sin web para JR Web Studio"
+  },
+  {
+   "t": 1798228751,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798229482,
+   "bot": "promotor",
+   "txt": "Hizo un video para el Instagram de JR Web Studio"
+  },
+  {
+   "t": 1798231561,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1798232369,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798234260,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798235993,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798239636,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798241805,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1798243243,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798244647,
+   "bot": "web",
+   "txt": "Revisó que las webs de los clientes funcionen"
+  },
+  {
+   "t": 1798246866,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798248909,
+   "bot": "videos",
+   "txt": "Hizo un video de trading"
+  },
+  {
+   "t": 1798248940,
+   "bot": "noticias",
+   "txt": "Leyó las noticias del mercado"
+  },
+  {
+   "t": 1798249399,
+   "bot": "socio",
+   "txt": "Revisó a quién toca darle seguimiento (y armó propuestas pedidas)"
+  },
+  {
+   "t": 1798249620,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798249810,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798251488,
+   "bot": "clips",
+   "txt": "Hizo un episodio de Frutinovela"
+  },
+  {
+   "t": 1798253233,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798255390,
+   "bot": "general",
+   "txt": "El General revisó y mejoró a los bots"
+  },
+  {
+   "t": 1798256856,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798260477,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798264104,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798266354,
+   "bot": "web",
+   "txt": "Revisó que las webs de los clientes funcionen"
+  },
+  {
+   "t": 1798267740,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798269826,
+   "bot": "noticias",
+   "txt": "Leyó las noticias del mercado"
+  },
+  {
+   "t": 1798270513,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798273808,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798274104,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798277733,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798281275,
+   "bot": "socio",
+   "txt": "Revisó a quién toca darle seguimiento (y armó propuestas pedidas)"
+  },
+  {
+   "t": 1798281351,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798284089,
+   "bot": "clips",
+   "txt": "Buscó y cortó clips de GTA 6"
+  },
+  {
+   "t": 1798284968,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798288589,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798290678,
+   "bot": "noticias",
+   "txt": "Leyó las noticias del mercado"
+  },
+  {
+   "t": 1798291337,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798292171,
+   "bot": "web",
+   "txt": "Revisó que las webs de los clientes funcionen"
+  },
+  {
+   "t": 1798294959,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  },
+  {
+   "t": 1798298099,
+   "bot": "vigilante",
+   "txt": "Revisó a todos los bots"
+  }
+ ]
+}

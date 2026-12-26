@@ -1,0 +1,131 @@
+{
+ "ideas": [
+  {
+   "titulo": "Auditor Web",
+   "que": "Escanea gratis sitios web de negocios locales en New Jersey o revisa si carecen de optimización móvil y certificado SSL. Con esos datos genera un reporte visual en PDF titulado 'Diagnóstico de Salud Web' listo para entregar.",
+   "gana": "Jeff obtiene un gancho irresistible de costo cero para enviar a prospectos por WhatsApp y cerrar la primera venta de JR Web Studio.",
+   "cuesta": "Gratis (ejecución con Puppeteer y Lighthouse CLI en GitHub Actions).",
+   "fuente": "GitHub: small-business-ai-skills (Free AI skills: Website Health Check)",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear un workflow en GitHub Actions que reciba la URL o nombre del negocio capturado por Socio.",
+    "Ejecutar Lighthouse para analizar velocidad móvil, presencia de SSL y etiquetas SEO básicas.",
+    "Convertir los resultados en una ficha PDF amigable redactada en español sencillo.",
+    "Avisar a Jeff al teléfono y dejar la ficha lista en la Torre, para que él la envíe."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122422020",
+   "fecha": "2026-12-24",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Filtro de Anunciantes Activos",
+   "que": "Identifica negocios hispanos en New Jersey que están pagando anuncios en Facebook o Instagram pero no tienen sitio web propio o su enlace está roto. Prioriza estos contactos en el reporte diario de prospectos.",
+   "gana": "Jeff contacta a dueños de negocio que ya invierten dinero en marketing y entienden el valor de vender por internet.",
+   "cuesta": "Gratis (consulta pública a la Meta Ads Library desde GitHub Actions).",
+   "fuente": "Meta de la semana: Conseguir la primera venta de JR Web Studio",
+   "bot": "Socio",
+   "tipo": "mejora",
+   "pasos": [
+    "Consultar la biblioteca pública de anuncios de Meta filtrando por la ubicación New Jersey.",
+    "Verificar si la página de Facebook del anunciante incluye una URL web válida.",
+    "Etiquetar a los prospectos sin web con la marca 'Invirtiendo en Ads' en la base de datos de Socio.",
+    "Adaptar el guion de contacto especificando que están desperdiciando el tráfico de sus anuncios."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122422021",
+   "fecha": "2026-12-24",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Espía Local",
+   "que": "Compara un negocio sin página web con los de su mismo tipo y zona que sí tienen. Genera una imagen sencilla con esa comparación, solo con datos reales.",
+   "gana": "Un argumento visual y verdadero para mostrarle al cliente.",
+   "cuesta": "Gratis (datos abiertos de OpenStreetMap).",
+   "fuente": "Show HN: A 1999 small-business website for a New Jersey collections crew",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Tomar el tipo de negocio y la ciudad del prospecto que encontró Socio.",
+    "Buscar en datos abiertos cuántos negocios parecidos de la zona tienen página web.",
+    "Generar una imagen clara con esa cuenta, sin calcular clientes ni ventas perdidas.",
+    "Avisar a Jeff al teléfono y dejarla lista en la Torre."
+   ],
+   "dificultad": 2,
+   "nota": 7,
+   "id": "i26122422022",
+   "fecha": "2026-12-24",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Resucitador Web",
+   "que": "Revisa negocios en OpenStreetMap que tienen un enlace web registrado para detectar cuáles dan error 404, están caídos o tienen el dominio vencido. Prepara una ficha con el nombre del negocio, su enlace roto y un borrador amable para que Jeff les avise que su web no abre.",
+   "gana": "Jeff contacta a clientes que ya invirtieron en una web en el pasado y tienen la urgencia real de arreglarla hoy.",
+   "cuesta": "gratis (corre en GitHub Actions con consultas HTTP y Overpass API)",
+   "fuente": "Herramienta open source small-business-ai-skills (Website Health Check) y titular de Lumin Studio sobre webs caídas.",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear un script en GitHub Actions que consulte en Overpass API comercios con la etiqueta 'website'.",
+    "Hacer una verificación rápida mediante peticiones HTTP para detectar códigos de error 404, 500 o dominios no resueltos.",
+    "Generar un reporte en texto con el enlace roto y un mensaje sugerido en español e inglés.",
+    "Enviar el aviso a Jeff por ntfy y registrar el negocio en la Torre."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122517510",
+   "fecha": "2026-12-25",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Garantía de Lanzamiento en 48 Horas",
+   "que": "Jeff agrega una insignia en su sitio web y en sus propuestas ofreciendo entregar el Plan Básico ($249) en menos de 48 horas tras recibir la información del cliente. Si no cumple el plazo, Jeff le bonifica dos meses de mantenimiento gratis ($50 de ahorro).",
+   "gana": "Elimina el miedo del cliente a que el trabajo quede abandonado o tarde semanas, acelerando la decisión de compra.",
+   "cuesta": "gratis (requiere 20 minutos de Jeff para agregar el texto en su página web)",
+   "fuente": "Meta semanal de conseguir la primera venta y noticia de Lumin Studio sobre la importancia de generar confianza rápida.",
+   "bot": "",
+   "tipo": "negocio",
+   "pasos": [
+    "Redactar una frase directa en 'Tu sitio listo en 48 horas o tus primeros dos meses de mantenimiento son gratis'.",
+    "Tener preparadas las plantillas aprobadas para vaciar el contenido de inmediato en cuanto llegue el pago.",
+    "Mencionar esta garantía exprés al final de las conversaciones con prospectos tibios de esta semana.",
+    "Publicar la actualización en Cloudflare Pages."
+   ],
+   "dificultad": 1,
+   "nota": 8,
+   "id": "i26122517511",
+   "fecha": "2026-12-25",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Radar de Aperturas",
+   "que": "Monitorea semanalmente en OpenStreetMap los locales y oficios registrados durante los últimos 14 días que aún no tienen página web. Filtra únicamente los que publicaron teléfono o correo público y le envía el listado ordenado a Jeff.",
+   "gana": "Jeff aborda a dueños de negocios en pleno lanzamiento, momento en que están decidiendo activamente su presencia digital.",
+   "cuesta": "gratis (GitHub Actions y consulta filtrada por fecha de creación en Overpass API)",
+   "fuente": "Noticia de Mastercard sobre nuevos emprendimientos abriendo operaciones y buscando herramientas comerciales.",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Configurar una consulta en Overpass API que extraiga negocios creados en las últimas dos semanas sin etiqueta 'website'.",
+    "Descartar entradas sin número telefónico para asegurar un canal de contacto accesible para Jeff.",
+    "Clasificar los prospectos por categoría comercial (talleres, restaurantes, construcción).",
+    "Mandar el resumen semanal a la Torre y una notificación a ntfy."
+   ],
+   "dificultad": 1,
+   "nota": 7,
+   "id": "i26122517512",
+   "fecha": "2026-12-25",
+   "estado": "nueva",
+   "de": "Gemini"
+  }
+ ],
+ "dia": "2026-12-25"
+}

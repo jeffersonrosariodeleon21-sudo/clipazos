@@ -1,0 +1,179 @@
+{
+ "hechos": [
+  {
+   "fecha": "2026-12-18",
+   "nicho": "taller",
+   "idioma": "es",
+   "modo": "no",
+   "gancho": "¿Tu taller mecánico no tiene *web*?",
+   "voz": 0.97,
+   "video": null
+  },
+  {
+   "fecha": "2026-12-18",
+   "nicho": "panaderia",
+   "idioma": "en",
+   "modo": "no",
+   "gancho": "Is your *bakery* missing online orders?",
+   "voz": 0.9902912621359223,
+   "video": null
+  },
+  {
+   "fecha": "2026-12-18",
+   "nicho": "salon",
+   "idioma": "es",
+   "modo": "borrador",
+   "gancho": "¿Tu *salón* pierde citas diarias?",
+   "voz": 0.9603960396039604,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261218-2001/jrwebstudio-salon-es-20261218.mp4"
+  },
+  {
+   "fecha": "2026-12-18",
+   "nicho": "plomero",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Missing emergency calls for your *plumbing*?",
+   "voz": 1.0,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261218-2031/jrwebstudio-plomero-en-20261218.mp4"
+  },
+  {
+   "fecha": "2026-12-18",
+   "nicho": "general",
+   "idioma": "es",
+   "modo": "no",
+   "gancho": "¿Tu *negocio* sigue invisible en internet?",
+   "voz": 1.0,
+   "video": null
+  },
+  {
+   "fecha": "2026-12-19",
+   "nicho": "general",
+   "idioma": "es",
+   "modo": "si",
+   "gancho": "¿Tu *negocio* sigue invisible en internet?",
+   "voz": 1.0,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261219-0204/jrwebstudio-general-es-20261218.mp4"
+  },
+  {
+   "fecha": "2026-12-19",
+   "nicho": "restaurante",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Is your *restaurant* losing table bookings?",
+   "voz": 0.9844559585492227,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261219-1349/jrwebstudio-restaurante-en-20261219.mp4",
+   "ab": "A",
+   "hora": 14,
+   "post_id": "6b26d242544619e160b5cb63",
+   "vistas": 7.0
+  },
+  {
+   "fecha": "2026-12-20",
+   "nicho": "limpieza",
+   "idioma": "es",
+   "modo": "si",
+   "gancho": "Tus clientes de *limpieza* eligen a otro",
+   "voz": 0.9827586206896551,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261220-1349/jrwebstudio-limpieza-es-20261220.mp4",
+   "ab": "B",
+   "hora": 12,
+   "post_id": "6b2823f11ade8fa540b76d01",
+   "vistas": 3.0
+  },
+  {
+   "fecha": "2026-12-20",
+   "nicho": "caso-deleon",
+   "idioma": "es",
+   "modo": "no",
+   "gancho": "Esta web es de un negocio *real*",
+   "voz": 0.9176470588235294,
+   "video": null,
+   "ab": null,
+   "hora": null,
+   "post_id": null,
+   "vistas": null
+  },
+  {
+   "fecha": "2026-12-21",
+   "nicho": "barberia",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Is your barbershop *losing* clients?",
+   "voz": 0.9863013698630136,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261221-1715/jrwebstudio-barberia-en-20261221.mp4",
+   "ab": null,
+   "hora": 12,
+   "post_id": "6b29a53c715798936f808588",
+   "vistas": 7.0
+  },
+  {
+   "fecha": "2026-12-22",
+   "nicho": "taller",
+   "idioma": "es",
+   "modo": "si",
+   "gancho": "¿Tu taller mecánico pierde *autos* diarios?",
+   "voz": 0.9385964912280702,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261222-1533/jrwebstudio-taller-es-20261222.mp4",
+   "ab": "A",
+   "hora": 12,
+   "post_id": "6b2adf04e4cc67a486b9657b",
+   "vistas": 6.0
+  },
+  {
+   "fecha": "2026-12-23",
+   "nicho": "general",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Local clients choose *competitors* with websites.",
+   "voz": 1.0,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261223-1511/jrwebstudio-general-en-20261223.mp4",
+   "ab": "B",
+   "hora": 17,
+   "post_id": "6b2c2b83a67e7d5caa497152",
+   "vistas": 4.0
+  },
+  {
+   "fecha": "2026-12-24",
+   "nicho": "remodelacion",
+   "idioma": "es",
+   "modo": "si",
+   "gancho": "¿Tu remodeladora pierde *proyectos* valiosos?",
+   "voz": 0.9512195121951219,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261224-1516/jrwebstudio-remodelacion-es-20261224.mp4",
+   "ab": "A",
+   "hora": 20,
+   "post_id": "6b2d7e0e17c09749fe1b69c8",
+   "vistas": null
+  },
+  {
+   "fecha": "2026-12-25",
+   "nicho": "unas",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Clients choose other *salons* every day.",
+   "voz": 0.9696969696969697,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261225-1506/jrwebstudio-unas-en-20261225.mp4",
+   "ab": "B",
+   "hora": 17,
+   "post_id": "6b2ecdde73b72b98a4d0d127",
+   "vistas": null
+  }
+ ],
+ "ultimo_idioma": "en",
+ "ab": {
+  "A": {
+   "videos": 2,
+   "vistas": 6.5
+  },
+  "B": {
+   "videos": 2,
+   "vistas": 3.5
+  }
+ },
+ "horas": {
+  "12": {
+   "videos": 3,
+   "vistas": 6
+  }
+ }
+}

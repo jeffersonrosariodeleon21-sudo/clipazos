@@ -1,0 +1,90 @@
+{
+ "hechos": [
+  {
+   "fecha": "2026-12-19",
+   "tema": "trading",
+   "gancho": "pregunta",
+   "gancho_texto": "¿Dejarías que un *bot* analice el mercado por ti?",
+   "hora": 20,
+   "modo": "no"
+  },
+  {
+   "fecha": "2026-12-19",
+   "tema": "general",
+   "gancho": "afirmacion",
+   "gancho_texto": "Sin programar, un *bot jefe* supervisa todo mi sistema.",
+   "hora": 22,
+   "modo": "no"
+  },
+  {
+   "fecha": "2026-12-20",
+   "tema": "libertad",
+   "gancho": "historia",
+   "gancho_texto": "Un domingo apagué mi laptop y mis *bots* continuaron.",
+   "hora": 22,
+   "modo": "si",
+   "id": "6b2810c0cdca2b4c2a9e81d1",
+   "vistas": 58
+  },
+  {
+   "fecha": "2026-12-21",
+   "tema": "errores",
+   "gancho": "secreto",
+   "gancho_texto": "El *secreto* para crear tus bots sin saber programar",
+   "hora": 22,
+   "modo": "si",
+   "id": "6b2997ec365ff227253ea2b4",
+   "vistas": 38
+  },
+  {
+   "fecha": "2026-12-22",
+   "tema": "cazaclips",
+   "gancho": "reto",
+   "gancho_texto": "Deja de *perder tiempo*: pon la IA a trabajar.",
+   "hora": 19,
+   "modo": "si",
+   "id": "6b2ad12a8eb991d92972f762",
+   "vistas": 0
+  },
+  {
+   "fecha": "2026-12-23",
+   "tema": "ideas",
+   "gancho": "curiosidad",
+   "gancho_texto": "Nadie cree que este bot nació de una *simple charla*.",
+   "hora": 14,
+   "modo": "si",
+   "id": "6b2c1f40583f474e46113991",
+   "vistas": 1
+  },
+  {
+   "fecha": "2026-12-24",
+   "tema": "delegar",
+   "gancho": "urgencia",
+   "gancho_texto": "El *momento exacto* para automatizar tu trabajo es ahora",
+   "hora": 20,
+   "modo": "si",
+   "id": "6b2d6f1a9b795f9a8dbc7dd1",
+   "vistas": 0
+  },
+  {
+   "fecha": "2026-12-25",
+   "tema": "frenos",
+   "gancho": "dolor",
+   "gancho_texto": "10 bots trabajando para mí mientras duermo",
+   "hora": 16,
+   "modo": "si",
+   "variante": "10 bots trabajando para mí mientras duermo",
+   "id": "6b2ebcfa9150bd720a5c1f12"
+  }
+ ],
+ "ultimo": {
+  "fecha": "2026-12-25",
+  "tema": "frenos",
+  "gancho": "dolor",
+  "gancho_texto": "10 bots trabajando para mí mientras duermo",
+  "hora": 16,
+  "modo": "si",
+  "variante": "10 bots trabajando para mí mientras duermo",
+  "id": "6b2ebcfa9150bd720a5c1f12"
+ }
+}

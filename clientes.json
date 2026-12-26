@@ -1,0 +1,216 @@
+{
+ "vistos": {
+  "n13626394090": {
+   "nombre": "Tremols Professional Nail System",
+   "estado": "propuesto",
+   "fecha": "2026-12-18"
+  },
+  "n4552269187": {
+   "nombre": "Graceful Nail Spa 2",
+   "estado": "propuesto",
+   "fecha": "2026-12-18"
+  },
+  "n4773847415": {
+   "nombre": "Heaven Spa",
+   "estado": "propuesto",
+   "fecha": "2026-12-18"
+  },
+  "n13432928156": {
+   "nombre": "Franklin Towing",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n1749228798": {
+   "nombre": "Twin Towers Service Station",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n4305878191": {
+   "nombre": "Great Smiles of Elizabeth",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n5850086486": {
+   "nombre": "The Luchy's Style Beauty Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n5884713471": {
+   "nombre": "Dzemaludin Harba Family Dentistry",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n6192834712": {
+   "nombre": "Ecco Nails & Spa",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n6192834716": {
+   "nombre": "Family Hair Care",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n6778428357": {
+   "nombre": "Allendale Barber Shop",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n13307317237": {
+   "nombre": "NJC Global Service",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-22"
+  },
+  "n13918599231": {
+   "nombre": "Elite Smile",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-22"
+  },
+  "n14062296834": {
+   "nombre": "Kathleen Sauchelli, DMD",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-22"
+  },
+  "n14086301762": {
+   "nombre": "Onpoint Mobile Tech LLC",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-23"
+  },
+  "n14086301770": {
+   "nombre": "Gen To Rev Barbershop & Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14089002352": {
+   "nombre": "Thread & Lash Lounge",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14089093892": {
+   "nombre": "Hanna Nails",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14098050084": {
+   "nombre": "ERIC",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "w400833688": {
+   "nombre": "Gargi's Beauty Clinic",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-23"
+  },
+  "n5838904576": {
+   "nombre": "Figueredo Auto Repair",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n6192834715": {
+   "nombre": "Emmy's Beauty Supplies",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-23"
+  },
+  "n6192834723": {
+   "nombre": "Tip Toe Nail & Spa",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n6192834738": {
+   "nombre": "Nail Symphony",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n7055567838": {
+   "nombre": "German Auto Tech",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n7100938565": {
+   "nombre": "Northeast Collision Inc.",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-24"
+  },
+  "n7703979021": {
+   "nombre": "Empire Repair Inc",
+   "estado": "propuesto",
+   "fecha": "2026-12-24"
+  },
+  "n8260705160": {
+   "nombre": "One Hudson Medical Associates",
+   "estado": "propuesto",
+   "fecha": "2026-12-24"
+  },
+  "n8272446750": {
+   "nombre": "New Visions Hair Studio",
+   "estado": "propuesto",
+   "fecha": "2026-12-24"
+  },
+  "n9374704230": {
+   "nombre": "Prestige Dental",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  },
+  "n9538728534": {
+   "nombre": "New Aurora's Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  },
+  "n9815281992": {
+   "nombre": "Top Barber Shop",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-25"
+  },
+  "n9823669397": {
+   "nombre": "Pink Nails",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-25"
+  },
+  "n9934396968": {
+   "nombre": "Brookside Family Dental",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  },
+  "n10078964008": {
+   "nombre": "Grove Medical Associates",
+   "estado": "dudoso",
+   "fecha": "2026-12-25"
+  },
+  "n10127620393": {
+   "nombre": "Budico Corp",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  }
+ },
+ "dias": [
+  {
+   "fecha": "2026-12-18",
+   "propuestos": 3,
+   "posibles_restantes": 4086
+  },
+  {
+   "fecha": "2026-12-21",
+   "propuestos": 8,
+   "posibles_restantes": 4189
+  },
+  {
+   "fecha": "2026-12-22",
+   "propuestos": 8,
+   "posibles_restantes": 5094
+  },
+  {
+   "fecha": "2026-12-23",
+   "propuestos": 4,
+   "posibles_restantes": 5088
+  },
+  {
+   "fecha": "2026-12-24",
+   "propuestos": 3,
+   "posibles_restantes": 5083
+  },
+  {
+   "fecha": "2026-12-25",
+   "propuestos": 4,
+   "posibles_restantes": 5078
+  }
+ ]
+}
