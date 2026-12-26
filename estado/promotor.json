@@ -143,7 +143,7 @@
    "ab": "A",
    "hora": 20,
    "post_id": "6b2d7e0e17c09749fe1b69c8",
-   "vistas": null
+   "vistas": 7.0
   },
   {
    "fecha": "2026-12-25",
@@ -157,13 +157,26 @@
    "hora": 17,
    "post_id": "6b2ecdde73b72b98a4d0d127",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-26",
+   "nicho": "restaurante",
+   "idioma": "es",
+   "modo": "si",
+   "gancho": "¿Tu *restaurante* pierde comensales hambrientos?",
+   "voz": 0.9856459330143541,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261226-1406/jrwebstudio-restaurante-es-20261226.mp4",
+   "ab": "A",
+   "hora": 20,
+   "post_id": "6b3010f13b7750b7ea1f0404",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "en",
+ "ultimo_idioma": "es",
  "ab": {
   "A": {
-   "videos": 2,
-   "vistas": 6.5
+   "videos": 3,
+   "vistas": 6.7
   },
   "B": {
    "videos": 2,
