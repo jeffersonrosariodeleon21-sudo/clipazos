@@ -74,17 +74,28 @@
    "hora": 16,
    "modo": "si",
    "variante": "10 bots trabajando para mí mientras duermo",
-   "id": "6b2ebcfa9150bd720a5c1f12"
+   "id": "6b2ebcfa9150bd720a5c1f12",
+   "vistas": 0
+  },
+  {
+   "fecha": "2026-12-26",
+   "tema": "miedo",
+   "gancho": "revelacion",
+   "gancho_texto": "Automatiza tu vida con IA sin código",
+   "hora": 20,
+   "modo": "si",
+   "variante": "Automatiza tu vida con IA sin código",
+   "id": "6b2fff5a6a8dfd2bf752a9ac"
   }
  ],
  "ultimo": {
-  "fecha": "2026-12-25",
-  "tema": "frenos",
-  "gancho": "dolor",
-  "gancho_texto": "10 bots trabajando para mí mientras duermo",
-  "hora": 16,
+  "fecha": "2026-12-26",
+  "tema": "miedo",
+  "gancho": "revelacion",
+  "gancho_texto": "Automatiza tu vida con IA sin código",
+  "hora": 20,
   "modo": "si",
-  "variante": "10 bots trabajando para mí mientras duermo",
-  "id": "6b2ebcfa9150bd720a5c1f12"
+  "variante": "Automatiza tu vida con IA sin código",
+  "id": "6b2fff5a6a8dfd2bf752a9ac"
  }
 }
