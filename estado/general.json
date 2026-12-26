@@ -200,6 +200,15 @@
    "que": "Fijar las 13:00 NY como hora preferente de publicación y priorizar el formato serie",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Fijar las 13:00 NY como hora preferente de publicación y priorizar el formato serie (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
+  },
+  {
+   "id": "26122622522",
+   "t": "2026-12-26T22:52:27.745419+00:00",
+   "fecha": "2026-12-26",
+   "bot": "guia",
+   "que": "Reforzar los textos de apertura y llamadas a la acción en guia/guia.py orientados a emprendedores que buscan monetizar automatizaciones sin saber programar.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Reforzar los textos de apertura y llamadas a la acción en guia/guia.py orientados a emprendedores que buscan monetizar automatizaciones sin saber programar. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
   }
  ],
  "pendientes": [
@@ -381,20 +390,6 @@
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-19 14:08",
-   "resumen": "Todos los bots siguen operando sin costos y la cuenta de trading cerró la semana segura con $10,043.60 en balance sin riesgo abierto. En los videos de trading los ganchos de formato pregunta alcanzaron 192 vistas frente a 0 de los de error, por lo que prioricé esa estructura. Además, puse a Gemini a ampliar los nichos de búsqueda en Socio para conseguir más clientes para JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir las palabras clave y categorías de búsqueda local en Nueva Jersey incluyendo salones de belleza, contratistas, mecánicos y restaurantes latinos\n📌 Para ti: Trading Master: La cuenta está en pausa por cierre de mercado de fin de semana con saldo en $10,043.60 y cero operaciones abiertas",
-   "pensó": "Gemini/gemini-3.8-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-19 14:29",
    "resumen": "Cumpliendo la orden directa de Jeff para diversificar visualmente los videos 3D de trading sin costo alguno. Además, reparamos y optimizamos el Investigador de KDP tras detectar un fallo reciente en su última ejecución para asegurar la búsqueda continua de nichos rentables.\n📥 Tus órdenes que recibí: Director: que los videos de trading no se vean iguales. Mantén el estilo oscuro \n✅ Mejoré: Investigador KDP: Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal.\n🆓 Le encargué a Gemini (gratis): Director (videos de trading): Implementar variaciones visuales aleatorias en la plantilla 3D (paletas de colores oscuros, ángulos y movimientos de cámara, transiciones, tipos de gráfico y orden de escenas) guardando un historial para evitar repetir estilos en los últimos 5 videos.",
@@ -800,17 +795,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-26 17:52",
+   "resumen": "Al 26 de diciembre sumamos 36 prospectos para JR Web Studio con 16 contactados y ninguna respuesta. Ajusté Promotor y asigné a Gemini afinar la prospección de Socio para validar contactos por WhatsApp y lograr la primera venta.\n✅ Mejoré: guia: Reforzar los textos de apertura y llamadas a la acción en guia/guia.py orientados a emprendedores que buscan monetizar automatizaciones sin saber programar.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Mejorar la lógica de clasificación en termometro.py e investigar.py para verificar que los negocios prospectados incluyan WhatsApp o teléfono directo antes de agregarlos a la lista.\n⏸ No hice: Promotor (videos de JR Web Studio): Ajustar la plantilla de llamados a la acción en promotor/diario.py para enfocar los videos publicitarios en dueños de negocios locales urgidos de clientes. → mañana (ese bot ya cambió hoy; primero hay que medir)\n👉 Te toca a ti (3): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio; Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798313375,
-  "reporte": "Al 26 de diciembre llevamos 36 prospectos detectados para JR Web Studio y 16 contactados sin respuesta para cerrar la primera venta. He reforzado el sistema de seguimiento a prospectos y asignado a Gemini nuevos guiones comparativos en Promotor para atraer clientes.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Implementar formato de video comparativo 'Negocio con web vs sin web' destacando la pérdida de llamadas locales en New Jersey\n👉 Te toca a ti (3): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio; Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre"
+  "t": 1798325547,
+  "reporte": "Al 26 de diciembre sumamos 36 prospectos para JR Web Studio con 16 contactados y ninguna respuesta. Ajusté Promotor y asigné a Gemini afinar la prospección de Socio para validar contactos por WhatsApp y lograr la primera venta.\n✅ Mejoré: guia: Reforzar los textos de apertura y llamadas a la acción en guia/guia.py orientados a emprendedores que buscan monetizar automatizaciones sin saber programar.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Mejorar la lógica de clasificación en termometro.py e investigar.py para verificar que los negocios prospectados incluyan WhatsApp o teléfono directo antes de agregarlos a la lista.\n⏸ No hice: Promotor (videos de JR Web Studio): Ajustar la plantilla de llamados a la acción en promotor/diario.py para enfocar los videos publicitarios en dueños de negocios locales urgidos de clientes. → mañana (ese bot ya cambió hoy; primero hay que medir)\n👉 Te toca a ti (3): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio; Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-26",
   "2026-12-26",
   "2026-12-26"
  ],
