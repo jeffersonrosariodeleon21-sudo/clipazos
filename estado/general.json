@@ -367,20 +367,20 @@
    "archivos": [
     "socio/buscador.py"
    ]
+  },
+  {
+   "id": "26122619290",
+   "t": "2026-12-26T19:29:35.979115+00:00",
+   "estado": "esperando",
+   "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
+   "que": "Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa",
+   "por_que": "el consejo cree que debes aprobarlo: Falta la lógica para invocar la función y verificar los 5 días en el bucle principal.",
+   "archivos": [
+    "seguimiento/seguimiento.py"
+   ]
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-19 11:15",
-   "resumen": "Tus bots siguen activos este sábado y la cuenta de trading cerró la semana con saldo a favor de $10,043.60 sin riesgo abierto. Noté que el bot de noticias se queda pegado consumiendo tiempo en GitHub, así que le aplico un límite de espera para que no se trabe. Además, puse a Gemini a ampliar los tipos de negocios locales para que Socio encuentre más prospectos para JR Web Studio.\n✅ Mejoré: Radar (noticias): Agregar tiempo límite estricto (timeout de 15 segundos) a las descargas de noticias y fuentes RSS para evitar bloqueos\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Ampliar las categorías y términos de búsqueda en Nueva Jersey (incluyendo contratistas, talleres de detallado automotriz, jardinería y servicios de limpieza)\n📌 Para ti: Trading Master: Fin de semana tranquilo: Trading Master cerró con $43.93 de ganancia acumulada y 0 operaciones abiertas. Además, tienes 3 negocios sin web listos en Socio para contactar cuando gustes\n⏸ No hice: Promotor (videos de JR Web Studio): Incorporar ganchos con llamado a la acción enfocado en negocios locales de New Jersey y oferta de diagnóstico web gratuito en los guiones diarios. → preguntar: el consejo cree que debes aprobarlo: Cambia gran parte del contenido del bot (prompt, CTA y plantillas), lo que la regla 3 requiere aprobación de Jeff.",
-   "pensó": "Gemini/gemini-flash-latest",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Mistral"
-   ]
-  },
   {
    "fecha": "2026-12-19 14:08",
    "resumen": "Todos los bots siguen operando sin costos y la cuenta de trading cerró la semana segura con $10,043.60 en balance sin riesgo abierto. En los videos de trading los ganchos de formato pregunta alcanzaron 192 vistas frente a 0 de los de error, por lo que prioricé esa estructura. Además, puse a Gemini a ampliar los nichos de búsqueda en Socio para conseguir más clientes para JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir las palabras clave y categorías de búsqueda local en Nueva Jersey incluyendo salones de belleza, contratistas, mecánicos y restaurantes latinos\n📌 Para ti: Trading Master: La cuenta está en pausa por cierre de mercado de fin de semana con saldo en $10,043.60 y cero operaciones abiertas",
@@ -786,17 +786,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-26 14:29",
+   "resumen": "Al 26 de diciembre llevamos 36 prospectos detectados para JR Web Studio y 16 contactados sin respuesta para cerrar la primera venta. He reforzado el sistema de seguimiento a prospectos y asignado a Gemini nuevos guiones comparativos en Promotor para atraer clientes.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Implementar formato de video comparativo 'Negocio con web vs sin web' destacando la pérdida de llamadas locales en New Jersey\n👉 Te toca a ti (3): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio; Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798304095,
-  "reporte": "Al 26 de diciembre sumamos 36 negocios detectados para JR Web Studio con 16 contactados y 0 respuestas, por lo que concentramos esfuerzos en validar canales directos de WhatsApp para conseguir la primera venta. Todos los bots funcionan correctamente en GitHub Actions mientras el mercado de trading se encuentra en pausa de fin de semana.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 Maquetador Express; 🤖 Cazador de Registros; Bono de Cliente Fundador\n✅ Mejoré: Promotor (videos de JR Web Studio): Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial; trading: Fijar las 13:00 NY como hora preferente de publicación y priorizar el formato serie\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Filtrar la búsqueda e investigación de prospectos para verificar que dispongan de línea de teléfono o WhatsApp activo antes de registrarlos\n📌 Para ti: Socio (clientes para JR Web Studio): Revisar los 3 prospectos con mayor puntaje de la lista para enviarles un mensaje de voz personalizado por WhatsApp este fin de semana\n👉 Te toca a ti (2): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio"
+  "t": 1798313375,
+  "reporte": "Al 26 de diciembre llevamos 36 prospectos detectados para JR Web Studio y 16 contactados sin respuesta para cerrar la primera venta. He reforzado el sistema de seguimiento a prospectos y asignado a Gemini nuevos guiones comparativos en Promotor para atraer clientes.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Implementar formato de video comparativo 'Negocio con web vs sin web' destacando la pérdida de llamadas locales en New Jersey\n👉 Te toca a ti (3): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio; Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-26",
   "2026-12-26"
  ],
  "ordenes_resultado": {
