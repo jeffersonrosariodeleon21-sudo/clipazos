@@ -351,14 +351,6 @@
  ],
  "historial": [
   {
-   "fecha": "2026-12-18 19:04",
-   "resumen": "Tus bots operan con total normalidad: Cazaclips y Frutinovela siguen sumando reproducciones, Socio ya detectó 3 prospectos para JR Web Studio y Promotor produjo sus videos del día. Ajusté los pesos de streamers según el rendimiento real de vistas y refiné los ganchos de Promotor para atraer clientes locales de New Jersey.\n✅ Mejoré: cazaclips: Ajustar la lista y ponderación de streamers en streamers.json dando mayor prioridad a Juansguarnizo (puntaje 3.54) y Mayichi (3.38), reduciendo la rotación de Westcol (0.25) y KaiCenat (0.70).\n❓ Te pregunté: promotor: Incorporar ganchos con llamado a la acción enfocado en negocios locales de New Jersey y oferta de diagnóstico web gratuito en los guiones diarios.\n🛑 Me bloqueé estas órdenes (se salían de las reglas): socio: Desarrollar un generador automático de 'mini-auditoría web' que cree un resumen con los puntos que un negocio pierde en Google por no tener web, listo para que Jeff lo comparta con sus prospectos.\n📌 Para ti: trading: Trading Master se mantiene estable en MetaTrader con saldo de $10,043.60, sin posiciones abiertas en riesgo y acumulando $43.93 de ganancia limpia en sus últimas operaciones.",
-   "pensó": "Gemini/gemini-flash-latest",
-   "consejo": [
-    "Gemini"
-   ]
-  },
-  {
    "fecha": "2026-12-19 10:57",
    "resumen": "Tus bots operan estables este fin de semana: Frutinovela y Cazaclips siguen sumando vistas y Trading Master cerró la semana con saldo positivo en $10,043.60. Aprovechamos el cierre de mercados para preparar contenido educativo y expandir la búsqueda de clientes locales para JR Web Studio.\n🆓 Le encargué a Gemini (gratis): Director (videos de trading): Ajustar la selección de guiones de fin de semana para priorizar conceptos educativos (como gestión de riesgo y psicología) mientras los mercados están cerrados.; Socio (clientes para JR Web Studio): Ampliar los términos y categorías de búsqueda local en Nueva Jersey incluyendo contratistas, landscaping y talleres de detallado automotriz sin sitio web.\n📌 Para ti: Socio (clientes para JR Web Studio): Tienes 3 prospectos locales listos en el registro para revisar y validar el envío del primer mensaje de auditoría web gratuita.",
    "pensó": "Gemini/gemini-flash-latest",
@@ -757,17 +749,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-25 22:02",
+   "resumen": "El 2026-12-25 la meta sigue siendo conseguir la primera venta de JR Web Studio, con 36 prospectos detectados pero 0 respuestas de 16 contactados. Voy a ajustar los bots de Socio, Seguimiento y Promotor, crear contenido para Reciclador, cambiar horarios de Cazaclips y videos de trading, repetir la guía, y avisar que MetaTrader no reporta latido.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Crear videos para los servicios de JR Web Studio con mejor voz (voz alta) y programarlos en la hora 12\n📌 Para ti: Trading Master: Informar a Jeff que en la PC de MetaTrader no hay latido (6+ horas) y el mercado está cerrado (trading pausa)\n⏸ No hice: Socio (clientes para JR Web Studio): Ajustar el termómetro para priorizar prospectos por idioma (para alcanzar al menos 5 contactos por idioma) → próxima ronda (se me acabó el tiempo de esta); Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ajustar los mensajes de seguimiento para segmentar por idioma (Spanish, English, etc.) → mañana (ese bot ya cambió hoy; primero hay que medir); Reciclador (carruseles e historias de JR Web Studio): Crear carruseles e historias que muestren los servicios de JR Web Studio (remodelación, barbería, taller, etc.) → próxima ronda (se me acabó el tiempo de esta); Cazaclips: Ajustar el horario de publicación de clips a las horas sugeridas (12, 15, 18) y priorizar TikTok (más vistas promedio: tiktok 163 vs instagram 76) → próxima ronda (se me acabó el ",
+   "pensó": "OpenRouter/~recursive/flint-latest:free",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798241357,
-  "reporte": "Al 25 de diciembre acumulamos 29 prospectos detectados para JR Web Studio, pero seguimos con 0 respuestas de 16 negocios contactados. Ajusté la redacción del mensaje de seguimiento directo y asigné a Gemini enfocar los videos publicitarios en fallos de webs locales para cerrar la primera venta.\n✅ Mejoré: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar la pregunta de cierre en las plantillas de seguimiento a los 3 días para exigir una respuesta rápida de sí/no.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Reestructurar los guiones visuales y llamadas a la acción para mostrar la pérdida de llamadas en negocios sin web adaptada a móviles.\n👉 Te toca a ti (2): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio"
+  "t": 1798254141,
+  "reporte": "El 2026-12-25 la meta sigue siendo conseguir la primera venta de JR Web Studio, con 36 prospectos detectados pero 0 respuestas de 16 contactados. Voy a ajustar los bots de Socio, Seguimiento y Promotor, crear contenido para Reciclador, cambiar horarios de Cazaclips y videos de trading, repetir la guía, y avisar que MetaTrader no reporta latido.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Crear videos para los servicios de JR Web Studio con mejor voz (voz alta) y programarlos en la hora 12\n📌 Para ti: Trading Master: Informar a Jeff que en la PC de MetaTrader no hay latido (6+ horas) y el mercado está cerrado (trading pausa)\n⏸ No hice: Socio (clientes para JR Web Studio): Ajustar el termómetro para priorizar prospectos por idioma (para alcanzar al menos 5 contactos por idioma) → próxima ronda (se me acabó el tiempo de esta); Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ajustar los mensajes de seguimiento para segmentar por idioma (Spanish, English, etc.) → mañana (ese bot ya cambió hoy; primero hay que medir); Reciclador (carruseles e historias de JR Web Studio): Crear carruseles e historias que muestren los servicios de JR Web Studio (remodelación, barbería, taller, etc.) → próxima ronda (se me acabó el tiempo de esta); Cazaclips: Ajustar el horario de publicación de clips a las horas sugeridas (12, 15, 18) y priorizar TikTok (más vistas promedio: tiktok 163 vs instagram 76) → próxima ronda (se me acabó el tiempo de esta); Director (videos de trading): Cambiar el horario de los videos de trading a la hora 13, donde hay 224 vistas (vs 0 en la hora 15) → próxima ronda (se me acabó el tiempo de esta); Vendedor de la guía (reels diarios en TikTok para la guía de bots): Repetir la variante ganadora del test A/B de copy (título y CTA) en los reels diarios → próxima ronda (se me acabó el tiempo de esta)\n👉 Te toca a ti (2): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-25",
   "2026-12-25",
   "2026-12-25",
   "2026-12-25"
