@@ -287,9 +287,9 @@ Estructura FIJA de 6 escenas, en este orden exacto de "tipo": gancho, antes, con
 - construye: presenta la solución de JR Web Studio, una página web moderna, elegante y diseñada exclusivamente para su tipo de negocio.
 - telefono: muestra cómo sus clientes podrán cotizar, ver el menú o reservar citas de forma inmediata desde el celular a cualquier hora.
 - lista: exactamente 4 "items" cortos y contundentes (máx 4 palabras cada uno) con beneficios clave (ej. Diseño exclusivo, Optimizado para Google, Botón de WhatsApp, Reservas directas).
-- cta: llamado a la acción comercial irresistible y directo para cerrar clientes: "Pide hoy tu auditoría web gratuita con JR Web Studio. Escríbenos por mensaje directo (DM) ahora mismo y transforma tus visitas en clientes." "pantalla" vacío.
+- cta: llamado a la acción irresistible y directo para dueños de negocios locales: invítalos a pedir una auditoría gratuita de su ficha comercial y presencia en Google enviando un mensaje directo (DM) a JR Web Studio con la palabra AUDITORIA para descubrir qué corregir y captar más clientes. "pantalla" vacío.
 Reglas: "pantalla" máx 7 palabras; marca 1 palabra clave con *asteriscos*. "voz" de 12 a 22 palabras, oraciones cortas, persuasivas y enfocadas en conversión, sin emojis, sin símbolos raros. NO inventes precios exactos ni porcentajes exagerados. NO menciones otras marcas fuera de Google, Instagram y WhatsApp.
-Además: "caption" (copy persuasivo de 2-3 líneas destacando la propuesta de valor + llamado urgente a pedir la auditoría web gratuita por DM, en el mismo idioma) y "hashtags" (8 hashtags profesionales de negocios y diseño web; puedes incluir #newjersey o #njbusiness).
+Además: "caption" (copy persuasivo de 2-3 líneas destacando el impacto local + llamado urgente a enviar un DM con la palabra AUDITORIA para recibir su auditoría gratuita de ficha comercial, en el mismo idioma) y "hashtags" (8 hashtags profesionales de negocios y diseño web; puedes incluir #newjersey o #njbusiness).
 Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "...", "items": [...]}}], "caption": "...", "hashtags": "..."}}"""
     t = gemini(p + sugerencias_virales("promotor"))
     try:
@@ -327,11 +327,11 @@ Estructura FIJA de 6 escenas, en este orden exacto de "tipo": gancho, antes, con
 - telefono: sus clientes ven los servicios y le escriben por WhatsApp desde el celular.
 - lista: exactamente 4 "items" con SUS servicios (máx 4 palabras cada uno): notary public, traducciones, taxes, envíos/FedEx.
 - cta: primero la promoción del negocio ("¿Necesitas notario, taxes o traducciones en Bloomfield? Visita {n[1]}."), luego
-  "¿Quieres una web que venda más? Pide hoy tu auditoría web gratuita escribiéndonos un mensaje directo (DM) a JR Web Studio." "pantalla" vacío.
+  invitación directa a pedir su auditoría gratuita de ficha comercial y presencia online escribiendo por DM a JR Web Studio. "pantalla" vacío.
 Reglas: NUNCA digas precios del negocio ni inventes reseñas, números o premios. "pantalla" máx 7 palabras; marca 1 palabra clave con
 *asteriscos*. "voz" de 12 a 24 palabras, oraciones cortas, sin emojis ni símbolos raros.
 Además: "caption" (2-3 líneas: promoción de {n[1]} con su web {CASO['dominio']} y su Instagram @deleondocumentsolutions, y luego
-la invitación urgente a pedir la auditoría web gratuita a JR Web Studio por DM) y "hashtags" (8, incluye #bloomfieldnj y #newjersey).
+la invitación urgente a pedir su auditoría gratuita de ficha comercial a JR Web Studio enviando un DM) y "hashtags" (8, incluye #bloomfieldnj y #newjersey).
 Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "...", "items": [...]}}], "caption": "...", "hashtags": "..."}}"""
     t = gemini(p)
     try:
@@ -353,8 +353,8 @@ Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "..
             {"tipo": "construye", "pantalla": "Ahora tienen su *web*", "voz": "JR Web Studio le creó su página moderna: de leon document solutions punto net."},
             {"tipo": "telefono", "pantalla": "Te escriben por *WhatsApp*", "voz": "Ahora sus clientes ven todos sus servicios y les escriben por WhatsApp desde el celular."},
             {"tipo": "lista", "pantalla": "Sus *servicios*", "items": ["Notary public", "Traducciones", "Taxes", "Envíos y FedEx"], "voz": "Notario público, traducciones, taxes, envíos de dinero y FedEx, todo en un mismo lugar."},
-            {"tipo": "cta", "pantalla": "", "voz": "¿Necesitas notario o taxes en Bloomfield? Visita De Leon Document Solutions. ¿Quieres más clientes? Pide tu auditoría web gratuita por mensaje directo."}],
-            "caption": "📍 ¿Necesitas notario, traducciones, taxes, envíos de dinero o FedEx en Bloomfield, NJ? Visita De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\n¿Quieres más clientes para tu negocio? Pide hoy tu auditoría web gratuita escribiéndonos por DM 📩",
+            {"tipo": "cta", "pantalla": "", "voz": "¿Necesitas notario o taxes en Bloomfield? Visita De Leon Document Solutions. ¿Quieres más clientes? Escríbenos por DM para tu auditoría comercial gratuita."}],
+            "caption": "📍 ¿Necesitas notario, traducciones, taxes, envíos de dinero o FedEx en Bloomfield, NJ? Visita De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\n¿Quieres saber cómo aparece tu negocio local en Google? Envíanos 'AUDITORIA' por DM y auditamos tu ficha comercial gratis 📩",
             "hashtags": "#bloomfieldnj #newjersey #notarypublic #taxes #negocioslocales #paginaweb #diseñoweb #jrwebstudio"}
     return {"escenas": [
         {"tipo": "gancho", "pantalla": "We built this for a *real* business", "voz": "We built this website for a real local business in Bloomfield, New Jersey."},
@@ -362,8 +362,8 @@ Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "..
         {"tipo": "construye", "pantalla": "Now they're *online*", "voz": "JR Web Studio built their modern website: de leon document solutions dot net."},
         {"tipo": "telefono", "pantalla": "Customers message on *WhatsApp*", "voz": "Now customers see every service and message them on WhatsApp right from their phone."},
         {"tipo": "lista", "pantalla": "Their *services*", "items": ["Notary public", "Translations", "Tax prep", "Money transfers & FedEx"], "voz": "Notary public, translations, tax preparation, money transfers and FedEx, all in one place."},
-        {"tipo": "cta", "pantalla": "", "voz": "Need a notary or tax help in Bloomfield? Visit De Leon Document Solutions. Want more clients? Claim your free website audit by sending us a DM."}],
-        "caption": "📍 Need a notary, translations, tax prep, money transfers or FedEx in Bloomfield, NJ? Visit De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\nWant more clients for your business? Claim your free website audit by DMing us today 📩",
+        {"tipo": "cta", "pantalla": "", "voz": "Need a notary or tax help in Bloomfield? Visit De Leon Document Solutions. Want more clients? Send us a DM for your free business listing audit."}],
+        "caption": "📍 Need a notary, translations, tax prep, money transfers or FedEx in Bloomfield, NJ? Visit De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\nWant to know how your local business appears on Google? DM us 'AUDIT' for your free business listing audit today 📩",
         "hashtags": "#bloomfieldnj #newjersey #notarypublic #taxprep #smallbusiness #webdesign #localbusiness #jrwebstudio"}
 
 
@@ -376,8 +376,8 @@ def guion_reserva(nicho, lang):
             {"tipo": "construye", "pantalla": "Tu web moderna y *profesional*", "voz": "Con JR Web Studio transformamos tu negocio con una página moderna, rápida y diseñada para vender más."},
             {"tipo": "telefono", "pantalla": "Ventas y reservas *24/7*", "voz": "Tus clientes podrán reservar, cotizar o comprar directamente desde su celular, a cualquier hora del día."},
             {"tipo": "lista", "pantalla": "Todo lo que *necesitas*", "items": ["Diseño web exclusivo", "Aparece en Google", "Botón de WhatsApp", "Reservas automáticas"], "voz": "Diseño web exclusivo, apareces en Google, botón de WhatsApp y reservas automáticas listas para ti."},
-            {"tipo": "cta", "pantalla": "", "voz": "Transforma tu negocio en New Jersey. Pide hoy tu auditoría web gratuita con JR Web Studio enviándonos un mensaje directo."}],
-            "caption": f"Haz que tu {tipo} destaque y venda más en internet. Pide hoy tu auditoría web gratuita escribiéndonos por mensaje directo, sin compromiso 📩",
+            {"tipo": "cta", "pantalla": "", "voz": "¿Quieres saber cómo ven tu negocio en Google? Escríbenos un mensaje directo para recibir tu auditoría gratuita de ficha comercial."}],
+            "caption": f"¿Tu {tipo} aparece bien en Google cuando los clientes buscan cerca? Escríbenos 'AUDITORIA' por mensaje directo y analizamos tu ficha comercial gratis 📩",
             "hashtags": "#negocioslocales #paginaweb #emprendedores #pequeñosnegocios #diseñoweb #marketingdigital #ventasonline #jrwebstudio"}
     return {"escenas": [
         {"tipo": "gancho", "pantalla": f"Is your {tipo} *losing* clients?", "voz": f"Is your {tipo} losing customers every single day just because you don't have a professional website?"},
@@ -385,8 +385,8 @@ def guion_reserva(nicho, lang):
         {"tipo": "construye", "pantalla": "A modern web built for *growth*", "voz": "With JR Web Studio we elevate your business with a fast, modern website tailored to attract and convert more clients."},
         {"tipo": "telefono", "pantalla": "Bookings & sales *24/7*", "voz": "Your customers can easily book, order, or contact you straight from their phones, anytime they want."},
         {"tipo": "lista", "pantalla": "Everything you *need*", "items": ["Custom web design", "Google optimization", "WhatsApp button", "Direct bookings"], "voz": "Custom web design, Google optimization, a WhatsApp button, and direct bookings ready to go."},
-        {"tipo": "cta", "pantalla": "", "voz": "Scale your New Jersey business today. Claim your free website audit with JR Web Studio by sending us a DM."}],
-        "caption": f"Ready to grow your {tipo} online? Claim your free website audit by sending us a DM today, no strings attached 📩",
+        {"tipo": "cta", "pantalla": "", "voz": "Want to know how local customers see you on Google? Send us a direct message to claim your free business listing audit."}],
+        "caption": f"Is your {tipo} showing up properly when local customers search on Google? DM us 'AUDIT' to get your free business listing audit today 📩",
         "hashtags": "#smallbusiness #webdesign #websitedesign #localbusiness #businessgrowth #entrepreneur #digitalpresence #jrwebstudio"}
 
 
