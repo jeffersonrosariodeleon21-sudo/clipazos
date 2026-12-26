@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-25T18:45:05+00:00",
+ "fecha": "2026-12-26T17:41:35+00:00",
  "todo_gratis": true,
  "servicios": [
   {
@@ -10,7 +10,7 @@
   {
    "servicio": "Gemini",
    "estado": "duda",
-   "nota": "Respuesta rara de Gemini (código 0)."
+   "nota": "Respuesta rara de Gemini (código 503)."
   },
   {
    "servicio": "Buffer",
@@ -20,8 +20,8 @@
   {
    "servicio": "ntfy",
    "estado": "ok",
-   "nota": "6 avisos en 24 horas (el plan gratis permite unos 250).",
-   "avisos_24h": 6
+   "nota": "3 avisos en 24 horas (el plan gratis permite unos 250).",
+   "avisos_24h": 3
   }
  ]
 }
