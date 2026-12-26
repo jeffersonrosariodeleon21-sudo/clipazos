@@ -3,11 +3,15 @@
   "Qué es el Stop Loss",
   "Mito de ganar siempre en trading"
  ],
- "ultimo_dia": "2026-12-25",
+ "ultimo_dia": "2026-12-26",
  "lentes": {
-  "fecha": "2026-12-25 20:26",
-  "videos": 8,
+  "fecha": "2026-12-26 13:22",
+  "videos": 9,
   "por_tipo": {
+   "resumen": {
+    "videos": 2,
+    "vistas": 33
+   },
    "noticia": {
     "videos": 2,
     "vistas": 98
@@ -19,14 +23,11 @@
    "mito": {
     "videos": 1,
     "vistas": 0
-   },
-   "resumen": {
-    "videos": 1,
-    "vistas": 66
    }
   },
   "por_hora": {
-   "15": 0,
+   "20": 33,
+   "15": 1,
    "13": 224
   },
   "mejor": {
@@ -36,9 +37,13 @@
    "fecha": "2026-12-20"
   },
   "por_gancho": {
+   "pregunta": {
+    "videos": 3,
+    "vistas": 172
+   },
    "dato": {
     "videos": 2,
-    "vistas": 121
+    "vistas": 122
    },
    "promesa": {
     "videos": 2,
@@ -47,10 +52,6 @@
    "error": {
     "videos": 2,
     "vistas": 33
-   },
-   "pregunta": {
-    "videos": 2,
-    "vistas": 183
    }
   }
  },
@@ -126,15 +127,23 @@
    "titulo": "Así cerró la semana el mercado de valores",
    "gancho": "pregunta",
    "hora": 20
+  },
+  {
+   "id": "6b3007453b7750b7ea1b3814",
+   "tipo": "serie",
+   "fecha": "2026-12-26",
+   "titulo": "Temporalidades en trading: 1m, 1h y 1d",
+   "gancho": "error",
+   "hora": 13
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-resumen-20261225-2026/trading-resumen-20261225.mp4",
-  "titulo": "Así cerró la semana el mercado de valores",
-  "tipo": "resumen",
-  "fecha": "2026-12-25",
-  "sale": "2026-12-25T20:49:55.295917-05:00",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261226-1322/trading-serie-20261226.mp4",
+  "titulo": "Temporalidades en trading: 1m, 1h y 1d",
+  "tipo": "serie",
+  "fecha": "2026-12-26",
+  "sale": "2026-12-26T13:43:20.503231-05:00",
   "borrador": false
  },
- "serie_dia": 5
+ "serie_dia": 6
 }
