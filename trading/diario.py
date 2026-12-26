@@ -38,7 +38,7 @@ ACTIVOS = {"S&P 500": "^GSPC", "Nasdaq": "^IXIC", "Tesla": "TSLA", "Nvidia": "NV
 # dia (0 = lunes) -> tipo de video; hora de publicacion en New York (segun estudios de TikTok 2026)
 # Fines de semana (5=sábado, 6=domingo): mercados cerrados, priorizamos conceptos educativos (gestión de riesgo y psicología)
 TIPOS = {6: "concepto", 0: "concepto", 1: "mito", 2: "error", 3: "noticia", 4: "resumen", 5: "concepto"}
-HORAS = {"serie": "13:07", "viene": "09:07", "concepto": "13:07", "mito": "18:07", "error": "18:07", "noticia": "13:07",
+HORAS = {"serie": "13:00", "viene": "09:07", "concepto": "13:07", "mito": "18:07", "error": "18:07", "noticia": "13:07",
          "resumen": "18:07", "guarda": "11:07"}
 CABECERA = {"resumen": "ASÍ CERRÓ LA SEMANA", "viene": "LO QUE VIENE", "concepto": "CONCEPTO EN 60 SEGUNDOS",
             "mito": "MITO VS REALIDAD", "error": "ERROR DE NOVATO", "guarda": "GUARDA ESTO",
@@ -567,6 +567,16 @@ def elegir_hora(est):
     """Usa la hora con más vistas; 1 de cada 4 veces prueba otra hora para seguir aprendiendo."""
     import random
     horas = {int(h): v for h, v in ((est.get("lentes") or {}).get("por_hora") or {}).items()}
+    
+    # Si es formato serie, forzar 13:00
+    if TIPO_HOY == "serie":
+        return "13:00"
+    
+    # Si no es serie, priorizar 13:00 si tiene datos estadísticos
+    if "13" in horas:
+        return "13:00"
+    
+    # Lógica original para elegir hora aleatoria si no hay datos o no es serie
     if len(horas) >= 3 and random.random() < 0.75:
         return max(horas, key=horas.get)
     if random.random() < 0.25 or len(horas) >= 3:
