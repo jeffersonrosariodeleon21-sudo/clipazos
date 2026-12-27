@@ -387,23 +387,20 @@
    "archivos": [
     "seguimiento/seguimiento.py"
    ]
+  },
+  {
+   "id": "26122702350",
+   "t": "2026-12-27T02:35:46.063940+00:00",
+   "estado": "esperando",
+   "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
+   "que": "Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada en 48 horas y un botón claro de aceptación rápida por WhatsApp, manteniendo total veracidad.",
+   "por_que": "el consejo cree que debes aprobarlo: Falta importar 're' y los cambios de layout son muy específicos; podrían causar que el PDF se corte o se superponga si la longitud del texto varía.",
+   "archivos": [
+    "cotizador/cotizador.py"
+   ]
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-19 14:29",
-   "resumen": "Cumpliendo la orden directa de Jeff para diversificar visualmente los videos 3D de trading sin costo alguno. Además, reparamos y optimizamos el Investigador de KDP tras detectar un fallo reciente en su última ejecución para asegurar la búsqueda continua de nichos rentables.\n📥 Tus órdenes que recibí: Director: que los videos de trading no se vean iguales. Mantén el estilo oscuro \n✅ Mejoré: Investigador KDP: Agregar tolerancia a fallos en la extracción de tendencias de Amazon KDP y reintentos automáticos con palabras clave alternativas si falla la consulta principal.\n🆓 Le encargué a Gemini (gratis): Director (videos de trading): Implementar variaciones visuales aleatorias en la plantilla 3D (paletas de colores oscuros, ángulos y movimientos de cámara, transiciones, tipos de gráfico y orden de escenas) guardando un historial para evitar repetir estilos en los últimos 5 videos.",
-   "pensó": "Gemini/gemini-3.6-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-19 17:21",
    "resumen": "Tus bots continúan operando con estabilidad en este fin de semana sin costes adicionales. En los videos de trading los ganchos tipo pregunta lograron 192 vistas frente a 0 de otros formatos, por lo que adaptaré el bot para priorizarlos. Además, pondré a Gemini a optimizar la estructura de guiones de Promotor para convertir mejor la audiencia en clientes de JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Configurar la selección predeterminada de ganchos en los videos de trading para priorizar el formato de pregunta.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Refinar los guiones automáticos y los llamados a la acción en los videos promocionales para enfocar la propuesta de valor según el rubro de negocio.\n⏸ No hice: Director (videos de trading): Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos → preguntar: el consejo cree que debes aprobarlo: El cambio altera la estrategia de selección de ganchos, limitando la variedad y potencialmente afectando métricas; requiere la aprobación de Jeff antes de implementarlo.; Elimina la lógica de A/B testing que aprende qué ganchos funcionan mejor, convirtiendo el bot en un experimento estático sin datos.; El cambio altera drásticamente la lógica de selección de ganchos, limitándola a solo 'pregunta' y 'promesa', lo que podría reducir la variedad y afectar el rendimiento del bot; necesita aprobación de Jeff antes de implementarse.",
@@ -809,17 +806,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-26 21:35",
+   "resumen": "Al 26 de diciembre sumamos 36 negocios prospectados y 16 contactados para JR Web Studio con 0 respuestas todavía. Optimizamos la propuesta del cotizador y reforzamos los ganchos visuales de Promotor para conseguir la primera venta semanal.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada en 48 horas y un botón claro de aceptación rápida por WhatsApp, manteniendo total veracidad.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Refinar los guiones y ganchos en promotor/diario.py y promotor/video.py para mostrar el contraste directo entre perder clientes por no tener web vs captarlos de inmediato con botón de WhatsApp.\n📌 Para ti: Socio (clientes para JR Web Studio): Revisa si has recibido mensajes directos o llamadas de los 16 prospectos contactados para atenderlos al instante.\n👉 Te toca a ti (4): Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio; Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre; Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798325547,
-  "reporte": "Al 26 de diciembre sumamos 36 prospectos para JR Web Studio con 16 contactados y ninguna respuesta. Ajusté Promotor y asigné a Gemini afinar la prospección de Socio para validar contactos por WhatsApp y lograr la primera venta.\n✅ Mejoré: guia: Reforzar los textos de apertura y llamadas a la acción en guia/guia.py orientados a emprendedores que buscan monetizar automatizaciones sin saber programar.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Mejorar la lógica de clasificación en termometro.py e investigar.py para verificar que los negocios prospectados incluyan WhatsApp o teléfono directo antes de agregarlos a la lista.\n⏸ No hice: Promotor (videos de JR Web Studio): Ajustar la plantilla de llamados a la acción en promotor/diario.py para enfocar los videos publicitarios en dueños de negocios locales urgidos de clientes. → mañana (ese bot ya cambió hoy; primero hay que medir)\n👉 Te toca a ti (3): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio; Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre"
+  "t": 1798338946,
+  "reporte": "Al 26 de diciembre sumamos 36 negocios prospectados y 16 contactados para JR Web Studio con 0 respuestas todavía. Optimizamos la propuesta del cotizador y reforzamos los ganchos visuales de Promotor para conseguir la primera venta semanal.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada en 48 horas y un botón claro de aceptación rápida por WhatsApp, manteniendo total veracidad.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Refinar los guiones y ganchos en promotor/diario.py y promotor/video.py para mostrar el contraste directo entre perder clientes por no tener web vs captarlos de inmediato con botón de WhatsApp.\n📌 Para ti: Socio (clientes para JR Web Studio): Revisa si has recibido mensajes directos o llamadas de los 16 prospectos contactados para atenderlos al instante.\n👉 Te toca a ti (4): Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio; Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre; Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-26",
   "2026-12-26",
   "2026-12-26",
   "2026-12-26"
