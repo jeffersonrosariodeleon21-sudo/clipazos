@@ -49,39 +49,57 @@ def textos(h):
     nicho = next((n for n in P.NICHOS if n["id"] == h["nicho"]), P.NICHOS[0])
     tipo, nombre, hero, sub, boton, servicios = nicho[lang]
     idioma = "español latino" if lang == "es" else "American English"
-    p = (f"Eres creador de contenido para el Instagram de una agencia que hace páginas web para negocios pequeños (JR Web Studio). "
-         f"Reescribe los guiones de carruseles e historias de JR Web Studio con ganchos de negocios locales que pierden llamadas por no tener botón de llamada ni web rápida, en rubros como barberías, talleres y restaurantes, sin inventar clientes ni resultados. "
-         f"Idioma: {idioma}. Tema: {tipo}. Gancho del video original: {h.get('gancho')}. Servicios de ejemplo: {servicios}.\n"
+    p = (f"Eres director creativo de JR Web Studio, agencia que crea páginas web de alta conversión para negocios locales. "
+         f"Diseña contenido visual de impacto para carruseles de Instagram revelando errores críticos de diseño web que hacen perder clientes diarios en negocios locales (barberías, talleres, salones, restaurantes). "
+         f"Idioma: {idioma}. Nicho: {tipo}. Gancho original: {h.get('gancho')}. Servicios: {servicios}.\n"
          'Devuelve SOLO JSON: {"carrusel":[{"titulo":"...","texto":"..."} x5],"historias":[{"titulo":"...","texto":"..."} x3],"caption":"...","hashtags":"#... (8 máx)"}.\n'
-         "Reglas: lámina 1 = el gancho de negocio local perdiendo llamadas (titulo máx 8 palabras, resalta 1-2 palabras con *asteriscos*); láminas 2-4 = un problema/beneficio cada una "
-         "(texto máx 18 palabras); lámina 5 = llamado a escribir por DM para una auditoría GRATIS de su web (nunca digas que tiene costo). Historias: cortas, 1 idea cada una, la última con llamado a DM. "
-         "Sin promesas falsas, sin precios inventados, sin inventar clientes ni resultados." + P.sugerencias_virales("promotor"))
+         "Reglas estrictas para el carrusel de 5 láminas:\n"
+         "- Lámina 1 (Gancho de Alerta): Título llamativo con error crítico (máx 8 palabras, resalta 1-2 palabras clave con *asteriscos*).\n"
+         "- Lámina 2 (El Costo Real): Explica por qué ese error espanta clientes y llamadas (texto corto de impacto, máx 18 palabras).\n"
+         "- Lámina 3 (Caso / Ejemplo): Cómo se ve un sitio optimizado con botón de llamada directo y carga ultrarrápida (máx 18 palabras).\n"
+         "- Lámina 4 (Solución JR): La solución exacta sin rodeos (botón WhatsApp, reservas automáticas, velocidad móvil).\n"
+         "- Lámina 5 (Llamado a la Acción): Invitación directa a escribir por DM para una auditoría web 100% GRATIS (sin precios ni falsas promesas).\n"
+         "Historias (3): Formato directo, 1 idea fuerte por historia, la última con llamada a DM.\n"
+         "Sin precios inventados, sin falsas promesas, sin inventar clientes o resultados." + P.sugerencias_virales("promotor"))
     try:
         j = json.loads(re.sub(r"^```(?:json)?|```$", "", (P.gemini(p) or "").strip()))
         if len(j["carrusel"]) >= 5 and len(j["historias"]) >= 3:
             return j
     except Exception as e:  # noqa
         P.log("gemini:", str(e)[:150])
-    cta = "Escríbenos por DM · ejemplo GRATIS" if lang == "es" else "DM us · FREE sample"
+    cta = "Escríbenos por DM · auditoría GRATIS" if lang == "es" else "DM us · FREE audit"
     gancho = h.get("gancho") or hero
-    return {"carrusel": [{"titulo": gancho, "texto": ""},
+    return {"carrusel": [{"titulo": gancho, "texto": "Error crítico que frena tus llamadas diarias"},
                          {"titulo": hero, "texto": sub},
-                         {"titulo": servicios if isinstance(servicios, str) else ", ".join(servicios), "texto": ""},
-                         {"titulo": boton, "texto": ""},
+                         {"titulo": servicios if isinstance(servicios, str) else ", ".join(servicios), "texto": "Diseño optimizado para captar clientes desde el celular"},
+                         {"titulo": boton, "texto": "Botón de llamada visible y carga en menos de 2 segundos"},
                          {"titulo": cta, "texto": "@jr_webstudio"}],
-            "historias": [{"titulo": gancho, "texto": ""}, {"titulo": hero, "texto": sub}, {"titulo": cta, "texto": "@jr_webstudio"}],
-            "caption": f"{gancho}\n\n{cta}", "hashtags": "#paginaweb #negociolocal #jrwebstudio"}
+            "historias": [{"titulo": gancho, "texto": "Pierdes clientes por una web lenta"}, {"titulo": hero, "texto": sub}, {"titulo": cta, "texto": "@jr_webstudio"}],
+            "caption": f"{gancho}\n\n{cta}", "hashtags": "#paginaweb #negociolocal #jrwebstudio #audiometria"}
 
 
 def lamina(fondo, ancho, alto, titulo, texto, n, total, ultima, lang):
-    """Una imagen con el fondo futurista, titular neón y texto. Devuelve BGR."""
+    """Una plantilla visual mejorada para carruseles e historias de JR Web Studio. Devuelve BGR."""
     s, c = V.superficie(ancho, alto)
     c.set_source_rgba(0, 0, 0, 0)
     c.paint()
-    V.t(c, V.MARCA, ancho / 2, 110, 36, V.CIAN, 1, True, "c", V.TITULO)
-    tam = 84 if len(titulo) < 50 else 66
-    lineas = V.envolver(c, titulo, ancho - 160, tam, V.TITULO)
-    y = alto * (0.34 if texto else 0.42)
+    
+    # Marca superior elegante
+    V.t(c, V.MARCA, ancho / 2, 100, 34, V.CIAN, 1, True, "c", V.TITULO)
+    
+    # Badge / Número de lámina estilo tarjeta moderna si no es la última
+    if not ultima and total > 1:
+        badge_w = 160
+        badge_h = 48
+        V.rrect(c, (ancho - badge_w) / 2, 150, badge_w, badge_h, 24)
+        c.set_source(V.degradado(c, (ancho - badge_w) / 2, 0, (ancho + badge_w) / 2, 0, [(0, V.CIAN, 0.2), (1, V.VIOLETA, 0.2)]))
+        c.fill()
+        V.t(c, f"PASO 0{n}" if n <= 4 else f"LÁMINA {n}", ancho / 2, 174, 26, V.CIAN, 1, True, "c", V.UI)
+
+    tam = 78 if len(titulo) < 45 else 60
+    lineas = V.envolver(c, titulo, ancho - 180, tam, V.TITULO)
+    y = alto * (0.36 if texto else 0.44)
+    
     for ln in lineas:
         partes = re.split(r"(\*[^*]+\*)", ln)
         V.fuente(c, V.TITULO, tam)
@@ -91,26 +109,30 @@ def lamina(fondo, ancho, alto, titulo, texto, n, total, ultima, lang):
             if not p:
                 continue
             p2 = p.replace("*", "")
-            c.set_source(V.degradado(c, x, 0, x + c.text_extents(p2)[4], 0, [(0, V.CIAN, 1), (1, V.VIOLETA, 1)]) if p.startswith("*")
+            c.set_source(V.degradado(c, x, 0, x + c.text_extents(p2)[4], 0, [(0, V.CIAN, 1), (1, V.ROSA, 1)]) if p.startswith("*")
                          else V.cairo.SolidPattern(1, 1, 1, 1))
             c.move_to(x, y)
             c.show_text(p2)
             x += c.text_extents(p2)[4]
-        y += tam * 1.2
-    if texto and not (ultima and texto == V.HANDLE):  # el botón ya muestra el @
-        y += 30
-        for ln in V.envolver(c, texto, ancho - 200, 44, V.UI):
-            V.t(c, ln.replace("*", ""), ancho / 2, y, 44, (0.92, 0.92, 0.97), 1, False, "c", V.UI)
-            y += 60
+        y += tam * 1.25
+
+    if texto and not (ultima and texto == V.HANDLE):
+        y += 40
+        for ln in V.envolver(c, texto, ancho - 220, 40, V.UI):
+            V.t(c, ln.replace("*", ""), ancho / 2, y, 40, (0.95, 0.95, 0.98), 0.9, False, "c", V.UI)
+            y += 56
+
     if ultima:
-        bw = 760
-        V.rrect(c, (ancho - bw) / 2, alto - 330, bw, 110, 55)
+        bw = 800
+        V.rrect(c, (ancho - bw) / 2, alto - 340, bw, 120, 60)
         c.set_source(V.degradado(c, (ancho - bw) / 2, 0, (ancho + bw) / 2, 0, [(0, V.CIAN, 1), (1, V.ROSA, 1)]))
         c.fill()
-        V.t(c, V.HANDLE, ancho / 2, alto - 258, 52, (0.02, 0.02, 0.08), 1, True, "c", V.TITULO)
+        V.t(c, V.HANDLE, ancho / 2, alto - 268, 50, (0.02, 0.02, 0.08), 1, True, "c", V.TITULO)
+        V.t(c, "¡Auditoría web gratis por mensaje directo!" if lang == "es" else "Free web audit via direct message!", ancho / 2, alto - 170, 32, V.CIAN, 0.9, True, "c", V.UI)
     elif total > 1:
-        V.t(c, f"{n}/{total}  " + ("desliza →" if lang == "es" else "swipe →"), ancho / 2, alto - 90, 34, (1, 1, 1), 0.7, False, "c", V.UI)
-    capa = V.resplandor(V.a_np(s), 20, 0.6)
+        V.t(c, f"{n}/{total}  " + ("desliza para ver más →" if lang == "es" else "swipe for more →"), ancho / 2, alto - 85, 32, (1, 1, 1), 0.65, False, "c", V.UI)
+
+    capa = V.resplandor(V.a_np(s), 22, 0.65)
     a = capa[:, :, 3:4].astype("float32") / 255.0  # BGRA premultiplicado: fondo*(1-a)+color
     base = fondo.copy().astype("float32")
     return (base * (1 - a) + capa[:, :, :3]).clip(0, 255).astype("uint8")
