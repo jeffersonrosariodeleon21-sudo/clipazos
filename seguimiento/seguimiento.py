@@ -126,8 +126,8 @@ def buscar_cliente(cid=None, nombre=None):
 def mensajes_seguimiento(c):
     n = c.get("nombre", "")
     # Mensaje corto y directo ofreciendo la llamada de diagnóstico gratuita de 5 minutos
-    es = f"¡Hola, {n}! Jefferson de JR Web Studio por aquí. ¿Le tomara 2 minutos ver la propuesta, o prefiere una llamada rápida de diagnóstico de 5 minutos (gratis y sin compromiso)?"
-    en = f"Hi {n}! Jefferson from JR Web Studio here. Would you like to check the proposal in 2 minutes, or prefer a quick 5-minute diagnostic call (free and no commitment)?"
+    es = f"¡Hola, {n}! Jefferson de JR Web Studio por aquí. ¿Puede ver la propuesta en 2 minutos, o prefiere una llamada rápida de diagnóstico de 5 minutos (gratis y sin compromiso)?"
+    en = f"Hi {n}! Jefferson from JR Web Studio here. Can you look at the proposal in 2 minutes, or would you prefer a quick 5-minute diagnostic call (free and no commitment)?"
     return es, en
 
 
