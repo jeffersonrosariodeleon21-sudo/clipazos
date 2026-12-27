@@ -69,13 +69,13 @@ def textos(h):
         P.log("gemini:", str(e)[:150])
     cta = "Escríbenos por DM · auditoría GRATIS" if lang == "es" else "DM us · FREE audit"
     gancho = h.get("gancho") or hero
-    return {"carrusel": [{"titulo": gancho, "texto": "Error crítico que frena tus llamadas diarias"},
+    return {"carrusel": [{"titulo": gancho, "texto": "Un error común que puede frenar tus llamadas"},
                          {"titulo": hero, "texto": sub},
                          {"titulo": servicios if isinstance(servicios, str) else ", ".join(servicios), "texto": "Diseño optimizado para captar clientes desde el celular"},
-                         {"titulo": boton, "texto": "Botón de llamada visible y carga en menos de 2 segundos"},
+                         {"titulo": boton, "texto": "Botón de llamada visible y carga rápida en el celular"},
                          {"titulo": cta, "texto": "@jr_webstudio"}],
-            "historias": [{"titulo": gancho, "texto": "Pierdes clientes por una web lenta"}, {"titulo": hero, "texto": sub}, {"titulo": cta, "texto": "@jr_webstudio"}],
-            "caption": f"{gancho}\n\n{cta}", "hashtags": "#paginaweb #negociolocal #jrwebstudio #audiometria"}
+            "historias": [{"titulo": gancho, "texto": "Una web lenta puede espantar clientes"}, {"titulo": hero, "texto": sub}, {"titulo": cta, "texto": "@jr_webstudio"}],
+            "caption": f"{gancho}\n\n{cta}", "hashtags": "#paginaweb #negociolocal #jrwebstudio"}
 
 
 def lamina(fondo, ancho, alto, titulo, texto, n, total, ultima, lang):
