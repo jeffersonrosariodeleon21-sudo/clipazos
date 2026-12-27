@@ -185,7 +185,73 @@
    "fecha": "2026-12-26",
    "estado": "nueva",
    "de": "Gemini"
+  },
+  {
+   "titulo": "ProspectoLocal; Bot",
+   "que": "Escanea cada día los datos abiertos de OpenStreetMap de New Jersey en busca de nuevos comercios sin sitio web y genera un mensaje de ntfy con enlace WhatsApp pre‑llenado para cada prospecto.",
+   "gana": "Obtiene una lista fresca de leads locales listos para contactar.",
+   "cuesta": "gratis (GitHub Actions + OSM API pública)",
+   "fuente": "Noticias de New Jersey sobre pequeñas empresas y datos abiertos de OpenStreetMap",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear un workflow de GitHub Actions que consulte la API Overpass de OSM filtrando \"amenity=shop\" creados en los últimos 7 días.",
+    "Para cada negocio, verificar con una petición HTTP si el campo website responde (código 200).",
+    "Construir un mensaje de ntfy con nombre, dirección y enlace",
+    "Publicar el mensaje en el canal ntfy de Jeff y en la Torre.",
+    "Agregar el registro a una hoja CSV en el repo para historial."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122717260",
+   "fecha": "2026-12-27",
+   "estado": "nueva",
+   "de": "Groq"
+  },
+  {
+   "titulo": "WebAuditSemanal; Negocio",
+   "que": "Ofrece a prospectos una auditoría web semanal usando Guardián de webs; el bot genera un PDF con métricas y recomendaciones y Jeff lo envía como propuesta de venta.",
+   "gana": "Crea una puerta de entrada de valor que puede convertirse en contrato de desarrollo.",
+   "cuesta": "requiere que Jeff revise y envíe el PDF, pero la generación es automática",
+   "fuente": "Idea de ofrecer auditorías gratuitas como gancho de venta",
+   "bot": "",
+   "tipo": "negocio",
+   "pasos": [
+    "Configurar Guardián de webs para que, al detectar una nueva URL, ejecute un script de auditoría (PageSpeed Insights gratuito).",
+    "Recopilar resultados (tiempo carga, SEO, móvil) y formatearlos en un documento Markdown.",
+    "Convertir el Markdown a PDF usando pandoc en el workflow.",
+    "Adjuntar el PDF a una notificación ntfy dirigida al prospecto con un mensaje de Jeff.",
+    "Registrar el envío en una hoja de cálculo para seguimiento."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122717261",
+   "fecha": "2026-12-27",
+   "estado": "nueva",
+   "de": "Groq"
+  },
+  {
+   "titulo": "OfertaFlash; Bot",
+   "que": "Genera cada lunes un código de descuento del 10 % válido 48 h, actualiza automáticamente el banner de la web de JR Web Studio vía GitHub Pages y envía un recordatorio ntfy a Jeff para compartirlo en Stories.",
+   "gana": "Aumenta la urgencia y potencial de conversión de los visitantes.",
+   "cuesta": "gratis (GitHub Actions + edición de HTML)",
+   "fuente": "Estrategia de descuentos rápidos usada por competidores y la facilidad de despliegue en GitHub Pages",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear un script que genere un código aleatorio y lo guarde en un archivo JSON del repo.",
+    "Modificar el HTML del sitio para leer ese JSON y mostrar el banner con el código y la cuenta regresiva.",
+    "Programar un workflow que ejecute el script cada lunes a las 09:00 h.",
+    "Enviar una notificación ntfy con el código y la URL del banner a Jeff.",
+    "Eliminar el código automáticamente después de 48 h con otro workflow."
+   ],
+   "dificultad": 1,
+   "nota": 6,
+   "id": "i26122717262",
+   "fecha": "2026-12-27",
+   "estado": "nueva",
+   "de": "Groq"
   }
  ],
- "dia": "2026-12-26"
+ "dia": "2026-12-27"
 }

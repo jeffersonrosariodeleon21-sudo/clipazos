@@ -73,7 +73,9 @@
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Incorporar nuevos sectores comerciales de alto valor por cliente (roofing, mudanzas y talleres de detallado) en las consultas de búsqueda de negocios sin sitio web",
    "estado": "confirmado",
-   "detalle": "Se agregaron categorías de alto valor comercial (roofing/techadores, empresas de mudanzas y talleres de auto detailing) a las consultas de OpenStreetMap y al mapeo de tipos de negocio con puntaje prioritario (5 puntos), para captar prospectos con mayor ticket promedio que tienen más solvencia para c (lo escribió Gemini/gemini-flash-latest; consejo 5/5 a favor)"
+   "detalle": "Se agregaron categorías de alto valor comercial (roofing/techadores, empresas de mudanzas y talleres de auto detailing) a las consultas de OpenStreetMap y al mapeo de tipos de negocio con puntaje prioritario (5 puntos), para captar prospectos con mayor ticket promedio que tienen más solvencia para c (lo escribió Gemini/gemini-flash-latest; consejo 5/5 a favor)",
+   "boleta": "faltan_datos",
+   "boleta_txt": "pocos datos (2 antes, 3 después)"
   },
   {
    "id": "26122220540",
@@ -82,7 +84,9 @@
    "bot": "Cazaclips",
    "que": "Actualizar los pesos de selección de streamers en streamers.json según el análisis reciente de Lentes",
    "estado": "confirmado",
-   "detalle": "Aumento el peso de selección de Westcol de 0.25 a 1.5 en streamers.json para priorizar a uno de los streamers con mayor potencial de viralidad en la comunidad hispana, maximizando las probabilidades de obtener más reproducciones y seguidores. (lo escribió Gemini/gemini-3.5-flash; consejo 4/4 a favor)"
+   "detalle": "Aumento el peso de selección de Westcol de 0.25 a 1.5 en streamers.json para priorizar a uno de los streamers con mayor potencial de viralidad en la comunidad hispana, maximizando las probabilidades de obtener más reproducciones y seguidores. (lo escribió Gemini/gemini-3.5-flash; consejo 4/4 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122223551",
@@ -91,7 +95,9 @@
    "bot": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
    "que": "Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos.",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)"
+   "detalle": "Lo escribió Aider: Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)",
+   "boleta": "faltan_datos",
+   "boleta_txt": "pocos datos (2 antes, 3 después)"
   },
   {
    "id": "26122317581",
@@ -398,23 +404,18 @@
    "archivos": [
     "cotizador/cotizador.py"
    ]
+  },
+  {
+   "id": "26122717263",
+   "t": "2026-12-27T17:26:39.920591+00:00",
+   "estado": "esperando",
+   "bot": "trading",
+   "que": "¿Apruebas usar los números reales de Trading Master (estrategia A: 5 cierres, +$43.93 en 21 días, saldo $10.043,6) en los videos de trading y en los reels de la guía como prueba real de que tus bots funcionan? Es todo verdad, pero muestra tu cuenta públicamente.",
+   "por_que": "Del informe: Trading Master es lo único que ya gana dinero (+$43.93 en 21 días) y la guía se vende a gente sin conocimientos técnicos; mostrar resultados reales puede disparar ventas de la guía sin inventar nada.",
+   "archivos": []
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-19 17:21",
-   "resumen": "Tus bots continúan operando con estabilidad en este fin de semana sin costes adicionales. En los videos de trading los ganchos tipo pregunta lograron 192 vistas frente a 0 de otros formatos, por lo que adaptaré el bot para priorizarlos. Además, pondré a Gemini a optimizar la estructura de guiones de Promotor para convertir mejor la audiencia en clientes de JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Configurar la selección predeterminada de ganchos en los videos de trading para priorizar el formato de pregunta.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Refinar los guiones automáticos y los llamados a la acción en los videos promocionales para enfocar la propuesta de valor según el rubro de negocio.\n⏸ No hice: Director (videos de trading): Ajustar la selección de ganchos para dar máxima prioridad al estilo pregunta y promesa en los guiones educativos → preguntar: el consejo cree que debes aprobarlo: El cambio altera la estrategia de selección de ganchos, limitando la variedad y potencialmente afectando métricas; requiere la aprobación de Jeff antes de implementarlo.; Elimina la lógica de A/B testing que aprende qué ganchos funcionan mejor, convirtiendo el bot en un experimento estático sin datos.; El cambio altera drásticamente la lógica de selección de ganchos, limitándola a solo 'pregunta' y 'promesa', lo que podría reducir la variedad y afectar el rendimiento del bot; necesita aprobación de Jeff antes de implementarse.",
-   "pensó": "Gemini/gemini-3.6-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-19 20:56",
    "resumen": "Tus bots continúan trabajando de manera estable este fin de semana sin costes de API. Detecté que el bot de noticias se quedó atascado consumiendo tiempo en GitHub Actions, por lo que apliqué un control de tiempo estricto para evitar bloqueos. Además, aprovecharé los ganchos tipo pregunta que han dado 192 vistas en los videos de trading para replicar ese éxito en la guía de Hotmart.\n✅ Mejoré: noticias: Agregar tiempo límite máximo y manejo de excepciones en la descarga de noticias para evitar ejecuciones colgadas.\n📌 Para ti: trading: Trading Master se encuentra seguro en tu PC con un saldo estable de $10,043.60 y 0 operaciones abiertas al cierre de mercado.\n⏸ No hice: Director (videos de trading): Configurar la selección predeterminada de ganchos en los videos de trading para priorizar el formato de pregunta. → preguntar: el consejo cree que debes aprobarlo: El cambio fuerza siempre el gancho 'pregunta', anulando la lógica A/B y podría romper la variedad o fallar si 'pregunta' no está en GANCHOS; requiere aprobación de Jeff antes de modificar la selección de contenido.; El cambio altera radicalmente la lógica de A/B testing del bot sin considerar estadísticas previas, rompe la función original si 'pregunta' no está en GANCHOS, y es un cambio grande que requiere aprobación.; El cambio altera drásticamente la lógica de selección de ganchos, anulando el A/B testing y podría romper el aprendizaje del bot; necesita aprobación de Jeff.; guia: Reestructurar las plantillas de guión e",
@@ -820,21 +821,33 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-27 12:26",
+   "resumen": "Hoy 27-dic, para la primera venta de JR Web Studio llevamos 36 prospectos, 16 contactados y 0 respuestas; voy a validar los contactos antes de enviar y rotar mensajes por idioma hasta tener 5 por idioma. Trading Master va bien: +$43.93 en 21 días, saldo $10.043,6.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 ProspectoLocal; Bot; WebAuditSemanal; Negocio; 🤖 OfertaFlash; Bot\n❓ Te pregunté: trading: ¿Apruebas usar los números reales de Trading Master (estrategia A: 5 cierres, +$43.93 en 21 días, saldo $10.043,6) en los videos de trading y en los reels de la guía como prueba real de que tus bots funcionan? Es todo verdad, pero muestra tu cuenta públicamente.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Antes de enviar cada mensaje, revisar que el teléfono tenga 10 dígitos con área de New Jersey y el email no esté vacío; los contactos malos se marcan para re-buscar en vez de enviar mensajes que nunca llegan. Además, rotar las variantes de mensaje por idioma hasta completar al menos 5 contactos por idioma antes de cambiar de variante.; Reciclador (carruseles e historias de JR Web Studio): Pedir a Gemini que reescriba los guiones de carruseles e historias de JR Web Studio con ganchos de negocios locales que pierden llamadas por no tener botón de llamada ni web rápida, en rubros como barberías, talleres y restaurantes, sin inventar clientes ni resultados.\n📌 Para ti: Promotor (videos de JR Web Studio): Grabar un video corto tú mismo,",
+   "pensó": "OpenRouter/prime-intellect/intellect-4:free",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798338946,
-  "reporte": "Al 26 de diciembre sumamos 36 negocios prospectados y 16 contactados para JR Web Studio con 0 respuestas todavía. Optimizamos la propuesta del cotizador y reforzamos los ganchos visuales de Promotor para conseguir la primera venta semanal.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada en 48 horas y un botón claro de aceptación rápida por WhatsApp, manteniendo total veracidad.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Refinar los guiones y ganchos en promotor/diario.py y promotor/video.py para mostrar el contraste directo entre perder clientes por no tener web vs captarlos de inmediato con botón de WhatsApp.\n📌 Para ti: Socio (clientes para JR Web Studio): Revisa si has recibido mensajes directos o llamadas de los 16 prospectos contactados para atenderlos al instante.\n👉 Te toca a ti (4): Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio; Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre; Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada"
+  "t": 1798392399,
+  "reporte": "Hoy 27-dic, para la primera venta de JR Web Studio llevamos 36 prospectos, 16 contactados y 0 respuestas; voy a validar los contactos antes de enviar y rotar mensajes por idioma hasta tener 5 por idioma. Trading Master va bien: +$43.93 en 21 días, saldo $10.043,6.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 ProspectoLocal; Bot; WebAuditSemanal; Negocio; 🤖 OfertaFlash; Bot\n❓ Te pregunté: trading: ¿Apruebas usar los números reales de Trading Master (estrategia A: 5 cierres, +$43.93 en 21 días, saldo $10.043,6) en los videos de trading y en los reels de la guía como prueba real de que tus bots funcionan? Es todo verdad, pero muestra tu cuenta públicamente.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Antes de enviar cada mensaje, revisar que el teléfono tenga 10 dígitos con área de New Jersey y el email no esté vacío; los contactos malos se marcan para re-buscar en vez de enviar mensajes que nunca llegan. Además, rotar las variantes de mensaje por idioma hasta completar al menos 5 contactos por idioma antes de cambiar de variante.; Reciclador (carruseles e historias de JR Web Studio): Pedir a Gemini que reescriba los guiones de carruseles e historias de JR Web Studio con ganchos de negocios locales que pierden llamadas por no tener botón de llamada ni web rápida, en rubros como barberías, talleres y restaurantes, sin inventar clientes ni resultados.\n📌 Para ti: Promotor (videos de JR Web Studio): Grabar un video corto tú mismo, en cámara, presentando JR Web Studio y ofreciendo la auditoría gratis de ficha comercial; los bots pueden preparar el guion y los subtítulos si lo pides.\n⏸ No hice: Cazaclips: Priorizar las plantillas de texto que ya ganaron: 'Esto solo le pasa a X en GTA 6 🔥 Comenta lo que piensas • Clips de GTA 6 todos los días 🎮 Síguenos' y el gancho de frase célebre entre comillas, para los streamers con mejor puntaje (IlloJuan 1.52, Vegetta777 1.5, AuronPlay 1.48) en las horas sugeridas 12, 15, 18 y 21. → próxima ronda (se me acabó el tiempo de esta)\n👉 Te toca a ti (5): Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre; Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada; ¿Apruebas usar los números reales de Trading Master (estrategia A: 5 cierres, +$43.93 en 2"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
-  "2026-12-26",
-  "2026-12-26",
-  "2026-12-26",
-  "2026-12-26"
+  "2026-12-27",
+  "2026-12-27"
  ],
  "ordenes_resultado": {
   "j1797708304784": {
