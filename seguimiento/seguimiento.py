@@ -32,6 +32,7 @@ CLIENTES = RAIZ / "estado" / "clientes.json"
 NY = ZoneInfo("America/New_York")
 TEMA = os.environ.get("NTFY_TOPIC", "").strip()
 DIAS = int(os.environ.get("DIAS", "3") or 3)
+DIAS_SEGUNDO_TOQUE = 5  # Segundo toque a los 5 días
 BOTON = re.compile(r"socio-(escribi|respondio|descartado|cotizar)\s+(\S+)(?:\s+(es|en))?")
 EVENTO = {"escribi": "contactado", "respondio": "respondio", "descartado": "descartado", "cotizar": "respondio"}
 
