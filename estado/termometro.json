@@ -1,16 +1,16 @@
 {
  "actualizado": "2026-12-27",
  "encontrados": 36,
- "contactados": 20,
+ "contactados": 26,
  "respondieron": 0,
  "compraron": 0,
  "descartados": 0,
- "pct_contacto": 56,
+ "pct_contacto": 72,
  "pct_respuesta": 0,
  "pct_compra": 0,
  "por_idioma": {
   "en": {
-   "contactados": 20,
+   "contactados": 26,
    "respondieron": 0,
    "compraron": 0,
    "pct_respuesta": 0
@@ -27,6 +27,6 @@
  "conversion_inmediata": [],
  "clasificacion": {
   "alta_prioridad": 0,
-  "media_prioridad": 20
+  "media_prioridad": 26
  }
 }
