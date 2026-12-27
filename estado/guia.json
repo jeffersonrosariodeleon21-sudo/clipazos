@@ -85,17 +85,28 @@
    "hora": 20,
    "modo": "si",
    "variante": "Automatiza tu vida con IA sin código",
-   "id": "6b2fff5a6a8dfd2bf752a9ac"
+   "id": "6b2fff5a6a8dfd2bf752a9ac",
+   "vistas": 0
+  },
+  {
+   "fecha": "2026-12-27",
+   "tema": "director",
+   "gancho": "prueba",
+   "gancho_texto": "Cómo creé mis bots con IA sin saber programar",
+   "hora": 16,
+   "modo": "si",
+   "variante": "Cómo creé mis bots con IA sin saber programar",
+   "id": "6b31567e099bea9d0323bc7d"
   }
  ],
  "ultimo": {
-  "fecha": "2026-12-26",
-  "tema": "miedo",
-  "gancho": "revelacion",
-  "gancho_texto": "Automatiza tu vida con IA sin código",
-  "hora": 20,
+  "fecha": "2026-12-27",
+  "tema": "director",
+  "gancho": "prueba",
+  "gancho_texto": "Cómo creé mis bots con IA sin saber programar",
+  "hora": 16,
   "modo": "si",
-  "variante": "Automatiza tu vida con IA sin código",
-  "id": "6b2fff5a6a8dfd2bf752a9ac"
+  "variante": "Cómo creé mis bots con IA sin saber programar",
+  "id": "6b31567e099bea9d0323bc7d"
  }
 }
