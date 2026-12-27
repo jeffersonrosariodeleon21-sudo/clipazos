@@ -50,12 +50,12 @@ def textos(h):
     tipo, nombre, hero, sub, boton, servicios = nicho[lang]
     idioma = "español latino" if lang == "es" else "American English"
     p = (f"Eres creador de contenido para el Instagram de una agencia que hace páginas web para negocios pequeños (JR Web Studio). "
-         f"Convierte este video exitoso en un CARRUSEL de 5 láminas y 3 HISTORIAS. Idioma: {idioma}. Tema: {tipo}. "
-         f"Gancho del video: {h.get('gancho')}. Servicios de ejemplo: {servicios}.\n"
+         f"Reescribe los guiones de carruseles e historias de JR Web Studio con ganchos de negocios locales que pierden llamadas por no tener botón de llamada ni web rápida, en rubros como barberías, talleres y restaurantes, sin inventar clientes ni resultados. "
+         f"Idioma: {idioma}. Tema: {tipo}. Gancho del video original: {h.get('gancho')}. Servicios de ejemplo: {servicios}.\n"
          'Devuelve SOLO JSON: {"carrusel":[{"titulo":"...","texto":"..."} x5],"historias":[{"titulo":"...","texto":"..."} x3],"caption":"...","hashtags":"#... (8 máx)"}.\n'
-         "Reglas: lámina 1 = el gancho (titulo máx 8 palabras, resalta 1-2 palabras con *asteriscos*); láminas 2-4 = un problema/beneficio cada una "
-         "(texto máx 18 palabras); lámina 5 = llamado a escribir por DM para un ejemplo GRATIS de su web. Historias: cortas, 1 idea cada una, la última con llamado a DM. "
-         "Sin promesas falsas, sin precios inventados." + P.sugerencias_virales("promotor"))
+         "Reglas: lámina 1 = el gancho de negocio local perdiendo llamadas (titulo máx 8 palabras, resalta 1-2 palabras con *asteriscos*); láminas 2-4 = un problema/beneficio cada una "
+         "(texto máx 18 palabras); lámina 5 = llamado a escribir por DM para una auditoría de su web. Historias: cortas, 1 idea cada una, la última con llamado a DM. "
+         "Sin promesas falsas, sin precios inventados, sin inventar clientes ni resultados." + P.sugerencias_virales("promotor"))
     try:
         j = json.loads(re.sub(r"^```(?:json)?|```$", "", (P.gemini(p) or "").strip()))
         if len(j["carrusel"]) >= 5 and len(j["historias"]) >= 3:
