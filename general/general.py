@@ -31,6 +31,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ideas  # noqa: E402  (turno de ideas, taller, boleta y meta)
+import bot_del_mes  # noqa: E402  (carrera del mes: premia al que más creció y ayuda al que va peor)
 
 RAIZ = Path(__file__).resolve().parent.parent
 ESTADO = RAIZ / "estado" / "general.json"
@@ -70,6 +71,7 @@ BOTS = {
     "Semanal (informe, claves y copia)": {"wf": "semanal.yml", "archivos": ["semanal/semanal.py"]},
     "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)": {"wf": "seguimiento.yml", "archivos": ["seguimiento/seguimiento.py", "cotizador/cotizador.py"]},
     "Guardián de webs (vigila que las webs de los clientes funcionen)": {"wf": "guardian.yml", "archivos": ["guardian/guardian.py"]},
+    "Resumen por voz (el General cuenta el día en 1 minuto de audio)": {"wf": "resumen_voz.yml", "archivos": ["resumen_voz/resumen_voz.py"]},
     "Plantillas de webs (solo cuando Jeff las pide; no las lances solo)": {"wf": "plantillas.yml", "archivos": ["plantillas/plantillas.py"]},
 }
 # Bots que no viven en este repositorio: el General los revisa y propone, pero no puede tocarlos
@@ -643,6 +645,11 @@ def encargar_a_gemini(d, estado):
         abiertos = []
     if any(i.get("title", "")[:60] == titulo[:60] for i in abiertos):
         return None
+    # Un bot no acumula encargos parecidos: si ya tiene uno parecido abierto (o 2 cualquiera), espera a que se hagan
+    del_bot = [i for i in abiertos if i.get("title", "").startswith(f"{d['bot']}:")]
+    if len(del_bot) >= 2 or any(parecidas(d["que"], i.get("title", "").split(":", 1)[-1]) for i in del_bot):
+        log("Gemini ya tiene trabajo abierto parecido para", d["bot"])
+        return None
     cuerpo = (f"**Trabajo que el General le encarga a Gemini (gratis)**\n\n"
               f"**Qué hacer:** {d['que']}\n\n**Por qué:** {d.get('por_que', '')}\n\n"
               + (f"**Archivos:** {', '.join(d.get('archivos') or [])}\n\n" if d.get("archivos") else "")
@@ -770,6 +777,13 @@ def informe(estado):
     abiertos = trabajos_claude_abiertos()
     if abiertos:
         partes.append("TRABAJOS QUE CLAUDE YA TIENE ABIERTOS (no los repitas):\n" + "\n".join(f"- {i['title']}" for i in abiertos))
+    try:
+        de_gemini = gh("issues?labels=gemini&state=open&per_page=30")
+    except Exception:
+        de_gemini = []
+    if de_gemini:
+        partes.append("TRABAJOS QUE GEMINI YA TIENE EN FILA (no los repitas ni con otras palabras; se hacen cuando hay cuota):\n"
+                      + "\n".join(f"- {i['title']}" for i in de_gemini))
     pend = [p for p in estado["pendientes"] if p.get("estado") == "esperando"]
     if pend:
         partes.append("PREGUNTAS QUE JEFF AÚN NO CONTESTA (no las repitas):\n" + "\n".join(f"- {p['que']}" for p in pend))
@@ -1177,6 +1191,19 @@ def main():
     # 3) Pensar
     VIVO.paso("📊 Revisando cómo van todos los bots (corridas, errores, vistas)", "revisar")
     texto = informe(estado)
+    # Bot del mes: quién va ganando y a quién darle más mejoras (si falla, el resto sigue igual)
+    try:
+        carrera, corona = bot_del_mes.calcular(estado, sys.modules[__name__], ideas)
+        extra = bot_del_mes.para_informe(carrera)
+        if extra:
+            texto += "\n\n" + extra
+        if not SOLO_INFORME:
+            bot_del_mes.guardar(carrera)
+            if corona:
+                avisar(corona, "Bot del mes")
+                VIVO.paso(corona[:220], "aviso")
+    except Exception as e:  # noqa
+        log(f"[aviso] bot del mes: {type(e).__name__} {e}")
     # Órdenes que Jeff le dio directo desde la Torre (chat con el General)
     try:
         ordenes = json.loads((RAIZ / "estado/ordenes_jeff.json").read_text()).get("ordenes", [])

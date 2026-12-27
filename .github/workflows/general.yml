@@ -110,8 +110,8 @@ jobs:
         run: |
           git config user.name "El General"
           git config user.email "clipazos-bot@users.noreply.github.com"
-          if [ -n "$(git status --porcelain estado/general.json estado/ideas.json)" ]; then
-            for f in estado/general.json estado/ideas.json; do [ -f "$f" ] && git add "$f"; done
+          if [ -n "$(git status --porcelain estado/general.json estado/ideas.json estado/bot_del_mes.json)" ]; then
+            for f in estado/general.json estado/ideas.json estado/bot_del_mes.json; do [ -f "$f" ] && git add "$f"; done
             git diff --cached --quiet || git commit -q -m "General: memoria del día"
           fi
           if [ -n "$(git log origin/main..HEAD --oneline)" ]; then
