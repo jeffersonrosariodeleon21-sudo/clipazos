@@ -54,7 +54,7 @@ def textos(h):
          f"Idioma: {idioma}. Tema: {tipo}. Gancho del video original: {h.get('gancho')}. Servicios de ejemplo: {servicios}.\n"
          'Devuelve SOLO JSON: {"carrusel":[{"titulo":"...","texto":"..."} x5],"historias":[{"titulo":"...","texto":"..."} x3],"caption":"...","hashtags":"#... (8 máx)"}.\n'
          "Reglas: lámina 1 = el gancho de negocio local perdiendo llamadas (titulo máx 8 palabras, resalta 1-2 palabras con *asteriscos*); láminas 2-4 = un problema/beneficio cada una "
-         "(texto máx 18 palabras); lámina 5 = llamado a escribir por DM para una auditoría de su web. Historias: cortas, 1 idea cada una, la última con llamado a DM. "
+         "(texto máx 18 palabras); lámina 5 = llamado a escribir por DM para una auditoría GRATIS de su web (nunca digas que tiene costo). Historias: cortas, 1 idea cada una, la última con llamado a DM. "
          "Sin promesas falsas, sin precios inventados, sin inventar clientes ni resultados." + P.sugerencias_virales("promotor"))
     try:
         j = json.loads(re.sub(r"^```(?:json)?|```$", "", (P.gemini(p) or "").strip()))
