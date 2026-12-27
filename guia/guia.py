@@ -68,21 +68,21 @@ TEMAS = {
 # Variante A/B para probar diferentes títulos y CTAs orientados a emprendedores
 VARIANTE_COPY = {
     "A": {"titulo": "Cómo creé mis bots con IA sin saber programar", "cta": "Comenta BOT y recibe la guía paso a paso"},
-    "B": {"titulo": "Cómo generar ingresos pasivos con bots de IA", "cta": "Comenta BOT para ver el caso de éxito"},
-    "C": {"titulo": "Automatiza tu negocio con IA sin saber programar", "cta": "Comenta BOT para la guía completa"},
+    "B": {"titulo": "Casos reales de automatización con IA sin código", "cta": "Comenta BOT para ver cómo lo hice"},
+    "C": {"titulo": "Automatiza tu negocio con IA sin escribir código", "cta": "Comenta BOT para la guía completa"},
 }
 GANCHOS = {
-    "pregunta": "una pregunta directa (ej. '¿Y si un bot hiciera tu trabajo repetitivo mientras duermes?')",
-    "afirmacion": "una afirmación fuerte sin pregunta (ej. 'No sé programar y tengo 10 bots trabajando por mí')",
-    "historia": "el inicio de una mini historia (ej. 'Una noche mi bot se cayó y el otro bot lo arregló')",
-    "secreto": "un secreto o revelación (ej. 'El truco que nadie cuenta para crear tus propios bots sin saber programar')",
-    "reto": "un reto directo al espectador (ej. 'Deja de hacer tareas repetitivas a mano y pon a la IA a trabajar')",
-    "curiosidad": "un dato curioso que genera intriga inmediata (ej. 'Nadie cree que creé este bot sin saber programar hasta que ven cómo lo hice')",
-    "urgencia": "un llamado a la acción temporal o enfoque de oportunidad (ej. 'El momento exacto para aprender a crear tus propios agentes de IA es ahora')",
-    "dolor": "tocar un problema cotidiano real (ej. '¿Cansado de pasar horas haciendo tareas manuales que la IA podría resolver en segundos?')",
-    "revelacion": "revelar un contraste impactante (ej. 'Pensé que necesitaba estudiar programación para tener un bot, y lo hice hablando con la IA')",
-    "prueba": "mostrar un resultado tangible sin rodeos (ej. 'Este bot corre solo todos los días y yo no muevo un solo dedo')",
-    "incredulidad": "romper una creencia limitante (ej. 'El mito de que necesitas saber programar para montar tus propios sistemas con inteligencia artificial')",
+    "pregunta": "una pregunta directa orientada a automatización práctica (ej. '¿Y si un bot atendiera tareas de tu negocio mientras duermes?')",
+    "afirmacion": "una afirmación contundente (ej. 'Creé 10 bots de automatización para mi negocio sin saber escribir código')",
+    "historia": "el inicio de una mini historia real de automatización (ej. 'Un bot automatizado revisa mis proyectos cada 6 horas')",
+    "secreto": "un secreto práctico sobre automatización no-code (ej. 'El método exacto para poner a la IA a trabajar en tu negocio')",
+    "reto": "un reto directo al emprendedor (ej. 'Deja de hacer tareas manuales repetitivas y automatízalas conversando con IA')",
+    "curiosidad": "un dato curioso de caso real (ej. 'Este bot publica clips y contenido todos los días de forma 100% automática')",
+    "urgencia": "un llamado de oportunidad sobre automatización (ej. 'Cualquier emprendedor hoy puede construir sus propias herramientas con IA')",
+    "dolor": "un dolor cotidiano de tiempo perdido (ej. '¿Pasas horas en tareas repetitivas que un bot de IA resolvería en segundos?')",
+    "revelacion": "demostrar la simplicidad sin programar (ej. 'No necesitas contratar desarrolladores ni saber programar para automatizar')",
+    "prueba": "mostrar un caso práctico de bot autónomo (ej. 'Tengo un bot que repara a otros bots si fallan, sin tocar nada')",
+    "incredulidad": "romper el mito del desarrollo tradicional (ej. 'El gran mito de que requieres años de ingeniería para crear bots autónomos')",
 }
 HORAS_PRUEBA = [11, 14, 16, 19, 20, 22]  # horas (New York) que prueba el horario inteligente; los minutos son :37
 HORA_BASE = 16
@@ -215,7 +215,7 @@ def guion(tema, gancho, est, variante=None):
             log("gemini:", str(e)[:150])
     # Guion de respaldo enfocado en automatización de negocio para emprendedores
     return {"gancho": "Cómo crear tu primer bot de negocio con IA",
-            "frases": ["Genera ingresos pasivos con IA sin programar", "Automatiza tu negocio hablando con la IA", "Cero código y listo para tus proyectos"],
+            "frases": ["Crea bots que trabajan por ti sin escribir código", "Automatiza tu negocio hablando con la IA", "Cero programación y listo para tus proyectos"],
             "cierre": "Comenta *BOT* para enviarte la guía paso a paso",
             "caption": f"Aprende a automatizar tu negocio sin saber programar. {GUION_FIJO} y te envío la guía paso a paso.",
             "hashtags": ["automatizacion", "negociosonline", "sinprogramar", "nocode", "emprendimiento", "inteligenciaartificial"]}
