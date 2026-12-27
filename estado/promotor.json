@@ -156,7 +156,7 @@
    "ab": "B",
    "hora": 17,
    "post_id": "6b2ecdde73b72b98a4d0d127",
-   "vistas": null
+   "vistas": 11.0
   },
   {
    "fecha": "2026-12-26",
@@ -170,23 +170,40 @@
    "hora": 20,
    "post_id": "6b3010f13b7750b7ea1f0404",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-27",
+   "nicho": "mudanzas",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Is your moving company *losing* clients?",
+   "voz": 1.0,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261227-1409/jrwebstudio-mudanzas-en-20261227.mp4",
+   "ab": null,
+   "hora": 19,
+   "post_id": "6b3162cbbecfa98201976dc4",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "es",
+ "ultimo_idioma": "en",
  "ab": {
   "A": {
    "videos": 3,
    "vistas": 6.7
   },
   "B": {
-   "videos": 2,
-   "vistas": 3.5
+   "videos": 3,
+   "vistas": 6.0
   }
  },
  "horas": {
   "12": {
    "videos": 3,
    "vistas": 6
+  },
+  "17": {
+   "videos": 2,
+   "vistas": 7
   }
  }
 }
