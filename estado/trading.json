@@ -3,11 +3,15 @@
   "Qué es el Stop Loss",
   "Mito de ganar siempre en trading"
  ],
- "ultimo_dia": "2026-12-26",
+ "ultimo_dia": "2026-12-27",
  "lentes": {
-  "fecha": "2026-12-26 13:22",
-  "videos": 9,
+  "fecha": "2026-12-27 13:36",
+  "videos": 10,
   "por_tipo": {
+   "serie": {
+    "videos": 5,
+    "vistas": 172
+   },
    "resumen": {
     "videos": 2,
     "vistas": 33
@@ -16,19 +20,15 @@
     "videos": 2,
     "vistas": 98
    },
-   "serie": {
-    "videos": 4,
-    "vistas": 189
-   },
    "mito": {
     "videos": 1,
     "vistas": 0
    }
   },
   "por_hora": {
+   "13": 207,
    "20": 33,
-   "15": 1,
-   "13": 224
+   "15": 1
   },
   "mejor": {
    "tipo": "serie",
@@ -37,6 +37,10 @@
    "fecha": "2026-12-20"
   },
   "por_gancho": {
+   "error": {
+    "videos": 3,
+    "vistas": 0
+   },
    "pregunta": {
     "videos": 3,
     "vistas": 172
@@ -48,10 +52,6 @@
    "promesa": {
     "videos": 2,
     "vistas": 103
-   },
-   "error": {
-    "videos": 2,
-    "vistas": 33
    }
   }
  },
@@ -135,15 +135,23 @@
    "titulo": "Temporalidades en trading: 1m, 1h y 1d",
    "gancho": "error",
    "hora": 13
+  },
+  {
+   "id": "6b315bdb7b4f623d928e5289",
+   "tipo": "serie",
+   "fecha": "2026-12-27",
+   "titulo": "Tendencias en Trading: Alcista, Bajista y Lateral",
+   "gancho": "promesa",
+   "hora": 13
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261226-1322/trading-serie-20261226.mp4",
-  "titulo": "Temporalidades en trading: 1m, 1h y 1d",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261227-1336/trading-serie-20261227.mp4",
+  "titulo": "Tendencias en Trading: Alcista, Bajista y Lateral",
   "tipo": "serie",
-  "fecha": "2026-12-26",
-  "sale": "2026-12-26T13:43:20.503231-05:00",
+  "fecha": "2026-12-27",
+  "sale": "2026-12-27T13:56:30.448621-05:00",
   "borrador": false
  },
- "serie_dia": 6
+ "serie_dia": 7
 }
