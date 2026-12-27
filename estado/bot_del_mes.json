@@ -1,0 +1,198 @@
+{
+ "mes": "2026-12",
+ "fecha": "2026-12-27",
+ "actualizado": 1798401226,
+ "tabla": [
+  {
+   "bot": "Promotor",
+   "nombre": "Promotor (videos de JR Web Studio)",
+   "puntos": 23.5,
+   "salud": 0.94,
+   "corridas": 17,
+   "crecimiento": 23.5,
+   "motivo": "salud 94% (16/17 corridas bien), subió 24% en 2 semanas"
+  },
+  {
+   "bot": "Centinela y Tuercas",
+   "nombre": "Centinela y Tuercas (vigilante)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 100,
+   "crecimiento": null,
+   "motivo": "salud 100% (100/100 corridas bien)"
+  },
+  {
+   "bot": "Radar",
+   "nombre": "Radar (noticias)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 56,
+   "crecimiento": null,
+   "motivo": "salud 100% (56/56 corridas bien)"
+  },
+  {
+   "bot": "Seguimiento y Cotizador",
+   "nombre": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 27,
+   "crecimiento": null,
+   "motivo": "salud 100% (27/27 corridas bien)"
+  },
+  {
+   "bot": "Mango",
+   "nombre": "Mango (Frutinovela)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 23,
+   "crecimiento": null,
+   "motivo": "salud 100% (23/23 corridas bien)"
+  },
+  {
+   "bot": "Guardián de webs",
+   "nombre": "Guardián de webs (vigila que las webs de los clientes funcionen)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 12,
+   "crecimiento": null,
+   "motivo": "salud 100% (12/12 corridas bien)"
+  },
+  {
+   "bot": "Tendencias del día",
+   "nombre": "Tendencias del día (temas y audios de moda)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 10,
+   "crecimiento": null,
+   "motivo": "salud 100% (10/10 corridas bien)"
+  },
+  {
+   "bot": "Detector de gastos",
+   "nombre": "Detector de gastos (avisa si un servicio cobra o llega al límite gratis)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 10,
+   "crecimiento": null,
+   "motivo": "salud 100% (10/10 corridas bien)"
+  },
+  {
+   "bot": "Lentes",
+   "nombre": "Lentes (analista de Cazaclips)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 6,
+   "crecimiento": null,
+   "motivo": "salud 100% (6/6 corridas bien)"
+  },
+  {
+   "bot": "Reciclador",
+   "nombre": "Reciclador (carruseles e historias de JR Web Studio)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 3,
+   "crecimiento": null,
+   "motivo": "salud 100% (3/3 corridas bien)"
+  },
+  {
+   "bot": "Calendario de contenido",
+   "nombre": "Calendario de contenido (plan semanal de todas las cuentas)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 3,
+   "crecimiento": null,
+   "motivo": "salud 100% (3/3 corridas bien)"
+  },
+  {
+   "bot": "Fábrica de libros",
+   "nombre": "Fábrica de libros (libros para Amazon KDP cada semana)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 3,
+   "crecimiento": null,
+   "motivo": "salud 100% (3/3 corridas bien)"
+  },
+  {
+   "bot": "Copiador de virales",
+   "nombre": "Copiador de virales (tendencias de TikTok/Instagram)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 2,
+   "crecimiento": null,
+   "motivo": "salud 100% (2/2 corridas bien)"
+  },
+  {
+   "bot": "Resumen por voz",
+   "nombre": "Resumen por voz (el General cuenta el día en 1 minuto de audio)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 1,
+   "crecimiento": null,
+   "motivo": "salud 100% (1/1 corridas bien)"
+  },
+  {
+   "bot": "Director",
+   "nombre": "Director (videos de trading)",
+   "puntos": 0.0,
+   "salud": 0.88,
+   "corridas": 17,
+   "crecimiento": null,
+   "motivo": "salud 88% (15/17 corridas bien)"
+  },
+  {
+   "bot": "Cazaclips",
+   "nombre": "Cazaclips",
+   "puntos": -1.6,
+   "salud": 0.97,
+   "corridas": 31,
+   "crecimiento": null,
+   "motivo": "salud 97% (30/31 corridas bien)"
+  },
+  {
+   "bot": "Investigador de KDP",
+   "nombre": "Investigador de KDP (temas de libros con demanda para la Fábrica)",
+   "puntos": -40.0,
+   "salud": 0.75,
+   "corridas": 4,
+   "crecimiento": null,
+   "motivo": "salud 75% (3/4 corridas bien)"
+  },
+  {
+   "bot": "Socio",
+   "nombre": "Socio (clientes para JR Web Studio)",
+   "puntos": -42.1,
+   "salud": 1.0,
+   "corridas": 9,
+   "crecimiento": -42.1,
+   "motivo": "salud 100% (9/9 corridas bien), bajó 42% en 2 semanas"
+  },
+  {
+   "bot": "Vendedor de la guía",
+   "nombre": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
+   "puntos": -99.2,
+   "salud": 1.0,
+   "corridas": 10,
+   "crecimiento": -99.2,
+   "motivo": "salud 100% (10/10 corridas bien), bajó 99% en 2 semanas"
+  }
+ ],
+ "ganador": {
+  "bot": "Promotor",
+  "nombre": "Promotor (videos de JR Web Studio)",
+  "puntos": 23.5,
+  "salud": 0.94,
+  "corridas": 17,
+  "crecimiento": 23.5,
+  "motivo": "salud 94% (16/17 corridas bien), subió 24% en 2 semanas"
+ },
+ "peor": {
+  "bot": "Vendedor de la guía",
+  "nombre": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
+  "puntos": -99.2,
+  "salud": 1.0,
+  "corridas": 10,
+  "crecimiento": -99.2,
+  "motivo": "salud 100% (10/10 corridas bien), bajó 99% en 2 semanas"
+ },
+ "_explica": "Carrera de bots del mes. puntos = crecimiento % (2 semanas) + 20 por mejora que ayudó - 20 por mejora que bajó + 50 x mejora de salud - 40 si falla mucho.",
+ "historial": []
+}

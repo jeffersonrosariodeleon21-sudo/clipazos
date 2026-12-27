@@ -97,7 +97,7 @@
    "estado": "confirmado",
    "detalle": "Lo escribió Aider: Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)",
    "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (2 antes, 3 después)"
+   "boleta_txt": "pocos datos (2 antes, 4 después)"
   },
   {
    "id": "26122317581",
@@ -195,7 +195,7 @@
    "fecha": "2026-12-26",
    "bot": "Promotor (videos de JR Web Studio)",
    "que": "Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)"
   },
   {
@@ -215,6 +215,33 @@
    "que": "Reforzar los textos de apertura y llamadas a la acción en guia/guia.py orientados a emprendedores que buscan monetizar automatizaciones sin saber programar.",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Reforzar los textos de apertura y llamadas a la acción en guia/guia.py orientados a emprendedores que buscan monetizar automatizaciones sin saber programar. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
+  },
+  {
+   "id": "26122719530",
+   "t": "2026-12-27T19:53:28.801340+00:00",
+   "fecha": "2026-12-27",
+   "bot": "Socio (clientes para JR Web Studio)",
+   "que": "Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
+  },
+  {
+   "id": "26122719532",
+   "t": "2026-12-27T19:53:28.801340+00:00",
+   "fecha": "2026-12-27",
+   "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
+   "que": "Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa (lo escribió Aider/openai/glm-4.7-flash; consejo 3/5 a favor)"
+  },
+  {
+   "id": "26122719534",
+   "t": "2026-12-27T19:53:28.801340+00:00",
+   "fecha": "2026-12-27",
+   "bot": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
+   "que": "Optimizar los ganchos iniciales y llamadas a la acción en los guiones de reels para destacar ejemplos prácticos de automatización sin programar.",
+   "estado": "hecho",
+   "detalle": "Se optimizaron los ganchos iniciales, las variantes A/B y el guion de respaldo en el bot de la guía (guia/guia.py) para enfocar las llamadas a la acción en casos prácticos de automatización de negocio sin programar, y se eliminó el término prohibido 'ingresos pasivos' que causaba el descarte de guio (lo escribió Gemini/gemini-3.6-flash; consejo 3/3 a favor)"
   }
  ],
  "pendientes": [
@@ -364,7 +391,7 @@
   {
    "id": "26122517511",
    "t": "2026-12-25T17:51:58.013803+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso",
    "por_que": "el consejo cree que debes aprobarlo: El nuevo código usa canvas y letter sin importarlos y sin asegurar que la librería reportlab esté disponible, lo que podría romper el bot; necesita aprobación y posible ajuste de dependencias.; Cambia la estrategia de ventas (copywriting) del bot, lo cual es una decisión estratégica que requiere aprobación de Jeff.",
@@ -375,7 +402,7 @@
   {
    "id": "26122520391",
    "t": "2026-12-25T20:39:54.753503+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio mecánico) que pierden clientes por no tener botón de llamada directo en web",
    "por_que": "el consejo cree que debes aprobarlo: El cambio mejora la priorización de servicios urgentes, pero podría romper el bot si no se importa 're' o si otras partes del código no manejan el nuevo campo 'urgente' y la columna añadida en DATOS.",
@@ -386,7 +413,7 @@
   {
    "id": "26122619290",
    "t": "2026-12-26T19:29:35.979115+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa",
    "por_que": "el consejo cree que debes aprobarlo: Falta la lógica para invocar la función y verificar los 5 días en el bucle principal.",
@@ -397,7 +424,7 @@
   {
    "id": "26122702350",
    "t": "2026-12-27T02:35:46.063940+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada en 48 horas y un botón claro de aceptación rápida por WhatsApp, manteniendo total veracidad.",
    "por_que": "el consejo cree que debes aprobarlo: Falta importar 're' y los cambios de layout son muy específicos; podrían causar que el PDF se corte o se superponga si la longitud del texto varía.",
@@ -408,7 +435,7 @@
   {
    "id": "26122717263",
    "t": "2026-12-27T17:26:39.920591+00:00",
-   "estado": "esperando",
+   "estado": "rechazado",
    "bot": "trading",
    "que": "¿Apruebas usar los números reales de Trading Master (estrategia A: 5 cierres, +$43.93 en 21 días, saldo $10.043,6) en los videos de trading y en los reels de la guía como prueba real de que tus bots funcionan? Es todo verdad, pero muestra tu cuenta públicamente.",
    "por_que": "Del informe: Trading Master es lo único que ya gana dinero (+$43.93 en 21 días) y la guía se vende a gente sin conocimientos técnicos; mostrar resultados reales puede disparar ventas de la guía sin inventar nada.",
@@ -416,20 +443,6 @@
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-19 20:56",
-   "resumen": "Tus bots continúan trabajando de manera estable este fin de semana sin costes de API. Detecté que el bot de noticias se quedó atascado consumiendo tiempo en GitHub Actions, por lo que apliqué un control de tiempo estricto para evitar bloqueos. Además, aprovecharé los ganchos tipo pregunta que han dado 192 vistas en los videos de trading para replicar ese éxito en la guía de Hotmart.\n✅ Mejoré: noticias: Agregar tiempo límite máximo y manejo de excepciones en la descarga de noticias para evitar ejecuciones colgadas.\n📌 Para ti: trading: Trading Master se encuentra seguro en tu PC con un saldo estable de $10,043.60 y 0 operaciones abiertas al cierre de mercado.\n⏸ No hice: Director (videos de trading): Configurar la selección predeterminada de ganchos en los videos de trading para priorizar el formato de pregunta. → preguntar: el consejo cree que debes aprobarlo: El cambio fuerza siempre el gancho 'pregunta', anulando la lógica A/B y podría romper la variedad o fallar si 'pregunta' no está en GANCHOS; requiere aprobación de Jeff antes de modificar la selección de contenido.; El cambio altera radicalmente la lógica de A/B testing del bot sin considerar estadísticas previas, rompe la función original si 'pregunta' no está en GANCHOS, y es un cambio grande que requiere aprobación.; El cambio altera drásticamente la lógica de selección de ganchos, anulando el A/B testing y podría romper el aprendizaje del bot; necesita aprobación de Jeff.; guia: Reestructurar las plantillas de guión e",
-   "pensó": "Gemini/gemini-3.6-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-20 11:14",
    "resumen": "Tus bots siguen funcionando de forma estable y Trading Master mantiene su saldo en $10,043.60. Ajusté los videos de trading para priorizar ganchos tipo pregunta que atraen 192 vistas frente a 0 de otros formatos, y puse a Gemini a ampliar la búsqueda de clientes locales para JR Web Studio.\n❓ Te pregunté: Director (videos de trading): Priorizar el formato de gancho tipo pregunta y reducir ganchos tipo error en la generación del guion diario\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Agregar nuevos rubros de alta demanda en New Jersey (techistas, jardinería, remodelación) y afinar los filtros de detección\n📌 Para ti: Socio (clientes para JR Web Studio): Tienes 3 negocios locales sin página web listos en la lista para que les envíes un mensaje breve por WhatsApp o Instagram",
@@ -835,17 +848,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-27 14:53",
+   "resumen": "Al 27 de diciembre mantenemos 36 prospectos para JR Web Studio pero aún ninguna respuesta, por lo que nos enfocamos en acelerar la conversión para la primera venta de la semana. Además, reforzamos el bot de la Guía por ser el de menor rendimiento en las últimas dos semanas.\n✅ Mejoré: Socio (clientes para JR Web Studio): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso; Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Optimizar los ganchos iniciales y llamadas a la acción en los guiones de reels para destacar ejemplos prácticos de automatización sin programar.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Rediseñar el flujo de propuesta rápida y plantillas de seguimiento para incluir una llamada de diagnóstico gratuita de 5 minutos.\n⏸ No hice: Socio (clientes para JR Web Studio): Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio mecánico) que pierden clientes por no tener botón de llamada directo en web → mañana (ese bot ya cambió hoy; primero hay que medir); Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ajustar la plantilla del presupuesto en cotizador.py para de",
+   "pensó": "Gemini/gemini-3.5-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798392399,
-  "reporte": "Hoy 27-dic, para la primera venta de JR Web Studio llevamos 36 prospectos, 16 contactados y 0 respuestas; voy a validar los contactos antes de enviar y rotar mensajes por idioma hasta tener 5 por idioma. Trading Master va bien: +$43.93 en 21 días, saldo $10.043,6.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 ProspectoLocal; Bot; WebAuditSemanal; Negocio; 🤖 OfertaFlash; Bot\n❓ Te pregunté: trading: ¿Apruebas usar los números reales de Trading Master (estrategia A: 5 cierres, +$43.93 en 21 días, saldo $10.043,6) en los videos de trading y en los reels de la guía como prueba real de que tus bots funcionan? Es todo verdad, pero muestra tu cuenta públicamente.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Antes de enviar cada mensaje, revisar que el teléfono tenga 10 dígitos con área de New Jersey y el email no esté vacío; los contactos malos se marcan para re-buscar en vez de enviar mensajes que nunca llegan. Además, rotar las variantes de mensaje por idioma hasta completar al menos 5 contactos por idioma antes de cambiar de variante.; Reciclador (carruseles e historias de JR Web Studio): Pedir a Gemini que reescriba los guiones de carruseles e historias de JR Web Studio con ganchos de negocios locales que pierden llamadas por no tener botón de llamada ni web rápida, en rubros como barberías, talleres y restaurantes, sin inventar clientes ni resultados.\n📌 Para ti: Promotor (videos de JR Web Studio): Grabar un video corto tú mismo, en cámara, presentando JR Web Studio y ofreciendo la auditoría gratis de ficha comercial; los bots pueden preparar el guion y los subtítulos si lo pides.\n⏸ No hice: Cazaclips: Priorizar las plantillas de texto que ya ganaron: 'Esto solo le pasa a X en GTA 6 🔥 Comenta lo que piensas • Clips de GTA 6 todos los días 🎮 Síguenos' y el gancho de frase célebre entre comillas, para los streamers con mejor puntaje (IlloJuan 1.52, Vegetta777 1.5, AuronPlay 1.48) en las horas sugeridas 12, 15, 18 y 21. → próxima ronda (se me acabó el tiempo de esta)\n👉 Te toca a ti (5): Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta pre; Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada; ¿Apruebas usar los números reales de Trading Master (estrategia A: 5 cierres, +$43.93 en 2"
+  "t": 1798401208,
+  "reporte": "Al 27 de diciembre mantenemos 36 prospectos para JR Web Studio pero aún ninguna respuesta, por lo que nos enfocamos en acelerar la conversión para la primera venta de la semana. Además, reforzamos el bot de la Guía por ser el de menor rendimiento en las últimas dos semanas.\n✅ Mejoré: Socio (clientes para JR Web Studio): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso; Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Optimizar los ganchos iniciales y llamadas a la acción en los guiones de reels para destacar ejemplos prácticos de automatización sin programar.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Rediseñar el flujo de propuesta rápida y plantillas de seguimiento para incluir una llamada de diagnóstico gratuita de 5 minutos.\n⏸ No hice: Socio (clientes para JR Web Studio): Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio mecánico) que pierden clientes por no tener botón de llamada directo en web → mañana (ese bot ya cambió hoy; primero hay que medir); Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ajustar la plantilla del presupuesto en cotizador.py para destacar una entrega garantizada en 48 horas y un botón claro de aceptación rápida por WhatsApp, manteniendo total veracidad. → mañana (ese bot ya cambió hoy; primero hay que medir); Reciclador (carruseles e historias de JR Web Studio): Actualizar las plantillas de carruseles e historias para enfatizar los 3 errores críticos que hacen perder clientes a negocios locales sin web. → próxima ronda (se me acabó el tiempo de esta)"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-27",
   "2026-12-27",
   "2026-12-27"
  ],
@@ -861,6 +889,12 @@
    "bot": "Director (videos de trading)",
    "que": "Priorizar a la fuerza el gancho tipo pregunta/promesa en los guiones de trading",
    "motivo": "Claude lo revisó: hay solo 1 video por gancho. El bot ya elige solo el mejor gancho (por promedio) cuando cada uno tiene 3 videos. No forzar."
+  },
+  {
+   "fecha": "2026-12-27",
+   "bot": "trading",
+   "que": "¿Apruebas usar los números reales de Trading Master (estrategia A: 5 cierres, +$43.93 en 21 días, saldo $10.043,6) en los videos de trading y en los reels de la guía como prueba real de que tus bots funcionan? Es todo verdad, pero muestra tu cuenta públicamente.",
+   "motivo": "Jeff dijo que no"
   }
  ],
  "encargos": [
