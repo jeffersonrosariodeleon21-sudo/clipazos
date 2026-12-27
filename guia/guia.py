@@ -67,9 +67,9 @@ TEMAS = {
 }
 # Variante A/B para probar diferentes títulos y CTAs orientados a emprendedores
 VARIANTE_COPY = {
-    "A": {"titulo": "Cómo creé mis bots con IA sin saber programar", "cta": "Comenta BOT y recibe la guía paso a paso"},
-    "B": {"titulo": "Casos reales de automatización con IA sin código", "cta": "Comenta BOT para ver cómo lo hice"},
-    "C": {"titulo": "Automatiza tu negocio con IA sin escribir código", "cta": "Comenta BOT para la guía completa"},
+    "A": {"titulo": "Cómo creé mis bots con IA sin saber programar", "cta": "Comenta *BOT* y recibe la guía para ahorrar tiempo con IA"},
+    "B": {"titulo": "Casos reales de automatización con IA sin código", "cta": "Comenta *BOT* para ver cómo lo hice"},
+    "C": {"titulo": "Automatiza tu negocio con IA sin escribir código", "cta": "Comenta *BOT* para la guía completa"},
 }
 GANCHOS = {
     "pregunta": "una pregunta directa orientada a automatización práctica (ej. '¿Y si un bot atendiera tareas de tu negocio mientras duermes?')",
@@ -193,7 +193,7 @@ def guion(tema, gancho, est, variante=None):
          f"TEMA de hoy: {TEMAS[tema]}.\nGANCHO: empieza con {GANCHOS[gancho]}.\n"
          'Devuelve SOLO JSON: {"gancho":"frase gancho de alto impacto (máx 10 palabras, resalta 1-2 palabras clave con *asteriscos*)",'
          '"frases":["3 a 5 frases cortas (máx 12 palabras cada una) que muestran lo accesible de automatizar procesos de negocio con IA sin programar"],'
-         f'"cierre":"llamado a la acción claro y persuasivo para comentar {GUION_FIJO.upper()} y recibir la guía paso a paso",'
+         f'"cierre":"llamado a la acción claro y persuasivo para comentar {GUION_FIJO.upper()} y recibir la guía para ahorrar tiempo con IA",'
          f'"caption":"texto persuasivo del post (máx 200 caracteres) enfocado en automatización de negocio para emprendedores, incluyendo \'{GUION_FIJO}\'",'
          '"hashtags":["6 hashtags de alta búsqueda sin # sobre automatizacion, negociosonline, nocode, emprendimiento, bots, ia"]}\n'
          "REGLAS: historias reales y generales, sin mostrar código. NO inventes ganancias, cifras de dinero ni promesas de dinero. "
@@ -216,8 +216,8 @@ def guion(tema, gancho, est, variante=None):
     # Guion de respaldo enfocado en automatización de negocio para emprendedores
     return {"gancho": "Cómo crear tu primer bot de negocio con IA",
             "frases": ["Crea bots que trabajan por ti sin escribir código", "Automatiza tu negocio hablando con la IA", "Cero programación y listo para tus proyectos"],
-            "cierre": "Comenta *BOT* para enviarte la guía paso a paso",
-            "caption": f"Aprende a automatizar tu negocio sin saber programar. {GUION_FIJO} y te envío la guía paso a paso.",
+            "cierre": "Comenta *BOT* para recibir la guía y ahorrar tiempo con IA",
+            "caption": f"Aprende a automatizar tu negocio sin saber programar. {GUION_FIJO} y te envío la guía para ahorrar tiempo con IA.",
             "hashtags": ["automatizacion", "negociosonline", "sinprogramar", "nocode", "emprendimiento", "inteligenciaartificial"]}
 
 
