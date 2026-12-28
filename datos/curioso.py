@@ -126,19 +126,22 @@ def _fotos(sitio, **p):
 
 
 def fotos(arts):
-    vistas, out = set(), []
+    vistas, por = set(), []
     for titulo, _, en in arts:
         grupo = _fotos("es.wikipedia.org", generator="images", titles=titulo, gimlimit=50)
         if en:
             grupo += _fotos("en.wikipedia.org", generator="images", titles=en, gimlimit=50)
         for q in dict.fromkeys((f'"{en or titulo}"', re.sub(r"[^\w ]", " ", en or titulo))):
             grupo += _fotos("commons.wikimedia.org", generator="search", gsrnamespace=6, gsrlimit=30, gsrsearch=f"{q} filetype:bitmap")
-        n = 0
+        n, out = 0, []
         for f in grupo:
             if f["nombre"].lower().replace("_", " ") not in vistas and n < 16:
                 vistas.add(f["nombre"].lower().replace("_", " "))
                 out.append(f)
                 n += 1
+        por.append(out)
+    # intercaladas: así hay fotos de TODOS los artículos aunque se corte la lista
+    out = [g[i] for i in range(16) for g in por if i < len(g)]
     log(f"   fotos libres: {len(out)}")
     return out
 
@@ -225,6 +228,7 @@ Reglas del guion:
 - "fotos": 1 o 2 números de fotos que de verdad muestren lo que se dice, según su descripción. No pongas una foto de una
   persona, lugar u objeto distinto al que nombras. Usa al menos 5 fotos distintas si las hay y no repitas la misma en
   escenas seguidas.
+- Si el tema compara varias cosas, muestra fotos de cada una; cuando nombres algo que tiene foto, usa esa foto.
 - "grande" solo en 2 a 4 escenas (máx. 12 letras), y tiene que ser algo que se dice en esa escena.
 - Nada de detalles sangrientos. Los años y números, en cifras."""
 
@@ -242,6 +246,7 @@ def revisar(g, n_fotos):
         raise ValueError("la escena 1 no puede empezar con saludo ni con '¿sabías que?'")
     usadas = set()
     for e in esc:
+        e["texto"] = re.sub(r"\b(a|d)\.\s?C\.?", lambda m: ("antes" if m[1] == "a" else "después") + " de Cristo", e.get("texto") or "")
         if not e.get("texto") or len(e["texto"].split()) > 32:
             raise ValueError("texto vacío o muy largo")
         e["fotos"] = [int(x) for x in (e.get("fotos") or []) if str(x).isdigit() and int(x) < n_fotos][:2]
@@ -289,6 +294,8 @@ def hacer_guion(tema):
     else:
         raise T.SinDatos("Gemini no logró un guion con todos los datos respaldados")
     g["articulos"] = [t for t, _, _ in arts]
+    for e in g["escenas"]:
+        log(f"   · {e['texto']} {e['fotos']}")
     carpeta = SALIDA / "fotos"
     carpeta.mkdir(parents=True, exist_ok=True)
     rutas = {}
