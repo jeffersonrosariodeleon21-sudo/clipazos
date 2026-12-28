@@ -179,6 +179,41 @@
    "nombre": "Budico Corp",
    "estado": "propuesto",
    "fecha": "2026-12-25"
+  },
+  "n10060094791": {
+   "nombre": "S Dental & Specialties",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-28"
+  },
+  "n10172379134": {
+   "nombre": "Mande Auto Repair",
+   "estado": "propuesto",
+   "fecha": "2026-12-28"
+  },
+  "n10245927797": {
+   "nombre": "Tequila Nails by Cristy",
+   "estado": "propuesto",
+   "fecha": "2026-12-28"
+  },
+  "n10245969542": {
+   "nombre": "Celly's Nail Place",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-28"
+  },
+  "n10245969548": {
+   "nombre": "Adry's Beauty Center",
+   "estado": "dudoso",
+   "fecha": "2026-12-28"
+  },
+  "n10248180181": {
+   "nombre": "El Patron",
+   "estado": "propuesto",
+   "fecha": "2026-12-28"
+  },
+  "n10248394353": {
+   "nombre": "The Factory",
+   "estado": "propuesto",
+   "fecha": "2026-12-28"
   }
  },
  "dias": [
@@ -211,6 +246,11 @@
    "fecha": "2026-12-25",
    "propuestos": 4,
    "posibles_restantes": 5078
+  },
+  {
+   "fecha": "2026-12-28",
+   "propuestos": 4,
+   "posibles_restantes": 5070
   }
  ]
 }
