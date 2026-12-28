@@ -9,7 +9,7 @@ import re
 import sys
 
 # Bots que publican, escriben mensajes o hacen documentos y páginas a nombre de Jeff
-PUBLICAN = re.compile(r"^(guia|promotor|reciclador|frutinovela|trading|noticias|radar_noticias|comentarios_responder|socio|"
+PUBLICAN = re.compile(r"^(datos|guia|promotor|reciclador|frutinovela|trading|noticias|radar_noticias|comentarios_responder|socio|"
                       r"seguimiento|cotizador|plantillas|libros|clientes|campanas)/|^(clipazos|publicar|campana)\.py$")
 # Una frase: comillas (o texto suelto dentro de un texto de varias líneas) con 3 palabras seguidas o más
 PALABRAS = re.compile(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ¿¡]{2,}[,.:;*]?(\s+[\w*#'¿¡ÁÉÍÓÚÜÑáéíóúüñ]+[,.:;!?*]*){2,}")
