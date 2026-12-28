@@ -106,7 +106,9 @@
    "bot": "Promotor (videos de JR Web Studio)",
    "que": "Alinear los temas de video de JR Web Studio con los rubros comerciales de alto ticket agregados en Socio",
    "estado": "confirmado",
-   "detalle": "Se agregaron dos nuevos nichos de alto ticket a NICHOS en promotor/diario.py: 'mudanzas' y 'remodelacion'. Esto alinea los videos generados para Instagram con los negocios de servicios locales detectados por el bot Socio. (lo escribió Gemini/gemini-flash-latest; consejo 4/5 a favor)"
+   "detalle": "Se agregaron dos nuevos nichos de alto ticket a NICHOS en promotor/diario.py: 'mudanzas' y 'remodelacion'. Esto alinea los videos generados para Instagram con los negocios de servicios locales detectados por el bot Socio. (lo escribió Gemini/gemini-flash-latest; consejo 4/5 a favor)",
+   "boleta": "faltan_datos",
+   "boleta_txt": "pocos datos (4 antes, 2 después)"
   },
   {
    "id": "26122320471",
@@ -115,7 +117,9 @@
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Incorporar argumentos de rentabilidad específicos para roofing, mudanzas y talleres de detallado en la generación de presupuestos en PDF.",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Incorporar argumentos de rentabilidad específicos para roofing, mudanzas y talleres de detallado en la generación de presupuestos en PDF. (lo escribió Aider/openai/glm-4.7-flash; consejo 3/5 a favor)"
+   "detalle": "Lo escribió Aider: Incorporar argumentos de rentabilidad específicos para roofing, mudanzas y talleres de detallado en la generación de presupuestos en PDF. (lo escribió Aider/openai/glm-4.7-flash; consejo 3/5 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122403160",
@@ -124,7 +128,9 @@
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio (lo escribió Aider/openai/glm-4.7-flash; consejo 4/5 a favor)"
+   "detalle": "Lo escribió Aider: Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio (lo escribió Aider/openai/glm-4.7-flash; consejo 4/5 a favor)",
+   "boleta": "faltan_datos",
+   "boleta_txt": "pocos datos (3 antes, 2 después)"
   },
   {
    "id": "26122422020",
@@ -460,23 +466,20 @@
    "archivos": [
     "reciclador/reciclador.py"
    ]
+  },
+  {
+   "id": "26122821351",
+   "t": "2026-12-28T21:35:28.865248+00:00",
+   "estado": "esperando",
+   "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
+   "que": "Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar la entrega rápida y sin tecnicismos",
+   "por_que": "el consejo cree que debes aprobarlo: Es un cambio de copywriting estratégico que afecta la venta directa; aunque técnicamente seguro, Jeff debería aprobar los nuevos textos para asegurar que alineen con su estrategia actual de ventas.",
+   "archivos": [
+    "cotizador/cotizador.py"
+   ]
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-20 17:35",
-   "resumen": "Tus bots operan con estabilidad en GitHub Actions y la cuenta de trading en tu PC mantiene su saldo seguro en $10,043.60 sin posiciones abiertas. Optimicé las ponderaciones de streamers en Cazaclips para darle más relevancia a los creadores con mejor rendimiento como IlloJuan y Vegetta777, y puse a Gemini a ampliar la prospección de clientes locales para JR Web Studio.\n❓ Te pregunté: Cazaclips: Ajustar las ponderaciones en streamers.json para priorizar a IlloJuan (puntaje 1.52) y Vegetta777 (1.50), reduciendo la frecuencia de Jynxzi (0.60) y Westcol (0.24).\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Ampliar los criterios de búsqueda en el detector de negocios locales para incluir clínicas dentales y talleres mecánicos sin sitio web responsivo.\n📌 Para ti: Trading Master: Informar a Jeff que Trading Master se encuentra en pausa de fin de semana con saldo constante en $10,043.60 y cero riesgo activo.",
-   "pensó": "Gemini/gemini-3.6-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-20 21:07",
    "resumen": "Tus bots en GitHub Actions siguen operando según lo programado, pero la PC con MetaTrader (Trading Master) lleva 6 horas sin enviar latido. Apliqué una mejora en Socio para reforzar la búsqueda de clientes y le encargué a Gemini ampliar los rubros de negocios locales para JR Web Studio.\n✅ Mejoré: Socio (clientes para JR Web Studio): Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir los nichos de búsqueda de negocios locales (gimnasios, clínicas dentales, talleres mecánicos y jardinería) para multiplicar los prospectos sin sitio web.\n📌 Para ti: Trading Master: Avisar a Jeff que su PC o MetaTrader parecen apagados o sin conexión a internet.",
@@ -882,22 +885,33 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-28 16:35",
+   "resumen": "Al 28 de diciembre, llevamos 26 negocios contactados para JR Web Studio sin respuesta para lograr la primera venta, mientras Trading Master lleva 6 horas sin latido en tu PC. He simplificado los entregables en el cotizador y asigné a Gemini reactivar el bot de la guía y el seguimiento a prospectos.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar la entrega rápida y sin tecnicismos\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Crear mensajes de seguimiento ultracortos enfocados en ofrecer una vista previa visual directa del diseño antes de comprometerse; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Renovar los guiones de video con problemas cotidianos de trabajo manual resueltos con bots sencillos\n📌 Para ti: Trading Master: Revisar que la computadora esté encendida con MetaTrader abierto y conectado a internet\n👉 Te toca a ti (2): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web; Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar l",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798426351,
-  "reporte": "Al 27 de diciembre de 2026, nos enfocamos en lograr la primera venta de JR Web Studio y en reactivar el bot de la Guía, que registra una caída del 99%. También se requiere revisar la PC de Jeff ya que Trading Master lleva 6 horas sin enviar latido.\n❓ Te pregunté: Reciclador (carruseles e historias de JR Web Studio): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web en 24 horas a negocios locales.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Crear variantes de mensajes de seguimiento adaptadas específicamente al rubro del cliente (barberías, talleres, restaurantes).\n📌 Para ti: trading: Notificar a Jeff que MetaTrader o su PC parecen estar apagados o desconectados.\n⏸ No hice: guia: Ajustar los ganchos iniciales y llamadas a la acción en los guiones diarios enfocados en la automatización rápida de tareas sin programar. → mañana (ese bot ya cambió hoy; primero hay que medir)\n👉 Te toca a ti (1): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web"
+  "t": 1798493728,
+  "reporte": "Al 28 de diciembre, llevamos 26 negocios contactados para JR Web Studio sin respuesta para lograr la primera venta, mientras Trading Master lleva 6 horas sin latido en tu PC. He simplificado los entregables en el cotizador y asigné a Gemini reactivar el bot de la guía y el seguimiento a prospectos.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar la entrega rápida y sin tecnicismos\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Crear mensajes de seguimiento ultracortos enfocados en ofrecer una vista previa visual directa del diseño antes de comprometerse; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Renovar los guiones de video con problemas cotidianos de trabajo manual resueltos con bots sencillos\n📌 Para ti: Trading Master: Revisar que la computadora esté encendida con MetaTrader abierto y conectado a internet\n👉 Te toca a ti (2): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web; Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar l"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
-  "2026-12-27",
-  "2026-12-27",
-  "2026-12-27",
-  "2026-12-27",
-  "2026-12-27"
+  "2026-12-28",
+  "2026-12-28"
  ],
  "ordenes_resultado": {
   "j1797708304784": {
