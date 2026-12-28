@@ -231,7 +231,7 @@
    "fecha": "2026-12-27",
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Añadir una secuencia de segundo toque suave a los 5 días para prospectos sin respuesta previa (lo escribió Aider/openai/glm-4.7-flash; consejo 3/5 a favor)"
   },
   {
@@ -449,23 +449,20 @@
    "que": "¿Apruebas usar los números reales de Trading Master (estrategia A: 5 cierres, +$43.93 en 21 días, saldo $10.043,6) en los videos de trading y en los reels de la guía como prueba real de que tus bots funcionan? Es todo verdad, pero muestra tu cuenta públicamente.",
    "por_que": "Del informe: Trading Master es lo único que ya gana dinero (+$43.93 en 21 días) y la guía se vende a gente sin conocimientos técnicos; mostrar resultados reales puede disparar ventas de la guía sin inventar nada.",
    "archivos": []
+  },
+  {
+   "id": "26122802522",
+   "t": "2026-12-28T02:52:31.697041+00:00",
+   "estado": "esperando",
+   "bot": "Reciclador (carruseles e historias de JR Web Studio)",
+   "que": "Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web en 24 horas a negocios locales.",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio no rompe el bot técnicamente (sintaxis válida, sin tocar .github/ ni secretos, sin gastos), pero los textos ahora prometen a clientes 'Web en 24h / Websites in 24h / Tu web en 24 horas' sin confirmar que Jeff pueda entregar webs en 24h — JR Web Studio aún no ha vendido ninguna web — y cambia la oferta de auditoría gratis por entrega exprés quitando la llamada a DM, algo arriesgado que cambia mucho su contenido y que Jeff debe aprobar primero.",
+   "archivos": [
+    "reciclador/reciclador.py"
+   ]
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-20 14:25",
-   "resumen": "Tus bots avanzan estables: la cuenta de trading en tu PC se mantiene segura en $10,043.60 y los videos educativos de trading alcanzaron 201 reproducciones con ganchos de promesa. Ajusté los guiones de trading para priorizar los formatos más vistos y envié a Gemini a expandir la búsqueda de clientes locales para JR Web Studio.\n❓ Te pregunté: trading: Ajustar la selección de ganchos en los guiones de trading para dar preferencia a formatos de promesa y pregunta frente a los de error.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir los filtros de búsqueda y mejorar la generación de reportes automáticos para incluir talleres y clínicas dentales en New Jersey.\n📌 Para ti: trading_master: Informar a Jeff que Trading Master cerró la semana sin operaciones abiertas y con el capital protegido en $10,043.60.",
-   "pensó": "Gemini/gemini-3.5-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-20 17:35",
    "resumen": "Tus bots operan con estabilidad en GitHub Actions y la cuenta de trading en tu PC mantiene su saldo seguro en $10,043.60 sin posiciones abiertas. Optimicé las ponderaciones de streamers en Cazaclips para darle más relevancia a los creadores con mejor rendimiento como IlloJuan y Vegetta777, y puse a Gemini a ampliar la prospección de clientes locales para JR Web Studio.\n❓ Te pregunté: Cazaclips: Ajustar las ponderaciones en streamers.json para priorizar a IlloJuan (puntaje 1.52) y Vegetta777 (1.50), reduciendo la frecuencia de Jynxzi (0.60) y Westcol (0.24).\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Ampliar los criterios de búsqueda en el detector de negocios locales para incluir clínicas dentales y talleres mecánicos sin sitio web responsivo.\n📌 Para ti: Trading Master: Informar a Jeff que Trading Master se encuentra en pausa de fin de semana con saldo constante en $10,043.60 y cero riesgo activo.",
@@ -871,17 +868,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-27 21:52",
+   "resumen": "Al 27 de diciembre de 2026, nos enfocamos en lograr la primera venta de JR Web Studio y en reactivar el bot de la Guía, que registra una caída del 99%. También se requiere revisar la PC de Jeff ya que Trading Master lleva 6 horas sin enviar latido.\n❓ Te pregunté: Reciclador (carruseles e historias de JR Web Studio): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web en 24 horas a negocios locales.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Crear variantes de mensajes de seguimiento adaptadas específicamente al rubro del cliente (barberías, talleres, restaurantes).\n📌 Para ti: trading: Notificar a Jeff que MetaTrader o su PC parecen estar apagados o desconectados.\n⏸ No hice: guia: Ajustar los ganchos iniciales y llamadas a la acción en los guiones diarios enfocados en la automatización rápida de tareas sin programar. → mañana (ese bot ya cambió hoy; primero hay que medir)\n👉 Te toca a ti (1): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798412362,
-  "reporte": "Al 27 de diciembre de 2026 se mantienen 36 prospectos y 26 contactados para JR Web Studio sin respuestas, por lo que acortamos el tiempo de seguimiento para acelerar la primera venta. Además, reforzamos el bot Vendedor de la guía por ser el de menor rendimiento en las últimas 2 semanas (-99%).\n✅ Mejoré: guia: Actualizar las frases de cierre y llamados a la acción en los guiones diarios para enfatizar casos reales de ahorro de tiempo con IA.\n🆓 Le encargué a Gemini (gratis): Reciclador (carruseles e historias de JR Web Studio): Diseñar nuevas plantillas visuales para carruseles de Instagram mostrando errores críticos que hacen perder clientes en webs locales.\n📌 Para ti: Socio (clientes para JR Web Studio): Proponer a Jeff enviar audios cortos de WhatsApp (15 seg) presentando la auditoría rápida a los negocios con teléfono directo.\n⏸ No hice: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ajustar el intervalo de recordatorio de seguimiento a 48 horas para prospectos con prioridad alta en lugar de esperar 3 días. → mañana (ese bot ya cambió hoy; primero hay que medir)"
+  "t": 1798426351,
+  "reporte": "Al 27 de diciembre de 2026, nos enfocamos en lograr la primera venta de JR Web Studio y en reactivar el bot de la Guía, que registra una caída del 99%. También se requiere revisar la PC de Jeff ya que Trading Master lleva 6 horas sin enviar latido.\n❓ Te pregunté: Reciclador (carruseles e historias de JR Web Studio): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web en 24 horas a negocios locales.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Crear variantes de mensajes de seguimiento adaptadas específicamente al rubro del cliente (barberías, talleres, restaurantes).\n📌 Para ti: trading: Notificar a Jeff que MetaTrader o su PC parecen estar apagados o desconectados.\n⏸ No hice: guia: Ajustar los ganchos iniciales y llamadas a la acción en los guiones diarios enfocados en la automatización rápida de tareas sin programar. → mañana (ese bot ya cambió hoy; primero hay que medir)\n👉 Te toca a ti (1): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-27",
   "2026-12-27",
   "2026-12-27",
   "2026-12-27",
