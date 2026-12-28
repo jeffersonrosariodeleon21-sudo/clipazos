@@ -319,10 +319,10 @@ def hacer_guion(tema):
 
 
 # ---------------- estilo POV animado ----------------
-DIBUJO = ("3D cartoon animation still, thick black outlines, cel shading, simple rounded characters with big round white eyes, vivid saturated "
-          "colors, dramatic cinematic lighting. First-person view through the viewer's own eyes, ultra wide-angle lens with curved bent edges, "
-          "the scene fills the whole vertical frame from edge to edge, no black border, no vignette. {manos} {epoca} {plano} "
-          "Family friendly, no blood, no text, no letters, no signs.")
+# El modelo dibuja lo que se nombra: no mencionar "ojo de pez", "bordes negros" ni "sin letras", porque los pinta
+DIBUJO = ("{plano} {manos}{epoca} Everything in the scene belongs to that period. Full-bleed vertical illustration, scenery fills every corner. "
+          "3D cartoon animation still, thick black outlines, cel shading, simple rounded characters with big round white eyes, vivid saturated "
+          "colors, dramatic cinematic lighting, dynamic wide-angle perspective from eye level, characters look straight at the viewer.")
 
 
 def prompt_pov(tema, hechos):
@@ -343,7 +343,7 @@ Devuelve SOLO JSON:
  "manos": "en inglés: una frase con las manos del espectador y sus mangas de la época, p. ej. 'The viewer's own two hands in rough brown wool sleeves are visible at the bottom.' (si es animal, sus patas o tentáculos)",
  "epoca": "en inglés: una frase con lugar, época y la ropa que llevan TODOS los personajes, muy concreta",
  "opcion_a": "máx. 4 palabras", "opcion_b": "máx. 4 palabras",
- "escenas": [{{"texto": "lo que dice el narrador", "plano": "en inglés", "mov": "en inglés"}}]}}
+ "escenas": [{{"texto": "lo que dice el narrador", "plano": "en inglés", "mov": "en inglés", "con_manos": true}}]}}
 
 Reglas:
 - De 15 a 17 escenas. Cada "texto" de 8 a 13 palabras. Entre 165 y 200 palabras en total (el video debe pasar de 1 minuto).
@@ -352,7 +352,14 @@ Reglas:
 - A mitad, un giro real que sorprenda (lo que hicieron las autoridades, los médicos, los soldados...).
 - Al final, el desenlace real y el dato más fuerte. Penúltima escena: "Esto pasó de verdad" y por qué se recuerda.
 - Última escena: pregunta qué haría el espectador, opción A u opción B, y termina con "Comenta A o B".
+- Es una HISTORIA que vives, no una lista de datos: cada escena es algo que ocurre delante de ti o que te hacen hacer a ti.
+  Explicaciones o teorías: máximo 1 escena, y solo cerca del final.
+- Años y cantidades en cifras (1518, 400), nunca en letras.
 - Marca 1 palabra clave por escena entre asteriscos simples, p. ej. *baile*.
+- "con_manos": true solo en 5 o 6 escenas donde tus manos HACEN algo (agarrar, empujar, taparte); en las demás, false.
+- Los planos tienen que verse muy distintos: usa al menos 5 lugares y 4 distancias (cara pegada a ti, mirar arriba, mirar abajo,
+  vista lejana, algo que viene corriendo hacia ti, un objeto muy cerca). No pongas gente mirando a los lados de una calle en más de 2.
+- Si salen guardias, médicos, soldados o autoridades, describe su ropa exacta de ESA época y lugar. Sin libros, carteles ni papeles escritos.
 - "plano" (20 a 35 palabras en inglés): UN instante claro de lo que ven tus ojos: quién está delante, qué hace, expresión, lugar, luz.
   Cada plano cambia mucho del anterior (cara muy cerca, multitud, calle lejana, mirar hacia arriba, tus manos con un objeto).
   Describe siempre la ropa de quien sale. Máximo 1 o 2 personajes principales por plano. Nada de personas famosas con su cara real.
@@ -381,8 +388,8 @@ def revisar_pov(g):
 
 def dibujar_en_kaggle(g):
     """Manda los planos a la GPU gratis y deja en cada escena la ruta de su clip."""
-    planos = [{"imagen": DIBUJO.format(manos=g["manos"], epoca=g["epoca"], plano=e["plano"]),
-               "mov": f"{e['mov']}. First-person view, the viewer's hands move naturally. 3D cartoon animation, cel shading, smooth motion."}
+    planos = [{"imagen": DIBUJO.format(manos=(g["manos"].rstrip(". ") + ". ") if e.get("con_manos") else "", epoca=g["epoca"], plano=e["plano"]),
+               "mov": f"{e['mov']}. First-person camera with slight handheld sway. 3D cartoon animation, cel shading, smooth motion."}
               for e in g["escenas"]]
     k = SALIDA / "kernel"
     k.mkdir(parents=True, exist_ok=True)

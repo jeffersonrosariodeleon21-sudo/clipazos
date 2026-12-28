@@ -66,7 +66,7 @@ def main(g, salida):
     wav = tempfile.mktemp(suffix=".wav")
     sf.write(wav, np.clip(audio*(.85/max(1e-6, float(np.abs(audio).max()))) + mus, -.98, .98), sr)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-i", wav, "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-maxrate", "10M", "-bufsize", "20M",
+                           "-i", wav, "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "6M", "-bufsize", "12M",
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", salida], stdin=subprocess.PIPE)
     tit, fin, n, acc, previo = titulo(g["gancho"]), tarjeta(g["opcion_a"], g["opcion_b"]), 0, 0.0, None
     for ie, e in enumerate(esc):

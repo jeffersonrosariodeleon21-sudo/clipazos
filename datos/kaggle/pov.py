@@ -60,7 +60,7 @@ def clips():
     vp.transformer.to("cuda:0"); vae.enable_tiling()
     med = torch.tensor(vae.config.latents_mean).view(1, -1, 1, 1, 1); des = torch.tensor(vae.config.latents_std).view(1, -1, 1, 1, 1)
     p("Wan listo")
-    W, H, N = 704, 1280, 81
+    W, H, N = 576, 1024, 81   # a 704x1280 la T4 se queda sin memoria
     i = 0
     while i < len(PLANOS):
         t = time.time()
