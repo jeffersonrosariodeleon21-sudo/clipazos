@@ -436,7 +436,7 @@ def revisar(g, tipo, datos):
                 x = float(n.replace(",", "."))
                 if not any(abs(x - r) <= 0.15 for r in reales):
                     raise ValueError(f"cifra {x}% que no está en los datos")
-    if CIERRE.lower()[:20] not in esc[-1]["texto"].lower():
+    if CIERRE.lower()[:20] not in esc[-1]["texto"].replace("*", "").lower():  # sin asteriscos: si no, lo decía 2 veces
         esc[-1]["texto"] = esc[-1]["texto"].rstrip() + " " + CIERRE
 
 

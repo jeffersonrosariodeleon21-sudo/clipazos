@@ -14,6 +14,7 @@ datos/curioso.py - Curioso: videos de datos curiosos con fotos reales. Gratis, n
 Variables: GEMINI_API_KEY, BUFFER_API_KEY, NTFY_TOPIC, GH_TOKEN, GITHUB_REPOSITORY, KOKORO_DIR,
 PUBLICAR (no/borrador/si), CATEGORIA (auto/historia/animales/espacio), TEMA (id), HORA (18:07).
 """
+import base64
 import datetime as dt
 import html
 import json
@@ -24,9 +25,13 @@ import statistics
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+import cv2
+import numpy as np
 
 AQUI = Path(__file__).resolve().parent
 BASE = AQUI.parent
@@ -39,7 +44,7 @@ ESTADO = BASE / "estado" / "curioso.json"
 SALIDA = BASE / "salida_datos"
 UA = {"User-Agent": "clipazos-curioso/1.0 (https://github.com/jeffersonrosariodeleon21-sudo/clipazos)"}
 LICENCIA = re.compile(r"^(public domain|pd\b|cc0|no restrictions|cc by \d)", re.I)  # sin BY-SA ni NC
-NO_FOTO = re.compile(r"(flag|bandera|logo|icon|coat of arms|escudo|locator|signature|firma|\bmap\b|mapa|disambig|commons|wiki)", re.I)
+NO_FOTO = re.compile(r"(flag|bandera|logo|icon|coat of arms|escudo|locator|signature|firma|\bmap\b|mapa|disambig|commons|wiki|montage|collage|\btop\b|cadaver|corpse|bodies)", re.I)
 CIERRE = "Sígueme para otro dato que no te enseñaron."
 log = T.log
 
@@ -126,8 +131,8 @@ def fotos(arts):
         grupo = _fotos("es.wikipedia.org", generator="images", titles=titulo, gimlimit=50)
         if en:
             grupo += _fotos("en.wikipedia.org", generator="images", titles=en, gimlimit=50)
-        grupo += _fotos("commons.wikimedia.org", generator="search", gsrnamespace=6, gsrlimit=20,
-                        gsrsearch=f'"{en or titulo}" filetype:bitmap')
+        for q in dict.fromkeys((f'"{en or titulo}"', re.sub(r"[^\w ]", " ", en or titulo))):
+            grupo += _fotos("commons.wikimedia.org", generator="search", gsrnamespace=6, gsrlimit=30, gsrsearch=f"{q} filetype:bitmap")
         n = 0
         for f in grupo:
             if f["nombre"].lower().replace("_", " ") not in vistas and n < 16:
@@ -136,6 +141,56 @@ def fotos(arts):
                 n += 1
     log(f"   fotos libres: {len(out)}")
     return out
+
+
+def mirar(fs, tema, arts):
+    """Gemini mira cada foto y descarta las que no tienen que ver, collages, mapas, textos o imágenes fuertes.
+    Devuelve las que sirven, con la descripción de lo que de verdad se ve."""
+    buenas = []
+    for k in range(0, len(fs), 10):
+        lote, partes = fs[k:k+10], []
+        for i, f in enumerate(lote):
+            try:
+                im = cv2.imdecode(np.frombuffer(bajar(f["url"]), np.uint8), cv2.IMREAD_COLOR)
+                e = 512/max(im.shape[:2])
+                jpg = cv2.imencode(".jpg", cv2.resize(im, None, fx=e, fy=e, interpolation=cv2.INTER_AREA), [1, 80])[1]
+            except Exception as ex:  # noqa
+                log(f"   foto {f['nombre']}: {ex}")
+                continue
+            partes += [{"text": f"FOTO {i}: archivo '{f['nombre']}'. Descripción: {f['desc']}"},
+                       {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(jpg.tobytes()).decode()}}]
+            time.sleep(.5)
+        if not partes:
+            continue
+        partes.append({"text": f"""Son candidatas para un video sobre: {tema['angulo']} (artículos: {', '.join(a[0] for a in arts)}).
+Para cada foto di si sirve. NO sirve si: no tiene relación directa con el tema, es un collage o montaje de varias fotos,
+un mapa, una página de texto, un sello o logo, sale muy oscura o borrosa, o muestra muertos, heridos, sangre o desnudos.
+Responde SOLO JSON: {{"fotos": [{{"n": 0, "sirve": true, "muestra": "qué se ve, en máx. 15 palabras, en español"}}]}}"""})
+        r = T.extraer_json(gemini_fotos(partes))
+        for x in r.get("fotos", []):
+            if x.get("sirve") is True and str(x.get("n")).isdigit() and int(x["n"]) < len(lote):
+                f = lote[int(x["n"])]
+                f["desc"] = f"{x.get('muestra', '')} ({f['desc'][:120]})"
+                buenas.append(f)
+    log(f"   fotos que sirven: {len(buenas)}")
+    return buenas
+
+
+def gemini_fotos(partes):
+    clave, error = os.environ["GEMINI_API_KEY"].strip(), ""
+    body = {"contents": [{"role": "user", "parts": partes}], "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
+    for vuelta in range(2):
+        for m in T.modelos(clave)[:5]:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(
+                        f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={clave}",
+                        data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}), timeout=180) as r:
+                    return "".join(p.get("text", "") for p in json.loads(r.read())["candidates"][0]["content"]["parts"])
+            except Exception as ex:  # noqa
+                error = f"{m}: {str(ex)[:120]}"
+                log("   " + error)
+        time.sleep(30)
+    raise T.SinDatos("no pude revisar las fotos: " + error)  # sin revisión no se usa ninguna foto
 
 
 # ---------------- guion ----------------
@@ -217,9 +272,9 @@ def hacer_guion(tema):
         arts.append((t, x, en))
     tope = 14000 // len(arts)
     hechos = "\n\n".join(f"## {t}\n{x[:tope]}" for t, x, _ in arts)
-    fs = fotos(arts)
-    if len(fs) < 4:
-        raise T.SinDatos(f"solo hay {len(fs)} fotos libres")
+    fs = mirar(fotos(arts)[:30], tema, arts)
+    if len(fs) < 5:
+        raise T.SinDatos(f"solo hay {len(fs)} fotos libres que sirvan")
     base, error = prompt_guion(tema, hechos, fs), ""
     for _ in range(5):
         texto, _f = T.gemini(base + (f"\n\nTU INTENTO ANTERIOR FALLÓ POR: {error}. Corrígelo." if error else ""), json_mode=True)
