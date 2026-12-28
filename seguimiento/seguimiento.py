@@ -128,17 +128,17 @@ def mensajes_seguimiento(c):
     tipo = (c.get("tipo") or "").lower()
     
     if "barber" in tipo or "salon" in tipo or "peluquer" in tipo:
-        es = f"¡Hola, {n}! Jefferson de JR Web Studio. ¿Pudo ver la propuesta de la web para su barbería/salón? Si quiere, una llamada rápida de 5 minutos (gratis y sin compromiso) y se la explico."
-        en = f"Hi {n}! Jefferson from JR Web Studio. Did you get a chance to look at the website proposal for your shop? If you like, a quick 5-minute call (free, no commitment) and I'll walk you through it."
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Te preparé una vista previa visual directa del diseño web para tu barbería/salón para que la veas sin compromiso. ¿Qué tal te parece?"
+        en = f"Hi {n}! Jefferson from JR Web Studio. I put together a direct visual design preview for your shop so you can check it out with zero commitment. What do you think?"
     elif "taller" in tipo or "auto" in tipo or "repair" in tipo or "mechanic" in tipo or "mecanica" in tipo:
-        es = f"¡Hola, {n}! Jefferson de JR Web Studio. ¿Pudo revisar la propuesta de la web para su taller? Si quiere, una llamada rápida de 5 minutos (gratis y sin compromiso) y la vemos juntos."
-        en = f"Hi {n}! Jefferson from JR Web Studio. Did you get to review the website proposal for your shop? If you like, a quick 5-minute call (free, no commitment) and we'll go over it together."
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Te armé una vista previa visual del diseño web para tu taller para que la evalúes sin compromiso. ¿Le echas un vistazo?"
+        en = f"Hi {n}! Jefferson from JR Web Studio. I prepared a visual design preview for your shop so you can review it with no commitment. Care to take a look?"
     elif "restaurant" in tipo or "food" in tipo or "comida" in tipo or "cafe" in tipo or "pizz" in tipo:
-        es = f"¡Hola, {n}! Jefferson de JR Web Studio. ¿Pudo ver la propuesta de la web para su restaurante? Si quiere, una llamada rápida de 5 minutos (gratis y sin compromiso) y se la explico."
-        en = f"Hi {n}! Jefferson from JR Web Studio. Did you get a chance to look at the website proposal for your restaurant? If you like, a quick 5-minute call (free, no commitment) and I'll walk you through it."
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Preparé una vista previa visual directa del diseño web para tu restaurante para que la veas sin compromiso. ¿Qué tal?"
+        en = f"Hi {n}! Jefferson from JR Web Studio. I prepared a direct visual design preview for your restaurant so you can check it out with zero commitment. What do you think?"
     else:
-        es = f"¡Hola, {n}! Jefferson de JR Web Studio por aquí. ¿Puede ver la propuesta en 2 minutos, o prefiere una llamada rápida de diagnóstico de 5 minutos (gratis y sin compromiso)?"
-        en = f"Hi {n}! Jefferson from JR Web Studio here. Can you look at the proposal in 2 minutes, or would you prefer a quick 5-minute diagnostic call (free and no commitment)?"
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio por aquí. Te armé una vista previa visual directa del diseño web para que la veas sin compromiso en 1 minuto. ¿Qué opinas?"
+        en = f"Hi {n}! Jefferson from JR Web Studio here. I put together a direct visual design preview for you to check out with zero commitment in 1 minute. What do you think?"
     return es, en
 
 
