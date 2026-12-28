@@ -1,7 +1,7 @@
 """Vendedor de la guía - 1 reel vertical al día para promocionar la guía "cómo creé mis bots con IA sin saber programar".
 
 Cada día:
-  1. Elige un tema (historias reales de los bots de Jeff: Cazaclips, el General, Trading Master, la Torre...) que no se haya usado.
+  1. Elige un tema (problemas cotidianos de trabajo manual que un bot sencillo puede aliviar) que no se haya usado.
   2. Gemini (gratis) escribe el guion: frase gancho + 3 a 5 frases cortas + cierre "comenta BOT".
   3. Dibuja el video: texto grande sobre fondo oscuro, frase por frase, con música suave hecha con código (sin voz).
   4. Según PUBLICAR: "no" = solo deja el video de prueba (no publica); "borrador" = borrador en Buffer; "si" = lo programa
@@ -39,7 +39,7 @@ MODO = os.environ.get("PUBLICAR", "no").strip().lower()
 W, H, FPS = V.W, V.H, V.FPS
 GUION_FIJO = "comenta BOT"
 
-# Historias reales de problemas cotidianos de trabajo manual resueltos con bots sencillos
+# Situaciones comunes de trabajo manual que un bot sencillo puede aliviar (sin cifras ni casos inventados)
 TEMAS = {
     "excel_repetitivo": "Pasar horas copiando y pegando datos de Excel a WhatsApp o correos cada mañana de forma manual",
     "facturas_manuales": "Revisar y ordenar recibos, facturas o comprobantes uno por uno en carpetas desordenadas",
@@ -68,19 +68,19 @@ TEMAS = {
 VARIANTE_COPY = {
     "A": {"titulo": "Cansado de hacer tareas manuales repetitivas en tu trabajo", "cta": "Comenta *BOT* y descubre cómo automatizarlas sin programar"},
     "B": {"titulo": "Cómo resolver el trabajo manual con un bot sencillo", "cta": "Comenta *BOT* para recibir la guía práctica"},
-    "C": {"titulo": "Deja de perder horas en tareas aburridas de oficina", "cta": "Comenta *BOT* y automatiza tus procesos hoy"},
+    "C": {"titulo": "Deja de perder horas en tareas aburridas de oficina", "cta": "Comenta *BOT* para recibir la guía gratis"},
 }
 GANCHOS = {
     "pregunta": "una pregunta directa sobre tareas manuales pesadas (ej. '¿Cuánto tiempo pierdes haciendo tareas repetitivas a mano en tu trabajo?')",
     "afirmacion": "una afirmación contundente sobre el trabajo manual (ej. 'El trabajo manual repetitivo te está robando horas valiosas cada semana')",
-    "historia": "el inicio de una mini historia de alivio cotidiano (ej. 'Antes pasaba horas copiando datos a mano hasta que creé un bot sencillo')",
+    "historia": "el inicio de una mini historia de alivio cotidiano (ej. 'Mucha gente pasa horas copiando datos a mano sin saber que un bot sencillo puede hacerlo')",
     "secreto": "un secreto práctico para eliminar la rutina (ej. 'El método exacto para que un bot haga las tareas aburridas por ti')",
-    "reto": "un reto directo a dejar las tareas manuales (ej. 'Deja de hacer a mano lo que un script simple puede hacer en un segundo')",
-    "curiosidad": "un dato curioso sobre automatizar tareas cotidianas (ej. 'Este bot sencillo hace en 5 segundos lo que te toma toda la tarde')",
+    "reto": "un reto directo a dejar las tareas manuales (ej. 'Deja de hacer a mano lo que un bot sencillo puede hacer por ti')",
+    "curiosidad": "un dato curioso sobre automatizar tareas cotidianas (ej. 'Un bot sencillo puede encargarse de tareas que hoy te quitan la tarde')",
     "urgencia": "un llamado sobre el tiempo perdido (ej. 'Cada hora que pasas haciendo tareas manuales es tiempo que le robas a tu negocio')",
     "dolor": "un dolor cotidiano de trabajo pesado (ej. '¿Terminas la semana exhausto de hacer tareas repetitivas y manuales en el computador?')",
     "revelacion": "demostrar que no se necesita saber programar (ej. 'No necesitas programar para que un asistente digital resuelva tus tareas diarias')",
-    "prueba": "mostrar un caso práctico de bot cotidiano (ej. 'Tengo un bot que hace todo el trabajo repetitivo mientras yo tomo café')",
+    "prueba": "mostrar un caso práctico de bot cotidiano (ej. 'Mis bots hacen solos tareas repetitivas, como publicar clips cada día')",
     "incredulidad": "romper el mito de la automatización difícil (ej. 'El mito de que automatizar tareas requiere meses de estudio técnico')",
 }
 HORAS_PRUEBA = [11, 14, 16, 19, 20, 22]  # horas (New York) que prueba el horario inteligente; los minutos son :37
