@@ -125,9 +125,20 @@ def buscar_cliente(cid=None, nombre=None):
 
 def mensajes_seguimiento(c):
     n = c.get("nombre", "")
-    # Mensaje corto y directo ofreciendo la llamada de diagnóstico gratuita de 5 minutos
-    es = f"¡Hola, {n}! Jefferson de JR Web Studio por aquí. ¿Puede ver la propuesta en 2 minutos, o prefiere una llamada rápida de diagnóstico de 5 minutos (gratis y sin compromiso)?"
-    en = f"Hi {n}! Jefferson from JR Web Studio here. Can you look at the proposal in 2 minutes, or would you prefer a quick 5-minute diagnostic call (free and no commitment)?"
+    tipo = (c.get("tipo") or "").lower()
+    
+    if "barber" in tipo or "salon" in tipo or "peluquer" in tipo:
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio. ¿Pudiste ver la propuesta para que tus clientes reserven citas fácilmente desde la web? Una llamada rápida de 5 minutos (gratis) y te muestro cómo funciona."
+        en = f"Hi {n}! Jefferson from JR Web Studio. Did you get a chance to look at the proposal for online client booking? A quick 5-minute call (free) and I'll show you how it works."
+    elif "taller" in tipo or "auto" in tipo or "repair" in tipo or "mechanic" in tipo or "mecanica" in tipo:
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio. ¿Pudiste revisar la propuesta para que más conductores encuentren tu taller en internet? Una llamada rápida de 5 minutos (gratis) y lo vemos."
+        en = f"Hi {n}! Jefferson from JR Web Studio. Did you review the proposal to get more drivers finding your shop online? A quick 5-minute call (free) and let's go over it."
+    elif "restaurant" in tipo or "food" in tipo or "comida" in tipo or "cafe" in tipo or "pizz" in tipo:
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio. ¿Pudiste ver la propuesta para mostrar el menú y pedidos en línea de tu negocio? Una llamada rápida de 5 minutos (gratis) y te muestro."
+        en = f"Hi {n}! Jefferson from JR Web Studio. Did you check the proposal to showcase your menu and online orders? A quick 5-minute call (free) and I'll show you."
+    else:
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio por aquí. ¿Puede ver la propuesta en 2 minutos, o prefiere una llamada rápida de diagnóstico de 5 minutos (gratis y sin compromiso)?"
+        en = f"Hi {n}! Jefferson from JR Web Studio here. Can you look at the proposal in 2 minutes, or would you prefer a quick 5-minute diagnostic call (free and no commitment)?"
     return es, en
 
 
