@@ -1,27 +1,27 @@
 {
- "fecha": "2026-12-27T18:06:14+00:00",
- "todo_gratis": true,
+ "fecha": "2026-12-28T22:29:18+00:00",
+ "todo_gratis": false,
  "servicios": [
   {
    "servicio": "GitHub",
    "estado": "ok",
-   "nota": "Repositorio público: las Actions son gratis. Cupo de la API: 4982/5000."
+   "nota": "Repositorio público: las Actions son gratis. Cupo de la API: 4998/5000."
   },
   {
    "servicio": "Gemini",
-   "estado": "duda",
-   "nota": "Respuesta rara de Gemini (código 0)."
+   "estado": "cerca",
+   "nota": "Llegó al límite gratis por ahora (error 429). Se libera solo; no se cobra."
   },
   {
    "servicio": "Buffer",
-   "estado": "ok",
-   "nota": "Las claves funcionan. El plan gratis de Buffer tiene pocos canales y posts en cola."
+   "estado": "alerta",
+   "nota": "Problemas con: BUFFER_API_KEY (código 401) (puede ser clave vencida, límite o plan)."
   },
   {
    "servicio": "ntfy",
    "estado": "ok",
-   "nota": "21 avisos en 24 horas (el plan gratis permite unos 250).",
-   "avisos_24h": 21
+   "nota": "15 avisos en 24 horas (el plan gratis permite unos 250).",
+   "avisos_24h": 15
   }
  ]
 }
