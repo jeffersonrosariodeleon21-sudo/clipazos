@@ -12,7 +12,7 @@ def generar_pdf(nombre, empresa):
     c.drawString(100, 700, f"Estimado/a {nombre},")
     c.drawString(100, 680, f"Hemos preparado una vista previa visual de la web para {empresa}.")
     c.drawString(100, 660, "Sin compromiso: mira el diseño directamente en el PDF adjunto.")
-    c.drawString(100, 640, "Si te gusta, podemos dejarla lista en pocos días.")
+    c.drawString(100, 640, "Si te gusta, me avisas y lo afinamos juntos.")
     
     c.setFont("Helvetica-Oblique", 12)
     c.drawString(100, 580, "Saludos cordiales,")

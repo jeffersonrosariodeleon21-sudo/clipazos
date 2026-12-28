@@ -128,8 +128,8 @@ def mensajes_seguimiento(c):
     tipo = (c.get("tipo") or "").lower()
     
     if "barber" in tipo or "salon" in tipo or "peluquer" in tipo:
-        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Te preparé una vista previa visual directa del diseño web para tu barbería/salón para que la veas sin compromiso. ¿Qué tal te parece?"
-        en = f"Hi {n}! Jefferson from JR Web Studio. I put together a direct visual design preview for your shop so you can check it out with zero commitment. What do you think?"
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Te preparé una vista previa visual del diseño web para tu barbería/salón; si aún no la viste, échale un vistazo sin compromiso. ¿Qué tal te parece?"
+        en = f"Hi {n}! Jefferson from JR Web Studio. I put together a direct visual design preview for your shop. If you haven't seen it yet, take a look, no commitment. What do you think?"
     elif "taller" in tipo or "auto" in tipo or "repair" in tipo or "mechanic" in tipo or "mecanica" in tipo:
         es = f"¡Hola, {n}! Jefferson de JR Web Studio. Te armé una vista previa visual del diseño web para tu taller para que la evalúes sin compromiso. ¿Le echas un vistazo?"
         en = f"Hi {n}! Jefferson from JR Web Studio. I prepared a visual design preview for your shop so you can review it with no commitment. Care to take a look?"
@@ -137,8 +137,8 @@ def mensajes_seguimiento(c):
         es = f"¡Hola, {n}! Jefferson de JR Web Studio. Preparé una vista previa visual directa del diseño web para tu restaurante para que la veas sin compromiso. ¿Qué tal?"
         en = f"Hi {n}! Jefferson from JR Web Studio. I prepared a direct visual design preview for your restaurant so you can check it out with zero commitment. What do you think?"
     else:
-        es = f"¡Hola, {n}! Jefferson de JR Web Studio por aquí. Te armé una vista previa visual directa del diseño web para que la veas sin compromiso en 1 minuto. ¿Qué opinas?"
-        en = f"Hi {n}! Jefferson from JR Web Studio here. I put together a direct visual design preview for you to check out with zero commitment in 1 minute. What do you think?"
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio por aquí. Te preparé una vista previa visual del diseño web; si aún no la viste, mírala sin compromiso en 1 minuto. ¿Qué opinas?"
+        en = f"Hi {n}! Jefferson from JR Web Studio here. I put together a direct visual design preview. If you haven't seen it yet, take a look in 1 minute, no commitment. What do you think?"
     return es, en
 
 
