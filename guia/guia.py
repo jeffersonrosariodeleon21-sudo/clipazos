@@ -352,6 +352,10 @@ def main():
     est = leer(ESTADO, {"hechos": []})
     est.setdefault("hechos", [])
     hoy = f"{dt.datetime.now(NY):%Y-%m-%d}"
+    # Pausa pedida por Jeff (28 dic 2026): sin videos de "Comenta BOT" en TikTok hasta esa fecha; después vuelve solo
+    if hoy < est.get("pausa_hasta", ""):
+        log(f"En pausa hasta el {est['pausa_hasta']} (lo pidió Jeff).")
+        return
     if MODO != "no" and est["hechos"] and est["hechos"][-1].get("fecha") == hoy and est["hechos"][-1].get("modo") in ("si", "borrador") \
             and not os.environ.get("TEMA"):
         log("Hoy ya se programó el video de la guía.")
