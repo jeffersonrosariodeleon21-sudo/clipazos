@@ -1,0 +1,384 @@
+# -*- coding: utf-8 -*-
+"""
+datos/curioso.py - Curioso: videos de datos curiosos con fotos reales. Gratis, no usa Claude.
+
+1. Elige un tema de datos/temas.json que no se haya hecho.
+2. Lee los artículos en Wikipedia: esos son los ÚNICOS hechos permitidos.
+3. Busca fotos con licencia libre (dominio público, CC0 o CC BY) en Wikimedia Commons.
+4. Gemini (gratis) escribe el guion y elige la foto de cada escena; una segunda pasada revisa cada dato.
+5. video_datos.py hace el video vertical con voz, fotos y subtítulos.
+6. PUBLICAR: no = solo deja el video (con link al celular); borrador / si = lo programa en Buffer,
+   en la cuenta de TikTok que diga "canal" en estado/curioso.json. Sin canal nunca publica.
+7. Mide las vistas de sus videos y repite más la categoría que mejor funciona.
+
+Variables: GEMINI_API_KEY, BUFFER_API_KEY, NTFY_TOPIC, GH_TOKEN, GITHUB_REPOSITORY, KOKORO_DIR,
+PUBLICAR (no/borrador/si), CATEGORIA (auto/historia/animales/espacio), TEMA (id), HORA (18:07).
+"""
+import datetime as dt
+import html
+import json
+import os
+import random
+import re
+import statistics
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+BASE = AQUI.parent
+sys.path[:0] = [str(AQUI), str(BASE / "trading"), str(BASE)]
+import diario as T  # noqa: E402  (Gemini y verificador de datos, compartidos con el Director)
+import publicar  # noqa: E402
+
+NY = T.NY
+ESTADO = BASE / "estado" / "curioso.json"
+SALIDA = BASE / "salida_datos"
+UA = {"User-Agent": "clipazos-curioso/1.0 (https://github.com/jeffersonrosariodeleon21-sudo/clipazos)"}
+LICENCIA = re.compile(r"^(public domain|pd\b|cc0|no restrictions|cc by \d)", re.I)  # sin BY-SA ni NC
+NO_FOTO = re.compile(r"(flag|bandera|logo|icon|coat of arms|escudo|locator|signature|firma|\bmap\b|mapa|disambig|commons|wiki)", re.I)
+CIERRE = "Sígueme para otro dato que no te enseñaron."
+log = T.log
+
+
+def avisar(titulo, msg, link=None):
+    tema = os.environ.get("NTFY_TOPIC", "").strip()
+    log(f"AVISO: {titulo} · {msg}")
+    if not tema:
+        return
+    h = {"Title": titulo.encode("latin-1", "ignore").decode("latin-1"), "Tags": "bulb"}
+    if link:
+        h["Click"] = link
+    try:
+        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/" + tema, data=msg.encode(), headers=h), timeout=20)
+    except Exception as ex:  # noqa
+        log("ntfy:", ex)
+
+
+def fallo(msg):
+    avisar("Curioso: hoy no salió video", msg)
+    sys.exit(1)
+
+
+T.fallo = fallo  # si Gemini falla, el aviso sale a nombre de Curioso
+
+
+# ---------------- Wikipedia y Commons ----------------
+def bajar(url, intentos=4):
+    for i in range(intentos):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as ex:
+            if ex.code not in (429, 500, 502, 503) or i == intentos - 1:
+                raise
+            time.sleep(5 * (i + 1))
+
+
+def api(sitio, **p):
+    p.update(format="json", formatversion="2")
+    return json.loads(bajar(f"https://{sitio}/w/api.php?" + urllib.parse.urlencode(p)))
+
+
+def articulo(nombre):
+    """(título real, texto, título en inglés). Busca si el nombre no es exacto."""
+    def pedir(t):
+        d = api("es.wikipedia.org", action="query", prop="extracts|langlinks", explaintext=1, redirects=1,
+                lllang="en", titles=t)["query"]["pages"][0]
+        ll = d.get("langlinks") or []
+        return d.get("title"), d.get("extract") or "", (ll[0].get("title") if ll else None)
+    r = pedir(nombre)
+    if len(r[1]) < 600:
+        b = api("es.wikipedia.org", action="query", list="search", srsearch=nombre, srlimit=1)["query"]["search"]
+        if b:
+            r = pedir(b[0]["title"])
+    return r
+
+
+def _fotos(sitio, **p):
+    try:
+        pags = api(sitio, action="query", prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=1600,
+                   **p).get("query", {}).get("pages", [])
+    except Exception as ex:  # noqa
+        log(f"   fotos {sitio}: {ex}")
+        return []
+    out = []
+    for g in pags:
+        ii = (g.get("imageinfo") or [{}])[0]
+        m = ii.get("extmetadata") or {}
+        v = lambda k: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str((m.get(k) or {}).get("value", ""))))).strip()
+        nombre = re.sub(r"^\w+:", "", g.get("title", ""))
+        if ii.get("mime") not in ("image/jpeg", "image/png") or min(ii.get("width", 0), ii.get("height", 0)) < 600:
+            continue
+        if not LICENCIA.match(v("LicenseShortName")) or NO_FOTO.search(nombre):
+            continue
+        out.append({"nombre": nombre, "url": ii.get("thumburl") or ii["url"], "desc": v("ImageDescription")[:220],
+                    "autor": v("Artist")[:60], "licencia": v("LicenseShortName")})
+    return out
+
+
+def fotos(arts):
+    vistas, out = set(), []
+    for titulo, _, en in arts:
+        grupo = _fotos("es.wikipedia.org", generator="images", titles=titulo, gimlimit=50)
+        if en:
+            grupo += _fotos("en.wikipedia.org", generator="images", titles=en, gimlimit=50)
+        grupo += _fotos("commons.wikimedia.org", generator="search", gsrnamespace=6, gsrlimit=20,
+                        gsrsearch=f'"{en or titulo}" filetype:bitmap')
+        n = 0
+        for f in grupo:
+            if f["nombre"].lower().replace("_", " ") not in vistas and n < 16:
+                vistas.add(f["nombre"].lower().replace("_", " "))
+                out.append(f)
+                n += 1
+    log(f"   fotos libres: {len(out)}")
+    return out
+
+
+# ---------------- guion ----------------
+def prompt_guion(tema, hechos, fs):
+    lista = "\n".join(f"{i}: {f['nombre']} — {f['desc']}" for i, f in enumerate(fs))
+    return f"""Eres el guionista de un TikTok en español latino de datos curiosos. Un narrador cuenta UNA historia que
+atrapa de principio a fin, como se la contaría a un amigo. Palabras sencillas, frases cortas, sin relleno.
+
+TEMA: {tema['angulo']}
+
+HECHOS PERMITIDOS (Wikipedia). Usa SOLO esto. Si un dato no está aquí, no lo digas. Si el texto dice "se cree",
+"según la leyenda" o da versiones distintas, dilo así. Si el TEMA no coincide con los hechos, mandan los hechos.
+{hechos}
+
+FOTOS DISPONIBLES (número: archivo — descripción):
+{lista}
+
+Devuelve SOLO JSON:
+{{"titulo": "título con las palabras que la gente buscaría (máx. 60 letras)",
+ "gancho": "texto fijo en pantalla los primeros segundos (máx. 7 palabras)",
+ "descripcion": "1-2 frases y una pregunta concreta para comentar",
+ "hashtags": ["#datoscuriosos", ... 4 o 5 en total],
+ "escenas": [{{"texto": "lo que dice el narrador", "fotos": [número, número], "grande": "cifra o palabra gigante, o null"}}]}}
+
+Reglas del guion:
+- De 11 a 14 escenas; cada "texto" de 12 a 22 palabras. Entre 175 y 215 palabras en total (el video debe pasar de 1 minuto).
+- Escena 1: lo más increíble de golpe, en una frase de máx. 14 palabras. Nada de "¿sabías que...?", saludos ni introducciones.
+- Escena 2: abre una pregunta que solo se responde cerca del final.
+- Cada escena empuja a la siguiente (pero, entonces, hasta que...). A mitad, un giro.
+- Penúltima escena: responde la pregunta con el dato más fuerte. Última: conecta con el inicio y termina con "{CIERRE}"
+- Marca 1 palabra clave por escena entre asteriscos: "duró *38 minutos*" se escribe "duró *38* *minutos*".
+- "fotos": 1 o 2 números de fotos que de verdad muestren lo que se dice, según su descripción. No pongas una foto de una
+  persona, lugar u objeto distinto al que nombras. Usa al menos 5 fotos distintas si las hay y no repitas la misma en
+  escenas seguidas.
+- "grande" solo en 2 a 4 escenas (máx. 12 letras), y tiene que ser algo que se dice en esa escena.
+- Nada de detalles sangrientos. Los años y números, en cifras."""
+
+
+def revisar(g, n_fotos):
+    esc = g.get("escenas") or []
+    if not 9 <= len(esc) <= 16:
+        raise ValueError(f"{len(esc)} escenas; deben ser de 11 a 14")
+    pal = sum(len(e.get("texto", "").split()) for e in esc)
+    if not 160 <= pal <= 240:
+        raise ValueError(f"{pal} palabras en total; deben ser de 175 a 215")
+    if len(esc[0]["texto"].split()) > 17:
+        raise ValueError("la escena 1 es muy larga (máx. 14 palabras)")
+    if re.match(r"\W*(sab[ií]as|hola|hoy te)", esc[0]["texto"], re.I):
+        raise ValueError("la escena 1 no puede empezar con saludo ni con '¿sabías que?'")
+    usadas = set()
+    for e in esc:
+        if not e.get("texto") or len(e["texto"].split()) > 32:
+            raise ValueError("texto vacío o muy largo")
+        e["fotos"] = [int(x) for x in (e.get("fotos") or []) if str(x).isdigit() and int(x) < n_fotos][:2]
+        usadas.update(e["fotos"])
+        if e.get("grande") in ("null", "None", "", None) or len(str(e.get("grande"))) > 14:
+            e["grande"] = None
+    if len(usadas) < min(5, n_fotos):
+        raise ValueError(f"solo usa {len(usadas)} fotos distintas; usa al menos {min(5, n_fotos)}")
+    if not esc[0]["fotos"]:
+        raise ValueError("la escena 1 necesita foto")
+    if "sígueme" not in esc[-1]["texto"].lower():
+        esc[-1]["texto"] = esc[-1]["texto"].rstrip() + " " + CIERRE
+
+
+def verificar(g, hechos):
+    """Cada dato del guion, el título, el gancho y la descripción tiene que salir de Wikipedia."""
+    copia = {"escenas": g["escenas"] + [{"texto": f"{g.get('titulo')}. {g.get('gancho')}. {g.get('descripcion')}"}]}
+    T.verificar(copia, hechos)
+
+
+def hacer_guion(tema):
+    arts = []
+    for a in tema["articulos"]:
+        t, x, en = articulo(a)
+        if len(x) < 600:
+            raise T.SinDatos(f"Wikipedia no tiene suficiente sobre {a}")
+        log(f"   artículo: {t} ({len(x)} letras)")
+        arts.append((t, x, en))
+    tope = 14000 // len(arts)
+    hechos = "\n\n".join(f"## {t}\n{x[:tope]}" for t, x, _ in arts)
+    fs = fotos(arts)
+    if len(fs) < 4:
+        raise T.SinDatos(f"solo hay {len(fs)} fotos libres")
+    base, error = prompt_guion(tema, hechos, fs), ""
+    for _ in range(5):
+        texto, _f = T.gemini(base + (f"\n\nTU INTENTO ANTERIOR FALLÓ POR: {error}. Corrígelo." if error else ""), json_mode=True)
+        try:
+            g = T.extraer_json(texto)
+            revisar(g, len(fs))
+            verificar(g, hechos)
+            break
+        except Exception as ex:  # noqa
+            error = str(ex)[:400]
+            log(f"   guion no válido ({error}), reintento")
+    else:
+        raise T.SinDatos("Gemini no logró un guion con todos los datos respaldados")
+    g["articulos"] = [t for t, _, _ in arts]
+    carpeta = SALIDA / "fotos"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    rutas = {}
+    for i in sorted({i for e in g["escenas"] for i in e["fotos"]}):
+        try:
+            r = carpeta / f"{i}{'.png' if fs[i]['url'].lower().endswith('.png') else '.jpg'}"
+            r.write_bytes(bajar(fs[i]["url"]))
+            rutas[i] = str(r)
+            time.sleep(1)
+        except Exception as ex:  # noqa
+            log(f"   foto {i}: {ex}")
+    if len(rutas) < 3:
+        raise T.SinDatos("no pude bajar las fotos")
+    g["fotos"] = [dict(fs[i], num=i) for i in rutas]
+    for e in g["escenas"]:
+        e["rutas"] = [rutas[i] for i in e["fotos"] if i in rutas]
+    return g
+
+
+# ---------------- elegir, medir y publicar ----------------
+def leer_estado():
+    try:
+        return json.loads(ESTADO.read_text(encoding="utf-8"))
+    except Exception:  # noqa
+        return {"canal": "", "hechos": []}
+
+
+def elegir(est, temas):
+    """Lista de temas a probar, el mejor primero. Con 3+ videos medidos por categoría, prefiere la que más vistas trae."""
+    if os.environ.get("TEMA"):
+        return [(c, t) for c, l in temas.items() for t in l if t["id"] == os.environ["TEMA"].strip()]
+    hechos = {h["id"] for h in est["hechos"] if h.get("modo") != "no"}
+    cat = (os.environ.get("CATEGORIA") or "auto").strip()
+    libres = {c: [t for t in l if t["id"] not in hechos] for c, l in temas.items() if cat in ("", "auto", c)}
+    por = {}
+    for h in est["hechos"]:
+        if isinstance(h.get("vistas"), (int, float)):
+            por.setdefault(h["categoria"], []).append(h["vistas"])
+    med = {c: statistics.median(v) for c, v in por.items() if len(v) >= 3 and libres.get(c)}
+    orden = [c for c in libres if libres[c]]  # historia primero: es el tema principal
+    if len(med) >= 2 and random.random() < .75:
+        mejor = max(med, key=med.get)
+        orden.sort(key=lambda c: c != mejor)
+    elif len(est["hechos"]) % 4 == 3:
+        orden = orden[1:] + orden[:1]  # 1 de cada 4 videos prueba otra categoría
+    return [(c, t) for c in orden for t in libres[c]]
+
+
+def canal_tiktok(nombre):
+    nombre = nombre.lower().lstrip("@").strip()
+    if not nombre or publicar.TRADING_CANAL in nombre:
+        return None
+    for o in publicar.gql("query { account { organizations { id } } }")["account"]["organizations"]:
+        for c in publicar.gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service } }",
+                              {"o": o["id"]})["channels"]:
+            if c["service"] == "tiktok" and nombre in (c.get("name") or "").lower().replace("@", ""):
+                return c
+    return None
+
+
+def medir(est, canal):
+    import lentes
+    vistas = {n["id"]: lentes._metrica(n, "views", "impressions", "reach") for n in lentes._posts_enviados(canal)}
+    for h in est["hechos"]:
+        if h.get("post") in vistas:
+            h["vistas"] = vistas[h["post"]]
+
+
+def texto_post(g):
+    tags = " ".join("#" + t.lstrip("#") for t in (g.get("hashtags") or [])[:5])
+    autores = sorted({f["autor"] for f in g["fotos"] if f["licencia"].lower().startswith("cc by") and f["autor"]})
+    cred = "Fuente: Wikipedia" + (". Fotos (CC BY): " + ", ".join(autores) if autores else "")
+    return publicar.limpio(f"{g.get('descripcion', '')}\n\n{cred}\n{tags}", 2000)
+
+
+def subir(video, tag):
+    r = subprocess.run(["gh", "release", "create", tag, "--repo", os.environ["GITHUB_REPOSITORY"], "--title", tag,
+                        "--notes", "Video de datos curiosos."], capture_output=True, text=True)
+    if r.returncode != 0:
+        fallo("No pude subir el video: " + (r.stderr or r.stdout)[:200])
+    publicar.RELEASE["tag"] = tag
+    return publicar.subir_publico(video)
+
+
+def main():
+    est = leer_estado()
+    est.setdefault("hechos", [])
+    modo = (os.environ.get("PUBLICAR") or "no").strip().lower()
+    ahora = dt.datetime.now(NY)
+    canal = None
+    if modo in ("si", "borrador"):
+        canal = canal_tiktok(est.get("canal", "")) if os.environ.get("BUFFER_API_KEY") else None
+        if not canal:
+            log("   todavía no hay cuenta de TikTok conectada para Curioso: el video sale solo como prueba")
+            modo = "no"
+        else:
+            if any(h["fecha"] == f"{ahora:%Y-%m-%d}" and h.get("modo") == "si" for h in est["hechos"]) and not os.environ.get("TEMA"):
+                log("Hoy ya se programó el video."); return
+            try:
+                medir(est, canal)
+            except Exception as ex:  # noqa
+                log(f"   no pude medir: {ex}")
+    opciones = elegir(est, json.loads((AQUI / "temas.json").read_text(encoding="utf-8")))
+    if not opciones:
+        fallo("Ya usé todos los temas; pide más temas para Curioso.")
+    g = None
+    for cat, tema in opciones[:3]:
+        log(f"Tema: {tema['id']} ({cat})")
+        try:
+            g = hacer_guion(tema)
+            break
+        except T.SinDatos as ex:
+            log(f"   {ex}: pruebo otro tema")
+    if not g:
+        fallo("No conseguí un guion con datos y fotos buenos en 3 temas.")
+    (SALIDA / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
+    video = SALIDA / f"curioso-{tema['id']}.mp4"
+    import video_datos
+    dur = video_datos.main(g, str(video))
+    if not video.exists() or video.stat().st_size < 500_000:
+        fallo("El video no se generó bien.")
+    post = texto_post(g)
+    (SALIDA / "textos.txt").write_text(f"{g['titulo']}\n\n{post}\n", encoding="utf-8")
+    url = subir(video, f"curioso-{ahora:%Y%m%d-%H%M}")
+    hecho = {"id": tema["id"], "categoria": cat, "fecha": f"{ahora:%Y-%m-%d}", "titulo": g["titulo"], "modo": modo,
+             "dur": round(dur), "url": url, "texto": post}
+    if canal:
+        hh, mm = (os.environ.get("HORA") or "18:07").split(":")
+        cuando = max(ahora.replace(hour=int(hh), minute=int(mm), second=0, microsecond=0),
+                     dt.datetime.now(NY) + dt.timedelta(minutes=15))
+        inp = {"channelId": canal["id"], "schedulingType": "automatic", "mode": "customScheduled",
+               "dueAt": cuando.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+               "assets": [{"video": {"url": url}}], "text": post}
+        if modo == "borrador":
+            inp["saveToDraft"] = True
+        r = publicar.gql(publicar.CREAR, {"input": inp})["createPost"]
+        if r.get("__typename") != "PostActionSuccess":
+            fallo("Buffer no aceptó el video: " + str(r.get("message") or r)[:200])
+        hecho["post"] = r["post"]["id"]
+        avisar("Curioso: video listo", f"{g['titulo']} · sale {cuando:%I:%M %p}{' (borrador)' if modo == 'borrador' else ''}", url)
+    else:
+        avisar("Curioso: video de prueba listo", f"{g['titulo']} · tócalo para verlo. No se publicó.", url)
+    est["hechos"] = (est["hechos"] + [hecho])[-200:]
+    ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

@@ -55,6 +55,7 @@ BOTS = {
     "Lentes (analista de Cazaclips)": {"wf": "analista.yml", "archivos": ["analista.py"]},
     "Mango (Frutinovela)": {"wf": "frutinovela.yml", "archivos": ["frutinovela/diario.py", "frutinovela/render.py"]},
     "Director (videos de trading)": {"wf": "trading.yml", "archivos": ["trading/diario.py", "trading/plantilla3d.py", "trading/lentes.py"]},
+    "Curioso (videos de datos curiosos)": {"wf": "curioso.yml", "archivos": ["datos/curioso.py", "datos/video_datos.py", "datos/temas.json"]},
     "Radar (noticias)": {"wf": "noticias.yml", "archivos": ["noticias/noticias.py"]},
     "Centinela y Tuercas (vigilante)": {"wf": "vigilante.yml", "archivos": ["vigilante/vigilante.py"]},
     "Campañas pagadas": {"wf": "campanas.yml", "archivos": ["campana.py"]},

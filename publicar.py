@@ -57,6 +57,20 @@ def es_trading(c):
     return TRADING_CANAL in (c.get("name") or "").lower().replace("@", "")
 
 
+def canal_datos_nombre():
+    """Nombre del TikTok de datos curiosos (bot Curioso), guardado en estado/curioso.json."""
+    try:
+        return (json.loads((BASE / "estado" / "curioso.json").read_text(encoding="utf-8")).get("canal") or "").lower().lstrip("@").strip()
+    except Exception:  # noqa
+        return ""
+
+
+def es_reservado(c):
+    """Cuentas con robot propio (trading y datos curiosos): Cazaclips nunca publica en ellas ni las mide."""
+    d = canal_datos_nombre()
+    return es_trading(c) or bool(d and d in (c.get("name") or "").lower().replace("@", ""))
+
+
 def canal_trading():
     """El TikTok de trading (@themarketrecap0) conectado en Buffer, o None."""
     orgs = gql("query { account { organizations { id name } } }")["account"]["organizations"]
@@ -76,8 +90,8 @@ def canales():
         chs = gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service } }",
                   {"o": o["id"]})["channels"]
         for c in chs:
-            if es_trading(c):
-                continue  # el TikTok de trading lo usa solo el robot de trading
+            if es_reservado(c):
+                continue  # el de trading y el de datos curiosos los usan solo sus robots
             if c["service"] in REDES and c["service"] not in out:
                 out[c["service"]] = c
     return out

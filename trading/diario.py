@@ -642,6 +642,8 @@ def main():
     plantilla3d.main(str(SALIDA / "guion.json"), str(video))
     if not video.exists() or video.stat().st_size < 200_000:
         fallo("El video no se generó bien.")
+    # la plantilla anota el estilo usado en el archivo: lo recogemos para que guardar_estado no lo borre
+    est["estilos_recientes"] = leer_estado().get("estilos_recientes", est.get("estilos_recientes", []))
     (SALIDA / "textos.txt").write_text(f"{g.get('titulo')}\n\n{texto_post(g)}\n\nFuentes: {', '.join(g['fuentes'])}",
                                        encoding="utf-8")
     log(f"Video listo: {video.name} · tema: {g.get('tema')}")

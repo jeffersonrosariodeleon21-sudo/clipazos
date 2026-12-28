@@ -1,0 +1,37 @@
+{
+ "historia": [
+  {"id": "cleopatra", "articulos": ["Cleopatra", "Gran Pirámide de Guiza", "Apolo 11"], "angulo": "Cleopatra vivió más cerca en el tiempo de la llegada a la Luna que de la construcción de la Gran Pirámide"},
+  {"id": "guerra-emu", "articulos": ["Guerra del emú"], "angulo": "Australia mandó soldados contra unas aves y las aves aguantaron"},
+  {"id": "melaza", "articulos": ["Gran inundación de melaza"], "angulo": "Una ola de melaza inundó calles de Boston"},
+  {"id": "guerra-corta", "articulos": ["Guerra anglo-zanzibariana"], "angulo": "La guerra más corta de la historia duró menos de una hora"},
+  {"id": "nintendo", "articulos": ["Nintendo", "Hanafuda"], "angulo": "Nintendo empezó vendiendo cartas mucho antes de los videojuegos"},
+  {"id": "baile-1518", "articulos": ["Epidemia de baile de 1518"], "angulo": "Un pueblo entero empezó a bailar y no podía parar"},
+  {"id": "violet-jessop", "articulos": ["Violet Jessop", "RMS Olympic"], "angulo": "La mujer que sobrevivió a los accidentes de tres barcos hermanos, incluido el Titanic"},
+  {"id": "petrov", "articulos": ["Stanislav Petrov"], "angulo": "El hombre que dudó de una alarma y quizá evitó una guerra nuclear"},
+  {"id": "tulipanes", "articulos": ["Tulipomanía"], "angulo": "Hubo un tiempo en que un tulipán valía como una casa"},
+  {"id": "anticitera", "articulos": ["Mecanismo de Anticitera"], "angulo": "Una máquina de engranajes de hace dos mil años hallada en el mar"},
+  {"id": "oxford", "articulos": ["Universidad de Oxford", "Tenochtitlan"], "angulo": "La Universidad de Oxford es más vieja que la capital de los aztecas"},
+  {"id": "torre-eiffel", "articulos": ["Torre Eiffel"], "angulo": "La Torre Eiffel iba a ser desmontada"},
+  {"id": "wojtek", "articulos": ["Wojtek (oso)"], "angulo": "El oso que fue soldado con rango en la Segunda Guerra Mundial"},
+  {"id": "mary-celeste", "articulos": ["Mary Celeste"], "angulo": "El barco que apareció navegando sin nadie a bordo"},
+  {"id": "voynich", "articulos": ["Manuscrito Voynich"], "angulo": "El libro que nadie ha podido leer"},
+  {"id": "sin-verano", "articulos": ["Año sin verano", "Monte Tambora"], "angulo": "El año en que no hubo verano"},
+  {"id": "gobekli", "articulos": ["Göbekli Tepe"], "angulo": "Un templo miles de años más viejo que las pirámides"},
+  {"id": "terracota", "articulos": ["Guerreros de terracota"], "angulo": "Miles de soldados de barro enterrados para proteger a un emperador"},
+  {"id": "cerveza-londres", "articulos": ["Inundación de cerveza de Londres"], "angulo": "Una ola de cerveza inundó un barrio de Londres"},
+  {"id": "roy-sullivan", "articulos": ["Roy Sullivan"], "angulo": "El hombre al que le cayeron siete rayos"}
+ ],
+ "animales": [
+  {"id": "pulpo", "articulos": ["Octopoda"], "angulo": "Tiene tres corazones y sangre azul"},
+  {"id": "tardigrado", "articulos": ["Tardigrada"], "angulo": "El animal que aguanta casi todo, hasta el espacio"},
+  {"id": "medusa-inmortal", "articulos": ["Turritopsis dohrnii"], "angulo": "La medusa que puede volver a ser joven"},
+  {"id": "ajolote", "articulos": ["Ambystoma mexicanum"], "angulo": "El animal que vuelve a hacer crecer sus patas"},
+  {"id": "tiburon-groenlandia", "articulos": ["Somniosus microcephalus"], "angulo": "Un tiburón que puede vivir siglos"}
+ ],
+ "espacio": [
+  {"id": "venus", "articulos": ["Venus (planeta)"], "angulo": "Donde un día dura más que un año"},
+  {"id": "voyager", "articulos": ["Voyager 1"], "angulo": "El objeto humano más lejano sigue viajando"},
+  {"id": "olimpo", "articulos": ["Monte Olimpo (Marte)"], "angulo": "El volcán gigante de Marte"},
+  {"id": "europa", "articulos": ["Europa (satélite)"], "angulo": "La luna que puede esconder un océano"}
+ ]
+}

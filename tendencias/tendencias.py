@@ -1,6 +1,6 @@
 """Tendencias del día.
 
-Todos los días le pide a Gemini (gratis, con búsqueda de Google) que investigue qué temas, noticias y audios
+Todos los días le pide a Gemini (gratis) que ordene, a partir de titulares públicos por RSS, qué temas, noticias y audios
 están de moda HOY, y propone ideas de video para el Promotor, el Director y el Cazaclips en estado/tendencias.json.
 Esos bots leen ese archivo (solo si es de hoy o de ayer).
 
@@ -10,12 +10,17 @@ Variables: GEMINI_API_KEY (obligatoria), NTFY_TOPIC (aviso al teléfono, opciona
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import sys
+
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "tendencias"))
+import titulares  # noqa: E402
 SALIDA = RAIZ / "estado" / "tendencias.json"
 CLAVE = os.environ.get("GEMINI_API_KEY", "").strip()
 TEMA = os.environ.get("NTFY_TOPIC", "").strip()
@@ -70,6 +75,8 @@ def gemini(prompt, buscar):
                 return t
         except Exception as e:  # noqa
             log(f"gemini {m}:", str(e)[:150])
+            if "429" in str(e) or "503" in str(e):
+                time.sleep(20)  # límite por minuto del plan gratis
     return None
 
 
@@ -84,16 +91,12 @@ def main():
         log("Falta GEMINI_API_KEY: no hago nada.")
         return
     hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    notas = gemini(f"""Hoy es {hoy}. Investiga en la web qué está de moda HOY en redes: temas virales, noticias del día,
-audios/canciones en tendencia en TikTok e Instagram Reels, y retos o memes que la gente está usando.
-Enfócate en 3 cuentas nuestras: (1) videos para dueños de negocios locales que venden páginas web (JR Web Studio),
-(2) videos educativos/noticias de trading y mercados, (3) clips de streamers jugando GTA 6.
-Da hechos observables de hoy, no inventes cifras ni nombres de cuentas.""", buscar=True)
+    notas = "\n".join(titulares.leer([("tendencia TikTok", "es"), ("TikTok trend", "en"), ("GTA 6", "es"), ("GTA 6 streamer", "es"), ("bolsa de valores", "es"), ("stock market", "en"), ("small business website", "en")], dias=2, paises=("US", "MX")))
     if not notas:
-        log("Gemini no respondió; dejo las tendencias anteriores.")
+        log("No conseguí titulares; dejo las tendencias anteriores.")
         return
     t = gemini(f"""Con estas notas, propone ideas de video CONCRETAS y cortas en español, aprovechando lo que está de moda hoy.
-NOTAS:\n{notas[:6000]}\n
+TITULARES REALES (tu única fuente de actualidad; no inventes tendencias, audios ni datos que no estén aquí):\n{notas[:9000]}\n
 Responde SOLO JSON con esta forma:
 {{"temas": ["3 a 5 temas o audios de moda hoy, una frase cada uno"],
  "promotor": ["2 a 4 ideas de reel para JR Web Studio (negocios locales) que usen una tendencia de hoy"],
@@ -101,7 +104,7 @@ Responde SOLO JSON con esta forma:
  "cazaclips": ["2 a 4 ideas de título o enfoque para clips de GTA 6 de streamers ligadas a lo que está de moda"]}}
 Nada de precios, cifras inventadas, promesas de ganancias, ni nombres de cuentas ajenas. Solo usa un tema si encaja de verdad.""", buscar=False)
     try:
-        j = json.loads(t[t.find("{"):t.rfind("}") + 1])
+        j = json.loads((t or "")[(t or "").find("{"):(t or "").rfind("}") + 1])
     except Exception:
         j = {}
     nuevo = {k: lista(j.get(k), 5) for k in ("temas", "promotor", "director", "cazaclips")}

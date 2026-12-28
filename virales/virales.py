@@ -1,6 +1,6 @@
 """Copiador de virales.
 
-Una vez por semana le pide a Gemini (gratis, con búsqueda de Google) que investigue qué formatos
+Una vez por semana le pide a Gemini (gratis) que ordene, a partir de titulares públicos por RSS, qué formatos
 están pegando en TikTok/Instagram Reels y escribe recomendaciones concretas en estado/virales.json.
 Los guionistas del Promotor y del Director, y el Cazaclips, leen ese archivo.
 
@@ -10,12 +10,17 @@ Variables: GEMINI_API_KEY (obligatoria), NTFY_TOPIC (aviso al teléfono, opciona
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import sys
+
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "tendencias"))
+import titulares  # noqa: E402
 SALIDA = RAIZ / "estado" / "virales.json"
 CLAVE = os.environ.get("GEMINI_API_KEY", "").strip()
 TEMA = os.environ.get("NTFY_TOPIC", "").strip()
@@ -70,6 +75,8 @@ def gemini(prompt, buscar):
                 return t
         except Exception as e:  # noqa
             log(f"gemini {m}:", str(e)[:150])
+            if "429" in str(e) or "503" in str(e):
+                time.sleep(20)  # límite por minuto del plan gratis
     return None
 
 
@@ -84,18 +91,14 @@ def main():
         log("Falta GEMINI_API_KEY: no hago nada.")
         return
     hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    # Paso 1: investigar (con búsqueda de Google). Paso 2: convertirlo en JSON ordenado.
-    notas = gemini(f"""Hoy es {hoy}. Investiga en la web qué formatos de video corto están pegando AHORA MISMO en TikTok e
-Instagram Reels: estructura del gancho (primeros 2 segundos), ritmo, texto en pantalla, tipo de cierre, duración, audio/tendencias.
-Enfócate en 3 cuentas nuestras: (1) videos para dueños de negocios locales que venden páginas web (JR Web Studio),
-(2) videos educativos/noticias de trading y mercados, (3) clips de streamers jugando GTA 6.
-Da hechos observables y ejemplos de formatos, no inventes cifras ni nombres de cuentas.""", buscar=True)
+    # Paso 1: titulares públicos por RSS. Paso 2: Gemini los convierte en consejos ordenados.
+    notas = "\n".join(titulares.leer([("TikTok algorithm", "en"), ("TikTok viral video format", "en"), ("Instagram Reels tips", "en"), ("algoritmo TikTok", "es"), ("GTA 6 clips virales", "es"), ("short form video hooks", "en")], dias=30, paises=()))
     if not notas:
-        log("Gemini no respondió; dejo las sugerencias anteriores.")
-        avisar("Copiador de virales", "Gemini no respondió esta semana; sigo con las sugerencias anteriores.")
+        log("No conseguí titulares; dejo las sugerencias anteriores.")
+        avisar("Copiador de virales", "No conseguí titulares esta semana; sigo con las sugerencias anteriores.")
         return
     t = gemini(f"""Con estas notas de investigación, escribe recomendaciones CONCRETAS y cortas en español para los guionistas.
-NOTAS:\n{notas[:6000]}\n
+TITULARES REALES (tu única fuente de actualidad; no inventes tendencias, audios ni datos que no estén aquí):\n{notas[:9000]}\n
 Responde SOLO JSON con esta forma:
 {{"formatos": ["3 a 5 formatos que pegan ahora, en una frase cada uno"],
  "promotor": ["3 a 5 consejos para los reels de JR Web Studio (negocios locales): ganchos, ritmo, texto en pantalla, cierre"],
@@ -103,7 +106,7 @@ Responde SOLO JSON con esta forma:
  "cazaclips": ["3 a 5 consejos para clips de GTA 6 de streamers: título, primeros 2 segundos, pregunta para comentarios"]}}
 Nada de precios, cifras inventadas, promesas de ganancias ni nombres de cuentas ajenas.""", buscar=False)
     try:
-        j = json.loads(t[t.find("{"):t.rfind("}") + 1])
+        j = json.loads((t or "")[(t or "").find("{"):(t or "").rfind("}") + 1])
     except Exception:
         j = {}
     nuevo = {k: lista(j.get(k), 5) for k in ("formatos", "promotor", "director", "cazaclips")}

@@ -423,14 +423,8 @@ def main(guion, salida, voz="em_alex"):
     ANGULO_CAM = random.choice(ang_disp)
     TRANSICION_TIPO = random.choice(trans_disp)
 
-    # Variación de orden de escenas secundarias (manteniendo gancho y cierre intactos)
-    if len(esc) > 4:
-        gancho = esc[0]
-        cierre = esc[-1]
-        cuerpo = esc[1:-1]
-        random.shuffle(cuerpo)
-        esc = [gancho] + cuerpo + [cierre]
-        g["escenas"] = esc
+    # OJO: nunca cambiar el orden de las escenas. El guion es una explicación seguida: si se revuelve,
+    # el video no se entiende y la gente se va (pasó del 19 al 28 dic 2026). La variedad va en el estilo.
 
     # Guardar nuevo estilo en historial (máximo 5)
     try:
@@ -459,12 +453,12 @@ def main(guion, salida, voz="em_alex"):
                            "-i", "-", "-i", "/tmp/voz.wav", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-maxrate", "9M", "-bufsize", "18M",
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", salida], stdin=subprocess.PIPE)
     n = 0
-    for e in esc:
+    for ie, e in enumerate(esc):
         dibuja, fondo = escena(e); d = e["dur"]
         for f in range(int(d*FPS)):
             t = f/FPS; fr = fondo(t, d) if fondo else base.copy()
             dibuja(t, d, fr)
-            if f < 7:   # transición de entrada según tipo aleatorio
+            if f < 7 and ie:   # (la primera escena entra directo: sin cuadro negro de portada) transición de entrada según tipo aleatorio
                 if TRANSICION_TIPO == "blur":
                     k = int(60*(1-f/7)) | 1; fr = cv2.blur(fr, (k, 1))
                 elif TRANSICION_TIPO == "slide":
