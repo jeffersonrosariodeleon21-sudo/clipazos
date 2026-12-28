@@ -152,6 +152,37 @@ def mercado_oro_abierto(ahora):
     return h != 17
 
 
+RE_LATIDO = re.compile(r"saldo \$([\d.]+) \| equity \$([\d.]+) \| abiertas (\d+)")
+ULTIMO_LATIDO = {}
+
+
+def leer_latido(ev):
+    """Pasa el latido de Trading Master a datos (para el panel /bot de la Torre)."""
+    msg = ev.get("message", "")
+    m = RE_LATIDO.search(msg)
+    if not m:
+        return None
+    return {"t": int(ev.get("time", 0)), "saldo": float(m[1]), "equity": float(m[2]), "abiertas": int(m[3]),
+            "algo": "algo=OFF" not in msg, "panico": "panico=ON" in msg}
+
+
+def latido_para_panel():
+    """El ultimo latido conocido: el de ahora o, si la PC esta apagada, el que ya estaba guardado."""
+    if ULTIMO_LATIDO:
+        return dict(ULTIMO_LATIDO)
+    try:
+        r = requests.get(f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/estado-vivo/vigilante.json", timeout=15)
+        previo = r.json().get("latido")
+        if previo:
+            return previo
+    except Exception as e:
+        print("[aviso] latido anterior:", type(e).__name__)
+    try:
+        return json.loads((AQUI.parent / "estado" / "latido.json").read_text())
+    except Exception:
+        return None
+
+
 def revisar_trading_master(ahora):
     if not TEMA:
         return "sin_datos", "Falta el secreto NTFY_TOPIC en GitHub"
@@ -174,6 +205,7 @@ def revisar_trading_master(ahora):
     ult = max(latidos, key=lambda e: e.get("time", 0))
     cuando = datetime.fromtimestamp(ult.get("time", 0), timezone.utc)
     msg = ult.get("message", "")
+    ULTIMO_LATIDO.update(leer_latido(ult) or {})
     if abierto and ahora - cuando > timedelta(minutes=75):
         return "falla", f"Ultimo latido {hace(cuando, ahora)}: la PC o MetaTrader parecen apagados"
     if "algo=OFF" in msg:
@@ -472,7 +504,7 @@ def main():
     vivo = os.environ.get("ESTADO_VIVO")
     if vivo:
         Path(vivo).parent.mkdir(parents=True, exist_ok=True)
-        Path(vivo).write_text(json.dumps({"actualizado": int(time.time()), "bots": bots, "trabajos": trabajos_24h(ahora)}, ensure_ascii=False, indent=1) + "\n")
+        Path(vivo).write_text(json.dumps({"actualizado": int(time.time()), "bots": bots, "latido": latido_para_panel(), "trabajos": trabajos_24h(ahora)}, ensure_ascii=False, indent=1) + "\n")
     if cambio or not ESTADO.exists():
         ESTADO.parent.mkdir(exist_ok=True)
         ESTADO.write_text(json.dumps({"actualizado": int(time.time()), "bots": bots}, ensure_ascii=False, indent=1) + "\n")

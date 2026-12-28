@@ -1,0 +1,33 @@
+name: Mando de Trading Master
+
+# Lo lanza el panel /bot de la Torre. Manda PANICO o SEGUIR al robot de MetaTrader por ntfy.
+# No tiene el job "pausa" a propósito: detener el robot debe funcionar siempre.
+on:
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: "PANICO = cierra todo y no abre nada · SEGUIR = vuelve a operar"
+        required: true
+        type: choice
+        options: [PANICO, SEGUIR]
+
+permissions: {}
+
+concurrency:
+  group: mando-trading
+  cancel-in-progress: false
+
+jobs:
+  mandar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Mandar la orden
+        env:
+          ORDEN: ${{ inputs.orden }}
+          TEMA: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          case "$ORDEN" in PANICO|SEGUIR) ;; *) echo "Orden no válida"; exit 1;; esac
+          [ -n "$TEMA" ] || { echo "Falta el secreto NTFY_TOPIC"; exit 1; }
+          curl -fsS -m 20 --retry 3 -o /dev/null -H "Title: Torre" -H "Tags: rotating_light" -d "$ORDEN" "https://ntfy.sh/$TEMA"
+          echo "Orden enviada: $ORDEN"
