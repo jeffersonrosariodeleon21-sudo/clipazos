@@ -17,6 +17,11 @@ on:
         description: "Tema exacto de datos/temas.json (opcional)"
         required: false
         default: ""
+      estilo:
+        description: "pov = animación en primera persona (GPU gratis de Kaggle, tarda 1-2 horas); fotos = fotos reales"
+        default: "pov"
+        type: choice
+        options: [pov, fotos]
       publicar:
         description: "si = se publica solo; borrador = queda en Buffer; no = solo hacer el video"
         default: "no"
@@ -46,7 +51,7 @@ jobs:
     needs: pausa
     if: needs.pausa.outputs.pausa != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 220
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -55,7 +60,7 @@ jobs:
       - name: Instalar
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fonts-inter > /dev/null
-          pip install -q cairocffi kokoro-onnx soundfile opencv-python-headless numpy requests
+          pip install -q cairocffi kokoro-onnx soundfile opencv-python-headless numpy requests "kaggle>=1.8" six
       - name: Voz gratis (Kokoro)
         uses: actions/cache@v4
         with:
@@ -73,6 +78,9 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           GH_TOKEN: ${{ github.token }}
           KOKORO_DIR: /home/runner/kokoro
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          ESTILO: ${{ github.event.inputs.estilo || 'pov' }}
           CATEGORIA: ${{ github.event.inputs.categoria }}
           TEMA: ${{ github.event.inputs.tema }}
           PUBLICAR: ${{ github.event.inputs.publicar || 'si' }}
@@ -96,3 +104,11 @@ jobs:
             git commit -q -m "Curioso: video hecho"
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
+      - name: Copia para revisar (solo en pruebas)
+        if: ${{ always() && github.event.inputs.publicar == 'no' }}
+        run: |
+          mkdir -p /tmp/previa && cp -r salida_datos/clips salida_datos/guion.json salida_datos/textos.txt /tmp/previa/ 2>/dev/null || true
+          git config user.name "Curioso"; git config user.email "clipazos-bot@users.noreply.github.com"
+          git checkout -qf --orphan curioso-previa && git rm -rqf . && rm -rf salida_datos
+          cp -r /tmp/previa/* . 2>/dev/null || echo vacio > vacio.txt
+          git add -A && git commit -qm "Previa" && git push -qf origin curioso-previa

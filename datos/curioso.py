@@ -7,6 +7,8 @@ datos/curioso.py - Curioso: videos de datos curiosos con fotos reales. Gratis, n
 3. Busca fotos con licencia libre (dominio público, CC0 o CC BY) en Wikimedia Commons.
 4. Gemini (gratis) escribe el guion y elige la foto de cada escena; una segunda pasada revisa cada dato.
 5. video_datos.py hace el video vertical con voz, fotos y subtítulos.
+   ESTILO=pov (el normal desde el 28 dic 2026): en vez de fotos, animación en primera persona hecha en la GPU
+   gratis de Kaggle (datos/kaggle/pov.py) y armada con video_pov.py. ESTILO=fotos: el estilo de fotos reales.
 6. PUBLICAR: no = solo deja el video (con link al celular); borrador / si = lo programa en Buffer,
    en la cuenta de TikTok que diga "canal" en estado/curioso.json. Sin canal nunca publica.
 7. Mide las vistas de sus videos y repite más la categoría que mejor funciona.
@@ -43,6 +45,7 @@ NY = T.NY
 ESTADO = BASE / "estado" / "curioso.json"
 SALIDA = BASE / "salida_datos"
 UA = {"User-Agent": "clipazos-curioso/1.0 (https://github.com/jeffersonrosariodeleon21-sudo/clipazos)"}
+ESTILO = (os.environ.get("ESTILO") or "pov").strip().lower()
 LICENCIA = re.compile(r"^(public domain|pd\b|cc0|no restrictions|cc by \d)", re.I)  # sin BY-SA ni NC
 NO_FOTO = re.compile(r"(flag|bandera|logo|icon|coat of arms|escudo|locator|signature|firma|\bmap\b|mapa|disambig|commons|wiki|montage|collage|\btop\b|cadaver|corpse|bodies)", re.I)
 CIERRE = "Sígueme para otro dato que no te enseñaron."
@@ -315,6 +318,129 @@ def hacer_guion(tema):
     return g
 
 
+# ---------------- estilo POV animado ----------------
+DIBUJO = ("3D cartoon animation still, thick black outlines, cel shading, simple rounded characters with big round white eyes, vivid saturated "
+          "colors, dramatic cinematic lighting. First-person view through the viewer's own eyes, ultra wide-angle lens with curved bent edges, "
+          "the scene fills the whole vertical frame from edge to edge, no black border, no vignette. {manos} {epoca} {plano} "
+          "Family friendly, no blood, no text, no letters, no signs.")
+
+
+def prompt_pov(tema, hechos):
+    return f"""Eres el guionista de una serie viral de TikTok en español latino: animación en PRIMERA PERSONA ("POV") donde el
+espectador VIVE un hecho real. El narrador le habla de tú, en presente, como en un thriller. Palabras sencillas y frases cortas.
+
+POV DE HOY: {tema['pov']}
+
+HECHOS PERMITIDOS (Wikipedia). Todo dato concreto (nombres, fechas, cifras, lugares, qué pasó, quién hizo qué) sale SOLO de aquí.
+Si el texto dice "se cree" o hay versiones distintas, dilo así. Puedes añadir lo que el espectador ve, oye o siente, sin inventar datos.
+{hechos}
+
+Devuelve SOLO JSON:
+{{"titulo": "título con las palabras que la gente buscaría (máx. 60 letras)",
+ "gancho": "empieza con 'POV:' y resume la situación (máx. 9 palabras)",
+ "descripcion": "1-2 frases y la pregunta A o B del final",
+ "hashtags": ["#pov", "#datoscuriosos", ... 4 o 5 en total],
+ "manos": "en inglés: una frase con las manos del espectador y sus mangas de la época, p. ej. 'The viewer's own two hands in rough brown wool sleeves are visible at the bottom.' (si es animal, sus patas o tentáculos)",
+ "epoca": "en inglés: una frase con lugar, época y la ropa que llevan TODOS los personajes, muy concreta",
+ "opcion_a": "máx. 4 palabras", "opcion_b": "máx. 4 palabras",
+ "escenas": [{{"texto": "lo que dice el narrador", "plano": "en inglés", "mov": "en inglés"}}]}}
+
+Reglas:
+- De 15 a 17 escenas. Cada "texto" de 8 a 13 palabras. Entre 165 y 200 palabras en total (el video debe pasar de 1 minuto).
+- Escena 1: el peligro o lo imposible YA está pasando frente a ti. Nada de "imagina", "sabías que", saludos ni fechas al inicio.
+- Escenas 2 y 3: dónde y cuándo estás, y qué no entiendes. Desde ahí la situación empeora en cada escena.
+- A mitad, un giro real que sorprenda (lo que hicieron las autoridades, los médicos, los soldados...).
+- Al final, el desenlace real y el dato más fuerte. Penúltima escena: "Esto pasó de verdad" y por qué se recuerda.
+- Última escena: pregunta qué haría el espectador, opción A u opción B, y termina con "Comenta A o B".
+- Marca 1 palabra clave por escena entre asteriscos simples, p. ej. *baile*.
+- "plano" (20 a 35 palabras en inglés): UN instante claro de lo que ven tus ojos: quién está delante, qué hace, expresión, lugar, luz.
+  Cada plano cambia mucho del anterior (cara muy cerca, multitud, calle lejana, mirar hacia arriba, tus manos con un objeto).
+  Describe siempre la ropa de quien sale. Máximo 1 o 2 personajes principales por plano. Nada de personas famosas con su cara real.
+- "mov" (12 a 25 palabras en inglés): qué se mueve en ese plano durante 3 segundos, y cómo se mueve la cámara.
+- Nada de sangre, cadáveres, heridas ni crueldad: sugiere el peligro con caras, sombras, humo o gente corriendo."""
+
+
+def revisar_pov(g):
+    esc = g.get("escenas") or []
+    if not 13 <= len(esc) <= 19:
+        raise ValueError(f"{len(esc)} escenas; deben ser de 15 a 17")
+    for e in esc:
+        e["texto"] = re.sub(r"\b(a|d)\.\s?C\.?", lambda m: ("antes" if m[1] == "a" else "después") + " de Cristo", e.get("texto") or "")
+        if not 3 <= len(e["texto"].split()) <= 17:
+            raise ValueError(f"texto de {len(e['texto'].split())} palabras; deben ser de 8 a 13: {e['texto'][:60]}")
+        if len((e.get("plano") or "").split()) < 10 or len((e.get("mov") or "").split()) < 5:
+            raise ValueError("cada escena necesita 'plano' y 'mov' completos en inglés")
+    pal = sum(len(e["texto"].split()) for e in esc)
+    if not 150 <= pal <= 225:
+        raise ValueError(f"{pal} palabras en total; deben ser de 165 a 200")
+    if not str(g.get("gancho", "")).upper().startswith("POV") or not g.get("manos") or not g.get("epoca"):
+        raise ValueError("faltan 'gancho' con POV:, 'manos' o 'epoca'")
+    if not g.get("opcion_a") or not g.get("opcion_b"):
+        raise ValueError("faltan las opciones A y B")
+
+
+def dibujar_en_kaggle(g):
+    """Manda los planos a la GPU gratis y deja en cada escena la ruta de su clip."""
+    planos = [{"imagen": DIBUJO.format(manos=g["manos"], epoca=g["epoca"], plano=e["plano"]),
+               "mov": f"{e['mov']}. First-person view, the viewer's hands move naturally. 3D cartoon animation, cel shading, smooth motion."}
+              for e in g["escenas"]]
+    k = SALIDA / "kernel"
+    k.mkdir(parents=True, exist_ok=True)
+    codigo = (AQUI / "kaggle" / "pov.py").read_text(encoding="utf-8")
+    codigo = codigo.replace("__PLANOS__", base64.b64encode(json.dumps(planos).encode()).decode())
+    (k / "pov.py").write_text(f"""import base64, subprocess, sys
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformers", "accelerate", "peft", "ftfy", "imageio-ffmpeg", "sentencepiece"])
+open("/tmp/pov.py", "wb").write(base64.b64decode("{base64.b64encode(codigo.encode()).decode()}"))
+for etapa in ("imagenes", "clips"):
+    subprocess.run([sys.executable, "/tmp/pov.py", etapa], check=True)
+""", encoding="utf-8")
+    (k / "kernel-metadata.json").write_text(json.dumps({
+        "id": "jeffersonencarnacion/curioso-pov", "title": "curioso-pov", "code_file": "pov.py", "language": "python", "kernel_type": "script",
+        "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
+        "dataset_sources": [], "competition_sources": [], "kernel_sources": []}))
+    clips = SALIDA / "clips"
+    subprocess.run([sys.executable, str(BASE / "frutinovela" / "kaggle" / "correr.py"), str(k), str(clips), "170"], check=False)
+    for f in sorted(clips.glob("registro_*.txt")):
+        log(f.read_text(encoding="utf-8")[-2500:])
+    hay = 0
+    for i, e in enumerate(g["escenas"]):
+        c, f = clips / f"clip_{i:02d}.mp4", clips / f"plano_{i:02d}.jpg"
+        e["clip"], e["foto"] = (str(c) if c.exists() else None), (str(f) if f.exists() else None)
+        hay += bool(e["clip"])
+    if hay < len(g["escenas"])*.8 or not g["escenas"][0]["clip"]:
+        fallo(f"La GPU gratis solo hizo {hay} de {len(g['escenas'])} animaciones; hoy no hay video.")
+
+
+def hacer_pov(tema):
+    arts = []
+    for a in tema["articulos"]:
+        t, x, _ = articulo(a)
+        log(f"   artículo: {t} ({len(x)} letras)")
+        if len(x) >= 600:
+            arts.append((t, x))
+    if not arts:
+        raise T.SinDatos("Wikipedia no tiene suficiente")
+    hechos = "\n\n".join(f"## {t}\n{x[:16000 // len(arts)]}" for t, x in arts)
+    base, error = prompt_pov(tema, hechos), ""
+    for _ in range(6):
+        texto, _f = T.gemini(base + (f"\n\nTU INTENTO ANTERIOR FALLÓ POR: {error}. Corrígelo." if error else ""), json_mode=True)
+        try:
+            g = T.extraer_json(texto)
+            revisar_pov(g)
+            verificar(g, "NOTA: el guion está narrado en segunda persona; que el espectador esté allí, lo que siente, ve u oye, y la "
+                         "pregunta final A o B son recursos permitidos. Los datos concretos no: esos deben estar aquí.\n" + hechos)
+            break
+        except Exception as ex:  # noqa
+            error = str(ex)[:400]
+            log(f"   guion no válido ({error}), reintento")
+    else:
+        raise T.SinDatos("Gemini no logró un guion con todos los datos respaldados")
+    g["articulos"], g["fotos"] = [t for t, _ in arts], []
+    for e in g["escenas"]:
+        log(f"   · {e['texto']}")
+    return g
+
+
 # ---------------- elegir, medir y publicar ----------------
 def leer_estado():
     try:
@@ -367,7 +493,7 @@ def medir(est, canal):
 def texto_post(g):
     tags = " ".join("#" + t.lstrip("#") for t in (g.get("hashtags") or [])[:5])
     autores = sorted({f["autor"] for f in g["fotos"] if f["licencia"].lower().startswith("cc by") and f["autor"]})
-    cred = "Fuente: Wikipedia" + (". Fotos (CC BY): " + ", ".join(autores) if autores else "")
+    cred = "Fuente: Wikipedia" + (". Animación hecha con IA" if ESTILO == "pov" else "") + (". Fotos (CC BY): " + ", ".join(autores) if autores else "")
     return publicar.limpio(f"{g.get('descripcion', '')}\n\n{cred}\n{tags}", 2000)
 
 
@@ -398,23 +524,30 @@ def main():
                 medir(est, canal)
             except Exception as ex:  # noqa
                 log(f"   no pude medir: {ex}")
-    opciones = elegir(est, json.loads((AQUI / "temas.json").read_text(encoding="utf-8")))
+    temas = json.loads((AQUI / "temas.json").read_text(encoding="utf-8"))
+    if ESTILO == "pov":
+        temas = {c: [t for t in l if t.get("pov")] for c, l in temas.items()}
+    opciones = elegir(est, temas)
     if not opciones:
         fallo("Ya usé todos los temas; pide más temas para Curioso.")
     g = None
     for cat, tema in opciones[:3]:
         log(f"Tema: {tema['id']} ({cat})")
         try:
-            g = hacer_guion(tema)
+            g = hacer_pov(tema) if ESTILO == "pov" else hacer_guion(tema)
             break
         except T.SinDatos as ex:
             log(f"   {ex}: pruebo otro tema")
     if not g:
         fallo("No conseguí un guion con datos y fotos buenos en 3 temas.")
+    SALIDA.mkdir(exist_ok=True)
+    if ESTILO == "pov":
+        dibujar_en_kaggle(g)
     (SALIDA / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
     video = SALIDA / f"curioso-{tema['id']}.mp4"
     import video_datos
-    dur = video_datos.main(g, str(video))
+    import video_pov
+    dur = (video_pov if ESTILO == "pov" else video_datos).main(g, str(video))
     if not video.exists() or video.stat().st_size < 500_000:
         fallo("El video no se generó bien.")
     post = texto_post(g)
