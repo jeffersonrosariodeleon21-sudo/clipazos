@@ -21,14 +21,14 @@
   {
    "texto": "Miles de aves casi tan altas como tú corren hacia *ti*.",
    "plano": "A huge stampede of emus, tall flightless ostrich-like birds with shaggy dark brown feathers, long bluish necks and very long strong legs, running straight at the viewer across a golden wheat field, beaks open, dust clouds behind them, the closest bird fills the center.",
-   "mov": "The birds sprint toward the camera, legs pumping, necks bobbing, dust rising",
+   "mov": "The birds sprint toward the viewer, legs pumping, necks bobbing, dust rising",
    "seres": true,
    "con_manos": false
   },
   {
    "texto": "Estás en Australia, en 1932. Y te acaban de mandar a la *guerra*.",
    "plano": "A stern army officer with a mustache wearing an old khaki wool army uniform and a wide-brimmed khaki slouch hat, leaning very close and pointing his finger at the viewer inside a canvas tent, warm light.",
-   "mov": "The officer leans in and shouts, pointing his finger at the camera",
+   "mov": "The officer leans in and shouts, pointing his finger toward the viewer",
    "seres": true,
    "con_manos": false
   },
@@ -49,21 +49,21 @@
   {
    "texto": "¿La solución del gobierno? Soldados, 2 ametralladoras y 10000 *balas*.",
    "plano": "Three young soldiers wearing an old khaki wool army uniform and a wide-brimmed khaki slouch hat, standing proudly beside an antique machine gun on a tripod and stacked wooden crates, red dirt ground.",
-   "mov": "The soldiers salute and nod proudly, camera moves slowly closer",
+   "mov": "The soldiers salute and nod proudly",
    "seres": true,
    "con_manos": false
   },
   {
    "texto": "Primer día: apuntas, disparas... y las aves se *dispersan* por todos lados.",
    "plano": "View over the long barrel of an antique machine gun aimed at a dry golden plain, far away emus, tall flightless ostrich-like birds with shaggy dark brown feathers, long bluish necks and very long strong legs, scattering in every direction.",
-   "mov": "The birds scatter and run away left and right, light smoke drifts from the barrel",
+   "mov": "The birds scatter and run away left and right, a little smoke drifts in the air",
    "seres": false,
-   "con_manos": true
+   "con_manos": false
   },
   {
    "texto": "Dos días después te escondes junto a una represa. Vienen *mil*.",
    "plano": "View from behind tall dry grass beside a small muddy pond, a long line of emus, tall flightless ostrich-like birds with shaggy dark brown feathers, long bluish necks and very long strong legs, walking toward the water at sunset, seen from low on the ground.",
-   "mov": "The birds walk slowly closer to the water, grass sways in front of the camera",
+   "mov": "The birds walk slowly closer to the water, grass sways in the foreground",
    "seres": true,
    "con_manos": false,
    "arreglo": "Three separate emus standing apart from each other at the edge of a small muddy pond at sunset, each one an ostrich-like bird with shaggy dark brown feathers, one long bluish neck and long strong legs, one of them drinking, more birds far away in the distance, tall dry grass in front."
@@ -86,7 +86,7 @@
   {
    "texto": "Entonces montan la ametralladora en un camión para *perseguirlas*.",
    "plano": "An old 1930s green flatbed truck racing over red dirt, two soldiers wearing an old khaki wool army uniform and a wide-brimmed khaki slouch hat holding on to an antique machine gun on the back, big dust cloud, seen from the front.",
-   "mov": "The truck bounces fast toward the camera, dust flying, soldiers hold their hats",
+   "mov": "The truck bounces fast toward the viewer, dust flying, soldiers hold their hats",
    "seres": true,
    "con_manos": false
   },
@@ -108,28 +108,28 @@
   {
    "texto": "Los granjeros suplican, y te mandan *otra* vez.",
    "plano": "Desperate farmers in 1930s work shirts, suspenders and straw hats, begging with hands together behind a wooden fence, very close to the viewer, ruined wheat field behind.",
-   "mov": "The farmers beg and wave their hands at the camera",
+   "mov": "The farmers shake their heads and plead",
    "seres": true,
    "con_manos": false
   },
   {
    "texto": "Al final, el comandante reporta 986 aves con 9860 balas: 10 por cada *una*.",
    "plano": "An embarrassed army officer with a mustache wearing an old khaki wool army uniform and a wide-brimmed khaki slouch hat, sitting at a wooden desk covered with a big pile of empty brass shells, one single brown feather in his hand.",
-   "mov": "The officer looks at the feather and sighs, shells roll off the pile",
+   "mov": "The officer looks down and sighs sadly",
    "seres": true,
    "con_manos": false
   },
   {
    "texto": "Esto pasó de verdad. Y los emús *siguen* ahí.",
    "plano": "A proud group of emus, tall flightless ostrich-like birds with shaggy dark brown feathers, long bluish necks and very long strong legs, standing tall on a red hill like winners, golden sunset behind them, heroic low angle.",
-   "mov": "The birds raise their heads proudly, feathers move in the wind",
+   "mov": "The birds stand still and proudly raise their heads, feathers ruffle gently in the wind",
    "seres": true,
    "con_manos": false
   },
   {
    "texto": "¿Tú qué harías? A: seguir disparando. B: rendirte ante los emús. Comenta A o *B*.",
    "plano": "One emu, an ostrich-like bird with shaggy dark brown feathers and long bluish neck, leaning its face very close to the viewer with a curious look, golden plain behind.",
-   "mov": "The bird leans in, tilts its head and blinks at the camera",
+   "mov": "The bird tilts its head and blinks slowly",
    "seres": true,
    "con_manos": false
   }

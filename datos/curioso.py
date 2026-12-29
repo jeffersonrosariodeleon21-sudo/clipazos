@@ -366,7 +366,8 @@ Reglas:
   Si la frase habla de un animal u objeto, ESE es el protagonista del plano: descríbelo por su forma (p. ej. "a flock of emus: tall
   brown flightless birds with long bare necks and long legs, running on the ground"). Que se entienda sin oír la voz.
   Si sale gente, describe su ropa; si la escena es de animales, no pongas gente. Máximo 1 o 2 personajes principales por plano. Nada de personas famosas con su cara real.
-- "mov" (12 a 25 palabras en inglés): qué se mueve en ese plano durante 3 segundos, y cómo se mueve la cámara.
+- "mov" (12 a 25 palabras en inglés): qué se mueve en ese plano durante 3 segundos. Movimientos simples. No escribas "camera", "hands"
+  ni "handheld" (el modelo dibuja cámaras y manos): di "toward the viewer".
 - Nada de sangre, cadáveres, heridas ni crueldad: sugiere el peligro con caras, sombras, humo o gente corriendo."""
 
 
@@ -515,7 +516,7 @@ def dibujar_en_kaggle(g):
                 rutas[i] = r
                 esc[i]["plano"] = malos[i]
     mov = [{"n": i, "de": CRUDO.format(g["id"], i) if etapa == "clips" and rutas[i].parent.name == "dibujos" else rutas[i].parent.name, "mov": f"{e['mov']}. " + ("The viewer's hands move naturally. " if e.get("con_manos") else "")
-            + "Slight handheld camera sway. 3D cartoon animation, cel shading, consistent characters, smooth simple motion."}
+            + "Fixed point of view, only the characters and background move. 3D cartoon animation, cel shading, consistent characters, smooth simple motion."}
            for i, e in enumerate(esc) if rutas[i].exists()]
     c = _kaggle("clips", "clips", mov, fuentes, 120)
     for i, e in enumerate(esc):
