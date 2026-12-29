@@ -50,9 +50,11 @@ jobs:
         run: |
           python datos/voz/sobre.py abrir "$GITHUB_EVENT_PATH" /tmp/voz
           echo '{"title": "curioso-voz-privada", "id": "jeffersonencarnacion/curioso-voz-privada", "licenses": [{"name": "other"}]}' > /tmp/voz/dataset-metadata.json
-          kaggle datasets version -p /tmp/voz -m "nueva grabación" 2>&1 | tail -3 | tee /tmp/r.txt
-          if grep -qiE "error|403|404|not found|denied" /tmp/r.txt; then kaggle datasets create -p /tmp/voz 2>&1 | tail -3; fi
-          for i in $(seq 20); do sleep 15; s=$(kaggle datasets status jeffersonencarnacion/curioso-voz-privada 2>&1 | tail -1); echo "$s"; echo "$s" | grep -qi ready && break; done
+          mia() { kaggle datasets list --mine 2>&1 | tee /tmp/mios.txt | grep -q curioso-voz-privada; }
+          if mia; then kaggle datasets version -p /tmp/voz -m "nueva grabacion" 2>&1 || true
+          else cat /tmp/mios.txt; kaggle datasets create -p /tmp/voz 2>&1 || true; fi
+          for i in $(seq 12); do sleep 15; if mia; then echo "dataset listo"; exit 0; fi; done
+          cat /tmp/mios.txt; kaggle datasets status jeffersonencarnacion/curioso-voz-privada 2>&1 || true; exit 1
       - name: Copiar la voz
         if: ${{ github.event.inputs.sobre != '' }}
         run: |
