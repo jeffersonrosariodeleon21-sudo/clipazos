@@ -1,13 +1,13 @@
 {
- "actualizado": 1798525339,
+ "actualizado": 1798581477,
  "bots": {
   "noticias": {
    "estado": "ok",
-   "detalle": "Trabajando (empezo hace 111 min)"
+   "detalle": "Trabajando (empezo hace 5 h)"
   },
   "cazaclips": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 16 h"
+   "detalle": "Corrio bien hace 8 h"
   },
   "trading": {
    "estado": "falla",
@@ -15,15 +15,15 @@
   },
   "frutinovela": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 60 min"
+   "detalle": "Corrio bien hace 16 h"
   },
   "videos": {
-   "estado": "falla",
-   "detalle": "La ultima corrida fallo (hace 6 h)"
+   "estado": "ok",
+   "detalle": "Corrio bien hace 54 min"
   },
   "analista": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 98 min"
+   "detalle": "Corrio bien hace 17 h"
   }
  }
 }
