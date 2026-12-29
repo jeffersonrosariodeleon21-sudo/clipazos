@@ -65,14 +65,16 @@
    "plano": "View from behind tall dry grass beside a small muddy pond, a long line of emus, tall flightless ostrich-like birds with shaggy dark brown feathers, long bluish necks and very long strong legs, walking toward the water at sunset, seen from low on the ground.",
    "mov": "The birds walk slowly closer to the water, grass sways in front of the camera",
    "seres": true,
-   "con_manos": false
+   "con_manos": false,
+   "arreglo": "Three separate emus standing apart from each other at the edge of a small muddy pond at sunset, each one an ostrich-like bird with shaggy dark brown feathers, one long bluish neck and long strong legs, one of them drinking, more birds far away in the distance, tall dry grass in front."
   },
   {
    "texto": "Esperas. Esperas. Las tienes enfrente. Disparas... ¡y el arma se *atasca*!",
    "plano": "The viewer's own two hands in khaki wool sleeves pulling hard on the metal lever of an antique machine gun, a puff of grey smoke coming out of it, dry grass in front.",
-   "mov": "The hands pull and shake the lever, smoke puffs out",
+   "mov": "Smoke puffs out of the machine, it shakes and rattles, grass sways",
    "seres": false,
-   "con_manos": true
+   "con_manos": false,
+   "arreglo": "An antique machine gun on a small tripod standing in dry golden grass, thick grey smoke coming out of its metal body, a bent empty shell stuck in it, seen from very close and slightly above."
   },
   {
    "texto": "Cayeron 12. Las otras ya *desaparecieron*.",
@@ -99,8 +101,9 @@
    "texto": "En 6 días gastan 2500 balas. El ejército se *retira*.",
    "plano": "Tired soldiers wearing an old khaki wool army uniform and a wide-brimmed khaki slouch hat, walking away with heads down along a red dirt road at dusk, their backs to the viewer, empty brass shells on the ground.",
    "mov": "The soldiers walk away slowly with slumped shoulders",
-   "seres": true,
-   "con_manos": false
+   "seres": false,
+   "con_manos": false,
+   "arreglo": "Back view of three tired soldiers in khaki wool uniforms and brown leather boots, walking away along a red dirt road at dusk, heads down, only the backs of their hats and coats are visible, empty brass shells on the road."
   },
   {
    "texto": "Los granjeros suplican, y te mandan *otra* vez.",
