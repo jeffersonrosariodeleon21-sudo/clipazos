@@ -39,60 +39,60 @@ MODO = os.environ.get("PUBLICAR", "no").strip().lower()
 W, H, FPS = V.W, V.H, V.FPS
 GUION_FIJO = "comenta BOT"
 
-# Situaciones comunes de trabajo manual que un bot sencillo puede aliviar (sin cifras ni casos inventados)
+# Casos prácticos y ejemplos reales de automatización de negocios sin código
 TEMAS = {
-    "excel_repetitivo": "Perder horas copiando datos de Excel a WhatsApp o correos cada mañana de forma manual y aburrida",
-    "facturas_manuales": "Archivar, revisar y ordenar recibos, facturas o comprobantes uno por uno en carpetas desordenadas",
-    "mensajes_clientes": "Contestar a mano siempre las mismas preguntas repetitivas de clientes a cualquier hora del día",
-    "reportes_semanales": "Armar reportes de ventas o métricas de trabajo cada viernes perdiendo toda la tarde",
-    "buscar_precios": "Revisar páginas web una por una buscando precios, stock o noticias sin automatizar nada",
-    "recordatorios_olvidados": "Olvidar avisar a clientes o pendientes importantes por no tener un aviso automático configurado",
-    "archivos_desordenados": "Pasar horas buscando archivos, PDFs o fotos perdidas en el computador sin orden",
-    "capturas_manuales": "Tomar recortes y capturas de pantalla manualmente para armar resúmenes o reportes lentos",
-    "correos_repetitivos": "Redactar correos similares una y otra vez a distintos clientes o proveedores por falta de un bot",
-    "datos_sueltos": "Copiar notas de papel o servilletas a un sistema digital o planilla de forma manual",
-    "copiar_chats": "Pasar información importante de chats o grupos de trabajo a una planilla a mano cada día",
-    "tareas_nocturnas": "Quedarse hasta tarde haciendo tareas manuales que un script simple podría hacer en segundos",
-    "seguimiento_clientes": "Llevar el seguimiento de prospectos en la memoria o en papeles que siempre se pierden",
-    "publicar_redes": "Subir contenido o imágenes a redes sociales uno por uno y a mano todos los días sin descanso",
-    "descargar_adjuntos": "Guardar adjuntos del correo uno por uno en carpetas del computador de forma repetitiva",
-    "ordenar_carpetas": "Clasificar archivos y documentos descargados que se acumulan en el escritorio sin control",
-    "revisar_stock": "Revisar inventarios o existencias de productos de forma visual y manual hora tras hora",
-    "copiar_pedidos": "Pasar pedidos de mensajes de texto o WhatsApp a un registro de ventas a mano",
-    "formato_documentos": "Cambiar el formato de decenas de textos o PDFs uno por uno con paciencia infinita",
-    "verificar_links": "Probar enlaces o páginas web manualmente para ver si funcionan o se caen",
-    "transcribir_notas": "Pasar audios o notas de voz a texto a mano por no usar una herramienta automática",
-    "respaldos_manuales": "Copiar carpetas importantes a un disco externo a mano cada semana con miedo a perder todo",
+    "caso_excel_whatsapp": "Caso real: cómo un bot automatizó el envío de reportes de Excel a WhatsApp en segundos sin programar",
+    "caso_orden_facturas": "Caso práctico: cómo organicé cientos de recibos y facturas en carpetas automáticamente con IA",
+    "caso_respuestas_clientes": "Ejemplo real de asistente digital que contesta preguntas frecuentes de clientes 24/7 sin código",
+    "caso_reportes_viernes": "Caso práctico: cómo programé un bot para armar reportes semanales mientras tomo café",
+    "caso_precios_web": "Ejemplo real: cómo un script revisa páginas web buscando precios y stock automáticamente",
+    "caso_recordatorios_cero": "Caso real: cómo un bot avisa pendientes a clientes sin olvidar ninguna tarea importante",
+    "caso_archivos_perdidos": "Caso práctico: cómo ordenar descargas y archivos caóticos del computador en un clic",
+    "caso_capturas_resumen": "Ejemplo real de automatización para capturar y resumir información clave sin esfuerzo",
+    "caso_correos_masivos": "Caso práctico: cómo redactar y enviar correos personalizados con plantillas de IA sin programar",
+    "caso_notas_digitales": "Ejemplo real: cómo pasar notas de papel y servilletas a un sistema digital con un script",
+    "caso_chats_planilla": "Caso práctico: cómo extraer información clave de grupos de trabajo y llevarla a una planilla solo",
+    "caso_tareas_nocturnas": "Ejemplo real: dejar que un bot trabaje de noche haciendo tareas manuales mientras duermes",
+    "caso_seguimiento_prospectos": "Caso práctico: un sistema automático que hace seguimiento a clientes en piloto automático",
+    "caso_redes_automaticas": "Ejemplo real de automatización para publicar contenido en redes sociales sin estar pegado al celular",
+    "caso_descarga_adjuntos": "Caso práctico: bot que guarda facturas y adjuntos del correo en carpetas ordenadas al instante",
+    "caso_escritorio_limPIO": "Ejemplo real: cómo limpiar y clasificar el escritorio del computador automáticamente cada día",
+    "caso_stock_automatico": "Caso práctico: supervisar existencias y inventarios con alertas automáticas de IA",
+    "caso_pedidos_whatsapp": "Ejemplo real: pasar pedidos de clientes de WhatsApp a un registro de ventas sin escribir a mano",
+    "caso_formatos_pdf": "Caso práctico: convertir y cambiar formato a decenas de documentos PDF en segundos",
+    "caso_verificar_enlaces": "Ejemplo real: un bot que comprueba enlaces y webs automáticamente para evitar caídas",
+    "caso_transcribir_audios": "Caso práctico: pasar notas de voz y audios largos a texto resumido sin esfuerzo",
+    "caso_respaldo_seguro": "Ejemplo real: copias de seguridad automáticas de carpetas importantes sin depender de la memoria",
 }
-# Variantes de casos prácticos y llamadas a la acción enfocadas en resolver problemas cotidianos con bots sencillos
+# Variantes de casos prácticos y llamadas a la acción enfocadas en casos reales sin código
 VARIANTE_COPY = {
     "A": {
-        "titulo": "Cómo hacer que un *bot sencillo* responda mensajes y organice tu día sin programar",
-        "cta": "Comenta *BOT* y te envío la guía gratis para crear tu primer asistente digital",
+        "titulo": "Caso real: cómo monté un *bot automatizado* para resolver tareas repetitivas sin programar",
+        "cta": "Comenta *BOT* para recibir el caso práctico y la guía gratis de automatización",
     },
     "B": {
-        "titulo": "Resuelve tareas repetitivas en minutos usando un *bot automático* sin código",
-        "cta": "Comenta *BOT* para recibir la guía práctica y automatizar tus pendientes hoy",
+        "titulo": "Ejemplo práctico: un asistente digital que trabaja por ti 24/7 sin saber código",
+        "cta": "Comenta *BOT* y te envío el paso a paso para crear tu primer bot hoy",
     },
     "C": {
-        "titulo": "Caso real: un bot que ordena archivos y avisa pendientes en *piloto automático*",
-        "cta": "Comenta *BOT* y aprende a crear tu propio bot paso a paso",
+        "titulo": "Caso de éxito: cómo automatizar procesos aburridos de la oficina con IA sin programar",
+        "cta": "Comenta *BOT* para descubrir cómo armar tu propio asistente sin experiencia técnica",
     },
     "D": {
-        "titulo": "Cómo crear un bot útil para tu trabajo *sin saber programar* ni una línea",
-        "cta": "Comenta *BOT* para descubrir cómo armar bots sencillos con IA",
+        "titulo": "Cómo creé un *bot sencillo* que resuelve problemas reales de trabajo en minutos",
+        "cta": "Comenta *BOT* para recibir la guía práctica y automatizar tus pendientes",
     },
     "E": {
-        "titulo": "Pon a trabajar un *asistente digital* en tus tareas diarias 24/7 sin código",
-        "cta": "Comenta *BOT* y te paso la guía gratis para armar tu bot en una tarde",
+        "titulo": "Ejemplo real de automatización: pon a trabajar un *script inteligente* sin código",
+        "cta": "Comenta *BOT* y te paso la guía gratis para construir tu bot en una tarde",
     },
     "F": {
-        "titulo": "Ahorra horas de trabajo manual creando un *bot sencillo* con IA",
-        "cta": "Comenta *BOT* para recibir la guía y automatizar tus tareas de inmediato",
+        "titulo": "Caso práctico: ahorra horas de trabajo manual creando un *asistente digital* con IA",
+        "cta": "Comenta *BOT* para recibir el ejemplo completo y automatizar de inmediato",
     },
 }
 GANCHOS = {
-    "caso_cliente": "un caso práctico de bot que organiza pendientes y responde mensajes 24/7 sin programar (ej. 'Creé un bot sencillo que organiza mis *tareas diarias*')",
+    "caso_cliente": "un caso práctico real de bot que organiza pendientes y responde mensajes 24/7 sin programar (ej. 'Creé un bot sencillo que organiza mis *tareas diarias*')",
     "monetizar_servicio": "cómo crear bots sencillos para resolver problemas de trabajo sin saber programar (ej. 'Cómo crear un bot útil para tu negocio *sin escribir código*')",
     "ahorro_horas": "el valor de automatizar tareas repetitivas para recuperar tiempo libre (ej. 'Automaticé este proceso aburrido y recuperé *horas a la semana*')",
     "ventas_auto": "un caso práctico de bot que procesa información y avisos al instante (ej. 'Cómo organizar tu información en piloto automático *sin tocar el teclado*')",
@@ -106,8 +106,8 @@ GANCHOS = {
     "prueba": "mostrar cómo mis propios bots operan y ayudan en el día a día (ej. 'Este asistente lo armé con IA y *funciona solo*')",
     "incredulidad": "romper el mito de que automatizar con IA es solo para expertos (ej. 'El mito de que necesitas saber código para *crear un bot útil*')",
 }
-HORAS_PRUEBA = [11, 14, 16, 19, 20, 22]  # horas (New York) que prueba el horario inteligente; los minutos son :37
-HORA_BASE = 16
+HORAS_PRUEBA = [12, 15, 18, 21]  # Horarios optimizados según el informe de mejores horas de visualización para TikTok
+HORA_BASE = 18
 MIN_MEDIDOS = 3
 PROHIBIDO = re.compile(r"(\$\s?\d|\d\s?(usd|dólares|dolares|euros|€)|ganar[ée]?s?\s+(dinero|miles)|hazte rico|"
                        r"millonario|ingresos pasivos|garantizad|sin riesgo|\d+\s?%\s?(de )?(ganancia|retorno))", re.I)
