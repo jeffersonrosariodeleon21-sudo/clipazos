@@ -85,7 +85,7 @@ def main(g, salida):
             if n/FPS < max(3.5, esc[0]["dur"]):
                 pega(fr, tit, 190)
             if ie == len(esc)-1:
-                pega(fr, fin, 420)
+                pega(fr, fin, 110)
             pega(fr, sub, SUB_Y)
             ff.stdin.write(fr.tobytes()); n += 1
         acc += e["dur"]
