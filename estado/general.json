@@ -139,7 +139,9 @@
    "bot": "Radar (noticias)",
    "que": "Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas. (lo escribió Aider/openai/glm-4.7-flash; consejo 3/4 a favor)"
+   "detalle": "Lo escribió Aider: Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas. (lo escribió Aider/openai/glm-4.7-flash; consejo 3/4 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122422021",
@@ -148,7 +150,9 @@
    "bot": "Investigador de KDP (temas de libros con demanda para la Fábrica)",
    "que": "Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud)",
    "estado": "hecho",
-   "detalle": "Lo escribió Aider: Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud) (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
+   "detalle": "Lo escribió Aider: Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud) (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122423370",
@@ -157,7 +161,9 @@
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Añadir enlace de WhatsApp pre‑llenado y un llamado a la acción urgente en los mensajes de seguimiento",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Añadir enlace de WhatsApp pre‑llenado y un llamado a la acción urgente en los mensajes de seguimiento (lo escribió Aider/groq/openai/gpt-oss-120b; consejo 4/4 a favor)"
+   "detalle": "Lo escribió Aider: Añadir enlace de WhatsApp pre‑llenado y un llamado a la acción urgente en los mensajes de seguimiento (lo escribió Aider/groq/openai/gpt-oss-120b; consejo 4/4 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122423371",
@@ -166,7 +172,9 @@
    "bot": "Cazaclips",
    "que": "Re‑ponderar streamers.json para dar mayor peso a Juansguarnizo y AuronPlay (los que generan más vistas)",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Re‑ponderar streamers.json para dar mayor peso a Juansguarnizo y AuronPlay (los que generan más vistas) (lo escribió Aider/openai/glm-4.7-flash; consejo 3/3 a favor)"
+   "detalle": "Lo escribió Aider: Re‑ponderar streamers.json para dar mayor peso a Juansguarnizo y AuronPlay (los que generan más vistas) (lo escribió Aider/openai/glm-4.7-flash; consejo 3/3 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122423373",
@@ -175,7 +183,9 @@
    "bot": "guia",
    "que": "Implementar test A/B de copy en los reels diarios (variar título y CTA) y registrar métricas de clics",
    "estado": "hecho",
-   "detalle": "Lo escribió Aider: Implementar test A/B de copy en los reels diarios (variar título y CTA) y registrar métricas de clics (lo escribió Aider/openai/glm-4.7-flash; consejo 3/3 a favor)"
+   "detalle": "Lo escribió Aider: Implementar test A/B de copy en los reels diarios (variar título y CTA) y registrar métricas de clics (lo escribió Aider/openai/glm-4.7-flash; consejo 3/3 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122503090",
@@ -184,7 +194,9 @@
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)"
+   "detalle": "Lo escribió Aider: Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)",
+   "boleta": "faltan_datos",
+   "boleta_txt": "pocos datos (4 antes, 2 después)"
   },
   {
    "id": "26122523290",
@@ -282,7 +294,7 @@
    "fecha": "2026-12-28",
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar la entrega rápida y sin tecnicismos",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar la entrega rápida y sin tecnicismos (lo escribió Aider/groq/openai/gpt-oss-120b; consejo 4/4 a favor)"
   }
  ],
@@ -504,23 +516,20 @@
    "archivos": [
     "cotizador/cotizador.py"
    ]
+  },
+  {
+   "id": "26122918561",
+   "t": "2026-12-29T18:56:30.355195+00:00",
+   "estado": "esperando",
+   "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
+   "que": "Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata.",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio altera significativamente el mensaje que ve el cliente; aunque no rompe el código, es una modificación de contenido que podría requerir la aprobación de Jeff.; El cambio modifica el mensaje de seguimiento que es comunicación directa con clientes, y aunque es una mejora, Jeff debe aprobar cambios en el contenido de sus mensajes.",
+   "archivos": [
+    "seguimiento/seguimiento.py"
+   ]
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-21 20:39",
-   "resumen": "Tus bots en GitHub Actions siguen operando con normalidad y sin generar costos. Noté que la PC con Trading Master lleva 6 horas sin enviar latido, por lo que es necesario verificar si MetaTrader está encendido. Hoy amplié las búsquedas de Socio y asigné mejoras para potenciar las ventas de tu guía en Hotmart.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Agregar nuevos rubros de negocios locales (dentistas y talleres) a la búsqueda de clientes para JR Web Studio.\n📌 Para ti: Trading Master: Informar a Jeff que la PC o MetaTrader llevan 6 horas sin emitir latido.",
-   "pensó": "Gemini/gemini-3.6-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-21 22:57",
    "resumen": "Tus bots en GitHub Actions continúan operando con normalidad y sin generar costos. Detecté que la PC con Trading Master lleva 6 horas sin emitir latido, por lo que requiere verificación en tu equipo local. Optimicé el control de tiempos de espera en el bot de noticias y envié a Gemini a ampliar los nichos de búsqueda para captar más clientes para JR Web Studio.\n✅ Mejoré: Radar (noticias): Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Incorporar nuevos nichos de negocios locales (veterinarias, talleres mecánicos y contadores) y refinar los filtros para identificar negocios sin sitio web.\n📌 Para ti: Trading Master: Avisar a Jeff sobre la falta de latido de Trading Master desde hace 6 horas.",
@@ -926,21 +935,34 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-29 13:56",
+   "resumen": "Jeff, Trading Master lleva 6 horas sin enviar latido desde tu PC, por favor revisa que MetaTrader siga abierto. Para la primera venta de JR Web Studio, al 29 de diciembre van 26 contactados sin respuesta, por lo que reforcé el seguimiento y el cotizador.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir en el generador de propuestas PDF una opción clara de entrega express en 48 horas sin anticipo para reducir la fricción de contratación.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar los guiones y ganchos de apertura en guia.py para enfocarse en resolver problemas cotidianos con bots sencillos.\n📌 Para ti: Trading Master: Revisar que la computadora en New Jersey y MetaTrader sigan encendidos y conectados a internet.\n👉 Te toca a ti (1): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar ",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798519208,
-  "reporte": "Al 28 de diciembre de 2026, priorizamos lograr la primera venta de JR Web Studio optimizando propuestas y renovando los ganchos del bot de la Guía, que cayó 99%. Además, aviso que Trading Master lleva 6 horas sin enviar latido desde tu PC.\n📌 Para ti: Trading Master: Verificar si la PC o MetaTrader se apagaron o perdieron conexión a internet.\n⏸ No hice: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar los ganchos y llamados a la acción en guia/guia.py enfocándolos en la solución práctica de monetizar automatizaciones sin programar. → no la repetí: ya lo hice el 2026-12-27"
+  "t": 1798570590,
+  "reporte": "Jeff, Trading Master lleva 6 horas sin enviar latido desde tu PC, por favor revisa que MetaTrader siga abierto. Para la primera venta de JR Web Studio, al 29 de diciembre van 26 contactados sin respuesta, por lo que reforcé el seguimiento y el cotizador.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir en el generador de propuestas PDF una opción clara de entrega express en 48 horas sin anticipo para reducir la fricción de contratación.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar los guiones y ganchos de apertura en guia.py para enfocarse en resolver problemas cotidianos con bots sencillos.\n📌 Para ti: Trading Master: Revisar que la computadora en New Jersey y MetaTrader sigan encendidos y conectados a internet.\n👉 Te toca a ti (1): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar "
  },
  "ordenes_hechas": [
   "j1797708304784",
   "j1798511462688"
  ],
  "gemini": [
-  "2026-12-28",
-  "2026-12-28",
-  "2026-12-28"
+  "2026-12-29",
+  "2026-12-29"
  ],
  "ordenes_resultado": {
   "j1797708304784": {

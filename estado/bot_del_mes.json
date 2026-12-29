@@ -1,106 +1,97 @@
 {
  "mes": "2026-12",
- "fecha": "2026-12-28",
- "actualizado": 1798493742,
+ "fecha": "2026-12-29",
+ "actualizado": 1798570604,
  "tabla": [
   {
    "bot": "Promotor",
    "nombre": "Promotor (videos de JR Web Studio)",
-   "puntos": 23.5,
+   "puntos": 120.0,
    "salud": 0.94,
-   "corridas": 17,
-   "crecimiento": 23.5,
-   "motivo": "salud 94% (16/17 corridas bien), subió 24% en 2 semanas"
+   "corridas": 18,
+   "crecimiento": 100.0,
+   "motivo": "salud 94% (17/18 corridas bien), subió 100% en 2 semanas, 1 mejoras ayudaron, 0 bajaron"
   },
   {
    "bot": "Centinela y Tuercas",
    "nombre": "Centinela y Tuercas (vigilante)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 100,
+   "corridas": 99,
    "crecimiento": null,
-   "motivo": "salud 100% (100/100 corridas bien)"
+   "motivo": "salud 100% (99/99 corridas bien)"
   },
   {
    "bot": "Radar",
    "nombre": "Radar (noticias)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 54,
+   "corridas": 53,
    "crecimiento": null,
-   "motivo": "salud 100% (54/54 corridas bien)"
+   "motivo": "salud 100% (53/53 corridas bien)"
   },
   {
    "bot": "Seguimiento y Cotizador",
    "nombre": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 30,
+   "corridas": 33,
    "crecimiento": null,
-   "motivo": "salud 100% (30/30 corridas bien)"
+   "motivo": "salud 100% (33/33 corridas bien)"
   },
   {
    "bot": "Mango",
    "nombre": "Mango (Frutinovela)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 24,
+   "corridas": 25,
    "crecimiento": null,
-   "motivo": "salud 100% (24/24 corridas bien)"
+   "motivo": "salud 100% (25/25 corridas bien)"
   },
   {
    "bot": "Guardián de webs",
    "nombre": "Guardián de webs (vigila que las webs de los clientes funcionen)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 15,
+   "corridas": 17,
    "crecimiento": null,
-   "motivo": "salud 100% (15/15 corridas bien)"
+   "motivo": "salud 100% (17/17 corridas bien)"
   },
   {
    "bot": "Tendencias del día",
    "nombre": "Tendencias del día (temas y audios de moda)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 12,
+   "corridas": 13,
    "crecimiento": null,
-   "motivo": "salud 100% (12/12 corridas bien)"
+   "motivo": "salud 100% (13/13 corridas bien)"
   },
   {
    "bot": "Detector de gastos",
    "nombre": "Detector de gastos (avisa si un servicio cobra o llega al límite gratis)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 10,
+   "corridas": 11,
    "crecimiento": null,
-   "motivo": "salud 100% (10/10 corridas bien)"
+   "motivo": "salud 100% (11/11 corridas bien)"
   },
   {
    "bot": "Lentes",
    "nombre": "Lentes (analista de Cazaclips)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 6,
+   "corridas": 7,
    "crecimiento": null,
-   "motivo": "salud 100% (6/6 corridas bien)"
-  },
-  {
-   "bot": "Curioso",
-   "nombre": "Curioso (videos de datos curiosos)",
-   "puntos": 0.0,
-   "salud": 1.0,
-   "corridas": 3,
-   "crecimiento": null,
-   "motivo": "salud 100% (3/3 corridas bien)"
+   "motivo": "salud 100% (7/7 corridas bien)"
   },
   {
    "bot": "Copiador de virales",
    "nombre": "Copiador de virales (tendencias de TikTok/Instagram)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 3,
+   "corridas": 4,
    "crecimiento": null,
-   "motivo": "salud 100% (3/3 corridas bien)"
+   "motivo": "salud 100% (4/4 corridas bien)"
   },
   {
    "bot": "Reciclador",
@@ -134,27 +125,27 @@
    "nombre": "Resumen por voz (el General cuenta el día en 1 minuto de audio)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 2,
+   "corridas": 3,
    "crecimiento": null,
-   "motivo": "salud 100% (2/2 corridas bien)"
+   "motivo": "salud 100% (3/3 corridas bien)"
   },
   {
    "bot": "Director",
    "nombre": "Director (videos de trading)",
    "puntos": 0.0,
-   "salud": 0.89,
-   "corridas": 18,
+   "salud": 0.84,
+   "corridas": 19,
    "crecimiento": null,
-   "motivo": "salud 89% (16/18 corridas bien)"
+   "motivo": "salud 84% (16/19 corridas bien)"
   },
   {
    "bot": "Cazaclips",
    "nombre": "Cazaclips",
-   "puntos": -1.6,
+   "puntos": -1.5,
    "salud": 0.97,
-   "corridas": 32,
+   "corridas": 33,
    "crecimiento": null,
-   "motivo": "salud 97% (31/32 corridas bien)"
+   "motivo": "salud 97% (32/33 corridas bien)"
   },
   {
    "bot": "Investigador de KDP",
@@ -166,41 +157,50 @@
    "motivo": "salud 75% (3/4 corridas bien)"
   },
   {
+   "bot": "Curioso",
+   "nombre": "Curioso (videos de datos curiosos)",
+   "puntos": -40.0,
+   "salud": 0.71,
+   "corridas": 7,
+   "crecimiento": null,
+   "motivo": "salud 71% (5/7 corridas bien)"
+  },
+  {
    "bot": "Socio",
    "nombre": "Socio (clientes para JR Web Studio)",
-   "puntos": -42.1,
+   "puntos": -60.8,
    "salud": 1.0,
-   "corridas": 9,
-   "crecimiento": -42.1,
-   "motivo": "salud 100% (9/9 corridas bien), bajó 42% en 2 semanas"
+   "corridas": 10,
+   "crecimiento": -40.8,
+   "motivo": "salud 100% (10/10 corridas bien), bajó 41% en 2 semanas, 0 mejoras ayudaron, 1 bajaron"
   },
   {
    "bot": "Vendedor de la guía",
    "nombre": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
    "puntos": -99.2,
    "salud": 1.0,
-   "corridas": 10,
+   "corridas": 11,
    "crecimiento": -99.2,
-   "motivo": "salud 100% (10/10 corridas bien), bajó 99% en 2 semanas"
+   "motivo": "salud 100% (11/11 corridas bien), bajó 99% en 2 semanas"
   }
  ],
  "ganador": {
   "bot": "Promotor",
   "nombre": "Promotor (videos de JR Web Studio)",
-  "puntos": 23.5,
+  "puntos": 120.0,
   "salud": 0.94,
-  "corridas": 17,
-  "crecimiento": 23.5,
-  "motivo": "salud 94% (16/17 corridas bien), subió 24% en 2 semanas"
+  "corridas": 18,
+  "crecimiento": 100.0,
+  "motivo": "salud 94% (17/18 corridas bien), subió 100% en 2 semanas, 1 mejoras ayudaron, 0 bajaron"
  },
  "peor": {
   "bot": "Vendedor de la guía",
   "nombre": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
   "puntos": -99.2,
   "salud": 1.0,
-  "corridas": 10,
+  "corridas": 11,
   "crecimiento": -99.2,
-  "motivo": "salud 100% (10/10 corridas bien), bajó 99% en 2 semanas"
+  "motivo": "salud 100% (11/11 corridas bien), bajó 99% en 2 semanas"
  },
  "_explica": "Carrera de bots del mes. puntos = crecimiento % (2 semanas) + 20 por mejora que ayudó - 20 por mejora que bajó + 50 x mejora de salud - 40 si falla mucho.",
  "historial": []
