@@ -1,6 +1,6 @@
 # Se corre en la GPU gratis de Kaggle: 1 imagen por plano (FLUX.2 klein) y la anima (Wan 2.2 5B, 4 pasos).
 # curioso.py pone los planos (base64 de una lista [{"n": 0, "imagen": "...", "semilla": 7}] o [{"n": 0, "de": "dibujos", "mov": "..."}]) y sube este archivo.
-import base64, gc, glob, json, os, subprocess, sys, time, traceback
+import base64, gc, glob, json, os, subprocess, sys, time, traceback, urllib.request
 os.environ["HF_HOME"] = "/tmp/hf"
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = os.environ["PYTORCH_ALLOC_CONF"] = "expandable_segments:True"
 PLANOS = json.loads(base64.b64decode("__PLANOS__"))
@@ -66,8 +66,13 @@ def clips():
         t = time.time()
         try:
             n = PLANOS[i]["n"]   # el dibujo viene de la etapa anterior (salida de otro kernel)
-            im = Image.open(next(f for f in glob.glob(f"/kaggle/input/**/plano_{n:02d}.jpg", recursive=True)
-                                 if f"curioso-pov-{PLANOS[i]['de']}/" in f)).convert("RGB").resize((W, H), Image.LANCZOS)
+            de = PLANOS[i]["de"]
+            if de.startswith("https://"):
+                f = f"/tmp/plano_{n:02d}.jpg"
+                urllib.request.urlretrieve(de, f)
+            else:
+                f = next(x for x in glob.glob(f"/kaggle/input/**/plano_{n:02d}.jpg", recursive=True) if f"curioso-pov-{de}/" in x)
+            im = Image.open(f).convert("RGB").resize((W, H), Image.LANCZOS)
             vae.to("cuda:0")   # solo para leer la imagen de inicio
             lat = vp(image=im, prompt_embeds=emb[i].to("cuda:0", torch.float16), height=H, width=W, num_frames=N, num_inference_steps=4,
                      guidance_scale=1.0, generator=torch.Generator("cpu").manual_seed(7 + i), output_type="latent").frames

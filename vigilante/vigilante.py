@@ -71,6 +71,8 @@ def tuercas(ahora):
     h = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {TOKEN}"}
     hechos = []
     for wf, nombre in TUERCAS_WF.items():
+        if wf == "curioso.yml":
+            continue  # usa horas de GPU de Kaggle: repetirlo solo bloquea la fila y pisa dibujos ya aprobados
         try:
             r = requests.get(f"https://api.github.com/repos/{REPO}/actions/workflows/{wf}/runs", headers=h,
                              params={"per_page": 1, "status": "completed"}, timeout=20)

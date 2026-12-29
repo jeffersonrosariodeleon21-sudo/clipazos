@@ -414,10 +414,15 @@ subprocess.run([sys.executable, "/tmp/pov.py", "{etapa}"], check=True)
     return salida
 
 
-def _bajar_kernel(nombre):
-    salida = SALIDA / nombre
+CRUDO = "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/dibujos-{}/plano_{:02d}.jpg"
+
+
+def _bajar_aprobados(tema, n):
+    """Dibujos ya revisados a mano: viven en la rama dibujos-<tema>, donde ninguna otra corrida los pisa."""
+    salida = SALIDA / "dibujos"
     salida.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["kaggle", "kernels", "output", "jeffersonencarnacion/curioso-pov-" + nombre, "-p", str(salida)], check=False)
+    for i in range(n):
+        (salida / f"plano_{i:02d}.jpg").write_bytes(bajar(CRUDO.format(tema, i)))
     return salida
 
 
@@ -484,7 +489,7 @@ def dibujar_en_kaggle(g):
             epoca=re.sub(r"\b\d{3,4}\b", "", g["epoca"]), ojos=OJOS if e.get("seres", True) else "")}
     etapa = (os.environ.get("ETAPA") or "todo").strip()   # dibujos = solo dibujar; clips = animar los dibujos ya revisados
     if etapa == "clips":
-        d1 = _bajar_kernel("dibujos")
+        d1 = _bajar_aprobados(g["id"], len(esc))
     else:
         d1 = _kaggle("dibujos", "imagenes", [pedido(i, e["plano"], e.get("semilla", 7 + i)) for i, e in enumerate(esc)], [], 75)
     rutas = [d1 / f"plano_{i:02d}.jpg" for i in range(len(esc))]
@@ -493,7 +498,7 @@ def dibujar_en_kaggle(g):
     if etapa == "dibujos":
         log("Dibujos listos para revisar a mano (rama curioso-previa).")
         sys.exit(0)
-    fuentes = ["dibujos"]
+    fuentes = [] if etapa == "clips" else ["dibujos"]
     try:
         # con ETAPA=clips los dibujos ya se revisaron: solo se repiten los que traigan "arreglo" en el guion
         malos = {i: e["arreglo"] for i, e in enumerate(esc) if e.get("arreglo")} if etapa == "clips" else revisar_dibujos(g, rutas)
@@ -509,7 +514,7 @@ def dibujar_en_kaggle(g):
             if r.exists():
                 rutas[i] = r
                 esc[i]["plano"] = malos[i]
-    mov = [{"n": i, "de": rutas[i].parent.name, "mov": f"{e['mov']}. " + ("The viewer's hands move naturally. " if e.get("con_manos") else "")
+    mov = [{"n": i, "de": CRUDO.format(g["id"], i) if etapa == "clips" and rutas[i].parent.name == "dibujos" else rutas[i].parent.name, "mov": f"{e['mov']}. " + ("The viewer's hands move naturally. " if e.get("con_manos") else "")
             + "Slight handheld camera sway. 3D cartoon animation, cel shading, consistent characters, smooth simple motion."}
            for i, e in enumerate(esc) if rutas[i].exists()]
     c = _kaggle("clips", "clips", mov, fuentes, 120)
@@ -663,6 +668,7 @@ def main():
         fallo("No conseguí un guion con datos y fotos buenos en 3 temas.")
     SALIDA.mkdir(exist_ok=True)
     if ESTILO == "pov":
+        g["id"] = tema["id"]
         dibujar_en_kaggle(g)
         if g.get("sin_revisar") and modo == "si":
             modo = "borrador"   # nadie revisó los dibujos: no se publica solo
