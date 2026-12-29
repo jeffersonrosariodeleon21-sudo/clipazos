@@ -1,0 +1,30 @@
+name: Kaggle - ver qué ocupa la GPU
+
+# Solo a mano y solo mira: lista los notebooks recientes de Kaggle y si están en marcha.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "kaggle>=1.8" six
+      - name: Estado
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle kernels list --mine --sort-by dateRun --page-size 12 --csv > /tmp/l.csv 2>&1 || true
+          python - <<'P'
+          import csv, subprocess
+          filas = [l for l in open("/tmp/l.csv", encoding="utf-8") if "," in l]
+          for r in csv.DictReader(filas):
+              ref = r.get("ref", "")
+              s = subprocess.run(["kaggle", "kernels", "status", ref], capture_output=True, text=True)
+              print("KERNEL", ref.split("/")[-1], "|", r.get("lastRunTime"), "|", (s.stdout + s.stderr).strip().split("status")[-1][:120])
+          P
+          kaggle quota 2>&1 | head -12 | sed 's/^/CUOTA /' || true
