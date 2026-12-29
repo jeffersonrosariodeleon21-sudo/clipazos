@@ -13,20 +13,26 @@ asr = pipeline("automatic-speech-recognition", "openai/whisper-large-v3-turbo", 
 x, sr = sf.read("/tmp/limpia.wav", dtype="float32")
 dicho = asr({"raw": x, "sampling_rate": sr}, generate_kwargs={"language": "es"})["text"].strip()
 open(f"{OUT}/dicho.txt", "w").write(dicho); del asr; torch.cuda.empty_cache()
-TEXTO = ("¡Loco, el pulpo tiene tres corazones! ¡Tres! Y oye lo más grande: cuando se pone a nadar, el principal se le para. "
-         "Por eso prefiere irse caminando. O sea... que el pulpo es como mi primo: tiene con qué, pero se cansa de ná. "
-         "Tres corazones, mi hermano. Y yo con uno solo... ¡y lo tengo fiao en el colmado! Sígueme, que mañana te traigo otra.")
+# Un episodio del tíguere, en pedazos cortos: así cada chiste sale con su propia energía y se escoge la mejor toma.
+PARTES = [
+ "¡Qué lo qué, mi gente! ¡Dímelo, tigueraje! Hoy vengo con una vaina que te va a dejar loco.",
+ "¿Tú sabías que el pulpo tiene tres corazones? ¡Tres, manín! ¡Diache! Y yo con uno solo... y me lo tienen vuelto un desastre.",
+ "Y pérate, pérate, que la sangre es azul. ¡Azul, montro! Ese tíguere es de la realeza... y vive en un hoyo, sin un chele.",
+ "Ahora oye el bobo: cuando se pone a nadar, el corazón principal se le apaga. ¡Se le va la luz, igualito que en mi barrio! Por eso el pulpo coge lo suave, y se va a pie.",
+ "¿Y tú sabes qué es lo más grande? Que el pulpo macho se enamora... y al poco tiempo se muere. ¡Ay, mi madre! Con tres corazones, y como quiera lo mataron.",
+ "Así que ya tú sabes, mi loco: tranquilo, y sin enamorarse. Dale a seguir, que mañana te traigo otro chisme. ¡Tá tó!",
+]
 from qwen_tts import Qwen3TTSModel
 m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cuda:0", dtype=torch.float32)
-for nombre, ref, solo in (("a_natural", "natural", False), ("b_limpia", "limpia", False), ("c_timbre", "limpia", True)):
-    for toma in (1, 2, 3):
+for i, texto in enumerate(PARTES, 1):
+    for toma, (ref, solo) in enumerate((("natural", False), ("natural", False), ("limpia", False), ("limpia", False), ("natural", True)), 1):
         try:
-            torch.manual_seed(10 + toma); t = time.time()
-            w, sr = m.generate_voice_clone(text=TEXTO, language="Spanish", ref_audio=f"/tmp/{ref}.wav",
+            torch.manual_seed(100 * i + toma); t = time.time()
+            w, sr = m.generate_voice_clone(text=texto, language="Spanish", ref_audio=f"/tmp/{ref}.wav",
                                            ref_text=None if solo else dicho, x_vector_only_mode=solo)
-            sf.write(f"{OUT}/{nombre}{toma}.wav", w[0], sr); p(nombre, toma, f"{len(w[0])/sr:.1f}s de audio en {time.time()-t:.0f}s")
+            sf.write(f"{OUT}/p{i}_t{toma}.wav", w[0], sr); p(i, toma, f"{len(w[0])/sr:.1f}s de audio en {time.time()-t:.0f}s")
         except Exception:
-            p("ERROR", nombre, traceback.format_exc()[-1200:])
+            p("ERROR", i, toma, traceback.format_exc()[-1200:])
 # Lo que se entiende en cada toma, para poder escoger.
 del m; torch.cuda.empty_cache()
 asr = pipeline("automatic-speech-recognition", "openai/whisper-large-v3-turbo", device=0, torch_dtype=torch.float16)
