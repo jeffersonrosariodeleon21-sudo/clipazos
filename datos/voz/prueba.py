@@ -10,8 +10,10 @@ for k, f in refs.items():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ref0, "-af", f, "-ar", "24000", "-ac", "1", f"/tmp/{k}.wav"], check=True)
 from transformers import pipeline
 asr = pipeline("automatic-speech-recognition", "openai/whisper-large-v3-turbo", device=0, torch_dtype=torch.float16)
-x, sr = sf.read("/tmp/limpia.wav", dtype="float32")
-dicho = asr({"raw": x, "sampling_rate": sr}, generate_kwargs={"language": "es"})["text"].strip()
+def oir(f):  # Whisper necesita 16 kHz exactos: si no, lee la voz a otra velocidad
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-ar", "16000", "-ac", "1", "/tmp/oir.wav"], check=True)
+    return asr(sf.read("/tmp/oir.wav", dtype="float32")[0], generate_kwargs={"language": "es"}, return_timestamps=True)["text"].strip()
+dicho = oir("/tmp/limpia.wav")
 open(f"{OUT}/dicho.txt", "w").write(dicho); del asr; torch.cuda.empty_cache()
 # Un episodio del tíguere, en pedazos cortos: así cada chiste sale con su propia energía y se escoge la mejor toma.
 PARTES = [
@@ -38,6 +40,5 @@ del m; torch.cuda.empty_cache()
 asr = pipeline("automatic-speech-recognition", "openai/whisper-large-v3-turbo", device=0, torch_dtype=torch.float16)
 oido = {}
 for f in sorted(glob.glob(f"{OUT}/*.wav")):
-    x, sr = sf.read(f, dtype="float32")
-    oido[f.split("/")[-1]] = asr({"raw": x, "sampling_rate": sr}, generate_kwargs={"language": "es"}, return_timestamps=True)["text"].strip()
+    oido[f.split("/")[-1]] = oir(f)
 json.dump(oido, open(f"{OUT}/oido.json", "w"), ensure_ascii=False, indent=1)
