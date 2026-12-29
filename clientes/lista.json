@@ -1,5 +1,168 @@
 [
  {
+  "id": "n10942357956",
+  "fecha": "2026-12-29",
+  "nombre": "SpaOne",
+  "tipo": "salón de belleza",
+  "confirmado": false,
+  "direccion": "1346 Clifton Avenue Clifton",
+  "telefono": "+1 973-473-1352",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/SpaOne%201346%20Clifton%20Avenue%20Clifton%20NJ",
+  "demo": "",
+  "en": "Hi SpaOne! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I noticed your website is missing the description Google shows under your name. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, SpaOne! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Vi que a su página le falta la descripción que Google muestra debajo del nombre. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "beauty",
+  "pueblo": "Clifton",
+  "calle": "1346 Clifton Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/spaone-8994b-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/spaone-8994b-es.pdf"
+  },
+  "investigado": "2026-12-29",
+  "estado_web": "con_fallas",
+  "web": "https://www.spaoneclifton.com/",
+  "facebook": "https://www.facebook.com/spaoneclifton",
+  "calificacion": 4.3,
+  "resenas": 85,
+  "fuente_resenas": "https://wanderboat.ai/local-businesses/united-states/clifton/spa-one/2SPIodQQS8WxpPV3TkNkGg",
+  "hallazgos": [
+   {
+    "es": "A su página le falta la descripción que Google muestra debajo del nombre.",
+    "en": "The website is missing the description Google shows under its name."
+   },
+   {
+    "es": "El pie de su página tiene un año viejo, y eso hace dudar si sigue abierto.",
+    "en": "The footer shows an old year, which can make people wonder if the business is still open."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n11226020552",
+  "fecha": "2026-12-29",
+  "nombre": "Alk Auto Services Center",
+  "tipo": "taller mecánico",
+  "confirmado": true,
+  "direccion": "651 Bloomfield Avenue Montclair",
+  "telefono": "+1 973-744-0264",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Alk%20Auto%20Services%20Center%20651%20Bloomfield%20Avenue%20Montclair%20NJ",
+  "demo": "",
+  "en": "Hi Alk Auto Services Center! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Alk Auto Services Center! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "car_repair",
+  "pueblo": "Montclair",
+  "calle": "651 Bloomfield Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/alk-auto-services-center-b3c3d-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/alk-auto-services-center-b3c3d-es.pdf"
+  },
+  "investigado": "2026-12-29",
+  "estado_web": "sin_web",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   },
+   {
+    "es": "No encontramos su horario con facilidad.",
+    "en": "We couldn't easily find the opening hours."
+   }
+  ]
+ },
+ {
+  "id": "n11234760789",
+  "fecha": "2026-12-29",
+  "nombre": "Paper Lantern",
+  "tipo": "restaurante",
+  "confirmado": true,
+  "direccion": "379 Bloomfield Avenue Montclair",
+  "telefono": "+1 973-877-8168",
+  "redes": "https://www.instagram.com/paperlanternnj/",
+  "mapa": "https://www.google.com/maps/search/Paper%20Lantern%20379%20Bloomfield%20Avenue%20Montclair%20NJ",
+  "demo": "",
+  "en": "Hi Paper Lantern! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I have an idea to fix it. Want me to send it? It's free, no strings attached.",
+  "es": "¡Hola, Paper Lantern! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Tengo una idea para arreglarlo. ¿Se la mando? Es gratis y sin compromiso.",
+  "tipo_osm": "restaurant",
+  "pueblo": "Montclair",
+  "calle": "379 Bloomfield Avenue",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/paper-lantern-fd8f5-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/paper-lantern-fd8f5-es.pdf"
+  },
+  "investigado": "2026-12-29",
+  "estado_web": "sin_web",
+  "instagram": "https://www.instagram.com/paperlanternnj/",
+  "facebook": "https://www.facebook.com/609246148929475",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n12363158589",
+  "fecha": "2026-12-29",
+  "nombre": "Good Fellas Barbershop",
+  "tipo": "peluquería",
+  "confirmado": true,
+  "direccion": "601 Myrtle Street Elizabeth",
+  "telefono": "+1-908-469-2323",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Good%20Fellas%20Barbershop%20601%20Myrtle%20Street%20Elizabeth%20NJ",
+  "demo": "",
+  "en": "Hi Good Fellas Barbershop! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Good Fellas Barbershop! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "hairdresser",
+  "pueblo": "Elizabeth",
+  "calle": "601 Myrtle Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/good-fellas-barbershop-92162-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/good-fellas-barbershop-92162-es.pdf"
+  },
+  "investigado": "2026-12-29",
+  "estado_web": "sin_web",
+  "facebook": "https://facebook.com/169819143720901",
+  "calificacion": 4.7,
+  "resenas": 122,
+  "fuente_resenas": "https://exa.ai/library/place/rrzwrgb971c",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
   "id": "n10172379134",
   "fecha": "2026-12-28",
   "nombre": "Mande Auto Repair",

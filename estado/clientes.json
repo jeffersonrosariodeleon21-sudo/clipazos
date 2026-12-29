@@ -214,6 +214,56 @@
    "nombre": "The Factory",
    "estado": "propuesto",
    "fecha": "2026-12-28"
+  },
+  "n10942357956": {
+   "nombre": "SpaOne",
+   "estado": "propuesto",
+   "fecha": "2026-12-29"
+  },
+  "n11226020552": {
+   "nombre": "Alk Auto Services Center",
+   "estado": "propuesto",
+   "fecha": "2026-12-29"
+  },
+  "n11233103268": {
+   "nombre": "A&M Barbershop",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n11234760789": {
+   "nombre": "Paper Lantern",
+   "estado": "propuesto",
+   "fecha": "2026-12-29"
+  },
+  "n11244166473": {
+   "nombre": "Cedar Grove Transmission & Auto Repair",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n11513618963": {
+   "nombre": "Nails Plaza",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n11896877134": {
+   "nombre": "Salon valerie",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n11897139444": {
+   "nombre": "Le Petit Spa",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n11929312720": {
+   "nombre": "Golden Hour",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n12363158589": {
+   "nombre": "Good Fellas Barbershop",
+   "estado": "propuesto",
+   "fecha": "2026-12-29"
   }
  },
  "dias": [
@@ -251,6 +301,11 @@
    "fecha": "2026-12-28",
    "propuestos": 4,
    "posibles_restantes": 5070
+  },
+  {
+   "fecha": "2026-12-29",
+   "propuestos": 4,
+   "posibles_restantes": 5062
   }
  ]
 }
