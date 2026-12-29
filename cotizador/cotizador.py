@@ -38,6 +38,7 @@ T = {
     "es": {"titulo": "Propuesta de página web", "para": "Preparada para", "fecha": "Fecha", "valida": "Válida hasta",
            "intro": "Gracias por su interés. Aquí tienes paquetes con entrega rápida y sin tecnicismos. "
                     "¿Te parece una breve llamada de diagnóstico (gratis y sin compromiso) para elegir el mejor?",
+           "express": "⚡ Entrega Express en 48 horas sin anticipo (paga al verla y aprobarla).",
            "unico": "Instalación y creación (una vez)", "o_mes": "Después: {} al mes", "camb": "{} cambios gratis cada mes",
            "formas": "Cómo se paga",
            "forma": ["Instalación y creación: un solo pago, mitad para empezar y mitad antes de publicarla. Desde ese día la página es 100% suya.",
@@ -50,6 +51,7 @@ T = {
     "en": {"titulo": "Website proposal", "para": "Prepared for", "fecha": "Date", "valida": "Valid until",
            "intro": "Thanks for your interest. Here are packages with fast delivery and no technical jargon. "
                     "Would you like a quick free diagnostic call to choose the best option?",
+           "express": "⚡ Express 48-hour delivery with no down payment (pay upon approval).",
            "unico": "One-time: setup and creation", "o_mes": "Then: {} a month", "camb": "{} free changes every month",
            "formas": "How payment works",
            "forma": ["Setup and creation: one-time payment, half to start and half before it goes live. From that day the website is 100% yours.",
@@ -159,7 +161,11 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
     for ln in _lineas(c, t["intro"], fn, 10.5, W - 96):
         c.drawString(48, y, ln)
         y -= 15
-    y -= 10
+    y -= 4
+    c.setFillColor(AZUL)
+    c.setFont(fb, 10)
+    c.drawString(48, y, t["express"])
+    y -= 22
     # Paquetes en columnas
     paquetes = p["paquetes"][:3]
     n = len(paquetes)
