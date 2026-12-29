@@ -343,6 +343,10 @@ def estudiar(c):
     c["confirmado"] = r == "sin_web"
     if r in ("web_bien", "cerrado"):
         return False
+    # Priorizar negocios con al menos 10 reseñas en Google (si se encontraron reseñas y son menores a 10, descartar o bajar prioridad)
+    resenas = c.get("resenas")
+    if resenas is not None and isinstance(resenas, int) and resenas < 10:
+        return False
     c["en"], c["es"] = investigar.mensajes(c)
     try:
         c["pdf"] = {k: URL_PDFS + v for k, v in auditoria.crear(c, AUDITORIAS).items()}
