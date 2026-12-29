@@ -36,9 +36,8 @@ AZUL, CLARO, GRIS = HexColor("#1f3a5f"), HexColor("#eef3f9"), HexColor("#555555"
 
 T = {
     "es": {"titulo": "Propuesta de página web", "para": "Preparada para", "fecha": "Fecha", "valida": "Válida hasta",
-           "intro": "Gracias por su interés. Estos son los paquetes para tener la página web de su negocio. "
-                    "Todos se ven bien en el celular, y la página es 100% suya. "
-                    "¿Le parece bien una llamada rápida de diagnóstico de 5 minutos (gratis y sin compromiso) para ver cuál le conviene más?",
+           "intro": "Gracias por su interés. Aquí tienes paquetes con entrega rápida y sin tecnicismos. "
+                    "¿Te parece una breve llamada de diagnóstico (gratis y sin compromiso) para elegir el mejor?",
            "unico": "Instalación y creación (una vez)", "o_mes": "Después: {} al mes", "camb": "{} cambios gratis cada mes",
            "formas": "Cómo se paga",
            "forma": ["Instalación y creación: un solo pago, mitad para empezar y mitad antes de publicarla. Desde ese día la página es 100% suya.",
@@ -49,9 +48,8 @@ T = {
                     "Le muestro la página antes de publicarla y hacemos hasta dos rondas de cambios."],
            "contacto": "Contacto", "nota": "Precios en dólares (USD). Sin compromiso hasta que usted apruebe."},
     "en": {"titulo": "Website proposal", "para": "Prepared for", "fecha": "Date", "valida": "Valid until",
-           "intro": "Thank you for your interest. These are the packages to get a website for your business. "
-                    "All of them look great on phones, and the website is 100% yours. "
-                    "Would you be open to a quick 5-minute diagnostic call (free and no commitment) to see which package fits best?",
+           "intro": "Thanks for your interest. Here are packages with fast delivery and no technical jargon. "
+                    "Would you like a quick free diagnostic call to choose the best option?",
            "unico": "One-time: setup and creation", "o_mes": "Then: {} a month", "camb": "{} free changes every month",
            "formas": "How payment works",
            "forma": ["Setup and creation: one-time payment, half to start and half before it goes live. From that day the website is 100% yours.",
