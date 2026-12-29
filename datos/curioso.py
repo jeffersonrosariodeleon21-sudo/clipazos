@@ -186,7 +186,7 @@ def gemini_fotos(partes):
     clave, error = os.environ["GEMINI_API_KEY"].strip(), ""
     body = {"contents": [{"role": "user", "parts": partes}], "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
     for vuelta in range(2):
-        for m in T.modelos(clave)[:5]:
+        for m in sorted(T.modelos(clave), key=lambda x: "lite" not in x)[:8]:
             try:
                 with urllib.request.urlopen(urllib.request.Request(
                         f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={clave}",
@@ -320,9 +320,9 @@ def hacer_guion(tema):
 
 # ---------------- estilo POV animado ----------------
 # El modelo dibuja lo que se nombra: no mencionar "ojo de pez", "bordes negros" ni "sin letras", porque los pinta
-DIBUJO = ("{plano} {manos}{epoca} Everything in the scene belongs to that period. Full-bleed vertical illustration, scenery fills every corner. "
-          "3D cartoon animation still, thick black outlines, cel shading, simple rounded characters with big round white eyes, vivid saturated "
-          "colors, dramatic cinematic lighting, dynamic wide-angle perspective from eye level, characters look straight at the viewer.")
+OJOS = "The people and animals have big round expressive cartoon eyes. "   # solo si salen: si no, les pone ojos a los objetos
+DIBUJO = ("{plano} {manos}{epoca} {ojos}Full-bleed vertical illustration, scenery fills every corner. 3D cartoon animation still, "
+          "thick black outlines, cel shading, vivid saturated colors, dramatic cinematic lighting, dynamic wide-angle perspective.")
 
 
 def prompt_pov(tema, hechos):
@@ -341,9 +341,9 @@ Devuelve SOLO JSON:
  "descripcion": "1-2 frases y la pregunta A o B del final",
  "hashtags": ["#pov", "#datoscuriosos", ... 4 o 5 en total],
  "manos": "en inglés: una frase con las manos del espectador y sus mangas de la época, p. ej. 'The viewer's own two hands in rough brown wool sleeves are visible at the bottom.' (si es animal, sus patas o tentáculos)",
- "epoca": "en inglés: una frase SOLO con lugar, año y paisaje (nada de ropa ni personajes)",
+ "epoca": "en inglés: una frase SOLO con el paisaje y la arquitectura (sin años, nombres de lugares, ropa ni personajes: el dibujante los escribe como letras)",
  "opcion_a": "máx. 4 palabras", "opcion_b": "máx. 4 palabras",
- "escenas": [{{"texto": "lo que dice el narrador", "plano": "en inglés", "mov": "en inglés", "con_manos": true}}]}}
+ "escenas": [{{"texto": "lo que dice el narrador", "plano": "en inglés", "mov": "en inglés", "con_manos": true, "seres": true}}]}}
 
 Reglas:
 - De 15 a 17 escenas. Cada "texto" de 8 a 13 palabras. Entre 165 y 200 palabras en total (el video debe pasar de 1 minuto).
@@ -357,6 +357,7 @@ Reglas:
 - Años y cantidades en cifras (1518, 400), nunca en letras.
 - Marca 1 palabra clave por escena entre asteriscos simples, p. ej. *baile*.
 - "con_manos": true solo en 5 o 6 escenas donde tus manos HACEN algo (agarrar, empujar, taparte); en las demás, false.
+- "seres": true si en el plano se ven personas o animales; false si solo hay objetos, paisaje o tus manos.
 - Los planos tienen que verse muy distintos: usa al menos 5 lugares y 4 distancias (cara pegada a ti, mirar arriba, mirar abajo,
   vista lejana, algo que viene corriendo hacia ti, un objeto muy cerca). No pongas gente mirando a los lados de una calle en más de 2.
 - Si salen guardias, médicos, soldados o autoridades, describe su ropa exacta de ESA época y lugar. Sin libros, carteles ni papeles escritos.
@@ -410,6 +411,13 @@ subprocess.run([sys.executable, "/tmp/pov.py", "{etapa}"], check=True)
     if r.returncode:   # si no terminó, lo bajado podría ser de otro video: no se usa
         for f in [*salida.glob("*.jpg"), *salida.glob("*.mp4")]:
             f.unlink()
+    return salida
+
+
+def _bajar_kernel(nombre):
+    salida = SALIDA / nombre
+    salida.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["kaggle", "kernels", "output", "jeffersonencarnacion/curioso-pov-" + nombre, "-p", str(salida)], check=False)
     return salida
 
 
@@ -472,12 +480,26 @@ def dibujar_en_kaggle(g):
     def pedido(i, plano, semilla):
         e = esc[i]
         return {"n": i, "semilla": semilla, "imagen": DIBUJO.format(
-            manos=(g["manos"].rstrip(". ") + ". ") if e.get("con_manos") else "", epoca=g["epoca"], plano=plano)}
-    d1 = _kaggle("dibujos", "imagenes", [pedido(i, e["plano"], 7 + i) for i, e in enumerate(esc)], [], 75)
+            manos=(g["manos"].rstrip(". ") + ". ") if e.get("con_manos") else "", plano=plano,
+            epoca=re.sub(r"\b\d{3,4}\b", "", g["epoca"]), ojos=OJOS if e.get("seres", True) else "")}
+    etapa = (os.environ.get("ETAPA") or "todo").strip()   # dibujos = solo dibujar; clips = animar los dibujos ya revisados
+    if etapa == "clips":
+        d1 = _bajar_kernel("dibujos")
+    else:
+        d1 = _kaggle("dibujos", "imagenes", [pedido(i, e["plano"], e.get("semilla", 7 + i)) for i, e in enumerate(esc)], [], 75)
     rutas = [d1 / f"plano_{i:02d}.jpg" for i in range(len(esc))]
     if sum(r.exists() for r in rutas) < len(esc)*.8:
         fallo("La GPU gratis no hizo los dibujos; hoy no hay video.")
-    malos, fuentes = revisar_dibujos(g, rutas), ["dibujos"]
+    if etapa == "dibujos":
+        log("Dibujos listos para revisar a mano (rama curioso-previa).")
+        sys.exit(0)
+    fuentes = ["dibujos"]
+    try:
+        # con ETAPA=clips los dibujos ya se revisaron: solo se repiten los que traigan "arreglo" en el guion
+        malos = {i: e["arreglo"] for i, e in enumerate(esc) if e.get("arreglo")} if etapa == "clips" else revisar_dibujos(g, rutas)
+    except T.SinDatos as ex:
+        log(f"   sin revisión ({ex})")
+        malos, g["sin_revisar"] = {}, True
     log(f"   dibujos por repetir: {sorted(malos)}")
     if malos:
         d2 = _kaggle("arreglos", "imagenes", [dict(pedido(i, t, 100 + i), n=i) for i, t in malos.items()], [], 60)
@@ -487,7 +509,6 @@ def dibujar_en_kaggle(g):
             if r.exists():
                 rutas[i] = r
                 esc[i]["plano"] = malos[i]
-        log(f"   después de repetir, siguen flojos: {sorted(revisar_dibujos(g, rutas))}")
     mov = [{"n": i, "de": rutas[i].parent.name, "mov": f"{e['mov']}. " + ("The viewer's hands move naturally. " if e.get("con_manos") else "")
             + "Slight handheld camera sway. 3D cartoon animation, cel shading, consistent characters, smooth simple motion."}
            for i, e in enumerate(esc) if rutas[i].exists()]
@@ -508,6 +529,10 @@ def dibujar_en_kaggle(g):
 
 
 def hacer_pov(tema):
+    listo = AQUI / "guiones" / f"{tema['id']}.json"
+    if listo.exists():   # guion escrito y revisado a mano: no gasta Gemini
+        log("   uso el guion ya escrito")
+        return json.loads(listo.read_text(encoding="utf-8"))
     arts = []
     for a in tema["articulos"]:
         t, x, _ = articulo(a)
@@ -639,6 +664,8 @@ def main():
     SALIDA.mkdir(exist_ok=True)
     if ESTILO == "pov":
         dibujar_en_kaggle(g)
+        if g.get("sin_revisar") and modo == "si":
+            modo = "borrador"   # nadie revisó los dibujos: no se publica solo
     (SALIDA / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
     video = SALIDA / f"curioso-{tema['id']}.mp4"
     import video_datos

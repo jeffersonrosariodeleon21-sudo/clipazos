@@ -22,6 +22,11 @@ on:
         default: "pov"
         type: choice
         options: [pov, fotos]
+      etapa:
+        description: "todo; dibujos = solo dibujar para revisar; clips = animar los dibujos ya revisados"
+        default: "todo"
+        type: choice
+        options: [todo, dibujos, clips]
       publicar:
         description: "si = se publica solo; borrador = queda en Buffer; no = solo hacer el video"
         default: "no"
@@ -81,6 +86,7 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           ESTILO: ${{ github.event.inputs.estilo || 'pov' }}
+          ETAPA: ${{ github.event.inputs.etapa || 'todo' }}
           CATEGORIA: ${{ github.event.inputs.categoria }}
           TEMA: ${{ github.event.inputs.tema }}
           PUBLICAR: ${{ github.event.inputs.publicar || 'si' }}
