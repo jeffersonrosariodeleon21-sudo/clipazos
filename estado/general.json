@@ -53,7 +53,7 @@
    "estado": "confirmado",
    "detalle": "Lo escribió Aider: Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)",
    "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (1 antes, 6 después)"
+   "boleta_txt": "pocos datos (1 antes, 7 después)"
   },
   {
    "id": "26122203571",
@@ -75,7 +75,7 @@
    "estado": "confirmado",
    "detalle": "Se agregaron categorías de alto valor comercial (roofing/techadores, empresas de mudanzas y talleres de auto detailing) a las consultas de OpenStreetMap y al mapeo de tipos de negocio con puntaje prioritario (5 puntos), para captar prospectos con mayor ticket promedio que tienen más solvencia para c (lo escribió Gemini/gemini-flash-latest; consejo 5/5 a favor)",
    "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (2 antes, 4 después)"
+   "boleta_txt": "pocos datos (2 antes, 5 después)"
   },
   {
    "id": "26122220540",
@@ -195,8 +195,8 @@
    "que": "Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata",
    "estado": "confirmado",
    "detalle": "Lo escribió Aider: Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)",
-   "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (4 antes, 2 después)"
+   "boleta": "bajo_poco",
+   "boleta_txt": "negocios por día: 6 antes, 4 después"
   },
   {
    "id": "26122523290",
@@ -240,7 +240,7 @@
    "fecha": "2026-12-27",
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
   },
   {
@@ -258,7 +258,7 @@
    "fecha": "2026-12-27",
    "bot": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
    "que": "Optimizar los ganchos iniciales y llamadas a la acción en los guiones de reels para destacar ejemplos prácticos de automatización sin programar.",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Se optimizaron los ganchos iniciales, las variantes A/B y el guion de respaldo en el bot de la guía (guia/guia.py) para enfocar las llamadas a la acción en casos prácticos de automatización de negocio sin programar, y se eliminó el término prohibido 'ingresos pasivos' que causaba el descarte de guio (lo escribió Gemini/gemini-3.6-flash; consejo 3/3 a favor)"
   },
   {
@@ -530,20 +530,6 @@
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-21 22:57",
-   "resumen": "Tus bots en GitHub Actions continúan operando con normalidad y sin generar costos. Detecté que la PC con Trading Master lleva 6 horas sin emitir latido, por lo que requiere verificación en tu equipo local. Optimicé el control de tiempos de espera en el bot de noticias y envié a Gemini a ampliar los nichos de búsqueda para captar más clientes para JR Web Studio.\n✅ Mejoré: Radar (noticias): Ajustar el tiempo límite de conexión y manejo de errores en las peticiones HTTP del feed de noticias.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Incorporar nuevos nichos de negocios locales (veterinarias, talleres mecánicos y contadores) y refinar los filtros para identificar negocios sin sitio web.\n📌 Para ti: Trading Master: Avisar a Jeff sobre la falta de latido de Trading Master desde hace 6 horas.",
-   "pensó": "Gemini/gemini-3.6-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-22 13:02",
    "resumen": "Tus bots en la nube continúan operando con total normalidad y sin costo, pero Trading Master lleva 6 horas sin enviar señal desde tu computadora. Para acelerar las metas de dinero, amplié los rubros de búsqueda en Socio con negocios de alto presupuesto y puse a Gemini a renovar los guiones de venta de tu guía en TikTok.\n✅ Mejoré: Socio (clientes para JR Web Studio): Incorporar nuevos sectores comerciales de alto valor por cliente (roofing, mudanzas y talleres de detallado) en las consultas de búsqueda de negocios sin sitio web\n🆓 Le encargué a Gemini (gratis): Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar y diversificar la biblioteca de ganchos y llamados a la acción de los guiones diarios de TikTok enfocados en cómo crear bots con IA sin programar\n📌 Para ti: Trading Master: Revisar que tu PC y MetaTrader estén encendidos y conectados a internet",
@@ -949,18 +935,34 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-29 16:52",
+   "resumen": "2026-12-29 Trading Master sin latido (6 h) y el Vendedor de la guía bajó 99%; Socio sin respuesta (0 de 26). Priorizo la primera venta de JR Web Studio.\n📉 Bajó · Socio: Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores  (negocios por día: 6 antes, 4 después)\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Crear versiones de mensaje de contacto por idioma (es/en) y ajustar el termómetro para priorizar prospectos con más probabilidad.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Probar un nuevo formato de reel (caso práctico con ejemplo real de automatización) y ajustar la hora de publicación según los mejores horarios del informe.\n📌 Para ti: trading: Avisar a Jeff que Trading Master lleva 6 horas sin latido; verificar que la PC o MetaTrader estén abiertos.\n⏸ No hice: Promotor (videos de JR Web Studio): Fijar la publicación en el mejor horario (20:00 NY) y priorizar los videos con mayor valor de voz (general = 1.0). → no_pude: no logré escribir el cambio (no trajo cambios); Reciclador (carruseles e historias de JR Web Studio): Añadir un carrusel de 3 pasos para tener la maqueta web en 24 horas (nuevo formato, no repetir los textos actuales). → próxima ronda (se me acabó el tiempo de esta); Director (videos de trading): Cambiar la selección de ganchos para priorizar tipo pregunta y dato sobre promesa y error (0 vistas vs 172 y 122). → no la repetí: se parece a una idea descartada (Claude lo rev",
+   "pensó": "OpenRouter/~recursive/flint-latest:free",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798570590,
-  "reporte": "Jeff, Trading Master lleva 6 horas sin enviar latido desde tu PC, por favor revisa que MetaTrader siga abierto. Para la primera venta de JR Web Studio, al 29 de diciembre van 26 contactados sin respuesta, por lo que reforcé el seguimiento y el cotizador.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir en el generador de propuestas PDF una opción clara de entrega express en 48 horas sin anticipo para reducir la fricción de contratación.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar los guiones y ganchos de apertura en guia.py para enfocarse en resolver problemas cotidianos con bots sencillos.\n📌 Para ti: Trading Master: Revisar que la computadora en New Jersey y MetaTrader sigan encendidos y conectados a internet.\n👉 Te toca a ti (1): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar "
+  "t": 1798581166,
+  "reporte": "2026-12-29 Trading Master sin latido (6 h) y el Vendedor de la guía bajó 99%; Socio sin respuesta (0 de 26). Priorizo la primera venta de JR Web Studio.\n📉 Bajó · Socio: Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores  (negocios por día: 6 antes, 4 después)\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Crear versiones de mensaje de contacto por idioma (es/en) y ajustar el termómetro para priorizar prospectos con más probabilidad.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Probar un nuevo formato de reel (caso práctico con ejemplo real de automatización) y ajustar la hora de publicación según los mejores horarios del informe.\n📌 Para ti: trading: Avisar a Jeff que Trading Master lleva 6 horas sin latido; verificar que la PC o MetaTrader estén abiertos.\n⏸ No hice: Promotor (videos de JR Web Studio): Fijar la publicación en el mejor horario (20:00 NY) y priorizar los videos con mayor valor de voz (general = 1.0). → no_pude: no logré escribir el cambio (no trajo cambios); Reciclador (carruseles e historias de JR Web Studio): Añadir un carrusel de 3 pasos para tener la maqueta web en 24 horas (nuevo formato, no repetir los textos actuales). → próxima ronda (se me acabó el tiempo de esta); Director (videos de trading): Cambiar la selección de ganchos para priorizar tipo pregunta y dato sobre promesa y error (0 vistas vs 172 y 122). → no la repetí: se parece a una idea descartada (Claude lo revisó: hay solo 1 video por gancho. El bot ya elige solo el mejor gancho (por promedio) cuando cada uno tiene)\n👉 Te toca a ti (1): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar "
  },
  "ordenes_hechas": [
   "j1797708304784",
   "j1798511462688"
  ],
  "gemini": [
+  "2026-12-29",
+  "2026-12-29",
   "2026-12-29",
   "2026-12-29"
  ],
