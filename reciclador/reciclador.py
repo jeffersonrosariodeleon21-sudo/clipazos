@@ -51,7 +51,7 @@ def textos(h):
     idioma = "español latino" if lang == "es" else "American English"
     p = (f"Eres director creativo de JR Web Studio, agencia que crea páginas web de alta conversión para negocios locales. "
          f"Diseña contenido visual de impacto para carruseles de Instagram revelando errores críticos de diseño web que hacen perder clientes diarios en negocios locales (barberías, talleres, salones, restaurantes). "
-         f"Idioma: {idioma}. Nicho: {tipo}. Gancho original: {h.get('gancho')}. Servicios: {servicios}.\n"
+         f"Idioma: {idioma}. Nicho: {tipo}. Gancho original: {h.get('gancho')}. Servicios: {servicios}. Oferta: maquetas web en 24h.\n"
          'Devuelve SOLO JSON: {"carrusel":[{"titulo":"...","texto":"..."} x5],"historias":[{"titulo":"...","texto":"..."} x3],"caption":"...","hashtags":"#... (8 máx)"}.\n'
          "Reglas estrictas para el carrusel de 5 láminas:\n"
          "- Lámina 1 (Gancho de Alerta): Título llamativo con error crítico (máx 8 palabras, resalta 1-2 palabras clave con *asteriscos*).\n"
@@ -67,7 +67,7 @@ def textos(h):
             return j
     except Exception as e:  # noqa
         P.log("gemini:", str(e)[:150])
-    cta = "Escríbenos por DM · auditoría GRATIS" if lang == "es" else "DM us · FREE audit"
+    cta = "Maqueta web en 24h" if lang == "es" else "Web mockup in 24h"
     gancho = h.get("gancho") or hero
     return {"carrusel": [{"titulo": gancho, "texto": "Un error común que puede frenar tus llamadas"},
                          {"titulo": hero, "texto": sub},
