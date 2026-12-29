@@ -1,0 +1,69 @@
+name: Curioso - prueba de voz
+
+# Solo a mano. Copia la voz de Jeff (con su permiso) en la GPU gratis de Kaggle. La grabación llega cifrada, se guarda
+# en un dataset PRIVADO de Kaggle y el resultado sale cifrado: en este repositorio público nunca hay audio que se pueda oír.
+on:
+  workflow_dispatch:
+    inputs:
+      sobre:
+        description: "Grabación cifrada (vacío = solo mostrar la llave pública)"
+        required: false
+        default: ""
+      para:
+        description: "Llave pública de quien recibe el resultado"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: curioso-voz
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  voz:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pynacl "kaggle>=1.8" six
+      - run: python datos/voz/sobre.py llave
+      - name: Guardar la grabación en Kaggle (privado)
+        if: ${{ github.event.inputs.sobre != '' }}
+        run: |
+          python datos/voz/sobre.py abrir "$GITHUB_EVENT_PATH" /tmp/voz
+          echo '{"title": "curioso-voz-privada", "id": "jeffersonencarnacion/curioso-voz-privada", "licenses": [{"name": "other"}]}' > /tmp/voz/dataset-metadata.json
+          kaggle datasets version -p /tmp/voz -m "nueva grabación" 2>&1 | tail -3 | tee /tmp/r.txt
+          if grep -qiE "error|403|404|not found|denied" /tmp/r.txt; then kaggle datasets create -p /tmp/voz 2>&1 | tail -3; fi
+          for i in $(seq 20); do sleep 15; s=$(kaggle datasets status jeffersonencarnacion/curioso-voz-privada 2>&1 | tail -1); echo "$s"; echo "$s" | grep -qi ready && break; done
+      - name: Copiar la voz
+        if: ${{ github.event.inputs.sobre != '' }}
+        run: |
+          mkdir -p /tmp/k && cp datos/voz/prueba.py /tmp/k/
+          echo '{"id": "jeffersonencarnacion/curioso-voz", "title": "curioso-voz", "code_file": "prueba.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true, "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["jeffersonencarnacion/curioso-voz-privada"], "competition_sources": [], "kernel_sources": []}' > /tmp/k/kernel-metadata.json
+          python frutinovela/kaggle/correr.py /tmp/k /tmp/salida 60 || true
+          tar czf /tmp/salida.tgz -C /tmp/salida .
+          python datos/voz/sobre.py cerrar "${{ github.event.inputs.para }}" /tmp/salida.tgz /tmp/resultado.bin
+      - name: Dejar el resultado cifrado (rama curioso-voz)
+        if: ${{ github.event.inputs.sobre != '' }}
+        run: |
+          git config user.name "Curioso"; git config user.email "clipazos-bot@users.noreply.github.com"
+          git checkout -q --orphan curioso-voz && git rm -rqf . && cp /tmp/resultado.bin . && git add resultado.bin
+          git commit -qm "Resultado cifrado" && git push -qf origin curioso-voz
