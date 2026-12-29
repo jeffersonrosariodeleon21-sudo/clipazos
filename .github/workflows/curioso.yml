@@ -51,7 +51,7 @@ jobs:
     needs: pausa
     if: needs.pausa.outputs.pausa != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 220
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -107,7 +107,7 @@ jobs:
       - name: Copia para revisar (solo en pruebas)
         if: ${{ always() && github.event.inputs.publicar == 'no' }}
         run: |
-          mkdir -p /tmp/previa && cp -r salida_datos/clips salida_datos/guion.json salida_datos/textos.txt /tmp/previa/ 2>/dev/null || true
+          mkdir -p /tmp/previa && cp -r salida_datos/clips salida_datos/dibujos salida_datos/arreglos salida_datos/guion.json salida_datos/textos.txt /tmp/previa/ 2>/dev/null || true
           git config user.name "Curioso"; git config user.email "clipazos-bot@users.noreply.github.com"
           git checkout -qf --orphan curioso-previa && git rm -rqf . && rm -rf salida_datos
           cp -r /tmp/previa/* . 2>/dev/null || echo vacio > vacio.txt

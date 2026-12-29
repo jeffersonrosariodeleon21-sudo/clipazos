@@ -341,7 +341,7 @@ Devuelve SOLO JSON:
  "descripcion": "1-2 frases y la pregunta A o B del final",
  "hashtags": ["#pov", "#datoscuriosos", ... 4 o 5 en total],
  "manos": "en inglés: una frase con las manos del espectador y sus mangas de la época, p. ej. 'The viewer's own two hands in rough brown wool sleeves are visible at the bottom.' (si es animal, sus patas o tentáculos)",
- "epoca": "en inglés: una frase con lugar, época y la ropa que llevan TODOS los personajes, muy concreta",
+ "epoca": "en inglés: una frase SOLO con lugar, año y paisaje (nada de ropa ni personajes)",
  "opcion_a": "máx. 4 palabras", "opcion_b": "máx. 4 palabras",
  "escenas": [{{"texto": "lo que dice el narrador", "plano": "en inglés", "mov": "en inglés", "con_manos": true}}]}}
 
@@ -362,7 +362,9 @@ Reglas:
 - Si salen guardias, médicos, soldados o autoridades, describe su ropa exacta de ESA época y lugar. Sin libros, carteles ni papeles escritos.
 - "plano" (20 a 35 palabras en inglés): UN instante claro de lo que ven tus ojos: quién está delante, qué hace, expresión, lugar, luz.
   Cada plano cambia mucho del anterior (cara muy cerca, multitud, calle lejana, mirar hacia arriba, tus manos con un objeto).
-  Describe siempre la ropa de quien sale. Máximo 1 o 2 personajes principales por plano. Nada de personas famosas con su cara real.
+  Si la frase habla de un animal u objeto, ESE es el protagonista del plano: descríbelo por su forma (p. ej. "a flock of emus: tall
+  brown flightless birds with long bare necks and long legs, running on the ground"). Que se entienda sin oír la voz.
+  Si sale gente, describe su ropa; si la escena es de animales, no pongas gente. Máximo 1 o 2 personajes principales por plano. Nada de personas famosas con su cara real.
 - "mov" (12 a 25 palabras en inglés): qué se mueve en ese plano durante 3 segundos, y cómo se mueve la cámara.
 - Nada de sangre, cadáveres, heridas ni crueldad: sugiere el peligro con caras, sombras, humo o gente corriendo."""
 
@@ -386,36 +388,123 @@ def revisar_pov(g):
         raise ValueError("faltan las opciones A y B")
 
 
-def dibujar_en_kaggle(g):
-    """Manda los planos a la GPU gratis y deja en cada escena la ruta de su clip."""
-    planos = [{"imagen": DIBUJO.format(manos=(g["manos"].rstrip(". ") + ". ") if e.get("con_manos") else "", epoca=g["epoca"], plano=e["plano"]),
-               "mov": f"{e['mov']}. First-person camera with slight handheld sway. 3D cartoon animation, cel shading, smooth motion."}
-              for e in g["escenas"]]
-    k = SALIDA / "kernel"
+def _kaggle(nombre, etapa, planos, fuentes, minutos):
+    """Corre una etapa de datos/kaggle/pov.py en la GPU gratis y devuelve la carpeta con lo que hizo."""
+    k, salida = SALIDA / f"kernel-{nombre}", SALIDA / nombre
     k.mkdir(parents=True, exist_ok=True)
     codigo = (AQUI / "kaggle" / "pov.py").read_text(encoding="utf-8")
     codigo = codigo.replace("__PLANOS__", base64.b64encode(json.dumps(planos).encode()).decode())
     (k / "pov.py").write_text(f"""import base64, subprocess, sys
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformers", "accelerate", "peft", "ftfy", "imageio-ffmpeg", "sentencepiece"])
 open("/tmp/pov.py", "wb").write(base64.b64decode("{base64.b64encode(codigo.encode()).decode()}"))
-for etapa in ("imagenes", "clips"):
-    subprocess.run([sys.executable, "/tmp/pov.py", etapa], check=True)
+subprocess.run([sys.executable, "/tmp/pov.py", "{etapa}"], check=True)
 """, encoding="utf-8")
+    yo = "jeffersonencarnacion/curioso-pov-"
     (k / "kernel-metadata.json").write_text(json.dumps({
-        "id": "jeffersonencarnacion/curioso-pov", "title": "curioso-pov", "code_file": "pov.py", "language": "python", "kernel_type": "script",
+        "id": yo + nombre, "title": "curioso-pov-" + nombre, "code_file": "pov.py", "language": "python", "kernel_type": "script",
         "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
-        "dataset_sources": [], "competition_sources": [], "kernel_sources": []}))
-    clips = SALIDA / "clips"
-    subprocess.run([sys.executable, str(BASE / "frutinovela" / "kaggle" / "correr.py"), str(k), str(clips), "170"], check=False)
-    for f in sorted(clips.glob("registro_*.txt")):
-        log(f.read_text(encoding="utf-8")[-2500:])
-    hay = 0
-    for i, e in enumerate(g["escenas"]):
-        c, f = clips / f"clip_{i:02d}.mp4", clips / f"plano_{i:02d}.jpg"
-        e["clip"], e["foto"] = (str(c) if c.exists() else None), (str(f) if f.exists() else None)
-        hay += bool(e["clip"])
-    if hay < len(g["escenas"])*.8 or not g["escenas"][0]["clip"]:
-        fallo(f"La GPU gratis solo hizo {hay} de {len(g['escenas'])} animaciones; hoy no hay video.")
+        "dataset_sources": [], "competition_sources": [], "kernel_sources": [yo + f for f in fuentes]}))
+    r = subprocess.run([sys.executable, str(BASE / "frutinovela" / "kaggle" / "correr.py"), str(k), str(salida), str(minutos)])
+    for f in sorted(salida.glob("registro_*.txt")):
+        log(f.read_text(encoding="utf-8")[-1800:])
+    if r.returncode:   # si no terminó, lo bajado podría ser de otro video: no se usa
+        for f in [*salida.glob("*.jpg"), *salida.glob("*.mp4")]:
+            f.unlink()
+    return salida
+
+
+def _jpg(im, lado=512):
+    e = lado/max(im.shape[:2])
+    j = cv2.imencode(".jpg", cv2.resize(im, None, fx=e, fy=e, interpolation=cv2.INTER_AREA), [1, 82])[1]
+    return {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(j.tobytes()).decode()}}
+
+
+def revisar_dibujos(g, rutas):
+    """Gemini mira cada dibujo. Devuelve {número: descripción corregida en inglés} de los que hay que repetir."""
+    malos = {}
+    for k in range(0, len(rutas), 8):
+        partes = []
+        for i in range(k, min(k + 8, len(rutas))):
+            e = g["escenas"][i]
+            if not rutas[i].exists():
+                malos[i] = e["plano"]
+                continue
+            partes += [{"text": f"DIBUJO {i}. El narrador dice: {e['texto']} | Se pidió: {e['plano']}"}, _jpg(cv2.imread(str(rutas[i])))]
+        if not partes:
+            continue
+        partes.append({"text": f"""Son dibujos de un video animado sobre: {g['gancho']}. Época: {g['epoca']}
+Revisa cada uno con ojo crítico. Está MAL si: no se ve lo que dice el narrador (p. ej. habla de aves y solo hay personas), el animal u
+objeto principal es otro o está mezclado con personas, hay ropa, vehículos u objetos de otra época, caras o manos deformes, sangre,
+letras inventadas o un borde negro. Para los que estén MAL escribe una descripción nueva EN INGLÉS (25 a 40 palabras), más simple y
+directa: el protagonista primero, descrito por su forma, y sin nombrar lo que no quieres que salga.
+Responde SOLO JSON: {{"dibujos": [{{"n": 0, "bien": true, "motivo": "", "nuevo": ""}}]}}"""})
+        for x in T.extraer_json(gemini_fotos(partes)).get("dibujos", []):
+            if x.get("bien") is False and str(x.get("n")).isdigit() and k <= int(x["n"]) < min(k + 8, len(rutas)):
+                log(f"   dibujo {x['n']} mal: {str(x.get('motivo'))[:120]}")
+                malos[int(x["n"])] = x.get("nuevo") or g["escenas"][int(x["n"])]["plano"]
+    return malos
+
+
+def clips_deformes(clips):
+    """Números de los clips que se deforman al moverse: de esos se usa el dibujo con acercamiento."""
+    malos = set()
+    hay = [(i, c) for i, c in enumerate(clips) if c]
+    for k in range(0, len(hay), 6):
+        partes = []
+        for i, c in hay[k:k+6]:
+            v = cv2.VideoCapture(c); n = int(v.get(cv2.CAP_PROP_FRAME_COUNT)); fs = []
+            for q in (0, n//2, n - 3):
+                v.set(cv2.CAP_PROP_POS_FRAMES, max(0, q)); ok, f = v.read()
+                if ok:
+                    fs.append(cv2.resize(f, (288, 512), interpolation=cv2.INTER_AREA))
+            if fs:
+                partes += [{"text": f"CLIP {i}: inicio, mitad y final"}, _jpg(np.hstack(fs), 864)]
+        partes.append({"text": """Son cuadros de clips animados. Marca un clip como malo SOLO si en la mitad o el final algo claramente se
+deforma: caras derretidas, manos o brazos que aparecen de la nada, manchas de color, cuerpos fundidos. El movimiento normal está bien.
+Responde SOLO JSON: {"malos": [números]}"""})
+        malos |= {int(x) for x in T.extraer_json(gemini_fotos(partes)).get("malos", []) if str(x).isdigit()}
+    return malos
+
+
+def dibujar_en_kaggle(g):
+    """Dibuja los planos, los revisa, repite los malos y anima. Deja en cada escena la ruta de su clip y su dibujo."""
+    esc = g["escenas"]
+    def pedido(i, plano, semilla):
+        e = esc[i]
+        return {"n": i, "semilla": semilla, "imagen": DIBUJO.format(
+            manos=(g["manos"].rstrip(". ") + ". ") if e.get("con_manos") else "", epoca=g["epoca"], plano=plano)}
+    d1 = _kaggle("dibujos", "imagenes", [pedido(i, e["plano"], 7 + i) for i, e in enumerate(esc)], [], 75)
+    rutas = [d1 / f"plano_{i:02d}.jpg" for i in range(len(esc))]
+    if sum(r.exists() for r in rutas) < len(esc)*.8:
+        fallo("La GPU gratis no hizo los dibujos; hoy no hay video.")
+    malos, fuentes = revisar_dibujos(g, rutas), ["dibujos"]
+    log(f"   dibujos por repetir: {sorted(malos)}")
+    if malos:
+        d2 = _kaggle("arreglos", "imagenes", [dict(pedido(i, t, 100 + i), n=i) for i, t in malos.items()], [], 60)
+        fuentes.append("arreglos")
+        for i in malos:
+            r = d2 / f"plano_{i:02d}.jpg"
+            if r.exists():
+                rutas[i] = r
+                esc[i]["plano"] = malos[i]
+        log(f"   después de repetir, siguen flojos: {sorted(revisar_dibujos(g, rutas))}")
+    mov = [{"n": i, "de": rutas[i].parent.name, "mov": f"{e['mov']}. " + ("The viewer's hands move naturally. " if e.get("con_manos") else "")
+            + "Slight handheld camera sway. 3D cartoon animation, cel shading, consistent characters, smooth simple motion."}
+           for i, e in enumerate(esc) if rutas[i].exists()]
+    c = _kaggle("clips", "clips", mov, fuentes, 120)
+    for i, e in enumerate(esc):
+        f = c / f"clip_{i:02d}.mp4"
+        e["clip"], e["foto"] = (str(f) if f.exists() else None), (str(rutas[i]) if rutas[i].exists() else None)
+    if sum(bool(e["clip"]) for e in esc) < len(esc)*.8:
+        fallo("La GPU gratis no terminó las animaciones; hoy no hay video.")
+    try:
+        feos = clips_deformes([e["clip"] for e in esc])
+        log(f"   clips deformes (se usa el dibujo): {sorted(feos)}")
+        for i in feos:
+            if i < len(esc) and esc[i]["foto"]:
+                esc[i]["clip"] = None
+    except T.SinDatos as ex:
+        log(f"   no pude revisar los clips: {ex}")
 
 
 def hacer_pov(tema):

@@ -1,6 +1,6 @@
 # Se corre en la GPU gratis de Kaggle: 1 imagen por plano (FLUX.2 klein) y la anima (Wan 2.2 5B, 4 pasos).
-# curioso.py pone los planos (base64 de una lista [{"imagen": "...", "mov": "..."}]) y sube este archivo.
-import base64, gc, json, os, subprocess, sys, time, traceback
+# curioso.py pone los planos (base64 de una lista [{"n": 0, "imagen": "...", "semilla": 7}] o [{"n": 0, "de": "dibujos", "mov": "..."}]) y sube este archivo.
+import base64, gc, glob, json, os, subprocess, sys, time, traceback
 os.environ["HF_HOME"] = "/tmp/hf"
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = os.environ["PYTORCH_ALLOC_CONF"] = "expandable_segments:True"
 PLANOS = json.loads(base64.b64decode("__PLANOS__"))
@@ -34,7 +34,7 @@ def imagenes():
         t = time.time()
         im = pipe(prompt_embeds=e.to("cuda:0"), height=1280, width=704, num_inference_steps=4, guidance_scale=1.0,
                   generator=torch.Generator("cpu").manual_seed(PLANOS[i].get("semilla", 7 + i))).images[0]
-        im.convert("RGB").save(f"{OUT}/plano_{i:02d}.jpg", quality=92); p(f"imagen {i}: {time.time()-t:.0f}s")
+        im.convert("RGB").save(f"{OUT}/plano_{PLANOS[i]['n']:02d}.jpg", quality=92); p(f"imagen {i}: {time.time()-t:.0f}s")
 
 def clips():
     import numpy as np, torch
@@ -65,7 +65,9 @@ def clips():
     while i < len(PLANOS):
         t = time.time()
         try:
-            im = Image.open(f"{OUT}/plano_{i:02d}.jpg").resize((W, H), Image.LANCZOS)
+            n = PLANOS[i]["n"]   # el dibujo viene de la etapa anterior (salida de otro kernel)
+            im = Image.open(next(f for f in glob.glob(f"/kaggle/input/**/plano_{n:02d}.jpg", recursive=True)
+                                 if f"curioso-pov-{PLANOS[i]['de']}/" in f)).convert("RGB").resize((W, H), Image.LANCZOS)
             vae.to("cuda:0")   # solo para leer la imagen de inicio
             lat = vp(image=im, prompt_embeds=emb[i].to("cuda:0", torch.float16), height=H, width=W, num_frames=N, num_inference_steps=4,
                      guidance_scale=1.0, generator=torch.Generator("cpu").manual_seed(7 + i), output_type="latent").frames
@@ -75,7 +77,7 @@ def clips():
             with torch.no_grad():
                 v = vae.decode(z.to(d, torch.float16), return_dict=False)[0][0].float().cpu()
             v = ((v.clamp(-1, 1) + 1)/2).permute(1, 2, 3, 0).numpy()
-            export_to_video([f for f in v], f"{OUT}/clip_{i:02d}.mp4", fps=24, quality=8); del v, z; limpia()
+            export_to_video([f for f in v], f"{OUT}/clip_{n:02d}.mp4", fps=24, quality=8); del v, z; limpia()
             p(f"clip {i} {W}x{H}: {time.time()-t:.0f}s (dibujar {t1:.0f}s)"); i += 1
         except torch.OutOfMemoryError as ex:
             p("memoria:", str(ex)[:200]); vae.to("cpu"); limpia()
