@@ -169,7 +169,7 @@
    "ab": "A",
    "hora": 20,
    "post_id": "6b3010f13b7750b7ea1f0404",
-   "vistas": null
+   "vistas": 54.0
   },
   {
    "fecha": "2026-12-27",
@@ -183,13 +183,26 @@
    "hora": 19,
    "post_id": "6b3162cbbecfa98201976dc4",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-28",
+   "nicho": "caso-deleon",
+   "idioma": "es",
+   "modo": "si",
+   "gancho": "Página web *real* en New Jersey",
+   "voz": 0.900990099009901,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261228-1858/jrwebstudio-caso-deleon-es-20261228.mp4",
+   "ab": null,
+   "hora": 20,
+   "post_id": "6b32f80813c76ae06204944b",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "en",
+ "ultimo_idioma": "es",
  "ab": {
   "A": {
-   "videos": 3,
-   "vistas": 6.7
+   "videos": 4,
+   "vistas": 18.5
   },
   "B": {
    "videos": 3,
@@ -204,6 +217,10 @@
   "17": {
    "videos": 2,
    "vistas": 7
+  },
+  "20": {
+   "videos": 2,
+   "vistas": 30
   }
  }
 }
