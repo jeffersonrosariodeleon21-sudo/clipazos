@@ -64,24 +64,47 @@ TEMAS = {
     "transcribir_notas": "Pasar audios o notas de voz a texto a mano por no usar una herramienta automática",
     "respaldos_manuales": "Copiar carpetas importantes a un disco externo a mano cada semana con miedo a perder todo",
 }
-# Variante A/B para probar diferentes títulos y CTAs orientados a resolver problemas cotidianos
+# Variantes de casos prácticos y llamadas a la acción enfocadas en automatización y monetización sin programar
 VARIANTE_COPY = {
-    "A": {"titulo": "Cansado de hacer tareas manuales repetitivas en tu trabajo", "cta": "Comenta *BOT* y descubre cómo automatizarlas sin programar"},
-    "B": {"titulo": "Cómo resolver el trabajo manual con un bot sencillo", "cta": "Comenta *BOT* para recibir la guía práctica"},
-    "C": {"titulo": "Deja de perder horas en tareas aburridas de oficina", "cta": "Comenta *BOT* para recibir la guía gratis"},
+    "A": {
+        "titulo": "Cómo crear un bot que *atienda clientes* y genere ventas sin programar",
+        "cta": "Comenta *BOT* y te envío la guía para crear tu primer bot de negocio con IA",
+    },
+    "B": {
+        "titulo": "Automatiza procesos de tu negocio y *monetiza con IA* sin escribir código",
+        "cta": "Comenta *BOT* para recibir la guía práctica y empezar a automatizar hoy",
+    },
+    "C": {
+        "titulo": "Caso real: un bot que procesa *pedidos y cobros* en piloto automático",
+        "cta": "Comenta *BOT* y aprende a automatizar las ventas de tu negocio paso a paso",
+    },
+    "D": {
+        "titulo": "Cómo ofrecer bots sencillos a negocios locales *sin saber programar*",
+        "cta": "Comenta *BOT* para descubrir cómo monetizar creando bots con IA",
+    },
+    "E": {
+        "titulo": "Pon a trabajar un *asistente digital* en tu negocio 24/7 sin código",
+        "cta": "Comenta *BOT* y te paso la guía gratis para armar tu bot en una tarde",
+    },
+    "F": {
+        "titulo": "Ahorra 15 horas semanales en tu negocio con un *bot sencillo*",
+        "cta": "Comenta *BOT* para recibir la guía y automatizar tus tareas de inmediato",
+    },
 }
 GANCHOS = {
-    "pregunta": "una pregunta directa sobre tareas manuales pesadas (ej. '¿Cuánto tiempo pierdes haciendo tareas repetitivas a mano en tu trabajo?')",
-    "afirmacion": "una afirmación contundente sobre el trabajo manual (ej. 'El trabajo manual repetitivo te está robando horas valiosas cada semana')",
-    "historia": "el inicio de una mini historia de alivio cotidiano (ej. 'Mucha gente pasa horas copiando datos a mano sin saber que un bot sencillo puede hacerlo')",
-    "secreto": "un secreto práctico para eliminar la rutina (ej. 'El método exacto para que un bot haga las tareas aburridas por ti')",
-    "reto": "un reto directo a dejar las tareas manuales (ej. 'Deja de hacer a mano lo que un bot sencillo puede hacer por ti')",
-    "curiosidad": "un dato curioso sobre automatizar tareas cotidianas (ej. 'Un bot sencillo puede encargarse de tareas que hoy te quitan la tarde')",
-    "urgencia": "un llamado sobre el tiempo perdido (ej. 'Cada hora que pasas haciendo tareas manuales es tiempo que le robas a tu negocio')",
-    "dolor": "un dolor cotidiano de trabajo pesado (ej. '¿Terminas la semana exhausto de hacer tareas repetitivas y manuales en el computador?')",
-    "revelacion": "demostrar que no se necesita saber programar (ej. 'No necesitas programar para que un asistente digital resuelva tus tareas diarias')",
-    "prueba": "mostrar un caso práctico de bot cotidiano (ej. 'Mis bots hacen solos tareas repetitivas, como publicar clips cada día')",
-    "incredulidad": "romper el mito de la automatización difícil (ej. 'El mito de que automatizar tareas requiere meses de estudio técnico')",
+    "caso_cliente": "un caso práctico de bot que atiende clientes y responde mensajes 24/7 sin programar (ej. 'Creé un bot que atiende y califica *clientes 24/7*')",
+    "monetizar_servicio": "cómo ofrecer bots sencillos a negocios que siguen usando papel o Excel (ej. 'Negocios locales pagan por bots que puedes *crear con IA*')",
+    "ahorro_horas": "el valor de automatizar tareas repetitivas para escalar un negocio (ej. 'Automaticé este proceso y recuperé *15 horas a la semana*')",
+    "ventas_auto": "un caso práctico de bot que envía cotizaciones o procesa pedidos al instante (ej. 'Cómo enviar cotizaciones al instante *sin tocar el teclado*')",
+    "pregunta": "una pregunta directa sobre el costo de atender todo a mano en un negocio (ej. '¿Cuánto tiempo pierdes respondiendo lo mismo en vez de *usar un bot*?')",
+    "afirmacion": "una afirmación contundente sobre tener bots trabajando sin saber programar (ej. 'Un bot sencillo con IA puede hacer el trabajo de *tres asistentes*')",
+    "historia": "el inicio de una historia real sobre automatizar un flujo de negocio sin código (ej. 'Así creé un bot que recibe *pedidos automáticos* sin saber programar')",
+    "secreto": "un secreto práctico para automatizar procesos y liberar tiempo de negocio (ej. 'El método sin código para que un bot *atienda tu negocio*')",
+    "reto": "un reto directo para dejar de hacer tareas manuales y crear un bot hoy (ej. 'Te reto a automatizar la atención de tu negocio hoy *sin programar*')",
+    "dolor": "el dolor de perder clientes por tardar en responder manualmente (ej. '¿Cuántos clientes pierdes por tardar horas en *responder mensajes*?')",
+    "revelacion": "demostrar que no se necesita ser programador para construir bots con IA (ej. 'No necesitas programar para que un *bot trabaje* por tu negocio')",
+    "prueba": "mostrar cómo mis propios bots operan y publican sin intervención manual (ej. 'Este video lo publicó un bot que *creé con IA* en una tarde')",
+    "incredulidad": "romper el mito de que automatizar y monetizar con IA es para ingenieros (ej. 'El mito de que necesitas código para *crear bots rentables*')",
 }
 HORAS_PRUEBA = [11, 14, 16, 19, 20, 22]  # horas (New York) que prueba el horario inteligente; los minutos son :37
 HORA_BASE = 16
@@ -123,30 +146,42 @@ def elegir_tema(est):
 
 
 def elegir_gancho(est):
+    # Rota los ganchos evitando repetir los últimos 3 y favorece los de mejor rendimiento
     hechos = est["hechos"]
+    recientes = [h.get("gancho") for h in hechos[-3:] if h.get("gancho")]
     usados = {g: sum(1 for h in hechos if h.get("gancho") == g) for g in GANCHOS}
-    pocos = [g for g in GANCHOS if usados[g] < MIN_MEDIDOS]
+    pocos = [g for g in GANCHOS if usados[g] < MIN_MEDIDOS and g not in recientes]
     if pocos:
         return min(pocos, key=lambda g: usados[g])
     por = {}
     for h in hechos:
         if h.get("gancho") in GANCHOS and isinstance(h.get("vistas"), (int, float)):
             por.setdefault(h["gancho"], []).append(h["vistas"])
-    med = {g: statistics.median(v) for g, v in por.items() if len(v) >= MIN_MEDIDOS}
+    med = {g: statistics.median(v) for g, v in por.items() if len(v) >= MIN_MEDIDOS and g not in recientes}
     if med and random.random() < 0.75:
         return max(med, key=med.get)
-    return random.choice(list(GANCHOS))
+    libres = [g for g in GANCHOS if g not in recientes] or list(GANCHOS)
+    return random.choice(libres)
 
 
 def elegir_variante(est):
-    """Elige una variante de copy (título y CTA) para el test A/B."""
-    # Evitar repetir la misma variante consecutivamente
+    """Elige una variante de copy y CTA orientada a monetización y automatización."""
     hechos = est.get("hechos", [])
-    usadas = [h.get("variante") for h in hechos[-3:]]
-    opciones = [v for v in VARIANTE_COPY.values() if v["titulo"] not in usadas]
-    if opciones:
-        return random.choice(opciones)
-    return random.choice(list(VARIANTE_COPY.values()))
+    usadas = [h.get("variante") for h in hechos[-3:] if h.get("variante")]
+    opciones = [v for v in VARIANTE_COPY.values() if v["titulo"] not in usadas] or list(VARIANTE_COPY.values())
+    # Si hay métricas de vistas por variante, favorece las de mejor rendimiento
+    vistas = {}
+    for h in hechos:
+        v_tit = h.get("variante")
+        if v_tit and isinstance(h.get("vistas"), (int, float)):
+            vistas.setdefault(v_tit, []).append(h["vistas"])
+    med = {v["titulo"]: statistics.median(vistas[v["titulo"]]) for v in opciones if len(vistas.get(v["titulo"], [])) >= 2}
+    if med and random.random() < 0.7:
+        mejor_tit = max(med, key=med.get)
+        for v in opciones:
+            if v["titulo"] == mejor_tit:
+                return v
+    return random.choice(opciones)
 
 def elegir_hora(est):
     por = {}
@@ -187,12 +222,14 @@ def limpio_ok(g):
 def guion(tema, gancho, est, variante=None):
     previos = " | ".join(h.get("gancho_texto", "") for h in est["hechos"][-12:] if h.get("gancho_texto"))
     # Petición a Gemini orientada a captar público no técnico que busca automatizar tareas y negocios
+    enfoque_copy = variante.get("titulo") if variante else "automatización de negocio sin programar"
     p = ("Eres creador de contenido para TikTok experto en conversión. Haz el guion de UN reel de 20-25 segundos, solo texto grande en pantalla, "
          "para promocionar la guía \"cómo creé mis bots con IA sin saber programar\", dirigida a **emprendedores que buscan monetizar sus negocios con IA sin saber programar**. Habla en primera persona de Jeff, en español latino, claro y convincente.\n"
          f"TEMA de hoy: {TEMAS[tema]}.\nGANCHO: empieza con {GANCHOS[gancho]}.\n"
+         f"ENFOQUE PRÁCTICO: {enfoque_copy}.\n"
          'Devuelve SOLO JSON: {"gancho":"frase gancho de alto impacto (máx 10 palabras, resalta 1-2 palabras clave con *asteriscos*)",'
          '"frases":["3 a 5 frases cortas (máx 12 palabras cada una) que muestran lo accesible de automatizar procesos de negocio con IA sin programar"],'
-         f'"cierre":"llamado a la acción claro y persuasivo para comentar {GUION_FIJO.upper()} y recibir la guía para ahorrar tiempo con IA",'
+         f'"cierre":"llamado a la acción claro y persuasivo para comentar {GUION_FIJO.upper()} y recibir la guía para automatizar con IA",'
          f'"caption":"texto persuasivo del post (máx 200 caracteres) enfocado en automatización de negocio para emprendedores, incluyendo \'{GUION_FIJO}\'",'
          '"hashtags":["6 hashtags de alta búsqueda sin # sobre automatizacion, negociosonline, nocode, emprendimiento, bots, ia"]}\n'
          "REGLAS: historias reales y generales, sin mostrar código. NO inventes ganancias, cifras de dinero ni promesas de dinero. "
@@ -203,9 +240,10 @@ def guion(tema, gancho, est, variante=None):
             g = json.loads(re.sub(r"^```(?:json)?|```$", "", (P.gemini(p) or "").strip()))
             if g.get("gancho") and len(g.get("frases", [])) >= 3 and limpio_ok(g):
                 g["frases"] = [str(x) for x in g["frases"][:5]]
-                # Sobrescribir con variante A/B si existe
-                if variante and variante.get("titulo"):
+                # Mantener el gancho dinámico con neón; si falta, usar el título de la variante
+                if not g.get("gancho") and variante and variante.get("titulo"):
                     g["gancho"] = variante["titulo"]
+                # Aplicar la llamada a la acción probada de la variante
                 if variante and variante.get("cta"):
                     g["cierre"] = variante["cta"]
                 return g
@@ -213,9 +251,11 @@ def guion(tema, gancho, est, variante=None):
         except Exception as e:  # noqa
             log("gemini:", str(e)[:150])
     # Guion de respaldo enfocado en automatización de negocio para emprendedores
-    return {"gancho": "Cómo crear tu primer bot de negocio con IA",
+    fallback_gancho = (variante and variante.get("titulo")) or "Cómo crear tu primer *bot de negocio* con IA"
+    fallback_cierre = (variante and variante.get("cta")) or "Comenta *BOT* para recibir la guía y monetizar tu tiempo con IA"
+    return {"gancho": fallback_gancho,
             "frases": ["Crea bots que trabajan por ti sin escribir código", "Automatiza tu negocio hablando con la IA", "Cero programación y listo para tus proyectos"],
-            "cierre": "Comenta *BOT* para recibir la guía y ahorrar tiempo con IA",
+            "cierre": fallback_cierre,
             "caption": f"Aprende a automatizar tu negocio sin saber programar. {GUION_FIJO} y te envío la guía para ahorrar tiempo con IA.",
             "hashtags": ["automatizacion", "negociosonline", "sinprogramar", "nocode", "emprendimiento", "inteligenciaartificial"]}
 
@@ -311,7 +351,7 @@ def texto_post(g):
     tags = " ".join("#" + t.lstrip("#") for t in (g.get("hashtags") or [])[:8])
     cap = (g.get("caption") or "").strip()
     if GUION_FIJO.lower() not in cap.lower():
-        cap = f"{cap}\nComenta {GUION_FIJO} para enviarte la guía y aprender a automatizar tus proyectos paso a paso.".strip()
+        cap = f"{cap}\nComenta {GUION_FIJO} para enviarte la guía gratis y aprender a automatizar tu negocio sin programar.".strip()
     return re.sub(r"[<>]", "", f"{cap}\n\n{tags}")[:2000]
 
 
