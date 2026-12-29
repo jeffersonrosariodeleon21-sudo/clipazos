@@ -13,16 +13,24 @@ def k(*a):
     print("$ kaggle", *a, "\n", (r.stdout + r.stderr).strip()[-1500:], flush=True)
     return r
 
-r = k("kernels", "push", "-p", str(carpeta))
+# Kaggle solo deja 2 trabajos de GPU a la vez: si están ocupados, se espera turno (hasta 90 minutos)
+for turno in range(19):
+    r = k("kernels", "push", "-p", str(carpeta))
+    if "session count" not in (r.stdout + r.stderr).lower():
+        break
+    time.sleep(300)
 if r.returncode != 0 or "error" in (r.stdout + r.stderr).lower():
     sys.exit("No pude subir el notebook a Kaggle: " + (r.stdout + r.stderr).strip()[-300:])
 inicio, estado = time.time(), ""
+nacio = inicio
 while time.time() - inicio < maximo * 60:
     time.sleep(60)
     r = k("kernels", "status", kid)
     estado = (r.stdout + r.stderr).lower()
     if any(x in estado for x in ("complete", "error", "cancel")):
         break
+    if "queued" in estado and time.time() - nacio < 5400:
+        inicio = time.time()  # en fila todavía no cuenta el tiempo de trabajo
 salida.mkdir(parents=True, exist_ok=True)
 k("kernels", "output", kid, "-p", str(salida))
 print("ESTADO FINAL:", estado.strip(), flush=True)
