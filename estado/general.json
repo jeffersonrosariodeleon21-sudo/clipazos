@@ -53,7 +53,7 @@
    "estado": "confirmado",
    "detalle": "Lo escribió Aider: Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)",
    "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (1 antes, 5 después)"
+   "boleta_txt": "pocos datos (1 antes, 6 después)"
   },
   {
    "id": "26122203571",
@@ -75,7 +75,7 @@
    "estado": "confirmado",
    "detalle": "Se agregaron categorías de alto valor comercial (roofing/techadores, empresas de mudanzas y talleres de auto detailing) a las consultas de OpenStreetMap y al mapeo de tipos de negocio con puntaje prioritario (5 puntos), para captar prospectos con mayor ticket promedio que tienen más solvencia para c (lo escribió Gemini/gemini-flash-latest; consejo 5/5 a favor)",
    "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (2 antes, 3 después)"
+   "boleta_txt": "pocos datos (2 antes, 4 después)"
   },
   {
    "id": "26122220540",
@@ -107,8 +107,8 @@
    "que": "Alinear los temas de video de JR Web Studio con los rubros comerciales de alto ticket agregados en Socio",
    "estado": "confirmado",
    "detalle": "Se agregaron dos nuevos nichos de alto ticket a NICHOS en promotor/diario.py: 'mudanzas' y 'remodelacion'. Esto alinea los videos generados para Instagram con los negocios de servicios locales detectados por el bot Socio. (lo escribió Gemini/gemini-flash-latest; consejo 4/5 a favor)",
-   "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (4 antes, 2 después)"
+   "boleta": "ayudo",
+   "boleta_txt": "vistas por video: 6 antes, 24 después"
   },
   {
    "id": "26122320471",
@@ -129,8 +129,8 @@
    "que": "Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio",
    "estado": "confirmado",
    "detalle": "Lo escribió Aider: Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio (lo escribió Aider/openai/glm-4.7-flash; consejo 4/5 a favor)",
-   "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (3 antes, 2 después)"
+   "boleta": "bajo_poco",
+   "boleta_txt": "negocios por día: 6 antes, 4 después"
   },
   {
    "id": "26122422020",
@@ -183,7 +183,7 @@
    "fecha": "2026-12-24",
    "bot": "Socio (clientes para JR Web Studio)",
    "que": "Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)"
   },
   {
@@ -257,6 +257,15 @@
    "que": "Actualizar las frases de cierre y llamados a la acción en los guiones diarios para enfatizar casos reales de ahorro de tiempo con IA.",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Actualizar las frases de cierre y llamados a la acción en los guiones diarios para enfatizar casos reales de ahorro de tiempo con IA. (lo escribió Aider/openai/glm-4.7-flash; consejo 3/3 a favor)"
+  },
+  {
+   "id": "26122900140",
+   "t": "2026-12-29T00:14:58.036695+00:00",
+   "fecha": "2026-12-28",
+   "bot": "guia",
+   "que": "Optimizar la rotación de ganchos iniciales y llamadas a la acción en guia/guia.py enfocándolos en casos prácticos de automatización y monetización sin programar.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Optimizar la rotación de ganchos iniciales y llamadas a la acción en guia/guia.py enfocándolos en casos prácticos de automatización y monetización sin programar. (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)"
   }
  ],
  "pendientes": [
@@ -480,20 +489,6 @@
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-20 21:07",
-   "resumen": "Tus bots en GitHub Actions siguen operando según lo programado, pero la PC con MetaTrader (Trading Master) lleva 6 horas sin enviar latido. Apliqué una mejora en Socio para reforzar la búsqueda de clientes y le encargué a Gemini ampliar los rubros de negocios locales para JR Web Studio.\n✅ Mejoré: Socio (clientes para JR Web Studio): Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Expandir los nichos de búsqueda de negocios locales (gimnasios, clínicas dentales, talleres mecánicos y jardinería) para multiplicar los prospectos sin sitio web.\n📌 Para ti: Trading Master: Avisar a Jeff que su PC o MetaTrader parecen apagados o sin conexión a internet.",
-   "pensó": "Gemini/gemini-3.6-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-21 15:20",
    "resumen": "Los bots en GitHub Actions siguen operando correctamente y sin costos. Noté que la PC con MetaTrader lleva 2 horas sin emitir latido, por lo que requieres encenderla para reanudar Trading Master; mientras tanto, apliqué una mejora a Socio para refinar la captura de prospectos locales para JR Web Studio.\n🆓 Le encargué a Gemini (gratis): Cazaclips: Ajustar las ponderaciones en streamers.json para priorizar a IlloJuan (puntaje 1.52) y Vegetta777 (1.50), reduciendo la frecuencia de Jynxzi (0.60) y Westcol (0.24).; Socio (clientes para JR Web Studio): Mejorar los filtros y validaciones de búsqueda de negocios locales en socio/buscador.py para evitar prospectos repetidos y maximizar la detección de clientes sin sitio web.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar la generación de guiones y llamadas a la acción en guia/guia.py para incluir nuevos enfoques persuasivos orientados a la venta de la guía de IA en Hotmart.\n📌 Para ti: Trading Master: Revisar si la PC o MetaTrader se apagaron, ya que el último latido se registró hace 2 horas.",
@@ -899,17 +894,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-28 19:14",
+   "resumen": "Al 28 de diciembre mantenemos 26 negocios contactados para JR Web Studio a la espera de lograr la primera venta semanal. He optimizado los ganchos del bot de la Guía para revertir su caída del 99% y asignado a Gemini reforzar el seguimiento a prospectos.\n📈 Ayudó · Promotor: Alinear los temas de video de JR Web Studio con los rubros comerciales de alto ticket agre (vistas por video: 6 antes, 24 después)\n📉 Bajó · Socio: Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada ne (negocios por día: 6 antes, 4 después)\n✅ Mejoré: guia: Optimizar la rotación de ganchos iniciales y llamadas a la acción en guia/guia.py enfocándolos en casos prácticos de automatización y monetización sin programar.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir la generación automática de un desglose de retorno de inversión estimado dentro del mensaje de seguimiento a los 3 días para prospectos de JR Web Studio.\n👉 Te toca a ti (2): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web; Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar l",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798493728,
-  "reporte": "Al 28 de diciembre, llevamos 26 negocios contactados para JR Web Studio sin respuesta para lograr la primera venta, mientras Trading Master lleva 6 horas sin latido en tu PC. He simplificado los entregables en el cotizador y asigné a Gemini reactivar el bot de la guía y el seguimiento a prospectos.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar la entrega rápida y sin tecnicismos\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Crear mensajes de seguimiento ultracortos enfocados en ofrecer una vista previa visual directa del diseño antes de comprometerse; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Renovar los guiones de video con problemas cotidianos de trabajo manual resueltos con bots sencillos\n📌 Para ti: Trading Master: Revisar que la computadora esté encendida con MetaTrader abierto y conectado a internet\n👉 Te toca a ti (2): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web; Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar l"
+  "t": 1798503298,
+  "reporte": "Al 28 de diciembre mantenemos 26 negocios contactados para JR Web Studio a la espera de lograr la primera venta semanal. He optimizado los ganchos del bot de la Guía para revertir su caída del 99% y asignado a Gemini reforzar el seguimiento a prospectos.\n📈 Ayudó · Promotor: Alinear los temas de video de JR Web Studio con los rubros comerciales de alto ticket agre (vistas por video: 6 antes, 24 después)\n📉 Bajó · Socio: Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada ne (negocios por día: 6 antes, 4 después)\n✅ Mejoré: guia: Optimizar la rotación de ganchos iniciales y llamadas a la acción en guia/guia.py enfocándolos en casos prácticos de automatización y monetización sin programar.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir la generación automática de un desglose de retorno de inversión estimado dentro del mensaje de seguimiento a los 3 días para prospectos de JR Web Studio.\n👉 Te toca a ti (2): Optimizar los textos de las plantillas e historias promocionales para ofrecer maquetas web; Simplificar los entregables y beneficios en la propuesta PDF del cotizador para destacar l"
  },
  "ordenes_hechas": [
   "j1797708304784"
  ],
  "gemini": [
+  "2026-12-28",
   "2026-12-28",
   "2026-12-28"
  ],
