@@ -1,16 +1,17 @@
 {
  "temas": [
   "Qué es el Stop Loss",
-  "Mito de ganar siempre en trading"
+  "Mito de ganar siempre en trading",
+  "Mito de bots milagrosos trading"
  ],
- "ultimo_dia": "2026-12-27",
+ "ultimo_dia": "2026-12-29",
  "lentes": {
-  "fecha": "2026-12-27 13:36",
-  "videos": 10,
+  "fecha": "2026-12-29 15:58",
+  "videos": 11,
   "por_tipo": {
    "serie": {
-    "videos": 5,
-    "vistas": 172
+    "videos": 6,
+    "vistas": 86
    },
    "resumen": {
     "videos": 2,
@@ -26,7 +27,7 @@
    }
   },
   "por_hora": {
-   "13": 207,
+   "13": 103,
    "20": 33,
    "15": 1
   },
@@ -37,6 +38,10 @@
    "fecha": "2026-12-20"
   },
   "por_gancho": {
+   "promesa": {
+    "videos": 3,
+    "vistas": 0
+   },
    "error": {
     "videos": 3,
     "vistas": 0
@@ -48,10 +53,6 @@
    "dato": {
     "videos": 2,
     "vistas": 122
-   },
-   "promesa": {
-    "videos": 2,
-    "vistas": 103
    }
   }
  },
@@ -143,15 +144,31 @@
    "titulo": "Tendencias en Trading: Alcista, Bajista y Lateral",
    "gancho": "promesa",
    "hora": 13
+  },
+  {
+   "id": "6b34202083506ddadded476b",
+   "tipo": "mito",
+   "fecha": "2026-12-29",
+   "titulo": "El mito de los bots milagrosos en trading",
+   "gancho": "dato",
+   "hora": 16
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261227-1336/trading-serie-20261227.mp4",
-  "titulo": "Tendencias en Trading: Alcista, Bajista y Lateral",
-  "tipo": "serie",
-  "fecha": "2026-12-27",
-  "sale": "2026-12-27T13:56:30.448621-05:00",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-mito-20261229-1558/trading-mito-20261229.mp4",
+  "titulo": "El mito de los bots milagrosos en trading",
+  "tipo": "mito",
+  "fecha": "2026-12-29",
+  "sale": "2026-12-29T16:18:27.767525-05:00",
   "borrador": false
  },
- "serie_dia": 7
+ "serie_dia": 7,
+ "estilos_recientes": [
+  {
+   "pal": 0,
+   "graf": "linea",
+   "ang": 8,
+   "trans": "slide"
+  }
+ ]
 }
