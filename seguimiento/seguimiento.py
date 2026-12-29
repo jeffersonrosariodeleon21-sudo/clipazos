@@ -128,17 +128,17 @@ def mensajes_seguimiento(c):
     tipo = (c.get("tipo") or "").lower()
     
     if "barber" in tipo or "salon" in tipo or "peluquer" in tipo:
-        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Te preparé una vista previa visual del diseño web para tu barbería/salón; si aún no la viste, échale un vistazo sin compromiso. ¿Qué tal te parece?"
-        en = f"Hi {n}! Jefferson from JR Web Studio. I put together a direct visual design preview for your shop. If you haven't seen it yet, take a look, no commitment. What do you think?"
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Te preparé una vista previa visual del diseño web para tu barbería/salón; si aún no la viste, échale un vistazo sin compromiso. ¿Qué tal te parece? (Con solo 2 a 3 nuevos clientes al mes recuperas la inversión y multiplicas tus ganancias)."
+        en = f"Hi {n}! Jefferson from JR Web Studio. I put together a direct visual design preview for your shop. If you haven't seen it yet, take a look, no commitment. What do you think? (With just 2-3 new clients a month, you cover the cost and multiply your revenue)."
     elif "taller" in tipo or "auto" in tipo or "repair" in tipo or "mechanic" in tipo or "mecanica" in tipo:
-        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Te armé una vista previa visual del diseño web para tu taller para que la evalúes sin compromiso. ¿Le echas un vistazo?"
-        en = f"Hi {n}! Jefferson from JR Web Studio. I prepared a visual design preview for your shop so you can review it with no commitment. Care to take a look?"
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Te armé una vista previa visual del diseño web para tu taller para que la evalúes sin compromiso. ¿Le echas un vistazo? (Un solo cliente de reparación extra al mes paga el sistema y el resto es ganancia pura)."
+        en = f"Hi {n}! Jefferson from JR Web Studio. I prepared a visual design preview for your shop so you can review it with no commitment. Care to take a look? (Just one extra repair job a month pays for the website, the rest is pure profit)."
     elif "restaurant" in tipo or "food" in tipo or "comida" in tipo or "cafe" in tipo or "pizz" in tipo:
-        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Preparé una vista previa visual directa del diseño web para tu restaurante para que la veas sin compromiso. ¿Qué tal?"
-        en = f"Hi {n}! Jefferson from JR Web Studio. I prepared a direct visual design preview for your restaurant so you can check it out with zero commitment. What do you think?"
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio. Preparé una vista previa visual directa del diseño web para tu restaurante para que la veas sin compromiso. ¿Qué tal? (Atraer unos pocos clientes adicionales por delivery o mesa al mes cubre la inversión con creces)."
+        en = f"Hi {n}! Jefferson from JR Web Studio. I prepared a direct visual design preview for your restaurant so you can check it out with zero commitment. What do you think? (Attracting just a few extra diners or orders a month comfortably covers the investment)."
     else:
-        es = f"¡Hola, {n}! Jefferson de JR Web Studio por aquí. Te preparé una vista previa visual del diseño web; si aún no la viste, mírala sin compromiso en 1 minuto. ¿Qué opinas?"
-        en = f"Hi {n}! Jefferson from JR Web Studio here. I put together a direct visual design preview. If you haven't seen it yet, take a look in 1 minute, no commitment. What do you think?"
+        es = f"¡Hola, {n}! Jefferson de JR Web Studio por aquí. Te preparé una vista previa visual del diseño web; si aún no la viste, mírala sin compromiso en 1 minuto. ¿Qué opinas? (Invertir en tu presencia online se paga solo con captar 2 o 3 clientes nuevos al mes)."
+        en = f"Hi {n}! Jefferson from JR Web Studio here. I put together a direct visual design preview. If you haven't seen it yet, take a look in 1 minute, no commitment. What do you think? (Investing in your online presence pays for itself by capturing just 2-3 new clients a month)."
     return es, en
 
 
