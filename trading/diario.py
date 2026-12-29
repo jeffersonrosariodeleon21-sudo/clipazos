@@ -286,8 +286,13 @@ def gemini(prompt, buscar=False, json_mode=False):
     if json_mode:
         body["generationConfig"]["responseMimeType"] = "application/json"
     ultimo = ""
-    for m in modelos(clave)[:5]:
-        for intento in range(2):
+    # Vueltas: Google a veces está saturado (503) unos minutos. Se prueban todos los modelos, también los "lite"
+    # de reserva, y si ninguno responde se espera y se da otra vuelta. Los que ya no existen se quitan de la lista.
+    for espera in (0, 60, 180, 420):
+        if espera:
+            log(f"   Gemini saturado; espero {espera} s y reintento")
+            time.sleep(espera)
+        for m in list(modelos(clave))[:9]:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={clave}"
             try:
                 req = urllib.request.Request(url, data=json.dumps(body).encode(),
@@ -305,14 +310,14 @@ def gemini(prompt, buscar=False, json_mode=False):
                     log(f"   gemini {m}: ok ({len(texto)} letras)")
                     return texto, fuentes
             except urllib.error.HTTPError as ex:
-                ultimo = f"{m}: HTTP {ex.code} {ex.read().decode()[:200]}"
+                ultimo = f"{m}: HTTP {ex.code} {' '.join(ex.read().decode().split())[:160]}"
                 log("   " + ultimo)
-                if ex.code in (400, 403, 404):
-                    break  # modelo no existe o no acepta esto: probar el siguiente
+                if ex.code == 404 and m in MODELOS:
+                    MODELOS.remove(m)
             except Exception as ex:  # noqa
                 ultimo = f"{m}: {ex}"
                 log("   " + ultimo)
-            time.sleep(10 * (intento + 1))
+            time.sleep(4)
     fallo("Gemini no respondió: " + ultimo[:200])
 
 
