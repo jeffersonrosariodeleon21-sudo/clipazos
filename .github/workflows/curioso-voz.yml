@@ -16,7 +16,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: curioso-voz
+  group: curioso-voz-tiguere
 jobs:
   pausa:
     # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
@@ -49,23 +49,23 @@ jobs:
         if: ${{ github.event.inputs.sobre != '' }}
         run: |
           python datos/voz/sobre.py abrir "$GITHUB_EVENT_PATH" /tmp/voz
-          echo '{"title": "curioso-voz-privada", "id": "jeffersonencarnacion/curioso-voz-privada", "licenses": [{"name": "other"}]}' > /tmp/voz/dataset-metadata.json
-          mia() { kaggle datasets list --mine 2>&1 | tee /tmp/mios.txt | grep -q curioso-voz-privada; }
+          echo '{"title": "curioso-tiguere-privada", "id": "jeffersonencarnacion/curioso-tiguere-privada", "licenses": [{"name": "other"}]}' > /tmp/voz/dataset-metadata.json
+          mia() { kaggle datasets list --mine 2>&1 | tee /tmp/mios.txt | grep -q curioso-tiguere-privada; }
           if mia; then kaggle datasets version -p /tmp/voz -m "nueva grabacion" 2>&1 || true
           else cat /tmp/mios.txt; kaggle datasets create -p /tmp/voz 2>&1 || true; fi
           for i in $(seq 12); do sleep 15; if mia; then echo "dataset listo"; exit 0; fi; done
-          cat /tmp/mios.txt; kaggle datasets status jeffersonencarnacion/curioso-voz-privada 2>&1 || true; exit 1
+          cat /tmp/mios.txt; kaggle datasets status jeffersonencarnacion/curioso-tiguere-privada 2>&1 || true; exit 1
       - name: Copiar la voz
         if: ${{ github.event.inputs.para != '' }}
         run: |
           mkdir -p /tmp/k && cp datos/voz/prueba.py /tmp/k/
-          echo '{"id": "jeffersonencarnacion/curioso-voz", "title": "curioso-voz", "code_file": "prueba.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true, "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["jeffersonencarnacion/curioso-voz-privada"], "competition_sources": [], "kernel_sources": []}' > /tmp/k/kernel-metadata.json
+          echo '{"id": "jeffersonencarnacion/curioso-tiguere", "title": "curioso-tiguere", "code_file": "prueba.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true, "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["jeffersonencarnacion/curioso-tiguere-privada"], "competition_sources": [], "kernel_sources": []}' > /tmp/k/kernel-metadata.json
           python frutinovela/kaggle/correr.py /tmp/k /tmp/salida 60 || true
           tar czf /tmp/salida.tgz -C /tmp/salida .
           python datos/voz/sobre.py cerrar "${{ github.event.inputs.para }}" /tmp/salida.tgz /tmp/resultado.bin
-      - name: Dejar el resultado cifrado (rama curioso-voz)
+      - name: Dejar el resultado cifrado (rama curioso-tiguere-salida)
         if: ${{ github.event.inputs.para != '' }}
         run: |
           git config user.name "Curioso"; git config user.email "clipazos-bot@users.noreply.github.com"
-          git checkout -q --orphan curioso-voz && git rm -rqf . && cp /tmp/resultado.bin . && git add resultado.bin
-          git commit -qm "Resultado cifrado" && git push -qf origin curioso-voz
+          git checkout -q --orphan curioso-tiguere-salida && git rm -rqf . && cp /tmp/resultado.bin . && git add resultado.bin
+          git commit -qm "Resultado cifrado" && git push -qf origin curioso-tiguere-salida
