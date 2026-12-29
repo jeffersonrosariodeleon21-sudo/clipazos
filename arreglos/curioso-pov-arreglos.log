@@ -1,0 +1,29 @@
+[{"stream_name":"stderr","time":37.280345474,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":37.280404212,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.280410996,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.280415037,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":37.280418899,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":68.975311767,"data":"Disabling torchao because diffusers requires `torchao\u003e=0.15.0` but found version 0.10.0. Upgrade it with `pip install -U 'torchao\u003e=0.15.0'`.\n"}
+,{"stream_name":"stderr","time":83.269150324,"data":"/usr/local/lib/python3.13/dist-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.\n"}
+,{"stream_name":"stderr","time":83.26919734,"data":"  deprecate(\"torch_dtype\", \"1.0.0\", _TORCH_DTYPE_DEPRECATION_MESSAGE)\n"}
+,{"stream_name":"stderr","time":83.595139323,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":158.344902893,"data":"\rFetching 17 files:   0%|          | 0/17 [00:00\u003c?, ?it/s]\rFetching 17 files:  18%|█▊        | 3/17 [00:00\u003c00:00, 23.16it/s]\rFetching 17 files:  59%|█████▉    | 10/17 [00:00\u003c00:00, 47.56it/s]\rFetching 17 files:  82%|████████▏ | 14/17 [00:19\u003c00:00, 47.56it/s]\rFetching 17 files:  88%|████████▊ | 15/17 [00:40\u003c00:07,  3.55s/it]\rFetching 17 files:  94%|█████████▍| 16/17 [01:14\u003c00:06,  6.97s/it]\rFetching 17 files: 100%|██████████| 17/17 [01:14\u003c00:00,  4.39s/it]\n"}
+,{"stream_name":"stderr","time":158.964169844,"data":"\rLoading pipeline components...:   0%|          | 0/5 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":159.065800362,"data":"\rLoading weights:   0%|          | 0/398 [00:00\u003c?, ?it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":159.260050915,"data":"\rLoading weights:  56%|█████▌    | 221/398 [00:00\u003c00:00, 2207.71it/s]\u001b[A\rLoading weights: 100%|██████████| 398/398 [00:00\u003c00:00, 1352.68it/s]\n"}
+,{"stream_name":"stderr","time":162.683358569,"data":"\rLoading pipeline components...:  20%|██        | 1/5 [00:00\u003c00:03,  1.01it/s]\rLoading pipeline components...:  40%|████      | 2/5 [00:03\u003c00:05,  1.99s/it]\rLoading pipeline components...:  60%|██████    | 3/5 [00:03\u003c00:02,  1.13s/it]\rLoading pipeline components...:  80%|████████  | 4/5 [00:04\u003c00:00,  1.11it/s]The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.\n"}
+,{"stream_name":"stderr","time":162.966486004,"data":"\rLoading pipeline components...: 100%|██████████| 5/5 [00:04\u003c00:00,  1.48it/s]\rLoading pipeline components...: 100%|██████████| 5/5 [00:04\u003c00:00,  1.08it/s]\n"}
+,{"stream_name":"stdout","time":185.134011077,"data":"[   147s] textos leídos\n"}
+,{"stream_name":"stderr","time":237.106905277,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:01\u003c00:05,  1.74s/it]\r 50%|█████     | 2/4 [00:13\u003c00:15,  7.51s/it]\r 75%|███████▌  | 3/4 [00:25\u003c00:09,  9.55s/it]\r100%|██████████| 4/4 [00:37\u003c00:00, 10.63s/it]\r100%|██████████| 4/4 [00:37\u003c00:00,  9.39s/it]\n"}
+,{"stream_name":"stdout","time":253.130450993,"data":"[   215s] imagen 0: 54s\n"}
+,{"stream_name":"stderr","time":297.403300182,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:01\u003c00:05,  1.69s/it]\r 50%|█████     | 2/4 [00:15\u003c00:17,  8.65s/it]\r 75%|███████▌  | 3/4 [00:29\u003c00:11, 11.14s/it]\r100%|██████████| 4/4 [00:44\u003c00:00, 12.64s/it]\r100%|██████████| 4/4 [00:44\u003c00:00, 11.06s/it]\n"}
+,{"stream_name":"stdout","time":317.555341052,"data":"[   280s] imagen 1: 64s\n"}
+,{"stream_name":"stderr","time":365.620526722,"data":"\r  0%|          | 0/4 [00:00\u003c?, ?it/s]\r 25%|██▌       | 1/4 [00:02\u003c00:06,  2.07s/it]\r 50%|█████     | 2/4 [00:17\u003c00:20, 10.10s/it]\r 75%|███████▌  | 3/4 [00:32\u003c00:12, 12.42s/it]\r100%|██████████| 4/4 [00:48\u003c00:00, 13.47s/it]\r100%|██████████| 4/4 [00:48\u003c00:00, 12.01s/it]\n"}
+,{"stream_name":"stdout","time":384.715683742,"data":"[   347s] imagen 2: 67s\n"}
+,{"stream_name":"stderr","time":394.688090911,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":394.688126835,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":395.111571124,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":395.111598665,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":396.059920981,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":397.533087408,"data":"[NbConvertApp] Writing 285087 bytes to __results__.html\n"}
+]
