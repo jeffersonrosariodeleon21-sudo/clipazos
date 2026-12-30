@@ -50,16 +50,16 @@ def textos(h):
     tipo, nombre, hero, sub, boton, servicios = nicho[lang]
     idioma = "español latino" if lang == "es" else "American English"
     p = (f"Eres director creativo de JR Web Studio, agencia que crea páginas web de alta conversión para negocios locales. "
-         f"Diseña contenido visual de impacto para carruseles de Instagram revelando errores críticos de diseño web que hacen perder clientes diarios en negocios locales (barberías, talleres, salones, restaurantes). "
-         f"Idioma: {idioma}. Nicho: {tipo}. Gancho original: {h.get('gancho')}. Servicios: {servicios}. Oferta: maquetas web en 24h.\n"
+         f"Diseña contenido visual de impacto para carruseles e historias de Instagram dirigidos a dueños de negocios locales (barberías, talleres, salones, restaurantes), destacando la oferta de maquetas visuales gratuitas en 24 horas. "
+         f"Idioma: {idioma}. Nicho: {tipo}. Gancho original: {h.get('gancho')}. Servicios: {servicios}. Oferta estrella: maquetas web gratuitas en 24h.\n"
          'Devuelve SOLO JSON: {"carrusel":[{"titulo":"...","texto":"..."} x5],"historias":[{"titulo":"...","texto":"..."} x3],"caption":"...","hashtags":"#... (8 máx)"}.\n'
          "Reglas estrictas para el carrusel de 5 láminas:\n"
-         "- Lámina 1 (Gancho de Alerta): Título llamativo con error crítico (máx 8 palabras, resalta 1-2 palabras clave con *asteriscos*).\n"
-         "- Lámina 2 (El Costo Real): Explica por qué ese error espanta clientes y llamadas (texto corto de impacto, máx 18 palabras).\n"
-         "- Lámina 3 (Caso / Ejemplo): Cómo se ve un sitio optimizado con botón de llamada directo y carga ultrarrápida (máx 18 palabras).\n"
-         "- Lámina 4 (Solución JR): La solución exacta sin rodeos (botón WhatsApp, reservas automáticas, velocidad móvil).\n"
-         "- Lámina 5 (Llamado a la Acción): Invitación directa a escribir por DM para una auditoría web 100% GRATIS (sin precios ni falsas promesas).\n"
-         "Historias (3): Formato directo, 1 idea fuerte por historia, la última con llamada a DM.\n"
+         "- Lámina 1 (Gancho de Alerta): Título llamativo dirigido a dueños de negocios sobre errores web que hacen perder clientes (máx 8 palabras, resalta 1-2 palabras clave con *asteriscos*).\n"
+         "- Lámina 2 (El Costo Real): Explica por qué ese error espanta clientes diarios en su negocio local (texto corto de impacto, máx 18 palabras).\n"
+         "- Lámina 3 (Solución Rápida): Cómo una web optimizada con maquetas visuales en 24h cambia totalmente las reservas y llamadas (máx 18 palabras).\n"
+         "- Lámina 4 (Oferta JR): Maqueta web visual 100% gratuita entregada en 24 horas para dueños de negocios locales (sin costo ni compromiso).\n"
+         "- Lámina 5 (Llamado a la Acción): Escribe 'MAQUETA' por Mensaje Directo para recibir tu diseño gratis hoy mismo.\n"
+         "Historias (3): Formato directo para dueños de negocio, destacando la maqueta web gratuita en 24h, la última con llamada a DM.\n"
          "Sin precios inventados, sin falsas promesas, sin inventar clientes o resultados." + P.sugerencias_virales("promotor"))
     try:
         j = json.loads(re.sub(r"^```(?:json)?|```$", "", (P.gemini(p) or "").strip()))
@@ -67,15 +67,15 @@ def textos(h):
             return j
     except Exception as e:  # noqa
         P.log("gemini:", str(e)[:150])
-    cta = "Maqueta web en 24h" if lang == "es" else "Web mockup in 24h"
+    cta = "Maqueta web gratis en 24h" if lang == "es" else "Free web mockup in 24h"
     gancho = h.get("gancho") or hero
-    return {"carrusel": [{"titulo": gancho, "texto": "Un error común que puede frenar tus llamadas"},
+    return {"carrusel": [{"titulo": gancho, "texto": "Dueño de negocio: un error web te hace perder clientes"},
                          {"titulo": hero, "texto": sub},
-                         {"titulo": servicios if isinstance(servicios, str) else ", ".join(servicios), "texto": "Diseño optimizado para captar clientes desde el celular"},
-                         {"titulo": boton, "texto": "Botón de llamada visible y carga rápida en el celular"},
-                         {"titulo": cta, "texto": "@jr_webstudio"}],
-            "historias": [{"titulo": gancho, "texto": "Una web lenta puede espantar clientes"}, {"titulo": hero, "texto": sub}, {"titulo": cta, "texto": "@jr_webstudio"}],
-            "caption": f"{gancho}\n\n{cta}", "hashtags": "#paginaweb #negociolocal #jrwebstudio"}
+                         {"titulo": "Maqueta web gratis en 24h", "texto": "Recibe un diseño visual de tu nueva página sin costo ni compromiso"},
+                         {"titulo": boton, "texto": "Diseño optimizado para captar clientes desde el celular"},
+                         {"titulo": cta, "texto": "Escribe 'MAQUETA' por Mensaje Directo"}],
+            "historias": [{"titulo": gancho, "texto": "Diseñamos tu maqueta web gratis en 24 horas"}, {"titulo": hero, "texto": sub}, {"titulo": cta, "texto": "Escribe 'MAQUETA' por DM"}],
+            "caption": f"{gancho}\n\n{cta}\n\nEscribe 'MAQUETA' por Mensaje Directo para recibir tu diseño.", "hashtags": "#paginaweb #negociolocal #jrwebstudio #maquetaweb"}
 
 
 def lamina(fondo, ancho, alto, titulo, texto, n, total, ultima, lang):
