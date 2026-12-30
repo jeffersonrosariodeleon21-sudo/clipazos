@@ -68,11 +68,11 @@ TEMAS = {
 VARIANTE_COPY = {
     "A": {
         "titulo": "Cómo hacer que un *bot sencillo* responda mensajes y organice tu día sin programar",
-        "cta": "Comenta *BOT* y te envío la guía gratis para crear tu primer asistente digital",
+        "cta": "Comenta *BOT* y te envío la guía para automatizar tu negocio sin programar",
     },
     "B": {
         "titulo": "Resuelve tareas repetitivas en minutos usando un *bot automático* sin código",
-        "cta": "Comenta *BOT* para recibir la guía práctica y automatizar tus pendientes hoy",
+        "cta": "Comenta *BOT* para recibir la guía y automatizar tu negocio hoy",
     },
     "C": {
         "titulo": "Caso real: un bot que ordena archivos y avisa pendientes en *piloto automático*",
@@ -257,7 +257,7 @@ def guion(tema, gancho, est, variante=None):
             "frases": ["Crea bots que trabajan por ti sin escribir código", "Automatiza tu negocio hablando con la IA", "Cero programación y listo para tus proyectos"],
             "cierre": fallback_cierre,
             "caption": f"Aprende a automatizar tu negocio sin saber programar. {GUION_FIJO} y te envío la guía para ahorrar tiempo con IA.",
-            "hashtags": ["automatizacion", "negociosonline", "sinprogramar", "nocode", "emprendimiento", "inteligenciaartificial"]}
+            "hashtags": ["automatizacion", "negociosonline", "nocode", "sinprogramar", "emprendimiento", "inteligenciaartificial", "negociosdigitales", "creaciondecontenido", "negocios", "negociosonline"]}
 
 
 # ---------------------------------------------------------------- video
