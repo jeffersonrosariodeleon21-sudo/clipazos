@@ -56,9 +56,9 @@ def textos(h):
          "Reglas estrictas para el carrusel de 5 láminas:\n"
          "- Lámina 1 (Gancho de Alerta): Título llamativo dirigido a dueños de negocios sobre errores web que hacen perder clientes (máx 8 palabras, resalta 1-2 palabras clave con *asteriscos*).\n"
          "- Lámina 2 (El Costo Real): Explica por qué ese error espanta clientes diarios en su negocio local (texto corto de impacto, máx 18 palabras).\n"
-         "- Lámina 3 (Solución Rápida): Cómo una web optimizada con maquetas visuales en 24h cambia totalmente las reservas y llamadas (máx 18 palabras).\n"
+         "- Lámina 3 (Solución Rápida): Cómo una web optimizada con maquetas visuales en 24h puede ayudarte a recibir más reservas y llamadas (máx 18 palabras).\n"
          "- Lámina 4 (Oferta JR): Maqueta web visual 100% gratuita entregada en 24 horas para dueños de negocios locales (sin costo ni compromiso).\n"
-         "- Lámina 5 (Llamado a la Acción): Escribe 'MAQUETA' por Mensaje Directo para recibir tu diseño gratis hoy mismo.\n"
+         "- Lámina 5 (Llamado a la Acción): Escribe 'MAQUETA' por Mensaje Directo para recibir tu maqueta gratis.\n"
          "Historias (3): Formato directo para dueños de negocio, destacando la maqueta web gratuita en 24h, la última con llamada a DM.\n"
          "Sin precios inventados, sin falsas promesas, sin inventar clientes o resultados." + P.sugerencias_virales("promotor"))
     try:
