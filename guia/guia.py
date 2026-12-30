@@ -227,7 +227,7 @@ def guion(tema, gancho, est, variante=None):
          "para promocionar la guía \"cómo creé mis bots con IA sin saber programar\", dirigida a **emprendedores que buscan monetizar sus negocios con IA sin saber programar**. Habla en primera persona de Jeff, en español latino, claro y convincente.\n"
          f"TEMA de hoy: {TEMAS[tema]}.\nGANCHO: empieza con {GANCHOS[gancho]}.\n"
          f"ENFOQUE PRÁCTICO: {enfoque_copy}.\n"
-         'Devuelve SOLO JSON: {"gancho":"frase gancho de alto impacto (máx 10 palabras, resalta 1-2 palabras clave con *asteriscos*)",'
+         'Devuelve SOLO JSON: {"gancho":"frase gancho de alto impacto (máx 10 palabras, resalta 1-2 palabras clave con *asteriscos*)", "resultado":"frase corta que muestra el resultado final (ej. \'Excel organizado\', \'Facturas archivadas\')",'
          '"frases":["3 a 5 frases cortas (máx 12 palabras cada una) que muestran lo accesible de automatizar procesos de negocio con IA sin programar"],'
          f'"cierre":"llamado a la acción claro y persuasivo para comentar {GUION_FIJO.upper()} y recibir la guía para automatizar con IA",'
          f'"caption":"texto persuasivo del post (máx 200 caracteres) enfocado en automatización de negocio para emprendedores, incluyendo \'{GUION_FIJO}\'",'
@@ -302,7 +302,8 @@ def sobre(fr, capa, alfa):
 
 
 def hacer_video(g, salida):
-    escenas = [(g["gancho"], 3.2, True)] + [(f, 3.6, False) for f in g["frases"]] + [(g.get("cierre") or "Comenta *BOT*", 4.2, True)]
+    # Primeros 2 segundos mostrando el resultado de la automatización para retener atención
+    escenas = [(g.get("resultado") or "Resultado", 2.0, True)] + [(g["gancho"], 3.2, True)] + [(f, 3.6, False) for f in g["frases"]] + [(g.get("cierre") or "Comenta *BOT*", 4.2, True)]
     total = sum(d for _, d, _ in escenas)
     fondo = V.Fondo(5)
     vin = V.vineta()
