@@ -4,11 +4,15 @@
   "Mito de ganar siempre en trading",
   "Mito de bots milagrosos trading"
  ],
- "ultimo_dia": "2026-12-29",
+ "ultimo_dia": "2026-12-30",
  "lentes": {
-  "fecha": "2026-12-29 15:58",
-  "videos": 11,
+  "fecha": "2026-12-30 15:27",
+  "videos": 12,
   "por_tipo": {
+   "mito": {
+    "videos": 2,
+    "vistas": 0
+   },
    "serie": {
     "videos": 6,
     "vistas": 86
@@ -20,10 +24,6 @@
    "noticia": {
     "videos": 2,
     "vistas": 98
-   },
-   "mito": {
-    "videos": 1,
-    "vistas": 0
    }
   },
   "por_hora": {
@@ -38,6 +38,10 @@
    "fecha": "2026-12-20"
   },
   "por_gancho": {
+   "dato": {
+    "videos": 3,
+    "vistas": 2
+   },
    "promesa": {
     "videos": 3,
     "vistas": 0
@@ -49,10 +53,6 @@
    "pregunta": {
     "videos": 3,
     "vistas": 172
-   },
-   "dato": {
-    "videos": 2,
-    "vistas": 122
    }
   }
  },
@@ -152,23 +152,37 @@
    "titulo": "El mito de los bots milagrosos en trading",
    "gancho": "dato",
    "hora": 16
+  },
+  {
+   "id": "6b356ad8897ea29066b3b484",
+   "tipo": "serie",
+   "fecha": "2026-12-30",
+   "titulo": "Soporte y Resistencia: Día 7 de Trading Desde Cero",
+   "gancho": "pregunta",
+   "hora": 15
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-mito-20261229-1558/trading-mito-20261229.mp4",
-  "titulo": "El mito de los bots milagrosos en trading",
-  "tipo": "mito",
-  "fecha": "2026-12-29",
-  "sale": "2026-12-29T16:18:27.767525-05:00",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261230-1527/trading-serie-20261230.mp4",
+  "titulo": "Soporte y Resistencia: Día 7 de Trading Desde Cero",
+  "tipo": "serie",
+  "fecha": "2026-12-30",
+  "sale": "2026-12-30T15:49:31.654172-05:00",
   "borrador": false
  },
- "serie_dia": 7,
+ "serie_dia": 8,
  "estilos_recientes": [
   {
    "pal": 0,
    "graf": "linea",
    "ang": 8,
    "trans": "slide"
+  },
+  {
+   "pal": 1,
+   "graf": "velas",
+   "ang": 0,
+   "trans": "blur"
   }
  ]
 }
