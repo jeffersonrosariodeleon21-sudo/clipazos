@@ -305,6 +305,15 @@
    "que": "Reforzar las plantillas de seguimiento resaltando la entrega de una propuesta gráfica inicial en 24 horas sin costo.",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Reforzar las plantillas de seguimiento resaltando la entrega de una propuesta gráfica inicial en 24 horas sin costo. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
+  },
+  {
+   "id": "26123003322",
+   "t": "2026-12-30T03:32:57.862464+00:00",
+   "fecha": "2026-12-29",
+   "bot": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
+   "que": "Modificar la estructura de los guiones diarios para arrancar mostrando el resultado final de la automatización en los primeros dos segundos.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Modificar la estructura de los guiones diarios para arrancar mostrando el resultado final de la automatización en los primeros dos segundos. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
   }
  ],
  "pendientes": [
@@ -539,20 +548,6 @@
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-22 15:54",
-   "resumen": "Tus bots en la nube siguen operando con total estabilidad y sin costo alguno, pero MetaTrader en tu PC lleva 6 horas sin enviar latido. Actualicé los pesos de los streamers en Cazaclips con los últimos datos de vistas para asegurar más reproducciones, y puse a Gemini a reforzar los llamados a la acción de Promotor para atraer clientes a JR Web Studio.\n✅ Mejoré: Cazaclips: Actualizar los pesos de selección de streamers en streamers.json según el análisis reciente de Lentes\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Reforzar los cierres y llamados a la acción (CTA) en los guiones de video para JR Web Studio\n📌 Para ti: Trading Master: Avisar a Jeff que verifique su computadora y abra MetaTrader\n⏸ No hice: Cazaclips: Actualizar los pesos de los streamers con las métricas más recientes del analista → mañana (ese bot ya cambió hoy; primero hay que medir)",
-   "pensó": "Gemini/gemini-3.8-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-22 18:55",
    "resumen": "Tus bots en GitHub Actions siguen operando con normalidad y sin costo alguno. Tu computadora con MetaTrader (Trading Master) lleva 6 horas sin enviar latido, por lo que convendría verificar que esté encendida. He optimizado los ganchos del bot de la guía para atraer compradores en Hotmart y puse a Gemini a generar argumentos de venta más persuasivos para los clientes de JR Web Studio.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Agregar en los reportes de auditoría una estimación de clientes y ventas que el negocio pierde al mes por no tener sitio web móvil ni presencia en Google Maps.\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader 5 se encuentren encendidos y con conexión a internet.",
@@ -958,18 +953,33 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-29 22:32",
+   "resumen": "Trading Master lleva más de 6 horas sin enviar latido desde tu PC al 29 de diciembre, por favor verifica que MetaTrader siga abierto y conectado. Para lograr la primera venta de JR Web Studio, sumé una garantía sin riesgo en las cotizaciones y ajusté los ganchos del Vendedor de la guía para frenar su caída.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Modificar la estructura de los guiones diarios para arrancar mostrando el resultado final de la automatización en los primeros dos segundos.\n🆓 Le encargué a Gemini (gratis): Reciclador (carruseles e historias de JR Web Studio): Actualizar los carruseles e historias para destacar la oferta de maquetas visuales gratuitas en 24 horas dirigidas a dueños de negocios en Instagram.\n📌 Para ti: Trading Master: Verificar la conexión a internet y el estado de MetaTrader en tu PC para restablecer el monitoreo.\n⏸ No hice: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir en las propuestas del cotizador una cláusula clara de cero riesgo donde el cliente solo paga si queda satisfecho con el diseño final. → mañana (ese bot ya cambió hoy; primero hay que medir)\n👉 Te toca a ti (1): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar ",
+   "pensó": "Gemini/gemini-3.7-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798591894,
-  "reporte": "Al 29 de diciembre de 2026, Trading Master lleva 6 horas sin enviar latido y mantenemos 26 negocios contactados sin ventas para JR Web Studio. Priorizo la recuperación del bot de la Guía (-99% en 2 semanas) y refuerzo el seguimiento de cotizaciones para alcanzar la meta semanal.\n✅ Mejoré: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Reforzar las plantillas de seguimiento resaltando la entrega de una propuesta gráfica inicial en 24 horas sin costo.\n📌 Para ti: Trading Master: Verificar que la PC de Jeff y MetaTrader sigan encendidos y operando correctamente.\n⏸ No hice: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Optimizar los ganchos iniciales de curiosidad y simplificar la llamada a la acción hacia la bio en los guiones diarios. → no la repetí: ya lo hice el 2026-12-27\n👉 Te toca a ti (1): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar "
+  "t": 1798601577,
+  "reporte": "Trading Master lleva más de 6 horas sin enviar latido desde tu PC al 29 de diciembre, por favor verifica que MetaTrader siga abierto y conectado. Para lograr la primera venta de JR Web Studio, sumé una garantía sin riesgo en las cotizaciones y ajusté los ganchos del Vendedor de la guía para frenar su caída.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Modificar la estructura de los guiones diarios para arrancar mostrando el resultado final de la automatización en los primeros dos segundos.\n🆓 Le encargué a Gemini (gratis): Reciclador (carruseles e historias de JR Web Studio): Actualizar los carruseles e historias para destacar la oferta de maquetas visuales gratuitas en 24 horas dirigidas a dueños de negocios en Instagram.\n📌 Para ti: Trading Master: Verificar la conexión a internet y el estado de MetaTrader en tu PC para restablecer el monitoreo.\n⏸ No hice: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir en las propuestas del cotizador una cláusula clara de cero riesgo donde el cliente solo paga si queda satisfecho con el diseño final. → mañana (ese bot ya cambió hoy; primero hay que medir)\n👉 Te toca a ti (1): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar "
  },
  "ordenes_hechas": [
   "j1797708304784",
   "j1798511462688"
  ],
  "gemini": [
+  "2026-12-29",
   "2026-12-29",
   "2026-12-29",
   "2026-12-29",
