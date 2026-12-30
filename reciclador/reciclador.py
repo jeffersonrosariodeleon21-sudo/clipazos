@@ -59,7 +59,10 @@ def textos(h):
          "- Lámina 3 (Solución Rápida): Cómo una web optimizada con maquetas visuales en 24h puede ayudarte a recibir más reservas y llamadas (máx 18 palabras).\n"
          "- Lámina 4 (Oferta JR): Maqueta web visual 100% gratuita entregada en 24 horas para dueños de negocios locales (sin costo ni compromiso).\n"
          "- Lámina 5 (Llamado a la Acción): Escribe 'MAQUETA' por Mensaje Directo para recibir tu maqueta gratis.\n"
-         "Historias (3): Formato directo para dueños de negocio, destacando la maqueta web gratuita en 24h, la última con llamada a DM.\n"
+         "Reglas estrictas para las 3 historias de Instagram (contraste Antes vs Después de la ficha local):\n"
+         "- Historia 1 (ANTES - Ficha sin web): Problema real de tener solo ficha de Google sin página web (desconfianza, clientes que van a competidores con web, sin menú ni precios claros).\n"
+         "- Historia 2 (DESPUÉS - Con web moderna): Transformación con página web moderna optimizada para móvil (más reservas directas, botón de WhatsApp, imagen profesional 24/7).\n"
+         "- Historia 3 (OFERTA / ACCIÓN): Maqueta web personalizada 100% gratuita en 24 horas para su negocio. Llamar a escribir 'MAQUETA' por DM.\n"
          "Sin precios inventados, sin falsas promesas, sin inventar clientes o resultados." + P.sugerencias_virales("promotor"))
     try:
         j = json.loads(re.sub(r"^```(?:json)?|```$", "", (P.gemini(p) or "").strip()))
@@ -74,7 +77,17 @@ def textos(h):
                          {"titulo": "Maqueta web gratis en 24h", "texto": "Recibe un diseño visual de tu nueva página sin costo ni compromiso"},
                          {"titulo": boton, "texto": "Diseño optimizado para captar clientes desde el celular"},
                          {"titulo": cta, "texto": "Escribe 'MAQUETA' por Mensaje Directo"}],
-            "historias": [{"titulo": gancho, "texto": "Diseñamos tu maqueta web gratis en 24 horas"}, {"titulo": hero, "texto": sub}, {"titulo": cta, "texto": "Escribe 'MAQUETA' por DM"}],
+            "historias": [
+                {"titulo": "ANTES: Ficha local sin web" if lang == "es" else "BEFORE: Listing with no website",
+                 "texto": "Pierdes clientes que buscan precios, servicios y reservas directas desde el celular" if lang == "es"
+                 else "Losing daily customers searching for pricing, services and direct mobile booking"},
+                {"titulo": "DESPUÉS: Web moderna JR" if lang == "es" else "AFTER: Modern JR website",
+                 "texto": "Diseño rápido para celular, botón de WhatsApp y reservas automáticas 24/7" if lang == "es"
+                 else "Fast mobile design, instant WhatsApp button and 24/7 automated booking"},
+                {"titulo": cta,
+                 "texto": "Escribe 'MAQUETA' por DM para recibir tu propuesta visual gratis en 24h" if lang == "es"
+                 else "DM 'MOCKUP' to get your free visual design proposal in 24h"}
+            ],
             "caption": f"{gancho}\n\n{cta}\n\nEscribe 'MAQUETA' por Mensaje Directo para recibir tu diseño.", "hashtags": "#paginaweb #negociolocal #jrwebstudio #maquetaweb"}
 
 
@@ -138,6 +151,171 @@ def lamina(fondo, ancho, alto, titulo, texto, n, total, ultima, lang):
     return (base * (1 - a) + capa[:, :, :3]).clip(0, 255).astype("uint8")
 
 
+# Paleta de color para contraste visual de historias
+COLOR_ROJO = (0.95, 0.28, 0.35)
+COLOR_VERDE = (0.22, 0.88, 0.55)
+COLOR_BLANCO = (0.96, 0.96, 0.98)
+COLOR_GRIS = (0.75, 0.78, 0.85)
+
+
+def lamina_historia(fondo, ancho, alto, titulo, texto, n, total, lang):
+    """Plantilla de historia promocional con contraste visual Antes vs Después de la ficha local."""
+    s, c = V.superficie(ancho, alto)
+    c.set_source_rgba(0, 0, 0, 0)
+    c.paint()
+
+    # Marca superior elegante
+    V.t(c, V.MARCA, ancho / 2, 95, 34, V.CIAN, 1, True, "c", V.TITULO)
+
+    # Configuración de contraste según historia: 1=Antes sin web, 2=Después con web moderna, 3=Oferta maqueta
+    if n == 1:
+        badge_txt = "ANTES • FICHA LOCAL SIN WEB" if lang == "es" else "BEFORE • LISTING WITHOUT WEBSITE"
+        tag_txt = "PERFIL BÁSICO LIMITADO" if lang == "es" else "BASIC LIMITED PROFILE"
+        color_acento = COLOR_ROJO
+        color_fondo_tarjeta = (0.07, 0.02, 0.04)
+        grad_tit = lambda x1, x2: V.degradado(c, x1, 0, x2, 0, [(0, (1.0, 0.45, 0.45), 1), (1, (1.0, 0.2, 0.35), 1)])
+        puntos = [
+            ("SIN WEB", "Pierdes clientes que buscan precios, servicios y menú en Google" if lang == "es" else "Losing customers searching Google for prices, menu & services"),
+            ("DESCONFIANZA", "El cliente duda al no ver fotos reales ni página oficial" if lang == "es" else "Clients hesitate without seeing real photos or an official site"),
+            ("FUGA", "Se van directo a la competencia que sí tiene web moderna" if lang == "es" else "They go straight to local competitors who have a modern website"),
+        ]
+        pie_txt = "¿Tu negocio sigue perdiendo clientes así?" if lang == "es" else "Is your business still losing clients like this?"
+        subpie_txt = "Desliza para ver la solución moderna →" if lang == "es" else "Swipe to see the modern solution →"
+    elif n == 2:
+        badge_txt = "DESPUÉS • CON WEB MODERNA" if lang == "es" else "AFTER • WITH MODERN WEBSITE"
+        tag_txt = "WEB DE ALTA CONVERSIÓN" if lang == "es" else "HIGH CONVERSION WEBSITE"
+        color_acento = V.CIAN
+        color_fondo_tarjeta = (0.02, 0.06, 0.10)
+        grad_tit = lambda x1, x2: V.degradado(c, x1, 0, x2, 0, [(0, V.CIAN, 1), (1, COLOR_VERDE, 1)])
+        puntos = [
+            ("WHATSAPP", "Botón directo de contacto y llamada con un solo toque" if lang == "es" else "Direct 1-tap WhatsApp and instant call buttons"),
+            ("CATÁLOGO", "Diseño visual optimizado para celular que enamora en 3 seg" if lang == "es" else "Mobile-first visual showcase that captivates in 3 seconds"),
+            ("RESERVAS 24/7", "Tu negocio captando clientes y citas en piloto automático" if lang == "es" else "Your business booking local clients on complete autopilot"),
+        ]
+        pie_txt = "Así luce un negocio listo para vender más" if lang == "es" else "This is how a business ready to scale looks"
+        subpie_txt = "Desliza para reclamar tu maqueta gratis →" if lang == "es" else "Swipe to claim your free mockup →"
+    else:
+        badge_txt = "OFERTA EXCLUSIVA 24H" if lang == "es" else "EXCLUSIVE 24H OFFER"
+        tag_txt = "MAQUETA VISUAL GRATUITA" if lang == "es" else "FREE VISUAL MOCKUP"
+        color_acento = V.ROSA
+        color_fondo_tarjeta = (0.04, 0.03, 0.09)
+        grad_tit = lambda x1, x2: V.degradado(c, x1, 0, x2, 0, [(0, V.CIAN, 1), (1, V.ROSA, 1)])
+        puntos = [
+            ("PERSONALIZADO", "Diseño visual adaptado al 100% a tu negocio local" if lang == "es" else "Visual web design 100% tailored to your local business"),
+            ("EN 24 HORAS", "Entrega express de tu propuesta visual sin demoras" if lang == "es" else "Express delivery of your visual proposal in 24 hours"),
+            ("SIN COSTO", "Totalmente gratis, sin compromiso y sin tarjeta" if lang == "es" else "Completely free, zero commitment, no credit card needed"),
+        ]
+        pie_txt = "Escribe 'MAQUETA' por DM" if lang == "es" else "DM us 'MOCKUP'"
+        subpie_txt = "¡Diseñamos tu propuesta hoy mismo!" if lang == "es" else "We design your proposal today!"
+
+    # Insignia superior de etapa
+    badge_w = 620
+    badge_h = 52
+    V.rrect(c, (ancho - badge_w) / 2, 145, badge_w, badge_h, 26)
+    c.set_source(V.degradado(c, (ancho - badge_w) / 2, 0, (ancho + badge_w) / 2, 0, [(0, color_acento, 0.25), (1, color_acento, 0.08)]))
+    c.fill_preserve()
+    c.set_source_rgba(color_acento[0], color_acento[1], color_acento[2], 0.7)
+    c.set_line_width(1.5)
+    c.stroke()
+    V.t(c, badge_txt, ancho / 2, 180, 26, color_acento, 1, True, "c", V.UI)
+
+    # Tarjeta central contenedora con borde y fondo translúcido
+    card_w = ancho - 160
+    card_h = 1210
+    card_x = 80
+    card_y = 230
+    V.rrect(c, card_x, card_y, card_w, card_h, 36)
+    c.set_source_rgba(color_fondo_tarjeta[0], color_fondo_tarjeta[1], color_fondo_tarjeta[2], 0.90)
+    c.fill_preserve()
+    c.set_source_rgba(color_acento[0], color_acento[1], color_acento[2], 0.5)
+    c.set_line_width(2)
+    c.stroke()
+
+    # Etiqueta interna de la tarjeta
+    tag_w = 430
+    tag_h = 42
+    V.rrect(c, (ancho - tag_w) / 2, card_y + 36, tag_w, tag_h, 21)
+    c.set_source_rgba(color_acento[0], color_acento[1], color_acento[2], 0.18)
+    c.fill()
+    V.t(c, tag_txt, ancho / 2, card_y + 65, 22, color_acento, 1, True, "c", V.UI)
+
+    # Título principal de la historia
+    tam = 56 if len(titulo) < 45 else 44
+    lineas = V.envolver(c, titulo, card_w - 120, tam, V.TITULO)
+    y_tit = card_y + 140
+    for ln in lineas[:3]:
+        partes = re.split(r"(\*[^*]+\*)", ln)
+        V.fuente(c, V.TITULO, tam)
+        total_w = sum(c.text_extents(p.replace("*", ""))[4] for p in partes if p)
+        x = (ancho - total_w) / 2
+        for p in partes:
+            if not p:
+                continue
+            p2 = p.replace("*", "")
+            if p.startswith("*"):
+                c.set_source(grad_tit(x, x + c.text_extents(p2)[4]))
+            else:
+                c.set_source(V.cairo.SolidPattern(1, 1, 1, 1))
+            c.move_to(x, y_tit)
+            c.show_text(p2)
+            x += c.text_extents(p2)[4]
+        y_tit += tam * 1.2
+
+    # Texto explicativo
+    y_sub = y_tit + 10
+    for ln in V.envolver(c, texto.replace("*", ""), card_w - 140, 30, V.UI)[:2]:
+        V.t(c, ln, ancho / 2, y_sub, 30, COLOR_GRIS, 0.95, False, "c", V.UI)
+        y_sub += 40
+
+    # Bloques con los puntos de contraste
+    y_puntos = max(y_sub + 25, card_y + 440)
+    for k, (etiqueta, desc) in enumerate(puntos):
+        by = y_puntos + k * 122
+        V.rrect(c, 120, by, ancho - 240, 108, 18)
+        c.set_source_rgba(color_acento[0], color_acento[1], color_acento[2], 0.12)
+        c.fill_preserve()
+        c.set_source_rgba(color_acento[0], color_acento[1], color_acento[2], 0.35)
+        c.set_line_width(1.5)
+        c.stroke()
+
+        V.t(c, etiqueta, 150, by + 34, 22, color_acento, 1, True, "i", V.UI)
+        lineas_desc = V.envolver(c, desc, ancho - 300, 26, V.UI)
+        yd = by + 68
+        for ld in lineas_desc[:2]:
+            V.t(c, ld, 150, yd, 26, COLOR_BLANCO, 0.95, False, "i", V.UI)
+            yd += 30
+
+    # Bloque inferior de llamado a la acción
+    if n == 3:
+        bw = 760
+        bh = 110
+        by_cta = card_y + card_h - 160
+        V.rrect(c, (ancho - bw) / 2, by_cta, bw, bh, 28)
+        c.set_source(V.degradado(c, (ancho - bw) / 2, 0, (ancho + bw) / 2, 0, [(0, V.CIAN, 1), (1, V.ROSA, 1)]))
+        c.fill()
+        V.t(c, pie_txt, ancho / 2, by_cta + 68, 40, (0.02, 0.02, 0.08), 1, True, "c", V.TITULO)
+        V.t(c, subpie_txt, ancho / 2, by_cta + 140, 26, V.CIAN, 0.95, True, "c", V.UI)
+    else:
+        by_pie = card_y + card_h - 140
+        V.rrect(c, 140, by_pie, ancho - 280, 85, 20)
+        c.set_source_rgba(color_acento[0], color_acento[1], color_acento[2], 0.14)
+        c.fill_preserve()
+        c.set_source_rgba(color_acento[0], color_acento[1], color_acento[2], 0.4)
+        c.set_line_width(1.5)
+        c.stroke()
+        V.t(c, pie_txt, ancho / 2, by_pie + 36, 26, color_acento, 1, True, "c", V.UI)
+        V.t(c, subpie_txt, ancho / 2, by_pie + 68, 24, COLOR_BLANCO, 0.9, False, "c", V.UI)
+
+    # Pie exterior con marca y numeración
+    V.t(c, V.HANDLE, ancho / 2, card_y + card_h + 70, 36, V.CIAN, 1, True, "c", V.TITULO)
+    V.t(c, f"Historia {n} de {total}", ancho / 2, card_y + card_h + 120, 24, COLOR_GRIS, 0.7, False, "c", V.UI)
+
+    capa = V.resplandor(V.a_np(s), 22, 0.65)
+    a = capa[:, :, 3:4].astype("float32") / 255.0
+    base = fondo.copy().astype("float32")
+    return (base * (1 - a) + capa[:, :, :3]).clip(0, 255).astype("uint8")
+
+
 def subir(archivos, tag):
     return [P.subir_publico(f, tag) for f in archivos]
 
@@ -173,7 +351,7 @@ def main():
     fondo = V.fondo_base()
     car = [lamina(fondo[(V.H - CH) // 2:(V.H - CH) // 2 + CH], CW, CH, d["titulo"], d.get("texto", ""), i + 1, 5, i == 4, lang)
            for i, d in enumerate(j["carrusel"][:5])]
-    his = [lamina(fondo, V.W, V.H, d["titulo"], d.get("texto", ""), i + 1, 3, i == 2, lang)
+    his = [lamina_historia(fondo, V.W, V.H, d["titulo"], d.get("texto", ""), i + 1, 3, lang)
            for i, d in enumerate(j["historias"][:3])]
     arc_c, arc_h = [], []
     for i, im in enumerate(car, 1):
