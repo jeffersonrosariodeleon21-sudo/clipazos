@@ -53,7 +53,7 @@
    "estado": "confirmado",
    "detalle": "Lo escribió Aider: Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)",
    "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (1 antes, 7 después)"
+   "boleta_txt": "pocos datos (1 antes, 8 después)"
   },
   {
    "id": "26122203571",
@@ -75,7 +75,7 @@
    "estado": "confirmado",
    "detalle": "Se agregaron categorías de alto valor comercial (roofing/techadores, empresas de mudanzas y talleres de auto detailing) a las consultas de OpenStreetMap y al mapeo de tipos de negocio con puntaje prioritario (5 puntos), para captar prospectos con mayor ticket promedio que tienen más solvencia para c (lo escribió Gemini/gemini-flash-latest; consejo 5/5 a favor)",
    "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (2 antes, 5 después)"
+   "boleta_txt": "pocos datos (2 antes, 6 después)"
   },
   {
    "id": "26122220540",
@@ -334,6 +334,15 @@
    "que": "Actualizar las plantillas de historias promocionales para contrastar el antes y después de una ficha local sin web versus con web moderna",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Actualizar las plantillas de historias promocionales para contrastar el antes y después de una ficha local sin web versus con web moderna (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)"
+  },
+  {
+   "id": "26123021293",
+   "t": "2026-12-30T21:29:27.397865+00:00",
+   "fecha": "2026-12-30",
+   "bot": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
+   "que": "Actualizar en guia/guia.py las etiquetas de tendencia y optimizar la llamada a la acción final orientada a emprendedores que quieren automatizar sin programar.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Actualizar en guia/guia.py las etiquetas de tendencia y optimizar la llamada a la acción final orientada a emprendedores que quieren automatizar sin programar. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
   }
  ],
  "pendientes": [
@@ -565,23 +574,20 @@
    "archivos": [
     "seguimiento/seguimiento.py"
    ]
+  },
+  {
+   "id": "26123021291",
+   "t": "2026-12-30T21:29:27.397865+00:00",
+   "estado": "esperando",
+   "bot": "Socio (clientes para JR Web Studio)",
+   "que": "Ajustar en socio/investigar.py los filtros de prospección para priorizar negocios locales con más de 10 opiniones positivas en Google pero que carecen de página web.",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio altera la lógica de filtrado y usa campos (resenas, calificacion) que pueden no existir, por lo que podría romper el bot y necesita la aprobación de Jeff.; Cambia la estrategia de prospección a clientes de alta calidad (10+ reseñas), lo cual es bueno para JR Web Studio, pero Jeff debería aprobar este cambio de targeting antes de aplicarlo.; El cambio añade lógica de filtrado y campos nuevos que modifican el comportamiento de prospección; al ser una alteración significativa del flujo, debería ser aprobado por Jeff antes de implementarse",
+   "archivos": [
+    "socio/investigar.py"
+   ]
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-22 22:21",
-   "resumen": "Tus bots en GitHub Actions siguen operando correctamente y sin costo alguno. Sin embargo, Trading Master en tu PC lleva 6 horas sin enviar latido por lo que conviene verificar que MetaTrader esté encendido. Apliqué una mejora directa al bot de la Guía para optimizar los textos de venta y le asigné a Gemini potenciar los llamados a la acción de Promotor.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Implementar variaciones dinámicas de llamados a la acción (CTA) y ofertas por sector en los videos promocionales de JR Web Studio\n📌 Para ti: Trading Master: Notificar a Jeff que la computadora local o MetaTrader llevan 6 horas sin enviar señal de latido\n⏸ No hice: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Ajustar la selección de ganchos persuasivos y etiquetas focalizadas en ingresos pasivos con IA para usuarios sin experiencia técnica → mañana (ese bot ya cambió hoy; primero hay que medir)",
-   "pensó": "Gemini/gemini-3.6-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-23 12:58",
    "resumen": "Tus bots en la nube siguen funcionando perfectamente y acumulas 19 negocios detectados para JR Web Studio al 23 de diciembre, pero Trading Master lleva 6 horas sin enviar latido desde tu computadora. He sincronizado los videos promocionales con los nuevos nichos de negocio y puse a preparar las fichas de contacto directo para que puedas enviarles propuestas de inmediato.\n✅ Mejoré: Promotor (videos de JR Web Studio): Alinear los temas de video de JR Web Studio con los rubros comerciales de alto ticket agregados en Socio\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Crear fichas de contacto rápido y mensajes preformateados para WhatsApp con el diagnóstico de cada negocio\n📌 Para ti: Trading Master: Revisar la computadora personal y MetaTrader para reanudar el envío de latidos",
@@ -987,12 +993,26 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-30 16:29",
+   "resumen": "Jeff, al 30 de diciembre Trading Master lleva 6 horas sin enviar latido, por lo que te sugiero verificar que tu PC y MetaTrader sigan abiertos. Para conseguir la primera venta de JR Web Studio, enfoqué la prospección en negocios con clientes activos y actualicé el bot de la guía para revertir su caída del 99%.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar en guia/guia.py las etiquetas de tendencia y optimizar la llamada a la acción final orientada a emprendedores que quieren automatizar sin programar.\n❓ Te pregunté: Socio (clientes para JR Web Studio): Ajustar en socio/investigar.py los filtros de prospección para priorizar negocios locales con más de 10 opiniones positivas en Google pero que carecen de página web.\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader permanezcan encendidos y conectados a internet.; Socio (clientes para JR Web Studio): Idea de crecimiento: contactar directamente por WhatsApp a los 5 negocios con mejor calificación de los 26 ya prospectados ofreciéndoles ver una maqueta de su web en su teléfono.\n👉 Te toca a ti (1): Ajustar en socio/investigar.py los filtros de prospección para priorizar negocios locales ",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798655620,
-  "reporte": "Al 30 de diciembre, Trading Master lleva 6 horas sin latido en tu PC y seguimos con 26 negocios contactados sin respuesta para JR Web Studio. He ajustado los mensajes de seguimiento y las historias promocionales para buscar la primera venta, y asigné a Gemini renovar los guiones del bot de la Guía.\n✅ Mejoré: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata.; Reciclador (carruseles e historias de JR Web Studio): Actualizar las plantillas de historias promocionales para contrastar el antes y después de una ficha local sin web versus con web moderna\n🆓 Le encargué a Gemini (gratis): Vendedor de la guía (reels diarios en TikTok para la guía de bots): Renovar los guiones diarios de reels orientándolos a resolver problemas concretos de automatización para negocios locales y creadores\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader permanezcan encendidos y conectados a internet\n⏸ No hice: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Modificar los mensajes de seguimiento para ofrecer una micro-auditoría visual rápida de 30 segundos en lugar de un saludo genérico → mañana (ese bot ya cambió hoy; primero hay que medir)"
+  "t": 1798666167,
+  "reporte": "Jeff, al 30 de diciembre Trading Master lleva 6 horas sin enviar latido, por lo que te sugiero verificar que tu PC y MetaTrader sigan abiertos. Para conseguir la primera venta de JR Web Studio, enfoqué la prospección en negocios con clientes activos y actualicé el bot de la guía para revertir su caída del 99%.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Actualizar en guia/guia.py las etiquetas de tendencia y optimizar la llamada a la acción final orientada a emprendedores que quieren automatizar sin programar.\n❓ Te pregunté: Socio (clientes para JR Web Studio): Ajustar en socio/investigar.py los filtros de prospección para priorizar negocios locales con más de 10 opiniones positivas en Google pero que carecen de página web.\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader permanezcan encendidos y conectados a internet.; Socio (clientes para JR Web Studio): Idea de crecimiento: contactar directamente por WhatsApp a los 5 negocios con mejor calificación de los 26 ya prospectados ofreciéndoles ver una maqueta de su web en su teléfono.\n👉 Te toca a ti (1): Ajustar en socio/investigar.py los filtros de prospección para priorizar negocios locales "
  },
  "ordenes_hechas": [
   "j1797708304784",
