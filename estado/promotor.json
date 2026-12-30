@@ -195,7 +195,7 @@
    "ab": null,
    "hora": 20,
    "post_id": "6b32f80813c76ae06204944b",
-   "vistas": null
+   "vistas": 2.0
   },
   {
    "fecha": "2026-12-29",
@@ -209,9 +209,22 @@
    "hora": 20,
    "post_id": "6b342889929979eff774c6f0",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "nicho": "clinica_dental",
+   "idioma": "es",
+   "modo": "si",
+   "gancho": "Pierdes pacientes *dentales* todos los días",
+   "voz": 0.9773755656108597,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261230-1553/jrwebstudio-clinica_dental-es-20261230.mp4",
+   "ab": "B",
+   "hora": 17,
+   "post_id": "6b35702ebb0f54f22d8173be",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "en",
+ "ultimo_idioma": "es",
  "ab": {
   "A": {
    "videos": 4,
@@ -232,8 +245,8 @@
    "vistas": 7
   },
   "20": {
-   "videos": 2,
-   "vistas": 30
+   "videos": 3,
+   "vistas": 7
   }
  }
 }
