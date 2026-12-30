@@ -1,0 +1,16 @@
+[   114s] movimientos leídos
+[   332s] Wan listo
+[   487s] clip 0 576x1024: 155s (dibujar 47s)
+[   643s] clip 1 576x1024: 157s (dibujar 45s)
+[   801s] clip 2 576x1024: 158s (dibujar 44s)
+[   958s] clip 3 576x1024: 157s (dibujar 44s)
+[  1116s] clip 4 576x1024: 158s (dibujar 44s)
+[  1273s] clip 5 576x1024: 157s (dibujar 45s)
+[  1431s] clip 6 576x1024: 157s (dibujar 44s)
+[  1588s] clip 7 576x1024: 158s (dibujar 44s)
+[  1746s] clip 8 576x1024: 158s (dibujar 44s)
+[  1903s] clip 9 576x1024: 157s (dibujar 44s)
+[  2059s] clip 10 576x1024: 157s (dibujar 44s)
+[  2217s] clip 11 576x1024: 158s (dibujar 44s)
+[  2374s] clip 12 576x1024: 157s (dibujar 44s)
+[  2531s] clip 13 576x1024: 157s (dibujar 44s)
