@@ -1,22 +1,21 @@
 name: Curioso - prueba de voz
 
-# Solo a mano. Copia la voz de Jeff (con su permiso) en la GPU gratis de Kaggle. La grabación llega cifrada, se guarda
-# en un dataset PRIVADO de Kaggle y el resultado sale cifrado: en este repositorio público nunca hay audio que se pueda oír.
+# En esta rama: dibuja y anima una escena de humor (datos/escena/planos.json) en la GPU gratis de Kaggle. Solo a mano.
 on:
   workflow_dispatch:
     inputs:
       sobre:
-        description: "Grabación cifrada (vacío = usar la que ya está guardada en Kaggle)"
+        description: "Etapa: imagenes o clips"
         required: false
         default: ""
       para:
-        description: "Llave pública de quien recibe el resultado"
+        description: "(no se usa aquí)"
         required: false
         default: ""
 permissions:
   contents: write
 concurrency:
-  group: curioso-voz
+  group: curioso-escena-${{ github.event.inputs.sobre }}
 jobs:
   pausa:
     # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
@@ -30,42 +29,23 @@ jobs:
           v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
           echo "pausa=$v" >> "$GITHUB_OUTPUT"
 
-  voz:
+  escena:
     needs: pausa
     if: needs.pausa.outputs.pausa != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 300
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      ETAPA: ${{ github.event.inputs.sobre }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q pynacl "kaggle>=1.8" six
-      - run: python datos/voz/sobre.py llave
-      - name: Guardar la grabación en Kaggle (privado)
-        if: ${{ github.event.inputs.sobre != '' }}
-        run: |
-          python datos/voz/sobre.py abrir "$GITHUB_EVENT_PATH" /tmp/voz
-          echo '{"title": "curioso-voz-privada", "id": "jeffersonencarnacion/curioso-voz-privada", "licenses": [{"name": "other"}]}' > /tmp/voz/dataset-metadata.json
-          mia() { kaggle datasets list --mine 2>&1 | tee /tmp/mios.txt | grep -q curioso-voz-privada; }
-          if mia; then kaggle datasets version -p /tmp/voz -m "nueva grabacion" 2>&1 || true
-          else cat /tmp/mios.txt; kaggle datasets create -p /tmp/voz 2>&1 || true; fi
-          for i in $(seq 12); do sleep 15; if mia; then echo "dataset listo"; exit 0; fi; done
-          cat /tmp/mios.txt; kaggle datasets status jeffersonencarnacion/curioso-voz-privada 2>&1 || true; exit 1
-      - name: Copiar la voz
-        if: ${{ github.event.inputs.para != '' }}
-        run: |
-          mkdir -p /tmp/k && cp datos/voz/prueba.py /tmp/k/
-          echo '{"id": "jeffersonencarnacion/curioso-voz", "title": "curioso-voz", "code_file": "prueba.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true, "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["jeffersonencarnacion/curioso-voz-privada"], "competition_sources": [], "kernel_sources": []}' > /tmp/k/kernel-metadata.json
-          python frutinovela/kaggle/correr.py /tmp/k /tmp/salida 60 || true
-          tar czf /tmp/salida.tgz -C /tmp/salida .
-          python datos/voz/sobre.py cerrar "${{ github.event.inputs.para }}" /tmp/salida.tgz /tmp/resultado.bin
-      - name: Dejar el resultado cifrado (rama curioso-voz)
-        if: ${{ github.event.inputs.para != '' }}
+      - run: pip install -q "kaggle>=1.8" six
+      - run: python datos/escena/correr.py "$ETAPA" /tmp/salida
+      - name: Dejar el resultado
         run: |
           git config user.name "Curioso"; git config user.email "clipazos-bot@users.noreply.github.com"
-          git checkout -q --orphan curioso-voz && git rm -rqf . && cp /tmp/resultado.bin . && git add resultado.bin
-          git commit -qm "Resultado cifrado" && git push -qf origin curioso-voz
+          git checkout -qf --orphan "escena-$ETAPA" && git rm -rqf . && cp -r /tmp/salida/. . && git add -A && git commit -qm "Escena: $ETAPA" && git push -qf origin "escena-$ETAPA"
