@@ -205,7 +205,9 @@
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Simplificar la pregunta de cierre en las plantillas de seguimiento a los 3 días para exigir una respuesta rápida de sí/no.",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Simplificar la pregunta de cierre en las plantillas de seguimiento a los 3 días para exigir una respuesta rápida de sí/no. (lo escribió Aider/openai/glm-4.7-flash; consejo 2/3 a favor)"
+   "detalle": "Lo escribió Aider: Simplificar la pregunta de cierre en las plantillas de seguimiento a los 3 días para exigir una respuesta rápida de sí/no. (lo escribió Aider/openai/glm-4.7-flash; consejo 2/3 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122616540",
@@ -303,7 +305,7 @@
    "fecha": "2026-12-29",
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Reforzar las plantillas de seguimiento resaltando la entrega de una propuesta gráfica inicial en 24 horas sin costo.",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Reforzar las plantillas de seguimiento resaltando la entrega de una propuesta gráfica inicial en 24 horas sin costo. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
   },
   {
@@ -314,6 +316,24 @@
    "que": "Modificar la estructura de los guiones diarios para arrancar mostrando el resultado final de la automatización en los primeros dos segundos.",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Modificar la estructura de los guiones diarios para arrancar mostrando el resultado final de la automatización en los primeros dos segundos. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
+  },
+  {
+   "id": "26123018330",
+   "t": "2026-12-30T18:33:40.258141+00:00",
+   "fecha": "2026-12-30",
+   "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
+   "que": "Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata. (lo escribió Aider/gemini/gemini-flash-latest; consejo 4/4 a favor)"
+  },
+  {
+   "id": "26123018333",
+   "t": "2026-12-30T18:33:40.258141+00:00",
+   "fecha": "2026-12-30",
+   "bot": "Reciclador (carruseles e historias de JR Web Studio)",
+   "que": "Actualizar las plantillas de historias promocionales para contrastar el antes y después de una ficha local sin web versus con web moderna",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Actualizar las plantillas de historias promocionales para contrastar el antes y después de una ficha local sin web versus con web moderna (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)"
   }
  ],
  "pendientes": [
@@ -538,7 +558,7 @@
   {
    "id": "26122918561",
    "t": "2026-12-29T18:56:30.355195+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata.",
    "por_que": "el consejo cree que debes aprobarlo: El cambio altera significativamente el mensaje que ve el cliente; aunque no rompe el código, es una modificación de contenido que podría requerir la aprobación de Jeff.; El cambio modifica el mensaje de seguimiento que es comunicación directa con clientes, y aunque es una mejora, Jeff debe aprobar cambios en el contenido de sus mensajes.",
@@ -548,20 +568,6 @@
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-22 18:55",
-   "resumen": "Tus bots en GitHub Actions siguen operando con normalidad y sin costo alguno. Tu computadora con MetaTrader (Trading Master) lleva 6 horas sin enviar latido, por lo que convendría verificar que esté encendida. He optimizado los ganchos del bot de la guía para atraer compradores en Hotmart y puse a Gemini a generar argumentos de venta más persuasivos para los clientes de JR Web Studio.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Reforzar los llamados a la acción y etiquetas de búsqueda con enfoque en personas sin conocimientos técnicos que quieren automatizar ingresos.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Agregar en los reportes de auditoría una estimación de clientes y ventas que el negocio pierde al mes por no tener sitio web móvil ni presencia en Google Maps.\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader 5 se encuentren encendidos y con conexión a internet.",
-   "pensó": "Gemini/gemini-3.8-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-22 22:21",
    "resumen": "Tus bots en GitHub Actions siguen operando correctamente y sin costo alguno. Sin embargo, Trading Master en tu PC lleva 6 horas sin enviar latido por lo que conviene verificar que MetaTrader esté encendido. Apliqué una mejora directa al bot de la Guía para optimizar los textos de venta y le asigné a Gemini potenciar los llamados a la acción de Promotor.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Implementar variaciones dinámicas de llamados a la acción (CTA) y ofertas por sector en los videos promocionales de JR Web Studio\n📌 Para ti: Trading Master: Notificar a Jeff que la computadora local o MetaTrader llevan 6 horas sin enviar señal de latido\n⏸ No hice: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Ajustar la selección de ganchos persuasivos y etiquetas focalizadas en ingresos pasivos con IA para usuarios sin experiencia técnica → mañana (ese bot ya cambió hoy; primero hay que medir)",
@@ -967,23 +973,33 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-30 13:33",
+   "resumen": "Al 30 de diciembre, Trading Master lleva 6 horas sin latido en tu PC y seguimos con 26 negocios contactados sin respuesta para JR Web Studio. He ajustado los mensajes de seguimiento y las historias promocionales para buscar la primera venta, y asigné a Gemini renovar los guiones del bot de la Guía.\n✅ Mejoré: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata.; Reciclador (carruseles e historias de JR Web Studio): Actualizar las plantillas de historias promocionales para contrastar el antes y después de una ficha local sin web versus con web moderna\n🆓 Le encargué a Gemini (gratis): Vendedor de la guía (reels diarios en TikTok para la guía de bots): Renovar los guiones diarios de reels orientándolos a resolver problemas concretos de automatización para negocios locales y creadores\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader permanezcan encendidos y conectados a internet\n⏸ No hice: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Modificar los mensajes de seguimiento para ofrecer una micro-auditoría visual rápida de 30 segundos en lugar de un saludo genérico → mañana (ese bot ya cambió hoy; primero hay que medir)",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798601577,
-  "reporte": "Trading Master lleva más de 6 horas sin enviar latido desde tu PC al 29 de diciembre, por favor verifica que MetaTrader siga abierto y conectado. Para lograr la primera venta de JR Web Studio, sumé una garantía sin riesgo en las cotizaciones y ajusté los ganchos del Vendedor de la guía para frenar su caída.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Modificar la estructura de los guiones diarios para arrancar mostrando el resultado final de la automatización en los primeros dos segundos.\n🆓 Le encargué a Gemini (gratis): Reciclador (carruseles e historias de JR Web Studio): Actualizar los carruseles e historias para destacar la oferta de maquetas visuales gratuitas en 24 horas dirigidas a dueños de negocios en Instagram.\n📌 Para ti: Trading Master: Verificar la conexión a internet y el estado de MetaTrader en tu PC para restablecer el monitoreo.\n⏸ No hice: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir en las propuestas del cotizador una cláusula clara de cero riesgo donde el cliente solo paga si queda satisfecho con el diseño final. → mañana (ese bot ya cambió hoy; primero hay que medir)\n👉 Te toca a ti (1): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar "
+  "t": 1798655620,
+  "reporte": "Al 30 de diciembre, Trading Master lleva 6 horas sin latido en tu PC y seguimos con 26 negocios contactados sin respuesta para JR Web Studio. He ajustado los mensajes de seguimiento y las historias promocionales para buscar la primera venta, y asigné a Gemini renovar los guiones del bot de la Guía.\n✅ Mejoré: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata.; Reciclador (carruseles e historias de JR Web Studio): Actualizar las plantillas de historias promocionales para contrastar el antes y después de una ficha local sin web versus con web moderna\n🆓 Le encargué a Gemini (gratis): Vendedor de la guía (reels diarios en TikTok para la guía de bots): Renovar los guiones diarios de reels orientándolos a resolver problemas concretos de automatización para negocios locales y creadores\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader permanezcan encendidos y conectados a internet\n⏸ No hice: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Modificar los mensajes de seguimiento para ofrecer una micro-auditoría visual rápida de 30 segundos en lugar de un saludo genérico → mañana (ese bot ya cambió hoy; primero hay que medir)"
  },
  "ordenes_hechas": [
   "j1797708304784",
   "j1798511462688"
  ],
  "gemini": [
-  "2026-12-29",
-  "2026-12-29",
-  "2026-12-29",
-  "2026-12-29",
-  "2026-12-29"
+  "2026-12-30"
  ],
  "ordenes_resultado": {
   "j1797708304784": {

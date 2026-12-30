@@ -1,25 +1,25 @@
 {
  "mes": "2026-12",
- "fecha": "2026-12-29",
- "actualizado": 1798570604,
+ "fecha": "2026-12-30",
+ "actualizado": 1798655636,
  "tabla": [
   {
    "bot": "Promotor",
    "nombre": "Promotor (videos de JR Web Studio)",
    "puntos": 120.0,
-   "salud": 0.94,
-   "corridas": 18,
+   "salud": 0.95,
+   "corridas": 19,
    "crecimiento": 100.0,
-   "motivo": "salud 94% (17/18 corridas bien), subió 100% en 2 semanas, 1 mejoras ayudaron, 0 bajaron"
+   "motivo": "salud 95% (18/19 corridas bien), subió 100% en 2 semanas, 1 mejoras ayudaron, 0 bajaron"
   },
   {
    "bot": "Centinela y Tuercas",
    "nombre": "Centinela y Tuercas (vigilante)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 99,
+   "corridas": 100,
    "crecimiento": null,
-   "motivo": "salud 100% (99/99 corridas bien)"
+   "motivo": "salud 100% (100/100 corridas bien)"
   },
   {
    "bot": "Radar",
@@ -35,45 +35,45 @@
    "nombre": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 33,
+   "corridas": 36,
    "crecimiento": null,
-   "motivo": "salud 100% (33/33 corridas bien)"
+   "motivo": "salud 100% (36/36 corridas bien)"
   },
   {
    "bot": "Mango",
    "nombre": "Mango (Frutinovela)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 25,
+   "corridas": 26,
    "crecimiento": null,
-   "motivo": "salud 100% (25/25 corridas bien)"
+   "motivo": "salud 100% (26/26 corridas bien)"
   },
   {
    "bot": "Guardián de webs",
    "nombre": "Guardián de webs (vigila que las webs de los clientes funcionen)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 17,
+   "corridas": 20,
    "crecimiento": null,
-   "motivo": "salud 100% (17/17 corridas bien)"
+   "motivo": "salud 100% (20/20 corridas bien)"
   },
   {
    "bot": "Tendencias del día",
    "nombre": "Tendencias del día (temas y audios de moda)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 13,
+   "corridas": 14,
    "crecimiento": null,
-   "motivo": "salud 100% (13/13 corridas bien)"
+   "motivo": "salud 100% (14/14 corridas bien)"
   },
   {
    "bot": "Detector de gastos",
    "nombre": "Detector de gastos (avisa si un servicio cobra o llega al límite gratis)",
    "puntos": 0.0,
    "salud": 1.0,
-   "corridas": 11,
+   "corridas": 12,
    "crecimiento": null,
-   "motivo": "salud 100% (11/11 corridas bien)"
+   "motivo": "salud 100% (12/12 corridas bien)"
   },
   {
    "bot": "Lentes",
@@ -87,6 +87,15 @@
   {
    "bot": "Copiador de virales",
    "nombre": "Copiador de virales (tendencias de TikTok/Instagram)",
+   "puntos": 0.0,
+   "salud": 1.0,
+   "corridas": 4,
+   "crecimiento": null,
+   "motivo": "salud 100% (4/4 corridas bien)"
+  },
+  {
+   "bot": "Resumen por voz",
+   "nombre": "Resumen por voz (el General cuenta el día en 1 minuto de audio)",
    "puntos": 0.0,
    "salud": 1.0,
    "corridas": 4,
@@ -121,31 +130,31 @@
    "motivo": "salud 100% (3/3 corridas bien)"
   },
   {
-   "bot": "Resumen por voz",
-   "nombre": "Resumen por voz (el General cuenta el día en 1 minuto de audio)",
-   "puntos": 0.0,
-   "salud": 1.0,
-   "corridas": 3,
-   "crecimiento": null,
-   "motivo": "salud 100% (3/3 corridas bien)"
-  },
-  {
    "bot": "Director",
    "nombre": "Director (videos de trading)",
    "puntos": 0.0,
-   "salud": 0.84,
-   "corridas": 19,
+   "salud": 0.85,
+   "corridas": 20,
    "crecimiento": null,
-   "motivo": "salud 84% (16/19 corridas bien)"
+   "motivo": "salud 85% (17/20 corridas bien)"
+  },
+  {
+   "bot": "Curioso",
+   "nombre": "Curioso (videos de datos curiosos)",
+   "puntos": 0.0,
+   "salud": 0.8,
+   "corridas": 10,
+   "crecimiento": null,
+   "motivo": "salud 80% (8/10 corridas bien)"
   },
   {
    "bot": "Cazaclips",
    "nombre": "Cazaclips",
    "puntos": -1.5,
    "salud": 0.97,
-   "corridas": 33,
+   "corridas": 34,
    "crecimiento": null,
-   "motivo": "salud 97% (32/33 corridas bien)"
+   "motivo": "salud 97% (33/34 corridas bien)"
   },
   {
    "bot": "Investigador de KDP",
@@ -157,50 +166,41 @@
    "motivo": "salud 75% (3/4 corridas bien)"
   },
   {
-   "bot": "Curioso",
-   "nombre": "Curioso (videos de datos curiosos)",
-   "puntos": -40.0,
-   "salud": 0.71,
-   "corridas": 7,
-   "crecimiento": null,
-   "motivo": "salud 71% (5/7 corridas bien)"
-  },
-  {
    "bot": "Socio",
    "nombre": "Socio (clientes para JR Web Studio)",
-   "puntos": -60.8,
+   "puntos": -74.8,
    "salud": 1.0,
-   "corridas": 10,
-   "crecimiento": -40.8,
-   "motivo": "salud 100% (10/10 corridas bien), bajó 41% en 2 semanas, 0 mejoras ayudaron, 1 bajaron"
+   "corridas": 11,
+   "crecimiento": -34.8,
+   "motivo": "salud 100% (11/11 corridas bien), bajó 35% en 2 semanas, 0 mejoras ayudaron, 2 bajaron"
   },
   {
    "bot": "Vendedor de la guía",
    "nombre": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
    "puntos": -99.2,
    "salud": 1.0,
-   "corridas": 11,
+   "corridas": 12,
    "crecimiento": -99.2,
-   "motivo": "salud 100% (11/11 corridas bien), bajó 99% en 2 semanas"
+   "motivo": "salud 100% (12/12 corridas bien), bajó 99% en 2 semanas"
   }
  ],
  "ganador": {
   "bot": "Promotor",
   "nombre": "Promotor (videos de JR Web Studio)",
   "puntos": 120.0,
-  "salud": 0.94,
-  "corridas": 18,
+  "salud": 0.95,
+  "corridas": 19,
   "crecimiento": 100.0,
-  "motivo": "salud 94% (17/18 corridas bien), subió 100% en 2 semanas, 1 mejoras ayudaron, 0 bajaron"
+  "motivo": "salud 95% (18/19 corridas bien), subió 100% en 2 semanas, 1 mejoras ayudaron, 0 bajaron"
  },
  "peor": {
   "bot": "Vendedor de la guía",
   "nombre": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
   "puntos": -99.2,
   "salud": 1.0,
-  "corridas": 11,
+  "corridas": 12,
   "crecimiento": -99.2,
-  "motivo": "salud 100% (11/11 corridas bien), bajó 99% en 2 semanas"
+  "motivo": "salud 100% (12/12 corridas bien), bajó 99% en 2 semanas"
  },
  "_explica": "Carrera de bots del mes. puntos = crecimiento % (2 semanas) + 20 por mejora que ayudó - 20 por mejora que bajó + 50 x mejora de salud - 40 si falla mucho.",
  "historial": []
