@@ -264,6 +264,26 @@
    "nombre": "Good Fellas Barbershop",
    "estado": "propuesto",
    "fecha": "2026-12-29"
+  },
+  "n12548896516": {
+   "nombre": "Don Julio Chifa Men-Wha",
+   "estado": "propuesto",
+   "fecha": "2026-12-30"
+  },
+  "n12618647772": {
+   "nombre": "Northern Lights Hair Studios",
+   "estado": "propuesto",
+   "fecha": "2026-12-30"
+  },
+  "n12618832510": {
+   "nombre": "Bloomfield Medical Office",
+   "estado": "propuesto",
+   "fecha": "2026-12-30"
+  },
+  "n12619246383": {
+   "nombre": "Annie's Art Nail",
+   "estado": "propuesto",
+   "fecha": "2026-12-30"
   }
  },
  "dias": [
@@ -306,6 +326,11 @@
    "fecha": "2026-12-29",
    "propuestos": 4,
    "posibles_restantes": 5062
+  },
+  {
+   "fecha": "2026-12-30",
+   "propuestos": 4,
+   "posibles_restantes": 5052
   }
  ]
 }

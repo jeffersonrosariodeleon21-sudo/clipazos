@@ -1,5 +1,168 @@
 [
  {
+  "id": "n12548896516",
+  "fecha": "2026-12-30",
+  "nombre": "Don Julio Chifa Men-Wha",
+  "tipo": "restaurante",
+  "confirmado": true,
+  "direccion": "50 Marshall Street Elizabeth",
+  "telefono": "+1 908-820-0100",
+  "redes": "https://www.facebook.com/people/Don-Julio-Restaurant-Chifa-Men-Wha/100054497227969/",
+  "mapa": "https://www.google.com/maps/search/Don%20Julio%20Chifa%20Men-Wha%2050%20Marshall%20Street%20Elizabeth%20NJ",
+  "demo": "",
+  "en": "Hi Don Julio Chifa Men-Wha! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Don Julio Chifa Men-Wha! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "restaurant",
+  "pueblo": "Elizabeth",
+  "calle": "50 Marshall Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/don-julio-chifa-men-wha-cf434-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/don-julio-chifa-men-wha-cf434-es.pdf"
+  },
+  "investigado": "2026-12-30",
+  "estado_web": "sin_web",
+  "facebook": "https://www.facebook.com/people/Don-Julio-Restaurant-Chifa-Men-Wha/100054497227969/",
+  "calificacion": 3.1,
+  "resenas": 82,
+  "fuente_resenas": "https://www.yelp.com/biz/don-julio-restaurant-and-chifa-men-wha-elizabeth",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n12618647772",
+  "fecha": "2026-12-30",
+  "nombre": "Northern Lights Hair Studios",
+  "tipo": "peluquería",
+  "confirmado": true,
+  "direccion": "17 James Street Bloomfield",
+  "telefono": "+1-973-338-0808",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Northern%20Lights%20Hair%20Studios%2017%20James%20Street%20Bloomfield%20NJ",
+  "demo": "",
+  "en": "Hi Northern Lights Hair Studios! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Northern Lights Hair Studios! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "hairdresser",
+  "pueblo": "Bloomfield",
+  "calle": "17 James Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/northern-lights-hair-studios-45be5-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/northern-lights-hair-studios-45be5-es.pdf"
+  },
+  "investigado": "2026-12-30",
+  "estado_web": "sin_web",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   },
+   {
+    "es": "No encontramos su horario con facilidad.",
+    "en": "We couldn't easily find the opening hours."
+   }
+  ]
+ },
+ {
+  "id": "n12618832510",
+  "fecha": "2026-12-30",
+  "nombre": "Bloomfield Medical Office",
+  "tipo": "clínica médica",
+  "confirmado": true,
+  "direccion": "1064 Broad Street Bloomfield",
+  "telefono": "+1-973-893-0282",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Bloomfield%20Medical%20Office%201064%20Broad%20Street%20Bloomfield%20NJ",
+  "demo": "",
+  "en": "Hi Bloomfield Medical Office! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Bloomfield Medical Office! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "doctors",
+  "pueblo": "Bloomfield",
+  "calle": "1064 Broad Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/bloomfield-medical-office-3c12f-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/bloomfield-medical-office-3c12f-es.pdf"
+  },
+  "investigado": "2026-12-30",
+  "estado_web": "sin_web",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   },
+   {
+    "es": "No encontramos su horario con facilidad.",
+    "en": "We couldn't easily find the opening hours."
+   }
+  ]
+ },
+ {
+  "id": "n12619246383",
+  "fecha": "2026-12-30",
+  "nombre": "Annie's Art Nail",
+  "tipo": "salón de belleza",
+  "confirmado": true,
+  "direccion": "1105 Broad Street Bloomfield",
+  "telefono": "+1-973-771-0880",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Annie%27s%20Art%20Nail%201105%20Broad%20Street%20Bloomfield%20NJ",
+  "demo": "",
+  "en": "Hi Annie's Art Nail! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Annie's Art Nail! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "beauty",
+  "pueblo": "Bloomfield",
+  "calle": "1105 Broad Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/annie-s-art-nail-44d1c-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/annie-s-art-nail-44d1c-es.pdf"
+  },
+  "investigado": "2026-12-30",
+  "estado_web": "sin_web",
+  "calificacion": 3.5,
+  "resenas": 28,
+  "fuente_resenas": "https://www.yelp.com/biz/annies-art-nail-bloomfield",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
   "id": "n10942357956",
   "fecha": "2026-12-29",
   "nombre": "SpaOne",
