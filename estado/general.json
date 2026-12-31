@@ -53,7 +53,7 @@
    "estado": "confirmado",
    "detalle": "Lo escribió Aider: Agregar tolerancia a fallos de red y reintentos en la extracción de datos de negocios locales. (lo escribió Aider/gemini/gemini-flash-latest; consejo 5/5 a favor)",
    "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (1 antes, 8 después)"
+   "boleta_txt": "pocos datos (1 antes, 9 después)"
   },
   {
    "id": "26122203571",
@@ -75,7 +75,7 @@
    "estado": "confirmado",
    "detalle": "Se agregaron categorías de alto valor comercial (roofing/techadores, empresas de mudanzas y talleres de auto detailing) a las consultas de OpenStreetMap y al mapeo de tipos de negocio con puntaje prioritario (5 puntos), para captar prospectos con mayor ticket promedio que tienen más solvencia para c (lo escribió Gemini/gemini-flash-latest; consejo 5/5 a favor)",
    "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (2 antes, 6 después)"
+   "boleta_txt": "pocos datos (2 antes, 7 después)"
   },
   {
    "id": "26122220540",
@@ -217,8 +217,8 @@
    "que": "Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial",
    "estado": "confirmado",
    "detalle": "Lo escribió Aider: Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)",
-   "boleta": "faltan_datos",
-   "boleta_txt": "pocos datos (7 antes, 2 después)"
+   "boleta": "bajo_poco",
+   "boleta_txt": "vistas por video: 6 antes, 2 después"
   },
   {
    "id": "26122616541",
@@ -320,7 +320,7 @@
    "fecha": "2026-12-29",
    "bot": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
    "que": "Modificar la estructura de los guiones diarios para arrancar mostrando el resultado final de la automatización en los primeros dos segundos.",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Modificar la estructura de los guiones diarios para arrancar mostrando el resultado final de la automatización en los primeros dos segundos. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
   },
   {
@@ -358,6 +358,15 @@
    "que": "Arreglar la caída de contactos: devolver el límite a 6 negocios por día (el ajuste del 29 en el termómetro lo bajó a 4), manteniendo la priorización de los mejores prospectos",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Arreglar la caída de contactos: devolver el límite a 6 negocios por día (el ajuste del 29 en el termómetro lo bajó a 4), manteniendo la priorización de los mejores prospectos (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)"
+  },
+  {
+   "id": "26123121275",
+   "t": "2026-12-31T21:27:50.282840+00:00",
+   "fecha": "2026-12-31",
+   "bot": "Director (videos de trading)",
+   "que": "Dar prioridad a los videos tipo 'noticia' y 'resumen' por encima de 'serie' y 'mito' en la elección diaria, manteniendo la hora de las 13:00 que ya funciona.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Dar prioridad a los videos tipo 'noticia' y 'resumen' por encima de 'serie' y 'mito' en la elección diaria, manteniendo la hora de las 13:00 que ya funciona. (lo escribió Aider/openai/@cf/openai/gpt-oss-120b; consejo 4/4 a favor)"
   }
  ],
  "pendientes": [
@@ -634,23 +643,32 @@
     "promotor/diario.py",
     "promotor/video.py"
    ]
+  },
+  {
+   "id": "26123121271",
+   "t": "2026-12-31T21:27:50.282840+00:00",
+   "estado": "esperando",
+   "bot": "Socio (clientes para JR Web Studio)",
+   "que": "Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a contactar solo 4; buscaré dónde se queda corto y haré que siga buscando hasta completar 6 contactos válidos sin bajar la calidad.",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio permite revisar todos los candidatos, lo que puede mejorar el cumplimiento del tope diario, pero podría generar mayor carga y tiempo de ejecución, arriesgando fallos o límites de API; necesita aprobación de Jeff.",
+   "archivos": [
+    "socio/termometro.py",
+    "socio/buscador.py"
+   ]
+  },
+  {
+   "id": "26123121273",
+   "t": "2026-12-31T21:27:50.282840+00:00",
+   "estado": "esperando",
+   "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
+   "que": "Agregar un toque final educado a los 8 días para prospectos sin respuesta, preguntando si sigo en contacto o lo dejo por ahora, y que después ya no reciban más mensajes.",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio modifica el contenido del mensaje y añade un nuevo toque de seguimiento; aunque no rompe el código, implica una decisión de marketing que debería ser aprobada por Jeff.; El cambio altera el contenido del mensaje y añade un nuevo paso de cierre, lo cual implica un cambio de comunicación que debería ser aprobado por Jeff antes de implementarse",
+   "archivos": [
+    "seguimiento/seguimiento.py"
+   ]
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-23 22:16",
-   "resumen": "Tus bots en la nube funcionan al 100% y al 23 de diciembre acumulan 19 prospectos para JR Web Studio, pero la PC con Trading Master lleva 6 horas sin latido. Optimicé los tiempos del bot de noticias para evitar cancelaciones y asigné a Gemini crear plantillas de primer contacto para cerrar ventas.\n✅ Mejoré: Socio (clientes para JR Web Studio): Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio\n❓ Te pregunté: Radar (noticias): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Crear guiones de primer contacto comercial personalizados para dueños de negocios de roofing, mudanzas y talleres.\n📌 Para ti: Trading Master: Verificar la computadora local y MetaTrader porque no han enviado latido en las últimas 6 horas.\n👉 Te toca a ti (1): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evita",
-   "pensó": "Gemini/gemini-3.5-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-24 12:50",
    "resumen": "Al 24 de diciembre tus bots en GitHub Actions operan con total normalidad y acumulas 25 prospectos listos para JR Web Studio, pero tu computadora con MetaTrader lleva 6 horas sin reportar latido. Actualicé el investigador de Amazon KDP para capturar la demanda de Año Nuevo y te dejé una propuesta para acelerar el cierre de clientes web.\n❓ Te pregunté: Investigador de KDP (temas de libros con demanda para la Fábrica): Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud)\n🤝 Le encargué a Claude: Socio (clientes para JR Web Studio): Crear un módulo automatizado que genere y publique una demo web express funcional en GitHub Pages para cada cliente encontrado sin página web\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader 5 estén encendidos con conexión a internet; Socio (clientes para JR Web Studio): Revisar los 25 negocios encontrados en la lista para enviar los primeros mensajes de contacto por WhatsApp\n👉 Te toca a ti (2): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evita; Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de há",
@@ -1056,12 +1074,26 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-31 16:27",
+   "resumen": "Para la primera venta de JR Web Studio (26 contactados y 0 respuestas al 30-12) hoy arreglo que Socio contacte 6 negocios por día (hizo solo 4) y que la maqueta de su web vaya dentro del primer mensaje. Trading Master lleva 6 h sin latido (revisa tu PC y MetaTrader) y abre TikTok para ver si la cuenta de la guía está restringida: sigue en -99% pese a 5 días de cambios.\n📉 Bajó · Promotor: Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios l (vistas por video: 6 antes, 2 después)\n✅ Mejoré: Director (videos de trading): Dar prioridad a los videos tipo 'noticia' y 'resumen' por encima de 'serie' y 'mito' en la elección diaria, manteniendo la hora de las 13:00 que ya funciona.\n❓ Te pregunté: Socio (clientes para JR Web Studio): Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a contactar solo 4; buscaré dónde se queda corto y haré que siga buscando hasta completar 6 contactos válidos sin bajar la calidad.; Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Agregar un toque final educado a los 8 días para prospectos sin respuesta, preguntando si sigo en contacto o lo dejo por ahora, y que después ya no reciban más mensajes.\n📌 Para ti: Trading Master: Sigue sin latido (6 h hoy): revisa que tu PC y MetaTrader estén encendidos y conectados; yo no puedo tocarlo porque corre en tu PC.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Abre TikTok y revi",
+   "pensó": "OpenRouter/~z-ai/glm-latest:free",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798743197,
-  "reporte": "Jeff, Trading Master lleva 6 horas sin latido: revisa que tu PC y MetaTrader sigan encendidos. Para la primera venta de JR Web Studio (26 contactados y 0 respuestas al 30 de diciembre) hoy te propongo un descuento de lanzamiento real y maquetas personalizadas con el logo de cada negocio.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): ¿Apruebas un precio de lanzamiento real, por ejemplo 40% de descuento para los primeros 3 clientes a cambio de su reseña honesta? Si dices que sí, lo pongo en las propuestas PDF y en los mensajes de Socio.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Hacer que el bot guarde el enlace de cada reel publicado y, al día siguiente, anote cuántas vistas tiene; si algún reel no aparece público, dejarlo registrado.; Promotor (videos de JR Web Studio): Revisar el video 'caso-deleon' del 28 de diciembre y su plantilla: si suena a que ese negocio ya es cliente, ajustarlo para que quede claro que es un ejemplo de 'así quedaría tu web', sin tocar los ganchos que Gemini ya está renovando.\n📌 Para ti: Trading Master: Trading Master lleva 6 horas sin mandar señal desde tu PC: revisa que tu computadora y MetaTrader sigan encendidos y conectados.; Curioso (videos de datos curiosos): Curioso no corre desde el 29 de diciembre (su última corrida fue ese día a las 22:50): revisa si ese flujo quedó apagado por error, porque yo no puedo tocar los flujos.; Socio (clientes para JR Web Studio): Idea para la primera venta: si aún no la tienes, crea la ficha gratuita de Google Business de JR Web Studio con tu web y fotos; cuando un negocio recibe tu mensaje, lo primero que hace es buscarte en Google.\n👉 Te toca a ti (3): ¿Apruebas un precio de lanzamiento real, por ejemplo 40% de descuento para los primeros 3 ; Hacer que el bot guarde el enlace de cada reel publicado y, al día siguiente, anote cuánta; Revisar el video 'caso-deleon' del 28 de diciembre y su plantilla: si suena a que ese nego"
+  "t": 1798752470,
+  "reporte": "Para la primera venta de JR Web Studio (26 contactados y 0 respuestas al 30-12) hoy arreglo que Socio contacte 6 negocios por día (hizo solo 4) y que la maqueta de su web vaya dentro del primer mensaje. Trading Master lleva 6 h sin latido (revisa tu PC y MetaTrader) y abre TikTok para ver si la cuenta de la guía está restringida: sigue en -99% pese a 5 días de cambios.\n📉 Bajó · Promotor: Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios l (vistas por video: 6 antes, 2 después)\n✅ Mejoré: Director (videos de trading): Dar prioridad a los videos tipo 'noticia' y 'resumen' por encima de 'serie' y 'mito' en la elección diaria, manteniendo la hora de las 13:00 que ya funciona.\n❓ Te pregunté: Socio (clientes para JR Web Studio): Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a contactar solo 4; buscaré dónde se queda corto y haré que siga buscando hasta completar 6 contactos válidos sin bajar la calidad.; Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Agregar un toque final educado a los 8 días para prospectos sin respuesta, preguntando si sigo en contacto o lo dejo por ahora, y que después ya no reciban más mensajes.\n📌 Para ti: Trading Master: Sigue sin latido (6 h hoy): revisa que tu PC y MetaTrader estén encendidos y conectados; yo no puedo tocarlo porque corre en tu PC.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Abre TikTok y revisa la cuenta de la guía: dime si los reels salen públicos o marcados 'en revisión' y cuántas vistas muestra la app.\n👉 Te toca a ti (5): Revisar el video 'caso-deleon' del 28 de diciembre y su plantilla: si suena a que ese nego; Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a; Agregar un toque final educado a los 8 días para prospectos sin respuesta, preguntando si "
  },
  "ordenes_hechas": [
   "j1797708304784",
