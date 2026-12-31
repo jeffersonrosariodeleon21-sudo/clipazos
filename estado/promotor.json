@@ -208,7 +208,7 @@
    "ab": null,
    "hora": 20,
    "post_id": "6b342889929979eff774c6f0",
-   "vistas": null
+   "vistas": 1.0
   },
   {
    "fecha": "2026-12-30",
@@ -222,9 +222,22 @@
    "hora": 17,
    "post_id": "6b35702ebb0f54f22d8173be",
    "vistas": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "nicho": "limpieza",
+   "idioma": "en",
+   "modo": "si",
+   "gancho": "Does your *cleaning* company lack a website?",
+   "voz": 1.0,
+   "video": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/promotor-20261231-1603/jrwebstudio-limpieza-en-20261231.mp4",
+   "ab": "A",
+   "hora": 17,
+   "post_id": "6b36c377e2ea5b4836814bf3",
+   "vistas": null
   }
  ],
- "ultimo_idioma": "es",
+ "ultimo_idioma": "en",
  "ab": {
   "A": {
    "videos": 4,
@@ -245,8 +258,8 @@
    "vistas": 7
   },
   "20": {
-   "videos": 3,
-   "vistas": 7
+   "videos": 4,
+   "vistas": 4
   }
  }
 }
