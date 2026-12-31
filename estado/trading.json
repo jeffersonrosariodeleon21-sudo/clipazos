@@ -4,18 +4,18 @@
   "Mito de ganar siempre en trading",
   "Mito de bots milagrosos trading"
  ],
- "ultimo_dia": "2026-12-30",
+ "ultimo_dia": "2026-12-31",
  "lentes": {
-  "fecha": "2026-12-30 15:27",
-  "videos": 12,
+  "fecha": "2026-12-31 15:41",
+  "videos": 13,
   "por_tipo": {
+   "serie": {
+    "videos": 7,
+    "vistas": 0
+   },
    "mito": {
     "videos": 2,
     "vistas": 0
-   },
-   "serie": {
-    "videos": 6,
-    "vistas": 86
    },
    "resumen": {
     "videos": 2,
@@ -27,9 +27,9 @@
    }
   },
   "por_hora": {
+   "15": 0,
    "13": 103,
-   "20": 33,
-   "15": 1
+   "20": 33
   },
   "mejor": {
    "tipo": "serie",
@@ -38,6 +38,10 @@
    "fecha": "2026-12-20"
   },
   "por_gancho": {
+   "pregunta": {
+    "videos": 4,
+    "vistas": 86
+   },
    "dato": {
     "videos": 3,
     "vistas": 2
@@ -49,10 +53,6 @@
    "error": {
     "videos": 3,
     "vistas": 0
-   },
-   "pregunta": {
-    "videos": 3,
-    "vistas": 172
    }
   }
  },
@@ -160,14 +160,22 @@
    "titulo": "Soporte y Resistencia: Día 7 de Trading Desde Cero",
    "gancho": "pregunta",
    "hora": 15
+  },
+  {
+   "id": "6b36bf8e1ce30ac4b7adb5fc",
+   "tipo": "noticia",
+   "fecha": "2026-12-31",
+   "titulo": "El cobre se dispara tras arancel de 15%",
+   "gancho": "pregunta",
+   "hora": 16
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-serie-20261230-1527/trading-serie-20261230.mp4",
-  "titulo": "Soporte y Resistencia: Día 7 de Trading Desde Cero",
-  "tipo": "serie",
-  "fecha": "2026-12-30",
-  "sale": "2026-12-30T15:49:31.654172-05:00",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-noticia-20261231-1541/trading-noticia-20261231.mp4",
+  "titulo": "El cobre se dispara tras arancel de 15%",
+  "tipo": "noticia",
+  "fecha": "2026-12-31",
+  "sale": "2026-12-31T16:03:14.113304-05:00",
   "borrador": false
  },
  "serie_dia": 8,
@@ -183,6 +191,12 @@
    "graf": "velas",
    "ang": 0,
    "trans": "blur"
+  },
+  {
+   "pal": 2,
+   "graf": "area",
+   "ang": -8,
+   "trans": "fade"
   }
  ]
 }
