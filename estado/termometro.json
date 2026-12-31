@@ -1,11 +1,11 @@
 {
  "actualizado": "2026-12-31",
- "encontrados": 57,
+ "encontrados": 63,
  "contactados": 26,
  "respondieron": 0,
  "compraron": 0,
  "descartados": 0,
- "pct_contacto": 46,
+ "pct_contacto": 41,
  "pct_respuesta": 0,
  "pct_compra": 0,
  "por_idioma": {
@@ -26,45 +26,45 @@
  "limite_diario": 6,
  "prioritarios": [
   {
-   "nombre": "Don Julio Chifa Men-Wha",
+   "nombre": "Salon Shampoo",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-30",
+   "fecha": "2026-12-31",
    "idioma": ""
   },
   {
-   "nombre": "Northern Lights Hair Studios",
+   "nombre": "Mint Nails",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-30",
+   "fecha": "2026-12-31",
    "idioma": ""
   },
   {
-   "nombre": "Bloomfield Medical Office",
+   "nombre": "James Edward Salon & Bridal",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-30",
+   "fecha": "2026-12-31",
    "idioma": ""
   },
   {
-   "nombre": "Annie's Art Nail",
+   "nombre": "Dr. Mufflers Auto Repair",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-30",
+   "fecha": "2026-12-31",
    "idioma": ""
   },
   {
-   "nombre": "SpaOne",
+   "nombre": "Felicity Hair Salon",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-29",
+   "fecha": "2026-12-31",
    "idioma": ""
   },
   {
-   "nombre": "Alk Auto Services Center",
+   "nombre": "Art Nails",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-29",
+   "fecha": "2026-12-31",
    "idioma": ""
   }
  ],
