@@ -3,16 +3,16 @@
   "jr": {
    "meses": {
     "2026-12": {
-     "revisiones": 21,
-     "bien": 21,
-     "ms": 235,
+     "revisiones": 22,
+     "bien": 22,
+     "ms": 230,
      "caidas": 0
     }
    },
    "ultima": {
-    "t": 1798660184,
+    "t": 1798679577,
     "ok": true,
-    "ms": 306,
+    "ms": 123,
     "problema": "",
     "candado_dias": 83
    }
@@ -20,20 +20,20 @@
   "deleon": {
    "meses": {
     "2026-12": {
-     "revisiones": 21,
-     "bien": 21,
-     "ms": 186,
+     "revisiones": 22,
+     "bien": 22,
+     "ms": 181,
      "caidas": 0
     }
    },
    "ultima": {
-    "t": 1798660184,
+    "t": 1798679577,
     "ok": true,
-    "ms": 251,
+    "ms": 75,
     "problema": "",
     "candado_dias": 72
    }
   }
  },
- "actualizado": 1798660184
+ "actualizado": 1798679577
 }
