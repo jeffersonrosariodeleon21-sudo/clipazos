@@ -22,6 +22,7 @@ VENTAS = RAIZ / "estado" / "ventas.json"
 SALIDA = RAIZ / "estado" / "termometro.json"
 TORRE = RAIZ / "estado" / "ventas_torre.json"
 EVENTOS = ("contactado", "respondio", "compro", "descartado")
+LIMITE_DIARIO = 6  # Límite de negocios a contactar por día
 
 
 def leer(ruta, defecto):
@@ -88,11 +89,46 @@ def calcular(clientes, ventas, hoy):
     ]
     en_espera.sort(key=lambda x: str(x.get("fecha", "")), reverse=True)
 
+    # Prospectos encontrados pendientes de contactar (para completar el cupo de 6 diarios)
+    ventas_negocios = ventas.get("negocios", {})
+    vistos = clientes.get("vistos", {})
+    sin_contactar = []
+    items_vistos = vistos.items() if isinstance(vistos, dict) else enumerate(vistos)
+    for k, v in items_vistos:
+        if isinstance(v, dict):
+            nom = str(v.get("nombre") or k).strip()
+            idi = str(v.get("idioma") or "").strip()
+            fec = str(v.get("fecha") or "")[:10]
+        else:
+            nom = str(k if isinstance(vistos, dict) else v).strip()
+            idi = ""
+            fec = str(v)[:10] if isinstance(v, str) else ""
+        if not nom:
+            continue
+        clave = " ".join(nom.lower().split())
+        info_venta = ventas_negocios.get(clave, {})
+        if "contactado" not in info_venta and "descartado" not in info_venta:
+            sin_contactar.append({
+                "nombre": nom, "prioridad": "media", "etapa": "por_contactar",
+                "fecha": fec, "idioma": idi
+            })
+
+    # Si un idioma tiene menos contactos, priorizamos prospectos de ese idioma
+    idioma_rezagado = "en" if en["contactados"] < es["contactados"] else ("es" if es["contactados"] < en["contactados"] else "")
+    sin_contactar.sort(
+        key=lambda x: (1 if idioma_rezagado and x.get("idioma") == idioma_rezagado else 0, str(x.get("fecha", ""))),
+        reverse=True
+    )
+
+    # Mantenemos los mejores prospectos primero (inmediatos) y completamos hasta 6 con los pendientes
+    prioritarios = (inmediatos + sin_contactar + en_espera)[:LIMITE_DIARIO]
+
     return {"actualizado": hoy, "encontrados": encontrados, "contactados": len(cont), "respondieron": len(resp),
             "compraron": len(comp), "descartados": sum(1 for n in ventas.get("negocios", {}).values() if "descartado" in n),
             "pct_contacto": tasa(len(cont), encontrados), "pct_respuesta": tasa(len(resp), len(cont)),
             "pct_compra": tasa(len(comp), len(cont)), "por_idioma": por_idioma, "mejor_mensaje": mejor,
-            "prioritarios": inmediatos, "conversion_inmediata": inmediatos,
+            "limite_diario": LIMITE_DIARIO,
+            "prioritarios": prioritarios, "conversion_inmediata": inmediatos,
             "clasificacion": {"alta_prioridad": len(inmediatos), "media_prioridad": len(en_espera)}}
 
 
