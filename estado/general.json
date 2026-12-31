@@ -216,7 +216,9 @@
    "bot": "Promotor (videos de JR Web Studio)",
    "que": "Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial",
    "estado": "confirmado",
-   "detalle": "Lo escribió Aider: Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)"
+   "detalle": "Lo escribió Aider: Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios locales a solicitar una auditoría gratuita de su ficha comercial (lo escribió Aider/gemini/gemini-flash-latest; consejo 3/3 a favor)",
+   "boleta": "faltan_datos",
+   "boleta_txt": "pocos datos (7 antes, 2 después)"
   },
   {
    "id": "26122616541",
@@ -225,7 +227,9 @@
    "bot": "trading",
    "que": "Fijar las 13:00 NY como hora preferente de publicación y priorizar el formato serie",
    "estado": "hecho",
-   "detalle": "Lo escribió Aider: Fijar las 13:00 NY como hora preferente de publicación y priorizar el formato serie (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
+   "detalle": "Lo escribió Aider: Fijar las 13:00 NY como hora preferente de publicación y priorizar el formato serie (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122622522",
@@ -234,7 +238,9 @@
    "bot": "guia",
    "que": "Reforzar los textos de apertura y llamadas a la acción en guia/guia.py orientados a emprendedores que buscan monetizar automatizaciones sin saber programar.",
    "estado": "hecho",
-   "detalle": "Lo escribió Aider: Reforzar los textos de apertura y llamadas a la acción en guia/guia.py orientados a emprendedores que buscan monetizar automatizaciones sin saber programar. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
+   "detalle": "Lo escribió Aider: Reforzar los textos de apertura y llamadas a la acción en guia/guia.py orientados a emprendedores que buscan monetizar automatizaciones sin saber programar. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)",
+   "boleta": "sin_medida",
+   "boleta_txt": "no hay números para medirlo"
   },
   {
    "id": "26122719530",
@@ -323,7 +329,7 @@
    "fecha": "2026-12-30",
    "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
    "que": "Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata.",
-   "estado": "hecho",
+   "estado": "confirmado",
    "detalle": "Lo escribió Aider: Simplificar el texto del mensaje de seguimiento a una sola pregunta directa para provocar respuesta inmediata. (lo escribió Aider/gemini/gemini-flash-latest; consejo 4/4 a favor)"
   },
   {
@@ -594,23 +600,43 @@
    "archivos": [
     "socio/investigar.py"
    ]
+  },
+  {
+   "id": "26123118531",
+   "t": "2026-12-31T18:53:17.694584+00:00",
+   "estado": "esperando",
+   "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
+   "que": "¿Apruebas un precio de lanzamiento real, por ejemplo 40% de descuento para los primeros 3 clientes a cambio de su reseña honesta? Si dices que sí, lo pongo en las propuestas PDF y en los mensajes de Socio.",
+   "por_que": "Al 30 de diciembre van 26 negocios contactados y 0 respuestas tras días mejorando textos y seguimientos: si el mensaje no es el problema, puede ser la oferta. El descuento sería verdad (aún no hay clientes), no una oferta inventada, pero el precio solo lo puedes aprobar tú.",
+   "archivos": [
+    "cotizador/cotizador.py"
+   ]
+  },
+  {
+   "id": "26123118532",
+   "t": "2026-12-31T18:53:17.694584+00:00",
+   "estado": "esperando",
+   "bot": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
+   "que": "Hacer que el bot guarde el enlace de cada reel publicado y, al día siguiente, anote cuántas vistas tiene; si algún reel no aparece público, dejarlo registrado.",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio introduce nuevas claves y asigna None a 'vistas', lo que podría romper partes del código que asumen un entero y además usa el nombre 'id' que oculta la función built‑in, por lo que Jeff debería aprobarlo antes de implementarlo.",
+   "archivos": [
+    "guia/guia.py"
+   ]
+  },
+  {
+   "id": "26123118533",
+   "t": "2026-12-31T18:53:17.694584+00:00",
+   "estado": "esperando",
+   "bot": "Promotor (videos de JR Web Studio)",
+   "que": "Revisar el video 'caso-deleon' del 28 de diciembre y su plantilla: si suena a que ese negocio ya es cliente, ajustarlo para que quede claro que es un ejemplo de 'así quedaría tu web', sin tocar los ganchos que Gemini ya está renovando.",
+   "por_que": "el consejo cree que debes aprobarlo: El cambio ajusta la descripción a un ejemplo, pero deja el campo \"real\": True, lo que puede generar incoherencias en la lógica del bot; Jeff debería aprobar si se cambia también ese flag o confirmar que mantenerlo es seguro.",
+   "archivos": [
+    "promotor/diario.py",
+    "promotor/video.py"
+   ]
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-23 18:47",
-   "resumen": "Tus bots en GitHub Actions operan con total normalidad y ya acumulas 19 negocios locales sin página web detectados al 23 de diciembre. Agregué enlaces directos de WhatsApp para que puedas contactarlos en un solo clic y puse a Gemini a escribir nuevos capítulos de Frutinovela antes de que se agoten.\n❓ Te pregunté: Socio (clientes para JR Web Studio): Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio\n🆓 Le encargué a Gemini (gratis): Mango (Frutinovela): Redactar los guiones dramáticos y escenas para los episodios 13 al 18\n📌 Para ti: Socio (clientes para JR Web Studio): Revisar los 19 prospectos listos en la lista de clientes para enviarles el mensaje inicial de JR Web Studio\n👉 Te toca a ti (1): Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada ne",
-   "pensó": "Gemini/gemini-3.8-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-23 22:16",
    "resumen": "Tus bots en la nube funcionan al 100% y al 23 de diciembre acumulan 19 prospectos para JR Web Studio, pero la PC con Trading Master lleva 6 horas sin latido. Optimicé los tiempos del bot de noticias para evitar cancelaciones y asigné a Gemini crear plantillas de primer contacto para cerrar ventas.\n✅ Mejoré: Socio (clientes para JR Web Studio): Generar enlaces de contacto directo por WhatsApp prellenados con el diagnóstico de cada negocio\n❓ Te pregunté: Radar (noticias): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.\n🆓 Le encargué a Gemini (gratis): Socio (clientes para JR Web Studio): Crear guiones de primer contacto comercial personalizados para dueños de negocios de roofing, mudanzas y talleres.\n📌 Para ti: Trading Master: Verificar la computadora local y MetaTrader porque no han enviado latido en las últimas 6 horas.\n👉 Te toca a ti (1): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evita",
@@ -1016,20 +1042,32 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-31 13:53",
+   "resumen": "Jeff, Trading Master lleva 6 horas sin latido: revisa que tu PC y MetaTrader sigan encendidos. Para la primera venta de JR Web Studio (26 contactados y 0 respuestas al 30 de diciembre) hoy te propongo un descuento de lanzamiento real y maquetas personalizadas con el logo de cada negocio.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): ¿Apruebas un precio de lanzamiento real, por ejemplo 40% de descuento para los primeros 3 clientes a cambio de su reseña honesta? Si dices que sí, lo pongo en las propuestas PDF y en los mensajes de Socio.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Hacer que el bot guarde el enlace de cada reel publicado y, al día siguiente, anote cuántas vistas tiene; si algún reel no aparece público, dejarlo registrado.; Promotor (videos de JR Web Studio): Revisar el video 'caso-deleon' del 28 de diciembre y su plantilla: si suena a que ese negocio ya es cliente, ajustarlo para que quede claro que es un ejemplo de 'así quedaría tu web', sin tocar los ganchos que Gemini ya está renovando.\n📌 Para ti: Trading Master: Trading Master lleva 6 horas sin mandar señal desde tu PC: revisa que tu computadora y MetaTrader sigan encendidos y conectados.; Curioso (videos de datos curiosos): Curioso no corre desde el 29 de diciembre (su última corrida fue ese día a las 22:50): revisa si ese flujo quedó apagado por error, porque yo no puedo tocar los flujos.; Socio (clientes para JR Web Studio",
+   "pensó": "OpenRouter/~z-ai/glm-latest:free",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798688632,
-  "reporte": "Jeff, al 30 de diciembre Trading Master lleva 6 horas sin enviar señal desde tu computadora, por lo que conviene revisar que MetaTrader siga abierto. Para lograr la primera venta de JR Web Studio tras 26 prospectos contactados sin respuesta al 30 de diciembre, te propongo hacer un contacto directo en New Jersey y ajusté Cazaclips para priorizar a AuronPlay.\n📌 Para ti: Socio (clientes para JR Web Studio): Llamar o escribir un mensaje personal por WhatsApp a los comercios de New Jersey auditados por Socio.; Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ofrecer a los prospectos una maqueta digital navegable en vivo antes de enviarles la cotización formal.; Trading Master: Verificar que la computadora y MetaTrader sigan encendidos y conectados a internet.\n⏸ No hice: Socio (clientes para JR Web Studio): Ajustar en socio/investigar.py los filtros de prospección para priorizar negocios locales con más de 10 opiniones positivas en Google pero que carecen de página web. → mañana (ese bot ya cambió hoy; primero hay que medir); Cazaclips: Ajustar la ponderación en streamers.json para priorizar a AuronPlay y reducir la aparición de KaiCenat. → no la repetí: ya lo hice el 2026-12-18"
+  "t": 1798743197,
+  "reporte": "Jeff, Trading Master lleva 6 horas sin latido: revisa que tu PC y MetaTrader sigan encendidos. Para la primera venta de JR Web Studio (26 contactados y 0 respuestas al 30 de diciembre) hoy te propongo un descuento de lanzamiento real y maquetas personalizadas con el logo de cada negocio.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): ¿Apruebas un precio de lanzamiento real, por ejemplo 40% de descuento para los primeros 3 clientes a cambio de su reseña honesta? Si dices que sí, lo pongo en las propuestas PDF y en los mensajes de Socio.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Hacer que el bot guarde el enlace de cada reel publicado y, al día siguiente, anote cuántas vistas tiene; si algún reel no aparece público, dejarlo registrado.; Promotor (videos de JR Web Studio): Revisar el video 'caso-deleon' del 28 de diciembre y su plantilla: si suena a que ese negocio ya es cliente, ajustarlo para que quede claro que es un ejemplo de 'así quedaría tu web', sin tocar los ganchos que Gemini ya está renovando.\n📌 Para ti: Trading Master: Trading Master lleva 6 horas sin mandar señal desde tu PC: revisa que tu computadora y MetaTrader sigan encendidos y conectados.; Curioso (videos de datos curiosos): Curioso no corre desde el 29 de diciembre (su última corrida fue ese día a las 22:50): revisa si ese flujo quedó apagado por error, porque yo no puedo tocar los flujos.; Socio (clientes para JR Web Studio): Idea para la primera venta: si aún no la tienes, crea la ficha gratuita de Google Business de JR Web Studio con tu web y fotos; cuando un negocio recibe tu mensaje, lo primero que hace es buscarte en Google.\n👉 Te toca a ti (3): ¿Apruebas un precio de lanzamiento real, por ejemplo 40% de descuento para los primeros 3 ; Hacer que el bot guarde el enlace de cada reel publicado y, al día siguiente, anote cuánta; Revisar el video 'caso-deleon' del 28 de diciembre y su plantilla: si suena a que ese nego"
  },
  "ordenes_hechas": [
   "j1797708304784",
   "j1798511462688"
  ],
- "gemini": [
-  "2026-12-30"
- ],
+ "gemini": [],
  "ordenes_resultado": {
   "j1797708304784": {
    "t": "2026-12-19T19:29:25.457563+00:00",
