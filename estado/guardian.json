@@ -3,37 +3,37 @@
   "jr": {
    "meses": {
     "2026-12": {
-     "revisiones": 24,
-     "bien": 24,
-     "ms": 228,
+     "revisiones": 25,
+     "bien": 25,
+     "ms": 223,
      "caidas": 0
     }
    },
    "ultima": {
-    "t": 1798740003,
+    "t": 1798760923,
     "ok": true,
-    "ms": 228,
+    "ms": 103,
     "problema": "",
-    "candado_dias": 83
+    "candado_dias": 82
    }
   },
   "deleon": {
    "meses": {
     "2026-12": {
-     "revisiones": 24,
-     "bien": 24,
-     "ms": 184,
+     "revisiones": 25,
+     "bien": 25,
+     "ms": 181,
      "caidas": 0
     }
    },
    "ultima": {
-    "t": 1798740003,
+    "t": 1798760923,
     "ok": true,
-    "ms": 307,
+    "ms": 107,
     "problema": "",
     "candado_dias": 71
    }
   }
  },
- "actualizado": 1798740003
+ "actualizado": 1798760923
 }
