@@ -1,5 +1,173 @@
 [
  {
+  "id": "n12918655530",
+  "fecha": "2026-12-31",
+  "nombre": "Mint Nails",
+  "tipo": "salón de belleza",
+  "confirmado": true,
+  "direccion": "186 West Passaic Street Rochelle Park",
+  "telefono": "+1-201-845-7448",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Mint%20Nails%20186%20West%20Passaic%20Street%20Rochelle%20Park%20NJ",
+  "demo": "",
+  "en": "Hi Mint Nails! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Mint Nails! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "beauty",
+  "pueblo": "Rochelle Park",
+  "calle": "186 West Passaic Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/mint-nails-cc278-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/mint-nails-cc278-es.pdf"
+  },
+  "investigado": "2026-12-31",
+  "estado_web": "sin_web",
+  "facebook": "https://facebook.com/160936733964024",
+  "calificacion": 3.4,
+  "resenas": 19,
+  "fuente_resenas": "https://www.yelp.com/biz/mint-nails-rochelle-park",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n12918655535",
+  "fecha": "2026-12-31",
+  "nombre": "James Edward Salon & Bridal",
+  "tipo": "peluquería",
+  "confirmado": false,
+  "direccion": "176 West Passaic Street Rochelle Park",
+  "telefono": "+1-201-880-8080",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/James%20Edward%20Salon%20%26%20Bridal%20176%20West%20Passaic%20Street%20Rochelle%20Park%20NJ",
+  "demo": "",
+  "en": "Hi James Edward Salon & Bridal! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I visited your website and couldn't find a way to call you with one tap from my phone. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, James Edward Salon & Bridal! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Entré a su página y no encontré cómo llamarles con un toque desde el celular. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "hairdresser",
+  "pueblo": "Rochelle Park",
+  "calle": "176 West Passaic Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/james-edward-salon-bridal-0b71d-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/james-edward-salon-bridal-0b71d-es.pdf"
+  },
+  "investigado": "2026-12-31",
+  "estado_web": "con_fallas",
+  "web": "https://www.jamesedwardsalon.com",
+  "calificacion": 4.7,
+  "resenas": 87,
+  "fuente_resenas": "https://exa.ai/library/place/9g73k376gk7",
+  "hallazgos": [
+   {
+    "es": "En su página no encontramos un botón para llamar o escribir con un toque.",
+    "en": "We couldn't find a tap-to-call or message button on the website."
+   },
+   {
+    "es": "El pie de su página tiene un año viejo, y eso hace dudar si sigue abierto.",
+    "en": "The footer shows an old year, which can make people wonder if the business is still open."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
+  "id": "n12920015516",
+  "fecha": "2026-12-31",
+  "nombre": "Felicity Hair Salon",
+  "tipo": "peluquería",
+  "confirmado": true,
+  "direccion": "50 Market Street Saddle Brook",
+  "telefono": "+1-201-880-8833",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Felicity%20Hair%20Salon%2050%20Market%20Street%20Saddle%20Brook%20NJ",
+  "demo": "",
+  "en": "Hi Felicity Hair Salon! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Felicity Hair Salon! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "hairdresser",
+  "pueblo": "Saddle Brook",
+  "calle": "50 Market Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/felicity-hair-salon-7915e-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/felicity-hair-salon-7915e-es.pdf"
+  },
+  "investigado": "2026-12-31",
+  "estado_web": "sin_web",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   },
+   {
+    "es": "No encontramos su horario con facilidad.",
+    "en": "We couldn't easily find the opening hours."
+   }
+  ]
+ },
+ {
+  "id": "n12920015630",
+  "fecha": "2026-12-31",
+  "nombre": "Art Nails",
+  "tipo": "salón de belleza",
+  "confirmado": true,
+  "direccion": "205 Market Street Saddle Brook",
+  "telefono": "+1-201-226-1001",
+  "redes": "",
+  "mapa": "https://www.google.com/maps/search/Art%20Nails%20205%20Market%20Street%20Saddle%20Brook%20NJ",
+  "demo": "",
+  "en": "Hi Art Nails! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.",
+  "es": "¡Hola, Art Nails! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.",
+  "tipo_osm": "beauty",
+  "pueblo": "Saddle Brook",
+  "calle": "205 Market Street",
+  "pdf": {
+   "en": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/art-nails-8eec8-en.pdf",
+   "es": "https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/art-nails-8eec8-es.pdf"
+  },
+  "investigado": "2026-12-31",
+  "estado_web": "sin_web",
+  "facebook": "https://facebook.com/133641486688118",
+  "calificacion": 4.5,
+  "resenas": 42,
+  "fuente_resenas": "https://exa.ai/library/place/9b2vm9mfc4w",
+  "hallazgos": [
+   {
+    "es": "No encontramos una página web propia: quien los busca termina en páginas de otros.",
+    "en": "We couldn't find a website of your own: people who look you up end up on other companies' pages."
+   },
+   {
+    "es": "No encontramos su Instagram al buscarlos por su nombre.",
+    "en": "We couldn't find an Instagram profile when searching by name."
+   },
+   {
+    "es": "No encontramos videos de su trabajo en TikTok ni en YouTube.",
+    "en": "We couldn't find videos of the work on TikTok or YouTube."
+   }
+  ]
+ },
+ {
   "id": "n12548896516",
   "fecha": "2026-12-30",
   "nombre": "Don Julio Chifa Men-Wha",

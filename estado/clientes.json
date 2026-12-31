@@ -284,6 +284,36 @@
    "nombre": "Annie's Art Nail",
    "estado": "propuesto",
    "fecha": "2026-12-30"
+  },
+  "n12918637336": {
+   "nombre": "Salon Shampoo",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-31"
+  },
+  "n12918655530": {
+   "nombre": "Mint Nails",
+   "estado": "propuesto",
+   "fecha": "2026-12-31"
+  },
+  "n12918655535": {
+   "nombre": "James Edward Salon & Bridal",
+   "estado": "propuesto",
+   "fecha": "2026-12-31"
+  },
+  "n12918718608": {
+   "nombre": "Dr. Mufflers Auto Repair",
+   "estado": "dudoso",
+   "fecha": "2026-12-31"
+  },
+  "n12920015516": {
+   "nombre": "Felicity Hair Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-31"
+  },
+  "n12920015630": {
+   "nombre": "Art Nails",
+   "estado": "propuesto",
+   "fecha": "2026-12-31"
   }
  },
  "dias": [
@@ -331,6 +361,11 @@
    "fecha": "2026-12-30",
    "propuestos": 4,
    "posibles_restantes": 5052
+  },
+  {
+   "fecha": "2026-12-31",
+   "propuestos": 4,
+   "posibles_restantes": 5047
   }
  ]
 }

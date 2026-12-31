@@ -1,66 +1,69 @@
-# Clientes nuevos para JR Web Studio — 2026-12-30
+# Clientes nuevos para JR Web Studio — 2026-12-31
 
 Negocios de North Jersey sin página web propia, o con una página que se puede mejorar. Elige a quién escribirle (WhatsApp, llamada o sus redes) y copia el mensaje. Socio nunca escribe por ti.
 
-## 1. Don Julio Chifa Men-Wha
-- **Tipo:** restaurante · ✅ sin web
-- **Dónde:** 50 Marshall Street Elizabeth — [ver en el mapa](https://www.google.com/maps/search/Don%20Julio%20Chifa%20Men-Wha%2050%20Marshall%20Street%20Elizabeth%20NJ)
-- **Teléfono:** +1 908-820-0100
-- **Redes:** https://www.facebook.com/people/Don-Julio-Restaurant-Chifa-Men-Wha/100054497227969/
-- **Calificación:** 3.1 ⭐ (82 reseñas) — [de dónde salió](https://www.yelp.com/biz/don-julio-restaurant-and-chifa-men-wha-elizabeth)
-- **Qué le podemos mejorar:** No encontramos una página web propia: quien los busca termina en páginas de otros. No encontramos su Instagram al buscarlos por su nombre. No encontramos videos de su trabajo en TikTok ni en YouTube.
-- **Mini-auditoría en PDF (1 página):** [en inglés](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/don-julio-chifa-men-wha-cf434-en.pdf) · [en español](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/don-julio-chifa-men-wha-cf434-es.pdf)
-
-**Mensaje en inglés:**
-
-> Hi Don Julio Chifa Men-Wha! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.
-
-**Mensaje en español:**
-
-> ¡Hola, Don Julio Chifa Men-Wha! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.
-
-## 2. Northern Lights Hair Studios
-- **Tipo:** peluquería · ✅ sin web
-- **Dónde:** 17 James Street Bloomfield — [ver en el mapa](https://www.google.com/maps/search/Northern%20Lights%20Hair%20Studios%2017%20James%20Street%20Bloomfield%20NJ)
-- **Teléfono:** +1-973-338-0808
-- **Qué le podemos mejorar:** No encontramos una página web propia: quien los busca termina en páginas de otros. No encontramos su Instagram al buscarlos por su nombre. No encontramos videos de su trabajo en TikTok ni en YouTube. No encontramos su horario con facilidad.
-- **Mini-auditoría en PDF (1 página):** [en inglés](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/northern-lights-hair-studios-45be5-en.pdf) · [en español](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/northern-lights-hair-studios-45be5-es.pdf)
-
-**Mensaje en inglés:**
-
-> Hi Northern Lights Hair Studios! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.
-
-**Mensaje en español:**
-
-> ¡Hola, Northern Lights Hair Studios! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.
-
-## 3. Bloomfield Medical Office
-- **Tipo:** clínica médica · ✅ sin web
-- **Dónde:** 1064 Broad Street Bloomfield — [ver en el mapa](https://www.google.com/maps/search/Bloomfield%20Medical%20Office%201064%20Broad%20Street%20Bloomfield%20NJ)
-- **Teléfono:** +1-973-893-0282
-- **Qué le podemos mejorar:** No encontramos una página web propia: quien los busca termina en páginas de otros. No encontramos su Instagram al buscarlos por su nombre. No encontramos videos de su trabajo en TikTok ni en YouTube. No encontramos su horario con facilidad.
-- **Mini-auditoría en PDF (1 página):** [en inglés](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/bloomfield-medical-office-3c12f-en.pdf) · [en español](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/bloomfield-medical-office-3c12f-es.pdf)
-
-**Mensaje en inglés:**
-
-> Hi Bloomfield Medical Office! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.
-
-**Mensaje en español:**
-
-> ¡Hola, Bloomfield Medical Office! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.
-
-## 4. Annie's Art Nail
+## 1. Mint Nails
 - **Tipo:** salón de belleza · ✅ sin web
-- **Dónde:** 1105 Broad Street Bloomfield — [ver en el mapa](https://www.google.com/maps/search/Annie%27s%20Art%20Nail%201105%20Broad%20Street%20Bloomfield%20NJ)
-- **Teléfono:** +1-973-771-0880
-- **Calificación:** 3.5 ⭐ (28 reseñas) — [de dónde salió](https://www.yelp.com/biz/annies-art-nail-bloomfield)
+- **Dónde:** 186 West Passaic Street Rochelle Park — [ver en el mapa](https://www.google.com/maps/search/Mint%20Nails%20186%20West%20Passaic%20Street%20Rochelle%20Park%20NJ)
+- **Teléfono:** +1-201-845-7448
+- **Redes:** https://facebook.com/160936733964024
+- **Calificación:** 3.4 ⭐ (19 reseñas) — [de dónde salió](https://www.yelp.com/biz/mint-nails-rochelle-park)
 - **Qué le podemos mejorar:** No encontramos una página web propia: quien los busca termina en páginas de otros. No encontramos su Instagram al buscarlos por su nombre. No encontramos videos de su trabajo en TikTok ni en YouTube.
-- **Mini-auditoría en PDF (1 página):** [en inglés](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/annie-s-art-nail-44d1c-en.pdf) · [en español](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/annie-s-art-nail-44d1c-es.pdf)
+- **Mini-auditoría en PDF (1 página):** [en inglés](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/mint-nails-cc278-en.pdf) · [en español](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/mint-nails-cc278-es.pdf)
 
 **Mensaje en inglés:**
 
-> Hi Annie's Art Nail! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.
+> Hi Mint Nails! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.
 
 **Mensaje en español:**
 
-> ¡Hola, Annie's Art Nail! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.
+> ¡Hola, Mint Nails! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.
+
+## 2. James Edward Salon & Bridal
+- **Tipo:** peluquería · 🔧 su web tiene fallas
+- **Dónde:** 176 West Passaic Street Rochelle Park — [ver en el mapa](https://www.google.com/maps/search/James%20Edward%20Salon%20%26%20Bridal%20176%20West%20Passaic%20Street%20Rochelle%20Park%20NJ)
+- **Teléfono:** +1-201-880-8080
+- **Su web:** https://www.jamesedwardsalon.com
+- **Calificación:** 4.7 ⭐ (87 reseñas) — [de dónde salió](https://exa.ai/library/place/9g73k376gk7)
+- **Qué le podemos mejorar:** En su página no encontramos un botón para llamar o escribir con un toque. El pie de su página tiene un año viejo, y eso hace dudar si sigue abierto. No encontramos su Instagram al buscarlos por su nombre. No encontramos videos de su trabajo en TikTok ni en YouTube.
+- **Mini-auditoría en PDF (1 página):** [en inglés](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/james-edward-salon-bridal-0b71d-en.pdf) · [en español](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/james-edward-salon-bridal-0b71d-es.pdf)
+
+**Mensaje en inglés:**
+
+> Hi James Edward Salon & Bridal! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I visited your website and couldn't find a way to call you with one tap from my phone. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.
+
+**Mensaje en español:**
+
+> ¡Hola, James Edward Salon & Bridal! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Entré a su página y no encontré cómo llamarles con un toque desde el celular. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.
+
+## 3. Felicity Hair Salon
+- **Tipo:** peluquería · ✅ sin web
+- **Dónde:** 50 Market Street Saddle Brook — [ver en el mapa](https://www.google.com/maps/search/Felicity%20Hair%20Salon%2050%20Market%20Street%20Saddle%20Brook%20NJ)
+- **Teléfono:** +1-201-880-8833
+- **Qué le podemos mejorar:** No encontramos una página web propia: quien los busca termina en páginas de otros. No encontramos su Instagram al buscarlos por su nombre. No encontramos videos de su trabajo en TikTok ni en YouTube. No encontramos su horario con facilidad.
+- **Mini-auditoría en PDF (1 página):** [en inglés](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/felicity-hair-salon-7915e-en.pdf) · [en español](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/felicity-hair-salon-7915e-es.pdf)
+
+**Mensaje en inglés:**
+
+> Hi Felicity Hair Salon! I'm Jefferson from JR Web Studio, here in New Jersey. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down three more things that are easy to fix. Want me to send them? It's free, no strings attached.
+
+**Mensaje en español:**
+
+> ¡Hola, Felicity Hair Salon! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté tres detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.
+
+## 4. Art Nails
+- **Tipo:** salón de belleza · ✅ sin web
+- **Dónde:** 205 Market Street Saddle Brook — [ver en el mapa](https://www.google.com/maps/search/Art%20Nails%20205%20Market%20Street%20Saddle%20Brook%20NJ)
+- **Teléfono:** +1-201-226-1001
+- **Redes:** https://facebook.com/133641486688118
+- **Calificación:** 4.5 ⭐ (42 reseñas) — [de dónde salió](https://exa.ai/library/place/9b2vm9mfc4w)
+- **Qué le podemos mejorar:** No encontramos una página web propia: quien los busca termina en páginas de otros. No encontramos su Instagram al buscarlos por su nombre. No encontramos videos de su trabajo en TikTok ni en YouTube.
+- **Mini-auditoría en PDF (1 página):** [en inglés](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/art-nails-8eec8-en.pdf) · [en español](https://jeffersonrosariodeleon21-sudo.github.io/clipazos/clientes/auditorias/art-nails-8eec8-es.pdf)
+
+**Mensaje en inglés:**
+
+> Hi Art Nails! I'm Jefferson from JR Web Studio, here in New Jersey. I saw that your customers rate you really well. I looked you up online and couldn't find a website of your own, so people searching for you end up on someone else's page. I wrote down two more things that are easy to fix. Want me to send them? It's free, no strings attached.
+
+**Mensaje en español:**
+
+> ¡Hola, Art Nails! Soy Jefferson, de JR Web Studio, aquí en New Jersey. Vi que sus clientes los califican muy bien. Los busqué en internet y no encontré una página suya, así que quien los busca termina en la página de otros. Anoté dos detalles más que se arreglan fácil. ¿Se los mando? Es gratis y sin compromiso.
