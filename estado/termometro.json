@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30",
+ "actualizado": "2026-12-31",
  "encontrados": 57,
  "contactados": 26,
  "respondieron": 0,
@@ -23,7 +23,51 @@
   }
  },
  "mejor_mensaje": "pocos datos todavía (hacen falta al menos 5 contactos por idioma)",
- "prioritarios": [],
+ "limite_diario": 6,
+ "prioritarios": [
+  {
+   "nombre": "Don Julio Chifa Men-Wha",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2026-12-30",
+   "idioma": ""
+  },
+  {
+   "nombre": "Northern Lights Hair Studios",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2026-12-30",
+   "idioma": ""
+  },
+  {
+   "nombre": "Bloomfield Medical Office",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2026-12-30",
+   "idioma": ""
+  },
+  {
+   "nombre": "Annie's Art Nail",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2026-12-30",
+   "idioma": ""
+  },
+  {
+   "nombre": "SpaOne",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2026-12-29",
+   "idioma": ""
+  },
+  {
+   "nombre": "Alk Auto Services Center",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2026-12-29",
+   "idioma": ""
+  }
+ ],
  "conversion_inmediata": [],
  "clasificacion": {
   "alta_prioridad": 0,
