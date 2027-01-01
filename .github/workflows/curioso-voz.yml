@@ -48,4 +48,4 @@ jobs:
       - name: Dejar el resultado
         run: |
           git config user.name "Curioso"; git config user.email "clipazos-bot@users.noreply.github.com"
-          git checkout -qf --orphan "escena-$ETAPA" && git rm -rqf . && cp -r /tmp/salida/. . && git add -A && git commit -qm "Escena: $ETAPA" && git push -qf origin "escena-$ETAPA"
+          git checkout -qf --orphan "gallo-$ETAPA" && git rm -rqf . && cp -r /tmp/salida/. . && git add -A && git commit -qm "Escena: $ETAPA" && git push -qf origin "gallo-$ETAPA"

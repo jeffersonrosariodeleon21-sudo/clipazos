@@ -10,7 +10,7 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers",
 open("/tmp/pov.py", "wb").write(base64.b64decode("{base64.b64encode(codigo.encode()).decode()}"))
 subprocess.run([sys.executable, "/tmp/pov.py", "{etapa}"], check=True)
 ''')
-n = "curioso-escena-" + etapa
+n = "curioso-gallo-" + etapa
 (k / "kernel-metadata.json").write_text(json.dumps({"id": "jeffersonencarnacion/" + n, "title": n, "code_file": "pov.py", "language": "python", "kernel_type": "script",
     "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []}))
 subprocess.run([sys.executable, "frutinovela/kaggle/correr.py", str(k), salida, "150"])
