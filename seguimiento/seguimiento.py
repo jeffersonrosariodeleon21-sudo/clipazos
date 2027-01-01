@@ -124,22 +124,22 @@ def buscar_cliente(cid=None, nombre=None):
 
 
 def mensajes_seguimiento(c):
-    """Genera un mensaje de seguimiento con una sola pregunta directa para provocar respuesta rápida."""
+    """Genera un mensaje de seguimiento ofreciendo una vista previa por chat con una pregunta cerrada de baja fricción."""
     n = c.get("nombre", "")
     tipo = (c.get("tipo") or "").lower()
     
     if "barber" in tipo or "salon" in tipo or "peluquer" in tipo:
-        es = f"¡Hola, {n}! ¿Pudiste ver la vista previa que te preparé para tu barbería/salón?"
-        en = f"Hi {n}! Did you get a chance to see the preview I prepared for your shop?"
+        es = f"¡Hola, {n}! ¿Te gustaría echarle un vistazo rápido a la vista previa que preparé para tu barbería/salón? (Sí/No)"
+        en = f"Hi {n}! Would you like to take a quick look at the preview I prepared for your shop? (Yes/No)"
     elif "taller" in tipo or "auto" in tipo or "repair" in tipo or "mechanic" in tipo or "mecanica" in tipo:
-        es = f"¡Hola, {n}! ¿Pudiste ver la vista previa que te preparé para tu taller?"
-        en = f"Hi {n}! Did you get a chance to see the preview I prepared for your shop?"
+        es = f"¡Hola, {n}! ¿Te gustaría echarle un vistazo rápido a la vista previa que preparé para tu taller? (Sí/No)"
+        en = f"Hi {n}! Would you like to take a quick look at the preview I prepared for your shop? (Yes/No)"
     elif "restaurant" in tipo or "food" in tipo or "comida" in tipo or "cafe" in tipo or "pizz" in tipo:
-        es = f"¡Hola, {n}! ¿Pudiste ver la vista previa que preparé para tu restaurante?"
-        en = f"Hi {n}! Did you get a chance to see the preview I prepared for your restaurant?"
+        es = f"¡Hola, {n}! ¿Te gustaría echarle un vistazo rápido a la vista previa que preparé para tu restaurante? (Sí/No)"
+        en = f"Hi {n}! Would you like to take a quick look at the preview I prepared for your restaurant? (Yes/No)"
     else:
-        es = f"¡Hola, {n}! ¿Pudiste ver la vista previa de diseño web que te envié?"
-        en = f"Hi {n}! Did you get a chance to see the web design preview I sent you?"
+        es = f"¡Hola, {n}! ¿Te gustaría echarle un vistazo rápido a la vista previa de tu sitio web? (Sí/No)"
+        en = f"Hi {n}! Would you like to take a quick look at your website preview? (Yes/No)"
     return es, en
 
 
