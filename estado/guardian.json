@@ -9,18 +9,18 @@
      "caidas": 0
     },
     "2027-01": {
-     "revisiones": 2,
-     "bien": 2,
-     "ms": 141,
+     "revisiones": 3,
+     "bien": 3,
+     "ms": 171,
      "caidas": 0
     }
    },
    "ultima": {
-    "t": 1798822314,
+    "t": 1798847837,
     "ok": true,
-    "ms": 130,
+    "ms": 231,
     "problema": "",
-    "candado_dias": 82
+    "candado_dias": 81
    }
   },
   "deleon": {
@@ -32,21 +32,21 @@
      "caidas": 0
     },
     "2027-01": {
-     "revisiones": 2,
-     "bien": 2,
-     "ms": 148,
+     "revisiones": 3,
+     "bien": 3,
+     "ms": 145,
      "caidas": 0
     }
    },
    "ultima": {
-    "t": 1798822314,
+    "t": 1798847837,
     "ok": true,
-    "ms": 74,
+    "ms": 138,
     "problema": "",
     "candado_dias": 70
    }
   }
  },
- "actualizado": 1798822314,
+ "actualizado": 1798847837,
  "reporte_avisado": "2027-01"
 }
