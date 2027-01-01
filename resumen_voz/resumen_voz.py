@@ -45,6 +45,63 @@ def informes_de_hoy():
     return hoy, hist
 
 
+def metricas_jrwebstudio():
+    # Recoge métricas de prospección y seguimiento para reportar el camino a la primera venta
+    partes = []
+
+    # 1. Prospectos registrados y su estado
+    for nom in ("estado/prospectos.json", "estado/prospeccion.json"):
+        ruta = RAIZ / nom
+        if ruta.exists():
+            try:
+                datos = json.loads(ruta.read_text(encoding="utf-8"))
+                lista = datos if isinstance(datos, list) else datos.get("prospectos", datos.get("leads", []))
+                if isinstance(lista, list) and lista:
+                    conteo = len(lista)
+                    estados = {}
+                    for p in lista:
+                        if isinstance(p, dict):
+                            st = p.get("estado") or p.get("status") or "nuevo"
+                            estados[st] = estados.get(st, 0) + 1
+                    detalles = ", ".join(f"{v} {k}" for k, v in estados.items())
+                    partes.append(f"Prospección: {conteo} prospectos en total ({detalles}).")
+                elif isinstance(datos, dict) and "total" in datos:
+                    partes.append(f"Prospección: {datos.get('total')} prospectos.")
+            except Exception as e:
+                log("error leyendo prospectos:", e)
+            break
+
+    # 2. Seguimientos realizados o pendientes
+    for nom in ("estado/seguimiento.json", "estado/seguimientos.json"):
+        ruta = RAIZ / nom
+        if ruta.exists():
+            try:
+                datos = json.loads(ruta.read_text(encoding="utf-8"))
+                lista = datos if isinstance(datos, list) else datos.get("seguimientos", datos.get("historial", []))
+                if isinstance(lista, list) and lista:
+                    partes.append(f"Seguimiento: {len(lista)} seguimientos registrados.")
+                elif isinstance(datos, dict):
+                    tot = datos.get("total", datos.get("realizados", len(datos)))
+                    partes.append(f"Seguimiento: {tot} contactos en seguimiento.")
+            except Exception as e:
+                log("error leyendo seguimiento:", e)
+            break
+
+    # 3. Estado consolidado de jrwebstudio.json si existe
+    ruta_jr = RAIZ / "estado/jrwebstudio.json"
+    if ruta_jr.exists():
+        try:
+            datos_jr = json.loads(ruta_jr.read_text(encoding="utf-8"))
+            if isinstance(datos_jr, dict):
+                resumen = datos_jr.get("resumen") or datos_jr.get("estado")
+                if resumen:
+                    partes.append(f"Estado JR Web Studio: {resumen}.")
+        except Exception as e:
+            log("error leyendo jrwebstudio.json:", e)
+
+    return " ".join(partes) if partes else "Sin prospección nueva registrada hoy; foco en cerrar la primera venta."
+
+
 def limpio(t):
     t = re.sub(r"[^\w\s.,;:¿?¡!()%$/+\-áéíóúüñÁÉÍÓÚÜÑ]", " ", t or "")
     return re.sub(r"\s+", " ", t).strip()
@@ -82,25 +139,32 @@ def pedir_ia(prompt):
     return None
 
 
-def guion(hoy, hist):
+def guion(hoy, hist, met_jr=None):
+    if met_jr is None:
+        met_jr = metricas_jrwebstudio()
     crudo = "\n\n".join(f"[{h.get('fecha')}] {h.get('resumen', '')}" for h in hist)[-6000:]
     prompt = f"""Eres el General, el bot jefe de los bots de Jeff. Cuéntale a Jeff, en voz alta, cómo fue el día {hoy}.
 Reglas:
 - Español latino sencillo, cálido y directo, como un mensaje de voz a un amigo (Jeff no es técnico).
 - Entre 120 y 160 palabras (más o menos 1 minuto hablado). Sin emojis, sin listas, sin markdown, sin enlaces.
 - Empieza con "Hola Jeff, soy el General." Luego: lo más importante del día, lo que mejoré, y qué necesito de él (si algo).
+- Incluye el avance de JR Web Studio hacia la primera venta (prospección y seguimiento con los datos provistos abajo).
 - Solo cosas que estén en los informes de abajo: no inventes números, ventas ni clientes.
 - Escribe los números como se dicen (por ejemplo "diez mil cuarenta y tres dólares").
 INFORMES DE HOY:
-{crudo}"""
+{crudo}
+
+MÉTRICAS DE PROSPECCIÓN Y SEGUIMIENTO (JR WEB STUDIO):
+{met_jr}"""
     t = pedir_ia(prompt)
     if t:
         t = limpio(t)
         if 300 < len(t) < 1600:
             return t
-    # Sin IA: lee el primer informe limpio (recortado a ~1 minuto)
+    # Sin IA: lee el primer informe limpio e incluye el avance de JR Web Studio
     base = limpio(hist[-1].get("resumen", "")) if hist else "Hoy no tengo informe todavía."
-    return ("Hola Jeff, soy el General. " + base)[:900]
+    extra_jr = f" En JR Web Studio: {limpio(met_jr)}." if met_jr else ""
+    return ("Hola Jeff, soy el General. " + base + extra_jr)[:900]
 
 
 def hablar(texto, ruta_mp3):
@@ -157,7 +221,9 @@ def avisar(texto, url):
 
 def main():
     hoy, hist = informes_de_hoy()
-    texto = guion(hoy, hist)
+    met_jr = metricas_jrwebstudio()
+    log("JR WEB STUDIO:", met_jr)
+    texto = guion(hoy, hist, met_jr)
     log("GUION:", texto)
     SALIDA.mkdir(exist_ok=True)
     mp3 = SALIDA / f"resumen-{hoy}.mp3"
