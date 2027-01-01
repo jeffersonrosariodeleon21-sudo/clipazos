@@ -101,8 +101,8 @@ NICHOS = [
 ]
 HORARIOS = {"es": "9:00 AM – 7:00 PM", "en": "9:00 AM – 7:00 PM"}
 
-# Caso real: la web que JR Web Studio le hizo a De Leon Document Solutions (Bloomfield, NJ). Jeff pidió (20 dic 2026)
-# mostrarla como ejemplo y darle promoción al negocio en el mismo video. Sus precios NUNCA se dicen (los da ella).
+# Ejemplo de negocio real: muestra cómo quedaría la web de De Leon Document Solutions (Bloomfield, NJ).
+# Se muestra como ejemplo de "así quedaría tu web". Se mantiene real: True para el diseño y formato visual.
 CASO = {"id": "caso-deleon", "color": AZUL, "color2": CIAN, "real": True, "dominio": "deleondocumentsolutions.net",
         "lugar": "Bloomfield, NJ",
         "es": ("multiservicios", "De Leon Document Solutions", "Notaría, traducciones y taxes", "En Bloomfield, NJ · Hablamos español",
@@ -312,26 +312,24 @@ Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "..
 
 
 def guion_caso(lang, hechos):
-    """Video de caso real: muestra la web de De Leon Document Solutions y le da promoción al negocio."""
+    """Video de ejemplo basado en negocio real: muestra cómo quedaría la web de De Leon Document Solutions."""
     n = CASO[lang]
     p = f"""Escribe el guion de un reel de Instagram de 28-35 segundos para JR Web Studio (agencia de páginas web para negocios de New Jersey).
-Es un CASO REAL: JR Web Studio le hizo la página web a "{n[1]}" ({CASO['dominio']}), un negocio de multiservicios en {CASO['lugar']}
-(notary public, traducciones, preparación de taxes, envíos de dinero y FedEx; se habla español). El video hace DOS cosas a la vez:
-1) le da promoción a {n[1]}: invita a la gente de Bloomfield y alrededores a usar sus servicios y visitar su web;
-2) muestra que JR Web Studio hace webs así para cualquier negocio.
+Es un EJEMPLO de cómo quedaría la web de un negocio real: "{n[1]}" ({CASO['dominio']}), un negocio de multiservicios en {CASO['lugar']}
+(notary public, traducciones, preparación de taxes, envíos de dinero y FedEx; se habla español). El video muestra un ejemplo de "así quedaría tu web"
+para que otros dueños de negocios vean el resultado profesional que JR Web Studio puede crear para ellos.
 Idioma: SOLO {'español' if lang == 'es' else 'inglés'} ({ESTILOS[lang]}). No mezcles idiomas.
 Estructura FIJA de 6 escenas, en este orden exacto de "tipo": gancho, antes, construye, telefono, lista, cta.
 - gancho: presenta el caso real con orgullo (máx 8 palabras en pantalla), ej. "Esta web la hicimos para un negocio real".
-- antes: antes el negocio no tenía página web propia (sin hablar mal del negocio).
-- construye: JR Web Studio le creó su web moderna: {CASO['dominio']}.
-- telefono: sus clientes ven los servicios y le escriben por WhatsApp desde el celular.
+- antes: muestra la situación de depender solo de recomendaciones sin tener una página web propia.
+- construye: presenta el diseño de ejemplo de cómo quedaría su web moderna: {CASO['dominio']}.
+- telefono: muestra cómo sus clientes podrían ver servicios y escribir por WhatsApp desde el celular.
 - lista: exactamente 4 "items" con SUS servicios (máx 4 palabras cada uno): notary public, traducciones, taxes, envíos/FedEx.
-- cta: primero la promoción del negocio ("¿Necesitas notario, taxes o traducciones en Bloomfield? Visita {n[1]}."), luego
-  invitación directa a pedir su auditoría gratuita de ficha comercial y presencia online escribiendo por DM a JR Web Studio. "pantalla" vacío.
+- cta: invitación directa a ver cómo quedaría la web de su negocio y pedir su auditoría gratuita de ficha comercial enviando un DM a JR Web Studio con la palabra AUDITORIA. "pantalla" vacío.
 Reglas: NUNCA digas precios del negocio ni inventes reseñas, números o premios. "pantalla" máx 7 palabras; marca 1 palabra clave con
 *asteriscos*. "voz" de 12 a 24 palabras, oraciones cortas, sin emojis ni símbolos raros.
-Además: "caption" (2-3 líneas: promoción de {n[1]} con su web {CASO['dominio']} y su Instagram @deleondocumentsolutions, y luego
-la invitación urgente a pedir su auditoría gratuita de ficha comercial a JR Web Studio enviando un DM) y "hashtags" (8, incluye #bloomfieldnj y #newjersey).
+Además: "caption" (2-3 líneas: ejemplo de "así quedaría tu web" para {n[1]} ({CASO['dominio']}), y luego
+la invitación a pedir su auditoría gratuita de ficha comercial a JR Web Studio enviando un DM) y "hashtags" (8, incluye #bloomfieldnj y #newjersey).
 Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "...", "items": [...]}}], "caption": "...", "hashtags": "..."}}"""
     t = gemini(p)
     try:
@@ -349,21 +347,21 @@ Responde SOLO JSON: {{"escenas": [{{"tipo": "...", "pantalla": "...", "voz": "..
     if lang == "es":
         return {"escenas": [
             {"tipo": "gancho", "pantalla": "Esta web es de un negocio *real*", "voz": "Esta página web la hicimos para un negocio real de Bloomfield, New Jersey."},
-            {"tipo": "antes", "pantalla": "Antes: *sin* página web", "voz": "Antes, sus clientes solo podían encontrarlos por recomendación o en redes sociales."},
-            {"tipo": "construye", "pantalla": "Ahora tienen su *web*", "voz": "JR Web Studio le creó su página moderna: de leon document solutions punto net."},
-            {"tipo": "telefono", "pantalla": "Te escriben por *WhatsApp*", "voz": "Ahora sus clientes ven todos sus servicios y les escriben por WhatsApp desde el celular."},
+            {"tipo": "antes", "pantalla": "Antes: *sin* página web", "voz": "Muchos negocios locales dependen solo de recomendaciones y pierden clientes por no tener web."},
+            {"tipo": "construye", "pantalla": "Así quedaría tu *web*", "voz": "Así es como quedaría una web moderna con JR Web Studio: de leon document solutions punto net."},
+            {"tipo": "telefono", "pantalla": "Te escriben por *WhatsApp*", "voz": "Tus clientes pueden revisar los servicios y escribirte directo a WhatsApp desde el celular."},
             {"tipo": "lista", "pantalla": "Sus *servicios*", "items": ["Notary public", "Traducciones", "Taxes", "Envíos y FedEx"], "voz": "Notario público, traducciones, taxes, envíos de dinero y FedEx, todo en un mismo lugar."},
-            {"tipo": "cta", "pantalla": "", "voz": "¿Necesitas notario o taxes en Bloomfield? Visita De Leon Document Solutions. ¿Quieres más clientes? Escríbenos por DM para tu auditoría comercial gratuita."}],
-            "caption": "📍 ¿Necesitas notario, traducciones, taxes, envíos de dinero o FedEx en Bloomfield, NJ? Visita De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\n¿Quieres saber cómo aparece tu negocio local en Google? Envíanos 'AUDITORIA' por DM y auditamos tu ficha comercial gratis 📩",
+            {"tipo": "cta", "pantalla": "", "voz": "¿Quieres ver cómo quedaría la web de tu negocio? Escríbenos por DM para tu auditoría comercial gratuita."}],
+            "caption": "📍 Así es como quedaría la web de un negocio real como De Leon Document Solutions en Bloomfield, NJ 👉 deleondocumentsolutions.net\n\n¿Quieres saber cómo se vería tu negocio local en Google? Envíanos 'AUDITORIA' por DM y auditamos tu ficha comercial gratis 📩",
             "hashtags": "#bloomfieldnj #newjersey #notarypublic #taxes #negocioslocales #paginaweb #diseñoweb #jrwebstudio"}
     return {"escenas": [
         {"tipo": "gancho", "pantalla": "We built this for a *real* business", "voz": "We built this website for a real local business in Bloomfield, New Jersey."},
-        {"tipo": "antes", "pantalla": "Before: *no* website", "voz": "Before, customers could only find them through word of mouth or social media."},
-        {"tipo": "construye", "pantalla": "Now they're *online*", "voz": "JR Web Studio built their modern website: de leon document solutions dot net."},
-        {"tipo": "telefono", "pantalla": "Customers message on *WhatsApp*", "voz": "Now customers see every service and message them on WhatsApp right from their phone."},
+        {"tipo": "antes", "pantalla": "Before: *no* website", "voz": "Many local businesses rely only on word of mouth and miss out on new clients."},
+        {"tipo": "construye", "pantalla": "How your *web* looks", "voz": "This is how a modern website by JR Web Studio would look: de leon document solutions dot net."},
+        {"tipo": "telefono", "pantalla": "Customers message on *WhatsApp*", "voz": "Your customers can check your services and message you on WhatsApp right from their phone."},
         {"tipo": "lista", "pantalla": "Their *services*", "items": ["Notary public", "Translations", "Tax prep", "Money transfers & FedEx"], "voz": "Notary public, translations, tax preparation, money transfers and FedEx, all in one place."},
-        {"tipo": "cta", "pantalla": "", "voz": "Need a notary or tax help in Bloomfield? Visit De Leon Document Solutions. Want more clients? Send us a DM for your free business listing audit."}],
-        "caption": "📍 Need a notary, translations, tax prep, money transfers or FedEx in Bloomfield, NJ? Visit De Leon Document Solutions 👉 deleondocumentsolutions.net · @deleondocumentsolutions\n\nWant to know how your local business appears on Google? DM us 'AUDIT' for your free business listing audit today 📩",
+        {"tipo": "cta", "pantalla": "", "voz": "Want to see how your website could look? Send us a DM for your free business listing audit."}],
+        "caption": "📍 Here is an example of how a website would look for De Leon Document Solutions in Bloomfield, NJ 👉 deleondocumentsolutions.net\n\nWant to know how your local business appears on Google? DM us 'AUDIT' for your free business listing audit today 📩",
         "hashtags": "#bloomfieldnj #newjersey #notarypublic #taxprep #smallbusiness #webdesign #localbusiness #jrwebstudio"}
 
 
