@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-31T19:52:24+00:00",
- "todo_gratis": false,
+ "fecha": "2027-01-01T19:52:59+00:00",
+ "todo_gratis": true,
  "servicios": [
   {
    "servicio": "GitHub",
@@ -9,8 +9,8 @@
   },
   {
    "servicio": "Gemini",
-   "estado": "cerca",
-   "nota": "Llegó al límite gratis por ahora (error 429). Se libera solo; no se cobra."
+   "estado": "ok",
+   "nota": "Funciona y todavía hay cupo gratis."
   },
   {
    "servicio": "Buffer",
@@ -20,8 +20,8 @@
   {
    "servicio": "ntfy",
    "estado": "ok",
-   "nota": "7 avisos en 24 horas (el plan gratis permite unos 250).",
-   "avisos_24h": 7
+   "nota": "8 avisos en 24 horas (el plan gratis permite unos 250).",
+   "avisos_24h": 8
   }
  ]
 }
