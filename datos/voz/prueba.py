@@ -1,5 +1,4 @@
-# Escena de humor "El perezoso y la basura": cada línea con la voz y el ánimo que le toca.
-# Mamá y perezoso son voces inventadas con Qwen3-TTS (Apache 2.0); el narrador es la copia de Jeff (con su permiso, grabación privada).
+# Voces para escoger: Tato el gallo y Don Pato. Tres voces inventadas con Qwen3-TTS (Apache 2.0) y la copia de Jeff (con su permiso, grabación privada).
 import gc, glob, json, subprocess, sys, time, traceback
 OUT = "/kaggle/working"
 def p(*a): print(*a, flush=True)
@@ -16,13 +15,13 @@ def limpia(): gc.collect(); torch.cuda.empty_cache()
 asr = oidor(); dicho = oir(asr, "/tmp/jeff.wav"); del asr; limpia()
 from qwen_tts import Qwen3TTSModel
 def cargar(n): return Qwen3TTSModel.from_pretrained("Qwen/" + n, device_map="cuda:0", dtype=torch.float32)
-MAMA = "Señora dominicana de 50 años, mamá de barrio de Santo Domingo, voz de mujer madura, acento caribeño muy marcado. "
-LENTO = "Hombre dominicano de 25 años, voz grave y masculina, personaje de dibujos animados perezoso y soñoliento. "
+RD = "Acento dominicano de barrio de Santo Domingo muy marcado, caribeño, se come las eses. Personaje de película animada de comedia. "
+FR = "¡Oye, dímelo! Mira, yo no sé quién fue que te dijo eso, pero aquí el que manda soy yo, ¿tú me entiende?"
 VOCES = {  # voz: (frase de muestra, cómo suena)
- "mamagrito": ("¡Ay, Dios mío, este muchacho me va a matar! ¡Levántate de ahí, vago, que tú no sirve pa ná!", MAMA + "Regaña a gritos desde la cocina, molesta, rápida, muy expresiva y graciosa."),
- "mamabajo": ("Ven acá. No me haga repetirlo. Tú me conoce a mí, y tú sabe lo que te va a pasar.", MAMA + "Habla bajito, lento y seco, con una calma que da miedo, amenazante."),
- "perezoso": ("Ay... mai... déjame dormir... un chin más... que yo toy cansao.", LENTO + "Habla extremadamente lento, arrastra las palabras, con pausas largas y bostezos, sin ninguna prisa."),
- "perezosorapido": ("¡No, mai, no, no, no, yo lo hago ahora mismo, espérese, espérese, ya voy corriendo!", LENTO + "Ahora está asustado y habla rapidísimo, atropellado, desesperado y en pánico."),
+ "ronco": (FR, "Hombre de 40 años, voz ronca, rasposa y gruesa. " + RD + "Habla presumido, relajado y burlón, como un tíguere que se las sabe todas, muy gracioso y expresivo."),
+ "gallito": (FR, "Hombre de 30 años, voz nasal, media aguda y chillona, como un gallo que habla. " + RD + "Habla rápido, exagerado, presumido y escandaloso, muy gracioso y expresivo."),
+ "galan": (FR, "Hombre de 35 años, voz grave, suave y con mucho sabor. " + RD + "Habla despacio, arrastrando las palabras, creyéndose el más lindo del barrio, muy gracioso y expresivo."),
+ "pato": ("¡Pero ven acá, muchacho! ¿Tú te va a quedar ahí sentado el día entero? ¡Este negocio no se atiende solo!", "Hombre de 65 años, voz de viejo cascarrabias, áspera y cansada. " + RD + "Habla fuerte, molesto y sin paciencia, dueño de un colmado, muy gracioso."),
 }
 m = cargar("Qwen3-TTS-12Hz-1.7B-VoiceDesign")
 for k, (frase, idea) in VOCES.items():
@@ -30,20 +29,14 @@ for k, (frase, idea) in VOCES.items():
         torch.manual_seed(20 + s); w, sr = m.generate_voice_design(text=frase, language="Spanish", instruct=idea, max_new_tokens=250)
         sf.write(f"{OUT}/ref_{k}{s}.wav", w[0], sr); p("voz", k, s, f"{len(w[0])/sr:.1f}s")
 del m; limpia()
-LINEAS = [
- ("01", "mamagrito", "¡Muchacho! ¡Baja a botar la basura, que eso jiede!"),
- ("02", "perezoso", "Ya... voy... mai."),
- ("03", "jeff", "Tres días después."),
- ("04", "mamagrito", "¿Y la basura?"),
- ("05", "perezoso", "Toy... bajando... mai."),
- ("06", "mamagrito", "¡Pero tú baja de esa mata una vez a la semana, y es a hacer pupú!"),
- ("07", "perezoso", "Y eso... cansa... mai."),
- ("08", "jeff", "Dos años después."),
- ("09", "mamagrito", "¡El camión se fue! ¡El chofer te esperó tanto, que se casó y tuvo dos muchachos!"),
- ("10", "perezoso", "Felicidades."),
- ("11", "mamabajo", "Deja que yo me quite la chancla."),
- ("12", "perezosorapido", "¡Ya la boté, mai, ya la boté, ya la boté! ¡Bendición, mai!"),
+T = [
+ ("01", "Yo no busco trabajo. ¡El trabajo que me busque a mí!"),
+ ("03", "¿Motor? ¡Papá, yo nací arriba de un motor!"),
+ ("04", "Don Pato... ¿y por dónde se prende esto?"),
+ ("06", "¡Ay, ay, ay! ¡Párenme, párenme, que esto no tiene freno!"),
 ]
+LINEAS = [(f"{v}_{n}", v, x) for v in ("ronco", "gallito", "galan", "jeff") for n, x in T]
+LINEAS += [("pato_02", "pato", "¡Tato! Necesito un delíveri. ¿Tú sabe manejar motor?"), ("pato_05", "pato", "¡Ay, mi madre!")]
 m = cargar("Qwen3-TTS-12Hz-1.7B-Base"); guias = {}
 def guia(voz, s):
     if (voz, s) not in guias:
@@ -54,7 +47,7 @@ for num, voz, texto in LINEAS:
     for s in ((1,) if voz == "jeff" else (1, 2)):
         for toma in (1, 2):
             try:
-                torch.manual_seed(100 * int(num) + toma); t = time.time()
+                torch.manual_seed(100 * int(num[-2:]) + toma); t = time.time()
                 w, sr = m.generate_voice_clone(text=texto, language="Spanish", voice_clone_prompt=guia(voz, s), max_new_tokens=180)
                 sf.write(f"{OUT}/{num}_v{s}_{toma}.wav", w[0], sr); p(num, s, toma, f"{len(w[0])/sr:.1f}s en {time.time()-t:.0f}s")
             except Exception: p("ERROR", num, s, toma, traceback.format_exc()[-600:])
