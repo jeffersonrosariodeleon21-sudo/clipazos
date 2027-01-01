@@ -7,12 +7,18 @@
      "bien": 25,
      "ms": 223,
      "caidas": 0
+    },
+    "2027-01": {
+     "revisiones": 1,
+     "bien": 1,
+     "ms": 152,
+     "caidas": 0
     }
    },
    "ultima": {
-    "t": 1798760923,
+    "t": 1798788405,
     "ok": true,
-    "ms": 103,
+    "ms": 152,
     "problema": "",
     "candado_dias": 82
    }
@@ -24,16 +30,22 @@
      "bien": 25,
      "ms": 181,
      "caidas": 0
+    },
+    "2027-01": {
+     "revisiones": 1,
+     "bien": 1,
+     "ms": 221,
+     "caidas": 0
     }
    },
    "ultima": {
-    "t": 1798760923,
+    "t": 1798788405,
     "ok": true,
-    "ms": 107,
+    "ms": 221,
     "problema": "",
-    "candado_dias": 71
+    "candado_dias": 70
    }
   }
  },
- "actualizado": 1798760923
+ "actualizado": 1798788405
 }
