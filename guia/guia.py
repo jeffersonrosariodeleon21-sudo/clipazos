@@ -303,7 +303,7 @@ def sobre(fr, capa, alfa):
 
 def hacer_video(g, salida):
     # Primeros 2 segundos mostrando el resultado de la automatización para retener atención
-    escenas = [(g.get("resultado") or "Resultado", 2.0, True)] + [(g["gancho"], 3.2, True)] + [(f, 3.6, False) for f in g["frases"]] + [(g.get("cierre") or "Comenta *BOT*", 4.2, True)]
+    escenas = [(g.get("resultado") or "Resultado", 2.0, True)] + [(g["gancho"], 2.5, True)] + [(f, 3.6, False) for f in g["frases"]] + [(g.get("cierre") or "Comenta *BOT*", 4.2, True)]
     total = sum(d for _, d, _ in escenas)
     fondo = V.Fondo(5)
     vin = V.vineta()
