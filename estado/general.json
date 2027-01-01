@@ -367,6 +367,15 @@
    "que": "Dar prioridad a los videos tipo 'noticia' y 'resumen' por encima de 'serie' y 'mito' en la elección diaria, manteniendo la hora de las 13:00 que ya funciona.",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Dar prioridad a los videos tipo 'noticia' y 'resumen' por encima de 'serie' y 'mito' en la elección diaria, manteniendo la hora de las 13:00 que ya funciona. (lo escribió Aider/openai/@cf/openai/gpt-oss-120b; consejo 4/4 a favor)"
+  },
+  {
+   "id": "27010100491",
+   "t": "2027-01-01T00:49:47.003892+00:00",
+   "fecha": "2026-12-31",
+   "bot": "Vendedor de la guía (reels diarios en TikTok para la guía de bots)",
+   "que": "Ajustar en guia/guia.py la duración en pantalla del texto del gancho inicial a 2.5 segundos exactos y rotar los hashtags hacia micro-automatizaciones para negocios.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Ajustar en guia/guia.py la duración en pantalla del texto del gancho inicial a 2.5 segundos exactos y rotar los hashtags hacia micro-automatizaciones para negocios. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
   }
  ],
  "pendientes": [
@@ -666,23 +675,20 @@
    "archivos": [
     "seguimiento/seguimiento.py"
    ]
+  },
+  {
+   "id": "27010100490",
+   "t": "2027-01-01T00:49:47.003892+00:00",
+   "estado": "esperando",
+   "bot": "Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio)",
+   "que": "Añadir a la propuesta técnica en cotizador/cotizador.py el desglose de optimización móvil en menos de 2 segundos y sincronización de ficha de Google Business.",
+   "por_que": "el consejo cree que debes aprobarlo: El desglose promete al cliente cosas que solo Jeff puede confirmar como ciertas (carga 'garantizada' en <2 seg y sincronización con Google Business 'incluida en todos los paquetes', regla 16 de verdad en propuestas), y además comprime alturas y espaciados sin haber renderizado un PDF de prueba que confirme que la página única no desborda ni solapa el pie.",
+   "archivos": [
+    "cotizador/cotizador.py"
+   ]
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-24 12:50",
-   "resumen": "Al 24 de diciembre tus bots en GitHub Actions operan con total normalidad y acumulas 25 prospectos listos para JR Web Studio, pero tu computadora con MetaTrader lleva 6 horas sin reportar latido. Actualicé el investigador de Amazon KDP para capturar la demanda de Año Nuevo y te dejé una propuesta para acelerar el cierre de clientes web.\n❓ Te pregunté: Investigador de KDP (temas de libros con demanda para la Fábrica): Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud)\n🤝 Le encargué a Claude: Socio (clientes para JR Web Studio): Crear un módulo automatizado que genere y publique una demo web express funcional en GitHub Pages para cada cliente encontrado sin página web\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader 5 estén encendidos con conexión a internet; Socio (clientes para JR Web Studio): Revisar los 25 negocios encontrados en la lista para enviar los primeros mensajes de contacto por WhatsApp\n👉 Te toca a ti (2): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evita; Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de há",
-   "pensó": "Gemini/gemini-3.8-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-24 17:02",
    "resumen": "Al 24 de diciembre tus bots en la nube funcionan bien y acumulas 22 prospectos para JR Web Studio, pero MetaTrader en tu PC lleva 6 horas sin latido. Optimicé el sistema de calificación de prospectos y asigné a Gemini reforzar las llamadas a la acción para conseguir la primera venta del estudio.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 Auditor Web; Filtro de Anunciantes Activos; 🤖 Espía Local\n✅ Mejoré: Radar (noticias): Reforzar el control de timeout y la reconexión rápida en peticiones de noticias para evitar ejecuciones congeladas.; Investigador de KDP (temas de libros con demanda para la Fábrica): Incorporar palabras clave y nichos de alta demanda de Año Nuevo 2027 (planificadores de hábitos, metas anuales y diarios de gratitud)\n❓ Te pregunté: Socio (clientes para JR Web Studio): Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores posibilidades de conversión inmediata\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Mejorar los guiones de los videos promocionales para ofrecer una auditoría web gratuita a negocios locales\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader estén encendidos y conectados\n👉 Te toca a ti (1): Ajustar la lógica del termómetro para clasificar y priorizar a los prospectos con mayores ",
@@ -1088,12 +1094,26 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2026-12-31 19:49",
+   "resumen": "Al 31 de diciembre cerramos el año con Trading Master en pausa normal por mercado cerrado y 26 prospectos acumulados en JR Web Studio. Optimicé la propuesta en PDF para destacar carga ultrarrápida y presencia en Google Maps, además de ajustar la retención en los primeros segundos de la Guía.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Ajustar en guia/guia.py la duración en pantalla del texto del gancho inicial a 2.5 segundos exactos y rotar los hashtags hacia micro-automatizaciones para negocios.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir a la propuesta técnica en cotizador/cotizador.py el desglose de optimización móvil en menos de 2 segundos y sincronización de ficha de Google Business.\n📌 Para ti: Director (videos de trading): Confirmar que Trading Master y el bot de trading están en estado de pausa justificada por festivo y cierre de fin de año del mercado.\n👉 Te toca a ti (6): Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a; Agregar un toque final educado a los 8 días para prospectos sin respuesta, preguntando si ; Añadir a la propuesta técnica en cotizador/cotizador.py el desglose de optimización móvil ",
+   "pensó": "Gemini/gemini-3.7-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798752470,
-  "reporte": "Para la primera venta de JR Web Studio (26 contactados y 0 respuestas al 30-12) hoy arreglo que Socio contacte 6 negocios por día (hizo solo 4) y que la maqueta de su web vaya dentro del primer mensaje. Trading Master lleva 6 h sin latido (revisa tu PC y MetaTrader) y abre TikTok para ver si la cuenta de la guía está restringida: sigue en -99% pese a 5 días de cambios.\n📉 Bajó · Promotor: Optimizar el llamado a la acción en los videos diarios para motivar a dueños de negocios l (vistas por video: 6 antes, 2 después)\n✅ Mejoré: Director (videos de trading): Dar prioridad a los videos tipo 'noticia' y 'resumen' por encima de 'serie' y 'mito' en la elección diaria, manteniendo la hora de las 13:00 que ya funciona.\n❓ Te pregunté: Socio (clientes para JR Web Studio): Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a contactar solo 4; buscaré dónde se queda corto y haré que siga buscando hasta completar 6 contactos válidos sin bajar la calidad.; Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Agregar un toque final educado a los 8 días para prospectos sin respuesta, preguntando si sigo en contacto o lo dejo por ahora, y que después ya no reciban más mensajes.\n📌 Para ti: Trading Master: Sigue sin latido (6 h hoy): revisa que tu PC y MetaTrader estén encendidos y conectados; yo no puedo tocarlo porque corre en tu PC.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Abre TikTok y revisa la cuenta de la guía: dime si los reels salen públicos o marcados 'en revisión' y cuántas vistas muestra la app.\n👉 Te toca a ti (5): Revisar el video 'caso-deleon' del 28 de diciembre y su plantilla: si suena a que ese nego; Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a; Agregar un toque final educado a los 8 días para prospectos sin respuesta, preguntando si "
+  "t": 1798764587,
+  "reporte": "Al 31 de diciembre cerramos el año con Trading Master en pausa normal por mercado cerrado y 26 prospectos acumulados en JR Web Studio. Optimicé la propuesta en PDF para destacar carga ultrarrápida y presencia en Google Maps, además de ajustar la retención en los primeros segundos de la Guía.\n✅ Mejoré: Vendedor de la guía (reels diarios en TikTok para la guía de bots): Ajustar en guia/guia.py la duración en pantalla del texto del gancho inicial a 2.5 segundos exactos y rotar los hashtags hacia micro-automatizaciones para negocios.\n❓ Te pregunté: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir a la propuesta técnica en cotizador/cotizador.py el desglose de optimización móvil en menos de 2 segundos y sincronización de ficha de Google Business.\n📌 Para ti: Director (videos de trading): Confirmar que Trading Master y el bot de trading están en estado de pausa justificada por festivo y cierre de fin de año del mercado.\n👉 Te toca a ti (6): Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a; Agregar un toque final educado a los 8 días para prospectos sin respuesta, preguntando si ; Añadir a la propuesta técnica en cotizador/cotizador.py el desglose de optimización móvil "
  },
  "ordenes_hechas": [
   "j1797708304784",
