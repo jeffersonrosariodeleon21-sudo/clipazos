@@ -14,22 +14,19 @@ def tramos(a,b,gap=.11):
             if g and q-g[-1][1]<gap: g[-1][1]=q
             else: g.append([q,q])
     return [x for x in g if x[1]-x[0]>.06]
+GR={'01':[4,7],'02':[1,3,4],'03':[1,6],'04':[2,5],'05':[3],'06':[3,1,1,5]}   # palabras que caen en cada pedazo hablado
 def tiempos(i):
-    a,d=P[i]; seg=tramos(a,a+d); w=TXT[i][1].split(); L=sum(y-x for x,y in seg)
-    pes=np.array([len(x.strip('¡!¿?.,\''))+1.5 for x in w]); c=np.concatenate([[0],np.cumsum(pes)/pes.sum()*L])
-    def real(q):
-        for x,y in seg:
-            if q<=y-x+1e-6: return x+q
-            q-=y-x
-        return seg[-1][1]
-    return [(x,real(c[j]+1e-3),real(c[j+1])) for j,x in enumerate(w)]
+    a,d=P[i]; seg=tramos(a,a+d); w=TXT[i][1].split(); assert len(seg)==len(GR[i]) and sum(GR[i])==len(w),(i,seg); r=[]; j=0
+    for (x,y),n in zip(seg,GR[i]):
+        g=w[j:j+n]; j+=n; pes=np.array([len(z.strip("¡!¿?.,'"))+1.5 for z in g]); c=x+np.concatenate([[0],np.cumsum(pes)/pes.sum()])*(y-x); r+=[(z,c[k],c[k+1]) for k,z in enumerate(g)]
+    return r
 T={i:tiempos(i) for i in TXT}; cuando=lambda i,p:next(a for x,a,b in T[i] if p in x)
 subs=[]
 for i in TXT:
     g=[]
     for j,x in enumerate(T[i]):
         g.append(x)
-        if j==len(T[i])-1 or len(g)==3 or sum(len(y[0])+1 for y in g)+len(T[i][j+1][0])>14 or x[0][-1] in '.!?,': subs.append([g[0][1],g[-1][2]+.12,g,TXT[i][0]]); g=[]
+        if j==len(T[i])-1 or len(g)==3 or sum(len(y[0])+1 for y in g)+len(T[i][j+1][0])>14 or x[0][-1] in '.!?,' and not (i=='06' and j<2): subs.append([g[0][1],g[-1][2]+.12,g,TXT[i][0]]); g=[]
 for a,b in zip(subs,subs[1:]): a[1]=min(a[1],b[0])
 # tomas: inicio, fin, nombre, zoom0, zoom1
 C=[(0,cuando('01','¡El')-.05,'silla',1,1.05),(cuando('01','¡El')-.05,s('02')-.12,'silla',1.55,1.66),
