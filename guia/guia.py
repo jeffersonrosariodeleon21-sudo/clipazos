@@ -203,12 +203,25 @@ def medir(est):
         canal = publicar.canal_trading()
         if not canal:
             return
-        por_id = {h["id"]: h for h in est["hechos"] if h.get("id")}
-        for n in lentes._posts_enviados(canal):
-            h = por_id.get(n["id"])
-            if h:
-                h["vistas"] = int(lentes._metrica(n, "views", "impressions", "reach"))
-        log("   medidos:", sum(1 for h in est["hechos"] if "vistas" in h))
+        hoy = f"{dt.datetime.now(NY):%Y-%m-%d}"
+        enviados = {post["id"]: post for post in lentes._posts_enviados(canal) if post.get("id")}
+        for h in est["hechos"]:
+            post_id = h.get("id")
+            if not post_id:
+                if h.get("fecha") and h["fecha"] < hoy and h.get("modo") in ("si", "borrador"):
+                    h["publico"] = False
+                continue
+            if post_id in enviados:
+                post = enviados[post_id]
+                h["vistas"] = int(lentes._metrica(post, "views", "impressions", "reach"))
+                h["publico"] = True
+                enlace_post = post.get("externalLink") or post.get("postUrl") or post.get("link")
+                if enlace_post:
+                    h["enlace"] = enlace_post
+            elif h.get("fecha") and h["fecha"] < hoy and h.get("modo") in ("si", "borrador"):
+                # Al día siguiente, si no aparece en los posts enviados de Buffer, queda registrado como no público
+                h["publico"] = False
+        log("   medidos:", sum(1 for h in est["hechos"] if isinstance(h.get("vistas"), (int, float))))
     except Exception as e:  # noqa
         log("   no pude medir:", str(e)[:200])
 
@@ -420,10 +433,12 @@ def main():
         try:
             cuando = hora_post(hora)
             hecho["hora"] = cuando.hour
-            hecho["id"], url = publicar_en_buffer(video, g, cuando, MODO == "borrador")
+            post_id, url_video = publicar_en_buffer(video, g, cuando, MODO == "borrador")
+            hecho["id"] = post_id
+            hecho["enlace"] = url_video
             limpiar_releases()
             P.avisar("Vendedor de la guía: video listo", f"{g['gancho'].replace('*', '')} · sale {cuando:%I:%M %p} en TikTok"
-                     f"{' (borrador)' if MODO == 'borrador' else ''}.", url)
+                     f"{' (borrador)' if MODO == 'borrador' else ''}.", url_video)
         except Exception as e:  # noqa
             P.avisar("Vendedor de la guía: no pude programar", str(e)[:200])
             hecho["error"] = str(e)[:200]
