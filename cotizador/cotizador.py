@@ -36,8 +36,8 @@ AZUL, CLARO, GRIS = HexColor("#1f3a5f"), HexColor("#eef3f9"), HexColor("#555555"
 
 T = {
     "es": {"titulo": "Propuesta de página web", "para": "Preparada para", "fecha": "Fecha", "valida": "Válida hasta",
-           "intro": "Gracias por su interés. Aquí tienes paquetes con entrega rápida y sin tecnicismos. "
-                    "¿Te parece una breve llamada de diagnóstico (gratis y sin compromiso) para elegir el mejor?",
+           "intro": "Gracias por su interés. Oferta de lanzamiento: 40% de descuento para los primeros 3 clientes a cambio de su reseña honesta. "
+                    "¿Hacemos una breve llamada gratis y sin compromiso para elegir su paquete?",
            "unico": "Instalación y creación (una vez)", "o_mes": "Después: {} al mes", "camb": "{} cambios gratis cada mes",
            "formas": "Cómo se paga",
            "forma": ["Instalación y creación: un solo pago, mitad para empezar y mitad antes de publicarla. Desde ese día la página es 100% suya.",
@@ -46,9 +46,9 @@ T = {
            "dias": "Entrega en unos {} días", "mes": "/ mes", "pasos": "Próximos pasos",
            "paso": ["Elija el paquete que más le guste.", "Me manda fotos, logo y datos de su negocio.",
                     "Le muestro la página antes de publicarla y hacemos hasta dos rondas de cambios."],
-           "contacto": "Contacto", "nota": "Precios en dólares (USD). Sin compromiso hasta que usted apruebe."},
+           "contacto": "Contacto", "nota": "Precios en USD con 40% de descuento de lanzamiento aplicado (primeros 3 clientes). Sin compromiso hasta que usted apruebe."},
     "en": {"titulo": "Website proposal", "para": "Prepared for", "fecha": "Date", "valida": "Valid until",
-           "intro": "Thanks for your interest. Here are packages with fast delivery and no technical jargon. "
+           "intro": "Thanks for your interest. Launch offer: 40% off for the first 3 clients in exchange for an honest review. "
                     "Would you like a quick free diagnostic call to choose the best option?",
            "unico": "One-time: setup and creation", "o_mes": "Then: {} a month", "camb": "{} free changes every month",
            "formas": "How payment works",
@@ -58,7 +58,7 @@ T = {
            "dias": "Delivered in about {} days", "mes": "/ month", "pasos": "Next steps",
            "paso": ["Pick the package you like best.", "Send me photos, logo and your business details.",
                     "I show you the website before it goes live and we do up to two rounds of changes."],
-           "contacto": "Contact", "nota": "Prices in US dollars (USD). No commitment until you approve."},
+           "contacto": "Contact", "nota": "Prices in USD with 40% launch discount applied (first 3 clients). No commitment until you approve."},
 }
 
 
@@ -173,8 +173,27 @@ def crear_pdf(negocio, idioma, p=None, carpeta=SALIDA):
         c.setFillColor(AZUL)
         c.setFont(fb, 14)
         c.drawString(x + 12, y - 26, str(pq["nombre"].get(idioma) if isinstance(pq["nombre"], dict) else pq["nombre"])[:22])
-        c.setFont(fb, 22)
-        c.drawString(x + 12, y - 56, dinero(numero(pq["precio"])))
+        # Descuento de lanzamiento del 40% para los primeros 3 clientes
+        precio_num = numero(pq["precio"])
+        desc_pct = float(p.get("descuento_lanzamiento", 40) or 0)
+        if desc_pct and precio_num:
+            precio_desc = round(precio_num * (1 - desc_pct / 100))
+            c.setFont(fb, 20)
+            c.drawString(x + 12, y - 56, dinero(precio_desc))
+            w_desc = c.stringWidth(dinero(precio_desc), fb, 20)
+            # Mostrar precio regular tachado al lado
+            c.setFont(fn, 8.5)
+            c.setFillColor(GRIS)
+            txt_antes = f"antes {dinero(precio_num)}" if idioma == "es" else f"was {dinero(precio_num)}"
+            x_antes = x + 12 + w_desc + 5
+            c.drawString(x_antes, y - 54, txt_antes)
+            w_antes = c.stringWidth(txt_antes, fn, 8.5)
+            c.setStrokeColor(GRIS)
+            c.setLineWidth(0.8)
+            c.line(x_antes, y - 51, x_antes + w_antes, y - 51)
+        else:
+            c.setFont(fb, 22)
+            c.drawString(x + 12, y - 56, dinero(precio_num))
         c.setFillColor(GRIS)
         c.setFont(fn, 9)
         yy = y - 72
@@ -303,10 +322,10 @@ def cotizar(negocio, idiomas=("es", "en")):
     rutas = [crear_pdf(negocio, i, p) for i in idiomas]
     links = subir(rutas)
     if links:
-        avisar(f"Propuesta para {negocio} lista ({' y '.join('español' if i == 'es' else 'inglés' for i in idiomas)}). "
+        avisar(f"Propuesta para {negocio} lista con 40% descuento lanzamiento ({' y '.join('español' if i == 'es' else 'inglés' for i in idiomas)}). "
                "Revísala y mándasela tú si te gusta. Yo no le envío nada.", links[0])
     else:
-        avisar(f"Propuesta para {negocio} hecha: " + ", ".join(r.name for r in rutas))
+        avisar(f"Propuesta para {negocio} hecha (con 40% descuento lanzamiento): " + ", ".join(r.name for r in rutas))
     return True
 
 
