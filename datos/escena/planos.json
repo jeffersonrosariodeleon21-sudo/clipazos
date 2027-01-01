@@ -90,5 +90,57 @@
 "imagen": "Wide action shot of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, riding an old red small delivery motorcycle at full speed towards the camera on its back wheel, a tiny white helmet on top of his red comb, eyes popping out, beak wide open screaming, feathers flying everywhere, dust cloud behind, sunny Dominican street with pastel wooden houses and palm trees. Polished 3D animated comedy film style, big expressive faces, bright Caribbean colors, warm sunny light, crisp detail, vertical composition, the characters in the center of the frame. All walls and storefronts are plain painted wood with no signs. No text, no letters, no logos.",
 "semilla": 83
 }
+],
+"clips": [
+{
+"n": 1,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/6c8da5948647a97eadc4c9ddf83bfe0af8ddb7c8/plano_01.jpg",
+"mov": "The rooster man sitting on the chair is talking to the camera continuously, his beak opening and closing rapidly with every word, gesturing lazily with his raised hand, nodding with a cocky smile, 3D cartoon animation, smooth motion, static camera, same character throughout"
+},
+{
+"n": 3,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/6c8da5948647a97eadc4c9ddf83bfe0af8ddb7c8/plano_03.jpg",
+"mov": "The old duck man behind the counter is shouting, his bill opening and closing rapidly with every word, pointing forward and shaking his hand, angry eyebrows moving, 3D cartoon animation, smooth motion, static camera, same character throughout"
+},
+{
+"n": 7,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/6c8da5948647a97eadc4c9ddf83bfe0af8ddb7c8/plano_07.jpg",
+"mov": "The rooster man is bragging, talking to the camera continuously, his beak opening and closing rapidly with every word, patting his chest proudly, raising one eyebrow, head bobbing, 3D cartoon animation, smooth motion, static camera, same character throughout"
+},
+{
+"n": 10,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/6c8da5948647a97eadc4c9ddf83bfe0af8ddb7c8/plano_10.jpg",
+"mov": "The rooster man sits still on the parked motorcycle, whispering with his beak opening and closing in small movements, eyes looking nervously to the side then down at the handlebar, the motorcycle does not move, 3D cartoon animation, smooth motion, static camera, same character throughout"
+},
+{
+"n": 13,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/6c8da5948647a97eadc4c9ddf83bfe0af8ddb7c8/plano_13.jpg",
+"mov": "The old duck man is screaming in panic with his bill wide open, hands on his head, shaking his head and body, eyes wide, 3D cartoon animation, smooth motion, static camera, same character throughout"
+},
+{
+"n": 16,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/6c8da5948647a97eadc4c9ddf83bfe0af8ddb7c8/plano_16.jpg",
+"mov": "The rooster man rides the motorcycle at full speed towards the camera, screaming with his beak wide open, his body shaking, shirt flapping in the wind, feathers flying, dust behind, the street rushing past, 3D cartoon animation, smooth motion, static camera, same character throughout"
+},
+{
+"n": 21,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/6c8da5948647a97eadc4c9ddf83bfe0af8ddb7c8/plano_01.jpg",
+"mov": "The rooster man sitting on the chair is talking to the camera continuously, his beak opening and closing rapidly with every word, gesturing lazily with his raised hand, nodding with a cocky smile, 3D cartoon animation, smooth motion, static camera, same character throughout"
+},
+{
+"n": 23,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/6c8da5948647a97eadc4c9ddf83bfe0af8ddb7c8/plano_03.jpg",
+"mov": "The old duck man behind the counter is shouting, his bill opening and closing rapidly with every word, pointing forward and shaking his hand, angry eyebrows moving, 3D cartoon animation, smooth motion, static camera, same character throughout"
+},
+{
+"n": 27,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/6c8da5948647a97eadc4c9ddf83bfe0af8ddb7c8/plano_07.jpg",
+"mov": "The rooster man is bragging, talking to the camera continuously, his beak opening and closing rapidly with every word, patting his chest proudly, raising one eyebrow, head bobbing, 3D cartoon animation, smooth motion, static camera, same character throughout"
+},
+{
+"n": 30,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/6c8da5948647a97eadc4c9ddf83bfe0af8ddb7c8/plano_10.jpg",
+"mov": "The rooster man sits still on the parked motorcycle, whispering with his beak opening and closing in small movements, eyes looking nervously to the side then down at the handlebar, the motorcycle does not move, 3D cartoon animation, smooth motion, static camera, same character throughout"
+}
 ]
 }
