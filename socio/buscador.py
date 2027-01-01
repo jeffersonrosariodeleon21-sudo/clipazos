@@ -429,7 +429,8 @@ def main():
     log(f"Nuevos posibles clientes (tras filtros de duplicados/cadenas): {len(todos)}")
 
     elegidos, por_tipo = [], {}
-    for c in todos[:POR_DIA * 40]:
+    # Iteramos sobre todos los candidatos para asegurar encontrar 6 válidos
+    for c in todos:
         if len(elegidos) >= POR_DIA:
             break
         if por_tipo.get(c["tipo_es"], 0) >= 2:
