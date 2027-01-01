@@ -314,6 +314,41 @@
    "nombre": "Art Nails",
    "estado": "propuesto",
    "fecha": "2026-12-31"
+  },
+  "n12920497850": {
+   "nombre": "Saddle Brook Medical Center",
+   "estado": "propuesto",
+   "fecha": "2027-01-01"
+  },
+  "n12947322588": {
+   "nombre": "J&J Tires & Wheels",
+   "estado": "dudoso",
+   "fecha": "2027-01-01"
+  },
+  "n13030752721": {
+   "nombre": "Happy Nails Saddle Brook",
+   "estado": "propuesto",
+   "fecha": "2027-01-01"
+  },
+  "n13100857699": {
+   "nombre": "Barbershop 22",
+   "estado": "ya_tiene_web",
+   "fecha": "2027-01-01"
+  },
+  "n13100867505": {
+   "nombre": "USA Professional Services",
+   "estado": "propuesto",
+   "fecha": "2027-01-01"
+  },
+  "n13128261223": {
+   "nombre": "SAI Medical Center: Srinivasa Eswarapu MD",
+   "estado": "ya_tiene_web",
+   "fecha": "2027-01-01"
+  },
+  "n13144410460": {
+   "nombre": "Belleville Barbershop",
+   "estado": "propuesto",
+   "fecha": "2027-01-01"
   }
  },
  "dias": [
@@ -364,6 +399,11 @@
   },
   {
    "fecha": "2026-12-31",
+   "propuestos": 4,
+   "posibles_restantes": 5047
+  },
+  {
+   "fecha": "2027-01-01",
    "propuestos": 4,
    "posibles_restantes": 5047
   }
