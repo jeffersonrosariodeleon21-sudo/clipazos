@@ -14,7 +14,7 @@ def tramos(a,b,gap=.11):
             if g and q-g[-1][1]<gap: g[-1][1]=q
             else: g.append([q,q])
     return [x for x in g if x[1]-x[0]>.06]
-GR={'01':[4,7],'02':[1,3,4],'03':[1,6],'04':[2,5],'05':[3],'06':[3,1,1,5]}   # palabras que caen en cada pedazo hablado
+GR={'01':[4,7],'02':[1,3,4],'03':[1,7],'04':[2,6],'05':[3],'06':[3,1,1,5]}   # palabras que caen en cada pedazo hablado
 def tiempos(i):
     a,d=P[i]; seg=tramos(a,a+d); w=TXT[i][1].split(); assert len(seg)==len(GR[i]) and sum(GR[i])==len(w),(i,seg); r=[]; j=0
     for (x,y),n in zip(seg,GR[i]):
