@@ -35,6 +35,18 @@ WEBHOOK = os.environ.get("DISCORD_WEBHOOK", "").strip()
 USUARIOS = [x for x in os.environ.get("AVISAR_USUARIOS", "").replace(",", " ").split() if x]
 
 
+def apagado_a_proposito(archivo):
+    """True si Jeff (o Claude por él) apagó ese workflow en GitHub: no es una falla y no se avisa."""
+    try:
+        h = {"Accept": "application/vnd.github+json"}
+        if TOKEN:
+            h["Authorization"] = f"Bearer {TOKEN}"
+        r = requests.get(f"https://api.github.com/repos/{REPO}/actions/workflows/{archivo}", headers=h, timeout=20)
+        return r.json().get("state") == "disabled_manually"
+    except Exception:  # noqa
+        return False
+
+
 def ultima_corrida(archivo):
     """Devuelve (conclusion, fecha) de la ultima corrida terminada y la fecha del ultimo exito."""
     url = f"https://api.github.com/repos/{REPO}/actions/workflows/{archivo}/runs"
@@ -134,6 +146,8 @@ def revisar_cazaclips(ahora):
 
 def revisar_workflow(archivo, horas):
     def fn(ahora):
+        if apagado_a_proposito(archivo):
+            return "pausa", "Apagado a propósito por Jeff"
         concl, fecha, exito = ultima_corrida(archivo)
         if not fecha:
             return "falla", "Nunca ha corrido"

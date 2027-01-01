@@ -23,7 +23,6 @@ CUENTAS = {
     "JR Web Studio (Promotor)": {"dias": [0, 1, 2, 3, 4, 5, 6], "hora": "9:40 AM", "que": "reel para negocios locales"},
     "Trading (Director)": {"dias": [0, 1, 2, 3, 4, 5, 6], "hora": "8:45 AM", "que": "video de trading/mercados"},
     "Clips de streamers (Cazaclips)": {"dias": [0, 1, 2, 3, 4, 5, 6], "hora": "11:30 PM", "que": "clips de GTA 6"},
-    "Frutinovela (Mango)": {"dias": [0, 1, 2, 3, 4, 5, 6], "hora": "5:10 PM", "que": "capítulo de la novela"},
 }
 
 
