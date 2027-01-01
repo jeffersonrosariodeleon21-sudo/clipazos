@@ -1,29 +1,29 @@
 {
- "actualizado": 1798841838,
+ "actualizado": 1798847261,
  "bots": {
   "noticias": {
    "estado": "ok",
-   "detalle": "Trabajando (empezo hace 2 h)"
+   "detalle": "Trabajando (empezo hace 3 h)"
   },
   "cazaclips": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 9 h"
+   "detalle": "Corrio bien hace 10 h"
   },
   "trading": {
    "estado": "pausa",
    "detalle": "Mercado cerrado"
   },
   "frutinovela": {
-   "estado": "ok",
-   "detalle": "Corrio bien hace 19 h"
+   "estado": "pausa",
+   "detalle": "Apagado a propósito por Jeff"
   },
   "videos": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 25 h"
+   "detalle": "Corrio bien hace 26 h"
   },
   "analista": {
    "estado": "ok",
-   "detalle": "Corrio bien hace 89 h"
+   "detalle": "Corrio bien hace 91 h"
   }
  }
 }
