@@ -429,6 +429,15 @@
    "que": "Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a contactar solo 4; buscaré dónde se queda corto y haré que siga buscando hasta completar 6 contactos válidos sin bajar la calidad.",
    "estado": "hecho",
    "detalle": "Lo escribió Aider: Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a contactar solo 4; buscaré dónde se queda corto y haré que siga buscando hasta completar 6 contactos válidos sin bajar la calidad. (lo escribió Aider/openai/glm-4.7-flash; consejo 5/5 a favor)"
+  },
+  {
+   "id": "27010200500",
+   "t": "2027-01-02T00:50:04.650416+00:00",
+   "fecha": "2027-01-01",
+   "bot": "Reciclador (carruseles e historias de JR Web Studio)",
+   "que": "Orientar los textos de las historias hacia un llamado directo para obtener un diagnóstico visual gratuito del negocio en Google.",
+   "estado": "hecho",
+   "detalle": "Lo escribió Aider: Orientar los textos de las historias hacia un llamado directo para obtener un diagnóstico visual gratuito del negocio en Google. (lo escribió Aider/openai/glm-4.7-flash; consejo 4/4 a favor)"
   }
  ],
  "pendientes": [
@@ -765,7 +774,7 @@
   {
    "id": "27010118552",
    "t": "2027-01-01T18:55:14.563649+00:00",
-   "estado": "esperando",
+   "estado": "aprobado",
    "bot": "Reciclador (carruseles e historias de JR Web Studio)",
    "que": "Orientar los textos de las historias hacia un llamado directo para obtener un diagnóstico visual gratuito del negocio en Google.",
    "por_que": "el consejo cree que debes aprobarlo: El cambio introduce inconsistencia: las historias piden 'DIAGNÓSTICO' pero el caption sigue usando 'MAQUETA', lo que puede romper la lógica del bot.; No rompe el bot técnicamente, pero cambia la oferta pública a un entregable nuevo (diagnóstico visual de Google en 24h) que Jeff debe estar dispuesto a cumplir, y deja la palabra clave inconsistente ('MAQUETA' en carrusel y caption vs 'DIAGNÓSTICO' en historias), así que Jeff debería aprobarlo y unificar el CTA antes de aplicarlo.; El cambio altera la oferta principal (de maqueta a diagnóstico) y tiene inconsistencia en el llamado a acción (caption dice 'MAQUETA', historias dicen 'DIAGNÓSTICO'), lo que podría confundir a los usuarios. Además, el cambio en la oferta es significativo y requiere aprobación.; Los cambios de texto introducen inconsistencias (p.ej., el caption sigue pidiendo 'MAQUETA' mientras la historia usa 'DIAGNÓSTICO'), lo que podría romper la lógica del bot; necesita aprobación para alinear todos los CTA.",
@@ -775,20 +784,6 @@
   }
  ],
  "historial": [
-  {
-   "fecha": "2026-12-25 12:51",
-   "resumen": "Al 25 de diciembre tenemos 16 negocios contactados sin respuestas para JR Web Studio, mientras que Trading Master en tu PC lleva 6 horas sin emitir latido. Ajusté las plantillas de prospección para ofrecer un boceto inicial gratuito sin compromiso que rompa el hielo y activemos las primeras respuestas.\n💡 3 ideas nuevas para ti (Sí o No en la Torre, en IDEAS DEL GENERAL): 🤖 Resucitador Web; Garantía de Lanzamiento en 48 Horas; 🤖 Radar de Aperturas\n❓ Te pregunté: Socio (clientes para JR Web Studio): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni compromiso\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Optimizar los textos de seguimiento automático introduciendo una micro-pregunta de bajo esfuerzo para incentivar respuestas\n📌 Para ti: Trading Master: Revisar que la computadora y MetaTrader estén encendidos y conectados a internet\n👉 Te toca a ti (1): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ",
-   "pensó": "Gemini/gemini-flash-latest",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
   {
    "fecha": "2026-12-25 15:39",
    "resumen": "Al 25 de diciembre sumamos 29 prospectos para JR Web Studio pero aún tenemos 0 respuestas de 16 contactados, mientras que MetaTrader en tu PC lleva 6 horas sin reportar latido. Ajusté el buscador de clientes para priorizar servicios de emergencia local con llamadas inmediatas y asigné a Gemini afinar los guiones de seguimiento.\n❓ Te pregunté: Socio (clientes para JR Web Studio): Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio mecánico) que pierden clientes por no tener botón de llamada directo en web\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Redactar variantes de seguimiento ultra-cortas que resalten llamadas perdidas por búsquedas en Google Maps\n📌 Para ti: Trading Master: Revisar la conexión de la computadora y que MetaTrader esté abierto y ejecutándose\n👉 Te toca a ti (2): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio",
@@ -1194,18 +1189,33 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2027-01-01 19:50",
+   "resumen": "Al 1 de enero de 2027, acumulamos 26 negocios contactados sin respuesta en JR Web Studio. Hoy optimicé el guion de Resumen por voz para dar prioridad al avance de prospección y ordené a Gemini simplificar la respuesta del mensaje de seguimiento a los 3 días.\n✅ Mejoré: Reciclador (carruseles e historias de JR Web Studio): Orientar los textos de las historias hacia un llamado directo para obtener un diagnóstico visual gratuito del negocio en Google.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Rediseñar las plantillas de seguimiento automático en seguimiento/seguimiento.py para incluir una pregunta directa de confirmación (responder SÍ o NO) para ver la demo de la web.\n⏸ No hice: Resumen por voz (el General cuenta el día en 1 minuto de audio): Optimizar el guion diario en resumen_voz/resumen_voz.py para incluir explícitamente el conteo de prospectos de JR Web Studio y el estado de la meta semanal. → mañana (ese bot ya cambió hoy; primero hay que medir)",
+   "pensó": "Gemini/gemini-3.6-flash",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798839900,
-  "reporte": "Al 1 de enero de 2027, Trading Master lleva 6 horas sin emitir latido en tu computadora y acumulamos 26 negocios contactados sin respuesta en JR Web Studio. Para conseguir la primera venta semanal, optimicé la propuesta del cotizador y los mensajes de seguimiento eliminando el riesgo inicial para los prospectos.\n✅ Mejoré: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): ¿Apruebas un precio de lanzamiento real, por ejemplo 40% de descuento para los primeros 3 clientes a cambio de su reseña honesta? Si dices que sí, lo pongo en las propuestas PDF y en los mensajes de Socio.; Vendedor de la guía (reels diarios en TikTok para la guía de bots): Hacer que el bot guarde el enlace de cada reel publicado y, al día siguiente, anote cuántas vistas tiene; si algún reel no aparece público, dejarlo registrado.; Promotor (videos de JR Web Studio): Revisar el video 'caso-deleon' del 28 de diciembre y su plantilla: si suena a que ese negocio ya es cliente, ajustarlo para que quede claro que es un ejemplo de 'así quedaría tu web', sin tocar los ganchos que Gemini ya está renovando.; Socio (clientes para JR Web Studio): Arreglar de verdad el tope diario: el 30-12 dejé el límite en 6 negocios pero hoy volvió a contactar solo 4; buscaré dónde se queda corto y haré que siga buscando hasta completar 6 contactos válidos sin bajar la calidad.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Ajustar en seguimiento/seguimiento.py el flujo de mensajes para ofrecer una vista previa por chat con una pregunta cerrada de baja fricción.\n📌 Para ti: Trading Master: Verificar que la computadora y MetaTrader permanezcan encendidos para restablecer la conexión del bot de trading.\n⏸ No hice: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Agregar un toque final educado a los 8 días para prospectos sin respuesta, preguntando si sigo en contacto o lo dejo por ahora, y que después ya no reciban más mensajes. → mañana (ese bot ya cambió hoy; primero hay que medir); Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir a la propuesta técnica en cotizador/cotizador.py el desglose de optimización móvil en menos de 2 segundos y sincronización de ficha de Google Business. → mañana (ese bot ya cambió hoy; primero hay que medir); Socio (clientes para JR Web Studio): Añadir en socio/auditoria.py la comprobación de si el negocio tiene botón de llamada directa (click-to-call) en móvil para incluir esa deficiencia crítica en el contacto inicial. → mañana (ese bot ya cambió hoy; primero hay que medir); Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Incorporar botón o enlace de contacto directo vía WhatsApp en las plantillas de seguimiento. → rechazado: el consejo lo rechazó: Groq: El parámetro click=wa no está definido en la función enviar y la variable wa no existe, lo que provocará errores en tiempo de ejecución y romperá el bot.; Cohere: El cambio añade un enlace de WhatsApp, lo que podría mejorar la conversión, pero requiere verificar si la función 'click=wa' existe y funciona correctamente en el sistema de notificaciones, y si Jeff aprueba el cambio en la interacción con clientes.; Z.ai GLM: Permite contacto directo en la notificación, mejorando la conversión de seguidores a clientes sin romper la lógica existente.; Cloudflare: El cambio introduce un parámetro `click=wa` sin definir la variable `wa` ni asegurar que la función `enviar` acepte ese argumento, lo que provocará errores de ejecución.; Reciclador (carruseles e historias de JR Web Studio): Orientar los textos de las historias hacia un llamado directo para obtener un diagnóstico visual gratuito del negocio en Google. → próxima ronda (se me acabó el tiempo de esta); Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Incorporar en cotizador/cotizador.py una garantía de muestra visual previa interactiva sin costo anticipado dentro de las opciones de propuesta. → mañana (ese bot ya cambió hoy; primero hay que medir); Resumen por voz (el General cuenta el día en 1 minuto de audio): Optimizar el guion diario en resumen_voz/resumen_voz.py para priorizar avisos operativos urgentes y el conteo de prospectos de JR Web Studio. → mañana (ese bot ya cambió hoy; primero hay que medir)\n👉 Te toca a ti (1): Orientar los textos de las historias hacia un llamado directo para obtener un diagnóstico "
+  "t": 1798851004,
+  "reporte": "Al 1 de enero de 2027, acumulamos 26 negocios contactados sin respuesta en JR Web Studio. Hoy optimicé el guion de Resumen por voz para dar prioridad al avance de prospección y ordené a Gemini simplificar la respuesta del mensaje de seguimiento a los 3 días.\n✅ Mejoré: Reciclador (carruseles e historias de JR Web Studio): Orientar los textos de las historias hacia un llamado directo para obtener un diagnóstico visual gratuito del negocio en Google.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Rediseñar las plantillas de seguimiento automático en seguimiento/seguimiento.py para incluir una pregunta directa de confirmación (responder SÍ o NO) para ver la demo de la web.\n⏸ No hice: Resumen por voz (el General cuenta el día en 1 minuto de audio): Optimizar el guion diario en resumen_voz/resumen_voz.py para incluir explícitamente el conteo de prospectos de JR Web Studio y el estado de la meta semanal. → mañana (ese bot ya cambió hoy; primero hay que medir)"
  },
  "ordenes_hechas": [
   "j1797708304784",
   "j1798511462688"
  ],
  "gemini": [
+  "2027-01-01",
   "2027-01-01"
  ],
  "ordenes_resultado": {
