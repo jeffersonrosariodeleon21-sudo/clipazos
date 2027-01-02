@@ -4,11 +4,15 @@
   "Mito de ganar siempre en trading",
   "Mito de bots milagrosos trading"
  ],
- "ultimo_dia": "2026-12-31",
+ "ultimo_dia": "2027-01-01",
  "lentes": {
-  "fecha": "2026-12-31 15:41",
-  "videos": 13,
+  "fecha": "2027-01-01 21:05",
+  "videos": 14,
   "por_tipo": {
+   "noticia": {
+    "videos": 3,
+    "vistas": 2
+   },
    "serie": {
     "videos": 7,
     "vistas": 0
@@ -20,13 +24,10 @@
    "resumen": {
     "videos": 2,
     "vistas": 33
-   },
-   "noticia": {
-    "videos": 2,
-    "vistas": 98
    }
   },
   "por_hora": {
+   "16": 0,
    "15": 0,
    "13": 103,
    "20": 33
@@ -39,8 +40,8 @@
   },
   "por_gancho": {
    "pregunta": {
-    "videos": 4,
-    "vistas": 86
+    "videos": 5,
+    "vistas": 0
    },
    "dato": {
     "videos": 3,
@@ -168,14 +169,22 @@
    "titulo": "El cobre se dispara tras arancel de 15%",
    "gancho": "pregunta",
    "hora": 16
+  },
+  {
+   "id": "6b385d3957624d7ef71460d8",
+   "tipo": "resumen",
+   "fecha": "2027-01-01",
+   "titulo": "Así cerró la semana el mercado tras nuevas tensiones",
+   "gancho": "error",
+   "hora": 21
   }
  ],
  "ultimo_video": {
-  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-noticia-20261231-1541/trading-noticia-20261231.mp4",
-  "titulo": "El cobre se dispara tras arancel de 15%",
-  "tipo": "noticia",
-  "fecha": "2026-12-31",
-  "sale": "2026-12-31T16:03:14.113304-05:00",
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-resumen-20270101-2105/trading-resumen-20270101.mp4",
+  "titulo": "Así cerró la semana el mercado tras nuevas tensiones",
+  "tipo": "resumen",
+  "fecha": "2027-01-01",
+  "sale": "2027-01-01T21:28:12.915715-05:00",
   "borrador": false
  },
  "serie_dia": 8,
@@ -197,6 +206,12 @@
    "graf": "area",
    "ang": -8,
    "trans": "fade"
+  },
+  {
+   "pal": 4,
+   "graf": "velas",
+   "ang": 15,
+   "trans": "blur"
   }
  ]
 }
