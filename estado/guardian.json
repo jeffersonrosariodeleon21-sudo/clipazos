@@ -9,16 +9,16 @@
      "caidas": 0
     },
     "2027-01": {
-     "revisiones": 3,
-     "bien": 3,
-     "ms": 171,
+     "revisiones": 4,
+     "bien": 4,
+     "ms": 154,
      "caidas": 0
     }
    },
    "ultima": {
-    "t": 1798847837,
+    "t": 1798872899,
     "ok": true,
-    "ms": 231,
+    "ms": 105,
     "problema": "",
     "candado_dias": 81
    }
@@ -32,21 +32,21 @@
      "caidas": 0
     },
     "2027-01": {
-     "revisiones": 3,
-     "bien": 3,
-     "ms": 145,
+     "revisiones": 4,
+     "bien": 4,
+     "ms": 133,
      "caidas": 0
     }
    },
    "ultima": {
-    "t": 1798847837,
+    "t": 1798872899,
     "ok": true,
-    "ms": 138,
+    "ms": 96,
     "problema": "",
-    "candado_dias": 70
+    "candado_dias": 69
    }
   }
  },
- "actualizado": 1798847837,
+ "actualizado": 1798872899,
  "reporte_avisado": "2027-01"
 }
