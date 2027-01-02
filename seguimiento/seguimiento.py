@@ -129,16 +129,16 @@ def mensajes_seguimiento(c):
     tipo = (c.get("tipo") or "").lower()
     
     if "barber" in tipo or "salon" in tipo or "peluquer" in tipo:
-        es = f"¡Hola, {n}! ¿Le echamos un vistazo rápido a la demo de la web que preparé para tu barbería/salón? (Responde SÍ o NO)"
+        es = f"¡Hola, {n}! ¿Echamos un vistazo rápido a la demo de la web que preparé para tu barbería/salón? (Responde SÍ o NO)"
         en = f"Hi {n}! Shall we take a quick look at the web demo I prepared for your shop? (Reply YES or NO)"
     elif "taller" in tipo or "auto" in tipo or "repair" in tipo or "mechanic" in tipo or "mecanica" in tipo:
-        es = f"¡Hola, {n}! ¿Le echamos un vistazo rápido a la demo de la web que preparé para tu taller? (Responde SÍ o NO)"
+        es = f"¡Hola, {n}! ¿Echamos un vistazo rápido a la demo de la web que preparé para tu taller? (Responde SÍ o NO)"
         en = f"Hi {n}! Shall we take a quick look at the web demo I prepared for your shop? (Reply YES or NO)"
     elif "restaurant" in tipo or "food" in tipo or "comida" in tipo or "cafe" in tipo or "pizz" in tipo:
-        es = f"¡Hola, {n}! ¿Le echamos un vistazo rápido a la demo de la web que preparé para tu restaurante? (Responde SÍ o NO)"
+        es = f"¡Hola, {n}! ¿Echamos un vistazo rápido a la demo de la web que preparé para tu restaurante? (Responde SÍ o NO)"
         en = f"Hi {n}! Shall we take a quick look at the web demo I prepared for your restaurant? (Reply YES or NO)"
     else:
-        es = f"¡Hola, {n}! ¿Le echamos un vistazo rápido a la demo de tu nuevo sitio web? (Responde SÍ o NO)"
+        es = f"¡Hola, {n}! ¿Echamos un vistazo rápido a la demo de tu nuevo sitio web? (Responde SÍ o NO)"
         en = f"Hi {n}! Shall we take a quick look at your new website demo? (Reply YES or NO)"
     return es, en
 
