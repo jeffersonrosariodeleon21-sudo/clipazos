@@ -70,13 +70,13 @@ def textos(h):
             return j
     except Exception as e:  # noqa
         P.log("gemini:", str(e)[:150])
-    cta = "Maqueta web gratis en 24h" if lang == "es" else "Free web mockup in 24h"
+    cta = "Diagnóstico visual gratis en 24h" if lang == "es" else "Free visual diagnosis in 24h"
     gancho = h.get("gancho") or hero
     return {"carrusel": [{"titulo": gancho, "texto": "Dueño de negocio: un error web te hace perder clientes"},
                          {"titulo": hero, "texto": sub},
-                         {"titulo": "Maqueta web gratis en 24h", "texto": "Recibe un diseño visual de tu nueva página sin costo ni compromiso"},
+                         {"titulo": "Diagnóstico visual gratis en 24h", "texto": "Recibe un diagnóstico visual de tu página sin costo ni compromiso"},
                          {"titulo": boton, "texto": "Diseño optimizado para captar clientes desde el celular"},
-                         {"titulo": cta, "texto": "Escribe 'MAQUETA' por Mensaje Directo"}],
+                         {"titulo": cta, "texto": "Escribe 'DIAGNÓSTICO' por Mensaje Directo"}],
             "historias": [
                 {"titulo": "ANTES: Ficha local sin web" if lang == "es" else "BEFORE: Listing with no website",
                  "texto": "Pierdes clientes que buscan precios, servicios y reservas directas desde el celular" if lang == "es"
@@ -85,10 +85,10 @@ def textos(h):
                  "texto": "Diseño rápido para celular, botón de WhatsApp y reservas automáticas 24/7" if lang == "es"
                  else "Fast mobile design, instant WhatsApp button and 24/7 automated booking"},
                 {"titulo": cta,
-                 "texto": "Escribe 'MAQUETA' por DM para recibir tu propuesta visual gratis en 24h" if lang == "es"
-                 else "DM 'MOCKUP' to get your free visual design proposal in 24h"}
+                 "texto": "Escribe 'DIAGNÓSTICO' por DM para recibir tu diagnóstico gratis en 24h" if lang == "es"
+                 else "DM 'DIAGNOSIS' to get your free diagnosis in 24h"}
             ],
-            "caption": f"{gancho}\n\n{cta}\n\nEscribe 'MAQUETA' por Mensaje Directo para recibir tu diseño.", "hashtags": "#paginaweb #negociolocal #jrwebstudio #maquetaweb"}
+            "caption": f"{gancho}\n\n{cta}\n\nEscribe 'DIAGNÓSTICO' por Mensaje Directo para recibir tu diagnóstico.", "hashtags": "#paginaweb #negociolocal #jrwebstudio #diagnosticovisual"}
 
 
 def lamina(fondo, ancho, alto, titulo, texto, n, total, ultima, lang):
@@ -196,17 +196,17 @@ def lamina_historia(fondo, ancho, alto, titulo, texto, n, total, lang):
         subpie_txt = "Desliza para reclamar tu maqueta gratis →" if lang == "es" else "Swipe to claim your free mockup →"
     else:
         badge_txt = "OFERTA EXCLUSIVA 24H" if lang == "es" else "EXCLUSIVE 24H OFFER"
-        tag_txt = "MAQUETA VISUAL GRATUITA" if lang == "es" else "FREE VISUAL MOCKUP"
+        tag_txt = "DIAGNÓSTICO VISUAL GRATUITO" if lang == "es" else "FREE VISUAL DIAGNOSIS"
         color_acento = V.ROSA
         color_fondo_tarjeta = (0.04, 0.03, 0.09)
         grad_tit = lambda x1, x2: V.degradado(c, x1, 0, x2, 0, [(0, V.CIAN, 1), (1, V.ROSA, 1)])
         puntos = [
-            ("PERSONALIZADO", "Diseño visual adaptado al 100% a tu negocio local" if lang == "es" else "Visual web design 100% tailored to your local business"),
-            ("EN 24 HORAS", "Entrega express de tu propuesta visual sin demoras" if lang == "es" else "Express delivery of your visual proposal in 24 hours"),
+            ("PERSONALIZADO", "Diagnóstico visual adaptado al 100% a tu negocio local" if lang == "es" else "Visual diagnosis 100% tailored to your local business"),
+            ("EN 24 HORAS", "Entrega express de tu diagnóstico sin demoras" if lang == "es" else "Express delivery of your diagnosis in 24 hours"),
             ("SIN COSTO", "Totalmente gratis, sin compromiso y sin tarjeta" if lang == "es" else "Completely free, zero commitment, no credit card needed"),
         ]
-        pie_txt = "Escribe 'MAQUETA' por DM" if lang == "es" else "DM us 'MOCKUP'"
-        subpie_txt = "¡Diseñamos tu propuesta hoy mismo!" if lang == "es" else "We design your proposal today!"
+        pie_txt = "Escribe 'DIAGNÓSTICO' por DM" if lang == "es" else "DM us 'DIAGNOSIS'"
+        subpie_txt = "¡Te damos tu diagnóstico hoy mismo!" if lang == "es" else "We give you your diagnosis today!"
 
     # Insignia superior de etapa
     badge_w = 620
