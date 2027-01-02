@@ -1,0 +1,7 @@
+[   138s] textos leídos
+[   218s] imagen 0: 65s
+[   294s] imagen 1: 77s
+[   370s] imagen 2: 76s
+[   446s] imagen 3: 76s
+[   521s] imagen 4: 75s
+[   597s] imagen 5: 76s
