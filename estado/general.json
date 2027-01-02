@@ -785,20 +785,6 @@
  ],
  "historial": [
   {
-   "fecha": "2026-12-25 15:39",
-   "resumen": "Al 25 de diciembre sumamos 29 prospectos para JR Web Studio pero aún tenemos 0 respuestas de 16 contactados, mientras que MetaTrader en tu PC lleva 6 horas sin reportar latido. Ajusté el buscador de clientes para priorizar servicios de emergencia local con llamadas inmediatas y asigné a Gemini afinar los guiones de seguimiento.\n❓ Te pregunté: Socio (clientes para JR Web Studio): Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio mecánico) que pierden clientes por no tener botón de llamada directo en web\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Redactar variantes de seguimiento ultra-cortas que resalten llamadas perdidas por búsquedas en Google Maps\n📌 Para ti: Trading Master: Revisar la conexión de la computadora y que MetaTrader esté abierto y ejecutándose\n👉 Te toca a ti (2): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio",
-   "pensó": "Gemini/gemini-3.8-flash",
-   "consejo": [
-    "Gemini",
-    "Groq",
-    "OpenRouter",
-    "Cohere",
-    "Z.ai GLM",
-    "Cloudflare",
-    "OVHcloud"
-   ]
-  },
-  {
    "fecha": "2026-12-25 18:29",
    "resumen": "Al 25 de diciembre acumulamos 29 prospectos detectados para JR Web Studio, pero seguimos con 0 respuestas de 16 negocios contactados. Ajusté la redacción del mensaje de seguimiento directo y asigné a Gemini enfocar los videos publicitarios en fallos de webs locales para cerrar la primera venta.\n✅ Mejoré: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Simplificar la pregunta de cierre en las plantillas de seguimiento a los 3 días para exigir una respuesta rápida de sí/no.\n🆓 Le encargué a Gemini (gratis): Promotor (videos de JR Web Studio): Reestructurar los guiones visuales y llamadas a la acción para mostrar la pérdida de llamadas en negocios sin web adaptada a móviles.\n👉 Te toca a ti (2): Actualizar los mensajes de prospección ofreciendo una maqueta digital previa sin costo ni ; Priorizar sectores de servicios urgentes (plomería de emergencia, cerrajería 24h y auxilio",
    "pensó": "Gemini/gemini-3.6-flash",
@@ -1203,12 +1189,26 @@
     "Cloudflare",
     "OVHcloud"
    ]
+  },
+  {
+   "fecha": "2027-01-01 22:31",
+   "resumen": "Al 1 de enero de 2027 mantenemos 26 negocios contactados sin respuesta en JR Web Studio y Trading Master continúa en pausa normal por mercado cerrado. Ajusté el cotizador para reducir la fricción de entrada y optimicé el audio de Resumen por voz.\n📌 Para ti: Socio (clientes para JR Web Studio): Proponer a Jeff que realice una llamada rápida o visita en persona a los 3 mejores negocios locales de New Jersey detectados por Socio que siguen sin responder.\n⏸ No hice: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir en cotizador/cotizador.py una sección clara de demostración preliminar sin costo ni compromiso antes de cualquier pago. → mañana (ese bot ya cambió hoy; primero hay que medir); Resumen por voz (el General cuenta el día en 1 minuto de audio): Modificar la generación del guion en resumen_voz/resumen_voz.py para priorizar en los primeros 15 segundos los prospectos calificados de JR Web Studio. → mañana (ese bot ya cambió hoy; primero hay que medir)",
+   "pensó": "Gemini/gemini-flash-latest",
+   "consejo": [
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Cohere",
+    "Z.ai GLM",
+    "Cloudflare",
+    "OVHcloud"
+   ]
   }
  ],
  "creados": [],
  "ultimo": {
-  "t": 1798851004,
-  "reporte": "Al 1 de enero de 2027, acumulamos 26 negocios contactados sin respuesta en JR Web Studio. Hoy optimicé el guion de Resumen por voz para dar prioridad al avance de prospección y ordené a Gemini simplificar la respuesta del mensaje de seguimiento a los 3 días.\n✅ Mejoré: Reciclador (carruseles e historias de JR Web Studio): Orientar los textos de las historias hacia un llamado directo para obtener un diagnóstico visual gratuito del negocio en Google.\n🆓 Le encargué a Gemini (gratis): Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Rediseñar las plantillas de seguimiento automático en seguimiento/seguimiento.py para incluir una pregunta directa de confirmación (responder SÍ o NO) para ver la demo de la web.\n⏸ No hice: Resumen por voz (el General cuenta el día en 1 minuto de audio): Optimizar el guion diario en resumen_voz/resumen_voz.py para incluir explícitamente el conteo de prospectos de JR Web Studio y el estado de la meta semanal. → mañana (ese bot ya cambió hoy; primero hay que medir)"
+  "t": 1798860676,
+  "reporte": "Al 1 de enero de 2027 mantenemos 26 negocios contactados sin respuesta en JR Web Studio y Trading Master continúa en pausa normal por mercado cerrado. Ajusté el cotizador para reducir la fricción de entrada y optimicé el audio de Resumen por voz.\n📌 Para ti: Socio (clientes para JR Web Studio): Proponer a Jeff que realice una llamada rápida o visita en persona a los 3 mejores negocios locales de New Jersey detectados por Socio que siguen sin responder.\n⏸ No hice: Seguimiento y Cotizador (recordatorios a los 3 días y propuestas en PDF de JR Web Studio): Añadir en cotizador/cotizador.py una sección clara de demostración preliminar sin costo ni compromiso antes de cualquier pago. → mañana (ese bot ya cambió hoy; primero hay que medir); Resumen por voz (el General cuenta el día en 1 minuto de audio): Modificar la generación del guion en resumen_voz/resumen_voz.py para priorizar en los primeros 15 segundos los prospectos calificados de JR Web Studio. → mañana (ese bot ya cambió hoy; primero hay que medir)"
  },
  "ordenes_hechas": [
   "j1797708304784",
