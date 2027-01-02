@@ -1,0 +1,57 @@
+name: Tato el gallo (subir episodio)
+
+# Solo a mano, cuando Jeff aprueba un episodio. Sube a las cuentas de clips (TikTok e Instagram).
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "cuentas = solo ver a qué cuentas iría; borrador; si = programarlo"
+        default: "cuentas"
+        type: choice
+        options: [cuentas, borrador, si]
+      archivo:
+        description: "Nombre del video en la rama tato-videos"
+        default: ""
+      texto:
+        description: "Descripción del post"
+        default: ""
+      hora:
+        description: "Hora de New York (24 h)"
+        default: "19:00"
+permissions:
+  contents: write
+concurrency:
+  group: tato
+jobs:
+  pausa:
+    # Botón de pánico de la Torre: si estado/pausa.json dice pausa, este robot no trabaja.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      pausa: ${{ steps.p.outputs.pausa }}
+    steps:
+      - id: p
+        run: |
+          v=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/estado/pausa.json" 2>/dev/null | python3 -c "import json,sys; print('true' if json.load(sys.stdin).get('pausa') else 'false')" 2>/dev/null || echo false)
+          echo "pausa=$v" >> "$GITHUB_OUTPUT"
+
+  subir:
+    needs: pausa
+    if: needs.pausa.outputs.pausa != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: ${{ github.event.inputs.modo != 'cuentas' }}
+        with:
+          ref: tato-videos
+          path: videos
+      - run: python tato/subir.py
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          MODO: ${{ github.event.inputs.modo }}
+          ARCHIVO: ${{ github.event.inputs.archivo }}
+          TEXTO: ${{ github.event.inputs.texto }}
+          HORA: ${{ github.event.inputs.hora }}
