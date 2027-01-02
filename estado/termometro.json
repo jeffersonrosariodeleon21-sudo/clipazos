@@ -1,11 +1,11 @@
 {
  "actualizado": "2027-01-01",
- "encontrados": 63,
+ "encontrados": 70,
  "contactados": 26,
  "respondieron": 0,
  "compraron": 0,
  "descartados": 0,
- "pct_contacto": 41,
+ "pct_contacto": 37,
  "pct_respuesta": 0,
  "pct_compra": 0,
  "por_idioma": {
@@ -26,45 +26,45 @@
  "limite_diario": 6,
  "prioritarios": [
   {
-   "nombre": "Salon Shampoo",
+   "nombre": "Saddle Brook Medical Center",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-31",
+   "fecha": "2027-01-01",
    "idioma": ""
   },
   {
-   "nombre": "Mint Nails",
+   "nombre": "J&J Tires & Wheels",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-31",
+   "fecha": "2027-01-01",
    "idioma": ""
   },
   {
-   "nombre": "James Edward Salon & Bridal",
+   "nombre": "Happy Nails Saddle Brook",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-31",
+   "fecha": "2027-01-01",
    "idioma": ""
   },
   {
-   "nombre": "Dr. Mufflers Auto Repair",
+   "nombre": "Barbershop 22",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-31",
+   "fecha": "2027-01-01",
    "idioma": ""
   },
   {
-   "nombre": "Felicity Hair Salon",
+   "nombre": "USA Professional Services",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-31",
+   "fecha": "2027-01-01",
    "idioma": ""
   },
   {
-   "nombre": "Art Nails",
+   "nombre": "SAI Medical Center: Srinivasa Eswarapu MD",
    "prioridad": "media",
    "etapa": "por_contactar",
-   "fecha": "2026-12-31",
+   "fecha": "2027-01-01",
    "idioma": ""
   }
  ],
