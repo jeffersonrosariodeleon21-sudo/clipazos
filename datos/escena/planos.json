@@ -1,134 +1,86 @@
 {
 "imagenes": [
 {
-"n": 0,
-"imagen": "Medium shot of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, riding an old red small delivery motorcycle on a dark empty village street at night, a white plastic grocery bag hanging from the handlebar, looking straight at the camera with worried serious eyes, beak slightly open. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
+"n": 30,
+"imagen": "A spooky cartoon chicken, an old grey hen with a yellow beak, a small red comb, grey feathers on her whole face, tiny round glasses and a black lace shawl, standing inside a dark room behind an old broken wooden window at night, one burning white candle on the window sill in front of her, the candle flame reflects in her glasses, her body mostly in shadow, green peeling wooden wall around the window, fog, deep blue moonlight. Polished 3D animated comedy film style, crisp detail, vertical composition, centered. No text, no letters, no logos.",
 "semilla": 47
 },
 {
-"n": 1,
-"imagen": "Medium shot of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, riding an old red small delivery motorcycle on a dark empty village street at night, a white plastic grocery bag hanging from the handlebar, looking straight at the camera with worried serious eyes, beak slightly open. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
+"n": 31,
+"imagen": "A spooky cartoon chicken, an old grey hen with a yellow beak, a small red comb, grey feathers on her whole face, tiny round glasses and a black lace shawl, standing inside a dark room behind an old broken wooden window at night, one burning white candle on the window sill in front of her, the candle flame reflects in her glasses, her body mostly in shadow, green peeling wooden wall around the window, fog, deep blue moonlight. Polished 3D animated comedy film style, crisp detail, vertical composition, centered. No text, no letters, no logos.",
 "semilla": 11
 },
 {
-"n": 2,
-"imagen": "Medium shot of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, wearing a light blue checkered shirt and a brown apron, behind the wooden counter of a small turquoise wooden Dominican corner grocery store with shelves of goods, holding an old black telephone receiver next to his head, bill open talking. Bright Caribbean colors, warm daylight. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
+"n": 32,
+"imagen": "A spooky cartoon chicken, an old grey hen with a yellow beak, a small red comb, grey feathers on her whole face, tiny round glasses and a black lace shawl, standing inside a dark room behind an old broken wooden window at night, one burning white candle on the window sill in front of her, the candle flame reflects in her glasses, her body mostly in shadow, green peeling wooden wall around the window, fog, deep blue moonlight. Polished 3D animated comedy film style, crisp detail, vertical composition, centered. No text, no letters, no logos.",
+"semilla": 83
+},
+{
+"n": 33,
+"imagen": "Close-up of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, light blue checkered shirt and brown apron, in a completely dark room, his right hand holds one old black telephone handset against the right side of his head, his left hand is not visible, face lit from below by warm candle light, slow sinister smile, half closed eyes looking at the camera. Polished 3D animated comedy film style, crisp detail, vertical composition, centered. No text, no letters, no logos.",
 "semilla": 47
+},
+{
+"n": 34,
+"imagen": "Close-up of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, light blue checkered shirt and brown apron, in a completely dark room, his right hand holds one old black telephone handset against the right side of his head, his left hand is not visible, face lit from below by warm candle light, slow sinister smile, half closed eyes looking at the camera. Polished 3D animated comedy film style, crisp detail, vertical composition, centered. No text, no letters, no logos.",
+"semilla": 11
+},
+{
+"n": 35,
+"imagen": "Close-up of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, light blue checkered shirt and brown apron, in a completely dark room, his right hand holds one old black telephone handset against the right side of his head, his left hand is not visible, face lit from below by warm candle light, slow sinister smile, half closed eyes looking at the camera. Polished 3D animated comedy film style, crisp detail, vertical composition, centered. No text, no letters, no logos.",
+"semilla": 83
+}
+],
+"clips": [
+{
+"n": 1,
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/0ec6f2dc31adec9722523b83a20e241a6f6b7af9/plano_01.jpg",
+"mov": "The rooster man drives the motorcycle slowly at night, looking at the camera, his yellow beak opens and closes as he speaks in a low voice, the plastic bag swings, fog drifts by, clean background, 3D cartoon animation, smooth natural motion, static camera"
 },
 {
 "n": 3,
-"imagen": "Medium shot of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, wearing a light blue checkered shirt and a brown apron, behind the wooden counter of a small turquoise wooden Dominican corner grocery store with shelves of goods, holding an old black telephone receiver next to his head, bill open talking. Bright Caribbean colors, warm daylight. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/0ec6f2dc31adec9722523b83a20e241a6f6b7af9/plano_03.jpg",
+"mov": "The white duck grandpa speaks on the phone, his orange bill opens and closes, he nods, eyebrows moving, clean background, 3D cartoon animation, smooth natural motion, static camera"
 },
 {
 "n": 4,
-"imagen": "Medium shot of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, standing in front of the wooden counter of a small turquoise wooden Dominican corner grocery store with shelves of goods, holding a single white candle in his hand and looking at it with one raised eyebrow, confused, beak open. Bright Caribbean colors, warm daylight. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
-},
-{
-"n": 5,
-"imagen": "Medium shot of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, standing in front of the wooden counter of a small turquoise wooden Dominican corner grocery store with shelves of goods, holding a single white candle in his hand and looking at it with one raised eyebrow, confused, beak open. Bright Caribbean colors, warm daylight. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
-},
-{
-"n": 6,
-"imagen": "Close-up of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, wearing a light blue checkered shirt and a brown apron, leaning forward over the wooden counter of a small turquoise wooden Dominican corner grocery store with shelves of goods, very serious dark stare, bill slightly open, whispering a warning. Dim moody interior at dusk, one hanging warm light bulb, long shadows, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/0ec6f2dc31adec9722523b83a20e241a6f6b7af9/plano_04.jpg",
+"mov": "The rooster man looks at the candle in his hand, then looks up confused, his yellow beak opens and closes as he speaks, one eyebrow rises, clean background, 3D cartoon animation, smooth natural motion, static camera"
 },
 {
 "n": 7,
-"imagen": "Close-up of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, wearing a light blue checkered shirt and a brown apron, leaning forward over the wooden counter of a small turquoise wooden Dominican corner grocery store with shelves of goods, very serious dark stare, bill slightly open, whispering a warning. Dim moody interior at dusk, one hanging warm light bulb, long shadows, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/0ec6f2dc31adec9722523b83a20e241a6f6b7af9/plano_07.jpg",
+"mov": "The white duck grandpa leans closer slowly, staring, his orange bill opens and closes as he speaks slowly, the light bulb swings slightly, clean background, 3D cartoon animation, smooth natural motion, static camera"
 },
 {
 "n": 8,
-"imagen": "Close-up of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, inside a small turquoise wooden Dominican corner grocery store with shelves of goods, nervous eyes wide open, one raised eyebrow, beak slightly open, asking a question. Dim moody interior at dusk, one hanging warm light bulb, long shadows, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
-},
-{
-"n": 9,
-"imagen": "Close-up of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, inside a small turquoise wooden Dominican corner grocery store with shelves of goods, nervous eyes wide open, one raised eyebrow, beak slightly open, asking a question. Dim moody interior at dusk, one hanging warm light bulb, long shadows, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/0ec6f2dc31adec9722523b83a20e241a6f6b7af9/plano_08.jpg",
+"mov": "The rooster man speaks nervously, his yellow beak opens and closes, eyes look to the sides, he swallows, clean background, 3D cartoon animation, smooth natural motion, static camera"
 },
 {
 "n": 10,
-"imagen": "Medium shot of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, wearing a light blue checkered shirt and a brown apron, behind the wooden counter of a small turquoise wooden Dominican corner grocery store with shelves of goods, holding out a white plastic grocery bag towards the camera with a big fake friendly smile. Dim moody interior at dusk, one hanging warm light bulb, long shadows, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
-},
-{
-"n": 11,
-"imagen": "Medium shot of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, wearing a light blue checkered shirt and a brown apron, behind the wooden counter of a small turquoise wooden Dominican corner grocery store with shelves of goods, holding out a white plastic grocery bag towards the camera with a big fake friendly smile. Dim moody interior at dusk, one hanging warm light bulb, long shadows, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/0ec6f2dc31adec9722523b83a20e241a6f6b7af9/plano_10.jpg",
+"mov": "The white duck grandpa smiles, his orange bill opens and closes as he speaks, he pushes the white bag forward, clean background, 3D cartoon animation, smooth natural motion, static camera"
 },
 {
 "n": 12,
-"imagen": "Wide shot from behind of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, small in the frame, holding a white plastic grocery bag, standing in front of an abandoned old two-story wooden Caribbean house with peeling dark green paint, broken shutters and overgrown plants, full moon, one dark window upstairs. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
-},
-{
-"n": 13,
-"imagen": "Wide shot from behind of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, small in the frame, holding a white plastic grocery bag, standing in front of an abandoned old two-story wooden Caribbean house with peeling dark green paint, broken shutters and overgrown plants, full moon, one dark window upstairs. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
-},
-{
-"n": 14,
-"imagen": "Medium close-up of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, standing in front of the old wooden door of an abandoned old two-story wooden Caribbean house with peeling dark green paint, broken shutters and overgrown plants, hugging a white plastic grocery bag, body facing the camera, eyes looking sideways, sweating, beak slightly open. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/0ec6f2dc31adec9722523b83a20e241a6f6b7af9/plano_12.jpg",
+"mov": "The rooster man seen from behind walks slowly towards the old house, holding the bag, fog drifts, a shutter moves in the wind, clean background, 3D cartoon animation, smooth natural motion, static camera"
 },
 {
 "n": 15,
-"imagen": "Medium close-up of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, standing in front of the old wooden door of an abandoned old two-story wooden Caribbean house with peeling dark green paint, broken shutters and overgrown plants, hugging a white plastic grocery bag, body facing the camera, eyes looking sideways, sweating, beak slightly open. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
-},
-{
-"n": 16,
-"imagen": "A dark broken window of an abandoned old two-story wooden Caribbean house with peeling dark green paint, broken shutters and overgrown plants seen from outside at night, one single white candle burning on the window sill, behind it the dark silhouette of an anthropomorphic old hen grandmother with a lace shawl and round glasses reflecting the flame, face in shadow. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
-},
-{
-"n": 17,
-"imagen": "A dark broken window of an abandoned old two-story wooden Caribbean house with peeling dark green paint, broken shutters and overgrown plants seen from outside at night, one single white candle burning on the window sill, behind it the dark silhouette of an anthropomorphic old hen grandmother with a lace shawl and round glasses reflecting the flame, face in shadow. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/0ec6f2dc31adec9722523b83a20e241a6f6b7af9/plano_15.jpg",
+"mov": "The rooster man hugs the bag, trembling, eyes look slowly to the side, his yellow beak opens and closes as he speaks, clean background, 3D cartoon animation, smooth natural motion, static camera"
 },
 {
 "n": 18,
-"imagen": "Close-up of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, in front of an abandoned old two-story wooden Caribbean house with peeling dark green paint, broken shutters and overgrown plants, terrified, huge eyes, feathers standing on end, beak wide open. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
-},
-{
-"n": 19,
-"imagen": "Close-up of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, in front of an abandoned old two-story wooden Caribbean house with peeling dark green paint, broken shutters and overgrown plants, terrified, huge eyes, feathers standing on end, beak wide open. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
-},
-{
-"n": 20,
-"imagen": "Old black and white photograph from the past, studio portrait of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, standing stiff and serious next to a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, wearing a light blue checkered shirt and a brown apron, both looking at the camera, faded sepia, scratches and dust, plain backdrop. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
-},
-{
-"n": 21,
-"imagen": "Old black and white photograph from the past, studio portrait of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, standing stiff and serious next to a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, wearing a light blue checkered shirt and a brown apron, both looking at the camera, faded sepia, scratches and dust, plain backdrop. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/0ec6f2dc31adec9722523b83a20e241a6f6b7af9/plano_18.jpg",
+"mov": "The rooster man trembles with fear, his yellow beak opens and closes as he speaks, he steps back, hands shaking, clean background, 3D cartoon animation, smooth natural motion, static camera"
 },
 {
 "n": 22,
-"imagen": "Medium close-up of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, in front of an abandoned old two-story wooden Caribbean house with peeling dark green paint, broken shutters and overgrown plants, holding a small old sepia photograph card in both hands and looking at it in shock, eyes popping out, beak open. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
-},
-{
-"n": 23,
-"imagen": "Medium close-up of a human-sized chubby anthropomorphic rooster man with glossy reddish-brown and dark green feathers, big floppy red comb, red wattles, thick expressive black eyebrows, big white eyes, short yellow beak, a round belly, feathered arms ending in hands, wearing an open white short-sleeve shirt printed with green palm leaves, a thick gold chain, long denim shorts and blue rubber flip-flops on yellow bird feet, in front of an abandoned old two-story wooden Caribbean house with peeling dark green paint, broken shutters and overgrown plants, holding a small old sepia photograph card in both hands and looking at it in shock, eyes popping out, beak open. Spooky moonlit night, deep blue shadows, light fog, warm yellow practical light on the face, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
-},
-{
-"n": 24,
-"imagen": "Close-up of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, wearing a light blue checkered shirt and a brown apron, alone in the dark holding an old black telephone receiver next to his head, face lit from below by a candle, slow sinister smile, half closed eyes. Dark black background, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 47
-},
-{
-"n": 25,
-"imagen": "Close-up of a human-sized heavy anthropomorphic old duck man with white feathers, a broad orange bill, thick grey moustache, bushy grey eyebrows, wearing a light blue checkered shirt and a brown apron, alone in the dark holding an old black telephone receiver next to his head, face lit from below by a candle, slow sinister smile, half closed eyes. Dark black background, cinematic mystery mood. Polished 3D animated comedy film style, big expressive faces, crisp detail, vertical composition, the characters in the center of the frame. Plain painted walls with no signs. No text, no letters, no logos.",
-"semilla": 11
+"de": "https://raw.githubusercontent.com/jeffersonrosariodeleon21-sudo/clipazos/0ec6f2dc31adec9722523b83a20e241a6f6b7af9/plano_22.jpg",
+"mov": "The rooster man looks at the small photo in his hands, then looks up shocked, his yellow beak opens and closes as he speaks, hands shaking, clean background, 3D cartoon animation, smooth natural motion, static camera"
 }
 ]
 }
