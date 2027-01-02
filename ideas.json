@@ -1,0 +1,257 @@
+{
+ "ideas": [
+  {
+   "titulo": "Auditor Web",
+   "que": "Escanea gratis sitios web de negocios locales en New Jersey o revisa si carecen de optimización móvil y certificado SSL. Con esos datos genera un reporte visual en PDF titulado 'Diagnóstico de Salud Web' listo para entregar.",
+   "gana": "Jeff obtiene un gancho irresistible de costo cero para enviar a prospectos por WhatsApp y cerrar la primera venta de JR Web Studio.",
+   "cuesta": "Gratis (ejecución con Puppeteer y Lighthouse CLI en GitHub Actions).",
+   "fuente": "GitHub: small-business-ai-skills (Free AI skills: Website Health Check)",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear un workflow en GitHub Actions que reciba la URL o nombre del negocio capturado por Socio.",
+    "Ejecutar Lighthouse para analizar velocidad móvil, presencia de SSL y etiquetas SEO básicas.",
+    "Convertir los resultados en una ficha PDF amigable redactada en español sencillo.",
+    "Avisar a Jeff al teléfono y dejar la ficha lista en la Torre, para que él la envíe."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122422020",
+   "fecha": "2026-12-24",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Filtro de Anunciantes Activos",
+   "que": "Identifica negocios hispanos en New Jersey que están pagando anuncios en Facebook o Instagram pero no tienen sitio web propio o su enlace está roto. Prioriza estos contactos en el reporte diario de prospectos.",
+   "gana": "Jeff contacta a dueños de negocio que ya invierten dinero en marketing y entienden el valor de vender por internet.",
+   "cuesta": "Gratis (consulta pública a la Meta Ads Library desde GitHub Actions).",
+   "fuente": "Meta de la semana: Conseguir la primera venta de JR Web Studio",
+   "bot": "Socio",
+   "tipo": "mejora",
+   "pasos": [
+    "Consultar la biblioteca pública de anuncios de Meta filtrando por la ubicación New Jersey.",
+    "Verificar si la página de Facebook del anunciante incluye una URL web válida.",
+    "Etiquetar a los prospectos sin web con la marca 'Invirtiendo en Ads' en la base de datos de Socio.",
+    "Adaptar el guion de contacto especificando que están desperdiciando el tráfico de sus anuncios."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122422021",
+   "fecha": "2026-12-24",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Espía Local",
+   "que": "Compara un negocio sin página web con los de su mismo tipo y zona que sí tienen. Genera una imagen sencilla con esa comparación, solo con datos reales.",
+   "gana": "Un argumento visual y verdadero para mostrarle al cliente.",
+   "cuesta": "Gratis (datos abiertos de OpenStreetMap).",
+   "fuente": "Show HN: A 1999 small-business website for a New Jersey collections crew",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Tomar el tipo de negocio y la ciudad del prospecto que encontró Socio.",
+    "Buscar en datos abiertos cuántos negocios parecidos de la zona tienen página web.",
+    "Generar una imagen clara con esa cuenta, sin calcular clientes ni ventas perdidas.",
+    "Avisar a Jeff al teléfono y dejarla lista en la Torre."
+   ],
+   "dificultad": 2,
+   "nota": 7,
+   "id": "i26122422022",
+   "fecha": "2026-12-24",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Resucitador Web",
+   "que": "Revisa negocios en OpenStreetMap que tienen un enlace web registrado para detectar cuáles dan error 404, están caídos o tienen el dominio vencido. Prepara una ficha con el nombre del negocio, su enlace roto y un borrador amable para que Jeff les avise que su web no abre.",
+   "gana": "Jeff contacta a clientes que ya invirtieron en una web en el pasado y tienen la urgencia real de arreglarla hoy.",
+   "cuesta": "gratis (corre en GitHub Actions con consultas HTTP y Overpass API)",
+   "fuente": "Herramienta open source small-business-ai-skills (Website Health Check) y titular de Lumin Studio sobre webs caídas.",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear un script en GitHub Actions que consulte en Overpass API comercios con la etiqueta 'website'.",
+    "Hacer una verificación rápida mediante peticiones HTTP para detectar códigos de error 404, 500 o dominios no resueltos.",
+    "Generar un reporte en texto con el enlace roto y un mensaje sugerido en español e inglés.",
+    "Enviar el aviso a Jeff por ntfy y registrar el negocio en la Torre."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122517510",
+   "fecha": "2026-12-25",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Garantía de Lanzamiento en 48 Horas",
+   "que": "Jeff agrega una insignia en su sitio web y en sus propuestas ofreciendo entregar el Plan Básico ($249) en menos de 48 horas tras recibir la información del cliente. Si no cumple el plazo, Jeff le bonifica dos meses de mantenimiento gratis ($50 de ahorro).",
+   "gana": "Elimina el miedo del cliente a que el trabajo quede abandonado o tarde semanas, acelerando la decisión de compra.",
+   "cuesta": "gratis (requiere 20 minutos de Jeff para agregar el texto en su página web)",
+   "fuente": "Meta semanal de conseguir la primera venta y noticia de Lumin Studio sobre la importancia de generar confianza rápida.",
+   "bot": "",
+   "tipo": "negocio",
+   "pasos": [
+    "Redactar una frase directa en 'Tu sitio listo en 48 horas o tus primeros dos meses de mantenimiento son gratis'.",
+    "Tener preparadas las plantillas aprobadas para vaciar el contenido de inmediato en cuanto llegue el pago.",
+    "Mencionar esta garantía exprés al final de las conversaciones con prospectos tibios de esta semana.",
+    "Publicar la actualización en Cloudflare Pages."
+   ],
+   "dificultad": 1,
+   "nota": 8,
+   "id": "i26122517511",
+   "fecha": "2026-12-25",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Radar de Aperturas",
+   "que": "Monitorea semanalmente en OpenStreetMap los locales y oficios registrados durante los últimos 14 días que aún no tienen página web. Filtra únicamente los que publicaron teléfono o correo público y le envía el listado ordenado a Jeff.",
+   "gana": "Jeff aborda a dueños de negocios en pleno lanzamiento, momento en que están decidiendo activamente su presencia digital.",
+   "cuesta": "gratis (GitHub Actions y consulta filtrada por fecha de creación en Overpass API)",
+   "fuente": "Noticia de Mastercard sobre nuevos emprendimientos abriendo operaciones y buscando herramientas comerciales.",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Configurar una consulta en Overpass API que extraiga negocios creados en las últimas dos semanas sin etiqueta 'website'.",
+    "Descartar entradas sin número telefónico para asegurar un canal de contacto accesible para Jeff.",
+    "Clasificar los prospectos por categoría comercial (talleres, restaurantes, construcción).",
+    "Mandar el resumen semanal a la Torre y una notificación a ntfy."
+   ],
+   "dificultad": 1,
+   "nota": 7,
+   "id": "i26122517512",
+   "fecha": "2026-12-25",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Maquetador Express",
+   "que": "Toma los prospectos sin web encontrados por Socio y genera automáticamente una página web de muestra de una sola sección con el nombre, teléfono y servicios del negocio sobre una plantilla limpia. Sube la demostración a Cloudflare Pages y envía el enlace a Jeff por ntfy para que pueda mostrársela al dueño antes de venderle.",
+   "gana": "Jeff puede escribirle al cliente con un enlace real ya funcionando de su negocio, lo que elimina la desconfianza y acelera el cierre de la primera venta.",
+   "cuesta": "Gratis; corre en GitHub Actions y aloja las páginas de muestra en Cloudflare Pages sin costo.",
+   "fuente": "GitHub: mubarmeg (websites, stores and automation for small businesses)",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear una plantilla HTML móvil básica en el repositorio con espacios para nombre, rubro, teléfono y 3 servicios.",
+    "Programar un script en Python que lea el último prospecto de Socio y reemplace los datos en la plantilla.",
+    "Configurar una GitHub Action que publique la maqueta en Cloudflare Pages y mande el enlace por ntfy a Jeff."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122616540",
+   "fecha": "2026-12-26",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Cazador de Registros",
+   "que": "Descarga semanalmente el archivo público de nuevas empresas y contratistas inscritos en el portal de datos abiertos del estado (data.nj.gov). Filtra los registros recientes de servicios para el hogar y talleres, verifica que no tengan dominio registrado y los entrega en una lista limpia a Jeff.",
+   "gana": "Jeff obtiene contactos de dueños que acaban de legalizar su empresa esta misma semana y necesitan una presencia web básica de inmediato para empezar a operar.",
+   "cuesta": "Gratis; los conjuntos de datos del portal oficial de New Jersey son de acceso público sin registro de pago.",
+   "fuente": "Noticias: 2027 Small Business AI Outlook Report y portales abiertos de New Jersey",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Identificar el endpoint CSV público de nuevas incorporaciones comerciales en data.nj.gov.",
+    "Crear un script en Python que descargue los registros de los últimos 7 días y filtre por actividades de servicios.",
+    "Configurar una acción semanal que envíe los 5 mejores prospectos a la Torre y a Jeff por ntfy."
+   ],
+   "dificultad": 2,
+   "nota": 7,
+   "id": "i26122616541",
+   "fecha": "2026-12-26",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "Bono de Cliente Fundador",
+   "que": "Jeff agrega una franja destacada en anunciando que los próximos 3 clientes obtienen el primer mes de mantenimiento incluido sin costo ($0 en vez de $25 o $39). Jeff menciona este beneficio en los mensajes de contacto de esta semana como oferta por tiempo limitado.",
+   "gana": "Crea una razón real de urgencia para que el primer interesado tome la decisión hoy sin que Jeff tenga que rebajar el precio principal de $249.",
+   "cuesta": "Gratis; requiere únicamente editar unas líneas de texto en la web de Cloudflare Pages y aplicarlo en los mensajes.",
+   "fuente": "Meta semanal: Conseguir la primera venta de JR Web Studio",
+   "bot": "",
+   "tipo": "negocio",
+   "pasos": [
+    "Abrir el repositorio de jr-web-studio.pages.dev y colocar un banner superior con el texto del bono de lanzamiento.",
+    "Anotar la condición en las notas de propuesta para recordarla al hablar con prospectos.",
+    "Enviar los mensajes de seguimiento de esta semana mencionando que solo quedan cupos para el mantenimiento bonificado."
+   ],
+   "dificultad": 1,
+   "nota": 7,
+   "id": "i26122616542",
+   "fecha": "2026-12-26",
+   "estado": "nueva",
+   "de": "Gemini"
+  },
+  {
+   "titulo": "ProspectoLocal; Bot",
+   "que": "Escanea cada día los datos abiertos de OpenStreetMap de New Jersey en busca de nuevos comercios sin sitio web y genera un mensaje de ntfy con enlace WhatsApp pre‑llenado para cada prospecto.",
+   "gana": "Obtiene una lista fresca de leads locales listos para contactar.",
+   "cuesta": "gratis (GitHub Actions + OSM API pública)",
+   "fuente": "Noticias de New Jersey sobre pequeñas empresas y datos abiertos de OpenStreetMap",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear un workflow de GitHub Actions que consulte la API Overpass de OSM filtrando \"amenity=shop\" creados en los últimos 7 días.",
+    "Para cada negocio, verificar con una petición HTTP si el campo website responde (código 200).",
+    "Construir un mensaje de ntfy con nombre, dirección y enlace",
+    "Publicar el mensaje en el canal ntfy de Jeff y en la Torre.",
+    "Agregar el registro a una hoja CSV en el repo para historial."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122717260",
+   "fecha": "2026-12-27",
+   "estado": "nueva",
+   "de": "Groq"
+  },
+  {
+   "titulo": "WebAuditSemanal; Negocio",
+   "que": "Ofrece a prospectos una auditoría web semanal usando Guardián de webs; el bot genera un PDF con métricas y recomendaciones y Jeff lo envía como propuesta de venta.",
+   "gana": "Crea una puerta de entrada de valor que puede convertirse en contrato de desarrollo.",
+   "cuesta": "requiere que Jeff revise y envíe el PDF, pero la generación es automática",
+   "fuente": "Idea de ofrecer auditorías gratuitas como gancho de venta",
+   "bot": "",
+   "tipo": "negocio",
+   "pasos": [
+    "Configurar Guardián de webs para que, al detectar una nueva URL, ejecute un script de auditoría (PageSpeed Insights gratuito).",
+    "Recopilar resultados (tiempo carga, SEO, móvil) y formatearlos en un documento Markdown.",
+    "Convertir el Markdown a PDF usando pandoc en el workflow.",
+    "Adjuntar el PDF a una notificación ntfy dirigida al prospecto con un mensaje de Jeff.",
+    "Registrar el envío en una hoja de cálculo para seguimiento."
+   ],
+   "dificultad": 2,
+   "nota": 8,
+   "id": "i26122717261",
+   "fecha": "2026-12-27",
+   "estado": "nueva",
+   "de": "Groq"
+  },
+  {
+   "titulo": "OfertaFlash; Bot",
+   "que": "Genera cada lunes un código de descuento del 10 % válido 48 h, actualiza automáticamente el banner de la web de JR Web Studio vía GitHub Pages y envía un recordatorio ntfy a Jeff para compartirlo en Stories.",
+   "gana": "Aumenta la urgencia y potencial de conversión de los visitantes.",
+   "cuesta": "gratis (GitHub Actions + edición de HTML)",
+   "fuente": "Estrategia de descuentos rápidos usada por competidores y la facilidad de despliegue en GitHub Pages",
+   "bot": "",
+   "tipo": "bot",
+   "pasos": [
+    "Crear un script que genere un código aleatorio y lo guarde en un archivo JSON del repo.",
+    "Modificar el HTML del sitio para leer ese JSON y mostrar el banner con el código y la cuenta regresiva.",
+    "Programar un workflow que ejecute el script cada lunes a las 09:00 h.",
+    "Enviar una notificación ntfy con el código y la URL del banner a Jeff.",
+    "Eliminar el código automáticamente después de 48 h con otro workflow."
+   ],
+   "dificultad": 1,
+   "nota": 6,
+   "id": "i26122717262",
+   "fecha": "2026-12-27",
+   "estado": "nueva",
+   "de": "Groq"
+  }
+ ],
+ "dia": "2027-01-01"
+}

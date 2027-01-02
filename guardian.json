@@ -1,0 +1,52 @@
+{
+ "webs": {
+  "jr": {
+   "meses": {
+    "2026-12": {
+     "revisiones": 25,
+     "bien": 25,
+     "ms": 223,
+     "caidas": 0
+    },
+    "2027-01": {
+     "revisiones": 4,
+     "bien": 4,
+     "ms": 154,
+     "caidas": 0
+    }
+   },
+   "ultima": {
+    "t": 1798872899,
+    "ok": true,
+    "ms": 105,
+    "problema": "",
+    "candado_dias": 81
+   }
+  },
+  "deleon": {
+   "meses": {
+    "2026-12": {
+     "revisiones": 25,
+     "bien": 25,
+     "ms": 181,
+     "caidas": 0
+    },
+    "2027-01": {
+     "revisiones": 4,
+     "bien": 4,
+     "ms": 133,
+     "caidas": 0
+    }
+   },
+   "ultima": {
+    "t": 1798872899,
+    "ok": true,
+    "ms": 96,
+    "problema": "",
+    "candado_dias": 69
+   }
+  }
+ },
+ "actualizado": 1798872899,
+ "reporte_avisado": "2027-01"
+}

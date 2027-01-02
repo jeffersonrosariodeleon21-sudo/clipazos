@@ -1,0 +1,76 @@
+{
+ "actualizado": "2027-01-02",
+ "encontrados": 70,
+ "contactados": 26,
+ "respondieron": 0,
+ "compraron": 0,
+ "descartados": 0,
+ "pct_contacto": 37,
+ "pct_respuesta": 0,
+ "pct_compra": 0,
+ "por_idioma": {
+  "en": {
+   "contactados": 26,
+   "respondieron": 0,
+   "compraron": 0,
+   "pct_respuesta": 0
+  },
+  "es": {
+   "contactados": 0,
+   "respondieron": 0,
+   "compraron": 0,
+   "pct_respuesta": 0
+  }
+ },
+ "mejor_mensaje": "pocos datos todavía (hacen falta al menos 5 contactos por idioma)",
+ "limite_diario": 6,
+ "prioritarios": [
+  {
+   "nombre": "Saddle Brook Medical Center",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2027-01-01",
+   "idioma": ""
+  },
+  {
+   "nombre": "J&J Tires & Wheels",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2027-01-01",
+   "idioma": ""
+  },
+  {
+   "nombre": "Happy Nails Saddle Brook",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2027-01-01",
+   "idioma": ""
+  },
+  {
+   "nombre": "Barbershop 22",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2027-01-01",
+   "idioma": ""
+  },
+  {
+   "nombre": "USA Professional Services",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2027-01-01",
+   "idioma": ""
+  },
+  {
+   "nombre": "SAI Medical Center: Srinivasa Eswarapu MD",
+   "prioridad": "media",
+   "etapa": "por_contactar",
+   "fecha": "2027-01-01",
+   "idioma": ""
+  }
+ ],
+ "conversion_inmediata": [],
+ "clasificacion": {
+  "alta_prioridad": 0,
+  "media_prioridad": 26
+ }
+}

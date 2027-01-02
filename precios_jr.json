@@ -1,0 +1,99 @@
+{
+ "_instrucciones": "Jeff: 'precio' es la instalación y creación de la web (un solo pago) y 'mes' es la mensualidad con dominio, hosting y cambios (en dólares, sin $ ni comillas). 'cambios_mes' son los cambios gratis cada mes; 'cambios_sin_mes' son los del primer mes si el cliente no quiere mensualidad. Precios de lanzamiento para los primeros 5 clientes.",
+ "moneda": "USD",
+ "validez_dias": 15,
+ "contacto": {
+  "nombre": "Jefferson",
+  "telefono": "PON TU TELÉFONO (o déjalo vacío)",
+  "email": "webstudiojr4@gmail.com",
+  "instagram": "@jr_webstudio",
+    "web": "jr-web-studio.pages.dev"
+ },
+ "paquetes": [
+  {
+   "id": "basico",
+   "nombre": {
+    "es": "Básico",
+    "en": "Basic"
+   },
+   "precio": 249,
+   "dias": 5,
+   "incluye": {
+    "es": [
+     "Página web de 1 sección (todo en una página)",
+     "Se ve bien en celular",
+     "Botón de llamar y de WhatsApp",
+     "Mapa de Google con tu dirección"
+    ],
+    "en": [
+     "One-page website",
+     "Mobile friendly",
+     "Call and WhatsApp buttons",
+     "Google Map with your address"
+    ]
+   },
+   "mes": 25,
+   "cambios_mes": 2,
+   "cambios_sin_mes": 2
+  },
+  {
+   "id": "negocio",
+   "nombre": {
+    "es": "Negocio",
+    "en": "Business"
+   },
+   "precio": 349,
+   "dias": 10,
+   "incluye": {
+    "es": [
+     "Hasta 5 páginas (inicio, servicios, fotos, opiniones, contacto)",
+     "Formulario de contacto",
+     "Preparada para salir en Google",
+     "Todo lo del paquete Básico"
+    ],
+    "en": [
+     "Up to 5 pages (home, services, gallery, reviews, contact)",
+     "Contact form",
+     "Set up to show on Google",
+     "Everything in Basic"
+    ]
+   },
+   "mes": 39,
+   "cambios_mes": 2,
+   "cambios_sin_mes": 3
+  },
+  {
+   "id": "pro",
+   "nombre": {
+    "es": "Pro",
+    "en": "Pro"
+   },
+   "precio": 499,
+   "dias": 15,
+   "incluye": {
+    "es": [
+     "Todo lo del paquete Negocio",
+     "Citas o pedidos en línea",
+     "Español e inglés"
+    ],
+    "en": [
+     "Everything in Business",
+     "Online booking or orders",
+     "Spanish and English"
+    ]
+   },
+   "mes": 55,
+   "cambios_mes": 3,
+   "cambios_sin_mes": 4
+  }
+ ],
+ "mensual": {
+  "nombre": {
+   "es": "",
+   "en": ""
+  },
+  "precio": 0
+ },
+ "cliente_oferta": 5,
+ "cambio_extra": 20
+}

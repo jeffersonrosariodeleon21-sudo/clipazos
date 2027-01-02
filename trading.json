@@ -1,0 +1,217 @@
+{
+ "temas": [
+  "Qué es el Stop Loss",
+  "Mito de ganar siempre en trading",
+  "Mito de bots milagrosos trading"
+ ],
+ "ultimo_dia": "2027-01-01",
+ "lentes": {
+  "fecha": "2027-01-01 21:05",
+  "videos": 14,
+  "por_tipo": {
+   "noticia": {
+    "videos": 3,
+    "vistas": 2
+   },
+   "serie": {
+    "videos": 7,
+    "vistas": 0
+   },
+   "mito": {
+    "videos": 2,
+    "vistas": 0
+   },
+   "resumen": {
+    "videos": 2,
+    "vistas": 33
+   }
+  },
+  "por_hora": {
+   "16": 0,
+   "15": 0,
+   "13": 103,
+   "20": 33
+  },
+  "mejor": {
+   "tipo": "serie",
+   "vistas": 242,
+   "inter": 9,
+   "fecha": "2026-12-20"
+  },
+  "por_gancho": {
+   "pregunta": {
+    "videos": 5,
+    "vistas": 0
+   },
+   "dato": {
+    "videos": 3,
+    "vistas": 2
+   },
+   "promesa": {
+    "videos": 3,
+    "vistas": 0
+   },
+   "error": {
+    "videos": 3,
+    "vistas": 0
+   }
+  }
+ },
+ "posts": [
+  {
+   "id": "6b242fc2311b9dd075de6176",
+   "tipo": "noticia",
+   "fecha": "2026-12-17",
+   "titulo": "OpenAI abre la puerta a minoristas para su IPO",
+   "gancho": "pregunta",
+   "hora": 14
+  },
+  {
+   "id": "6b25d6480f5247b3d5a21934",
+   "tipo": "resumen",
+   "fecha": "2026-12-18",
+   "titulo": "Cierre Semanal: El rally imparable del mercado",
+   "gancho": "error",
+   "hora": 20
+  },
+  {
+   "id": "6b26c656ba690c34a1ecfa50",
+   "tipo": "serie",
+   "fecha": "2026-12-19",
+   "titulo": "Día 1: ¿Trading o Invertir? La diferencia explicada",
+   "gancho": "promesa",
+   "hora": 13
+  },
+  {
+   "id": "6b2817facdca2b4c2aa0ebf1",
+   "tipo": "serie",
+   "fecha": "2026-12-20",
+   "titulo": "¿Qué es un mercado financiero? (Día 2 de 30)",
+   "gancho": "dato",
+   "hora": 13
+  },
+  {
+   "id": "6b29aa1aea0c81de375daaf7",
+   "tipo": "serie",
+   "fecha": "2026-12-21",
+   "titulo": "Día 3: ¿Por qué se mueven los precios en trading?",
+   "gancho": "pregunta",
+   "hora": 17
+  },
+  {
+   "id": "6b2ad80312a5a7357cf6b405",
+   "tipo": "mito",
+   "fecha": "2026-12-22",
+   "titulo": "Mito del trading: ¿Debes acertar siempre?",
+   "gancho": "error",
+   "hora": 18
+  },
+  {
+   "id": "6b2c262cee91708c6ecaaa22",
+   "tipo": "serie",
+   "fecha": "2026-12-23",
+   "titulo": "Aprende Trading Día 4: Las Velas Japonesas",
+   "gancho": "promesa",
+   "hora": 15
+  },
+  {
+   "id": "6b2d779bbc1a406ff0bd28eb",
+   "tipo": "noticia",
+   "fecha": "2026-12-24",
+   "titulo": "Wall Street sube por tregua entre EE. UU. y China",
+   "gancho": "dato",
+   "hora": 15
+  },
+  {
+   "id": "6b2f19bf3b7750b7eac9bec2",
+   "tipo": "resumen",
+   "fecha": "2026-12-25",
+   "titulo": "Así cerró la semana el mercado de valores",
+   "gancho": "pregunta",
+   "hora": 20
+  },
+  {
+   "id": "6b3007453b7750b7ea1b3814",
+   "tipo": "serie",
+   "fecha": "2026-12-26",
+   "titulo": "Temporalidades en trading: 1m, 1h y 1d",
+   "gancho": "error",
+   "hora": 13
+  },
+  {
+   "id": "6b315bdb7b4f623d928e5289",
+   "tipo": "serie",
+   "fecha": "2026-12-27",
+   "titulo": "Tendencias en Trading: Alcista, Bajista y Lateral",
+   "gancho": "promesa",
+   "hora": 13
+  },
+  {
+   "id": "6b34202083506ddadded476b",
+   "tipo": "mito",
+   "fecha": "2026-12-29",
+   "titulo": "El mito de los bots milagrosos en trading",
+   "gancho": "dato",
+   "hora": 16
+  },
+  {
+   "id": "6b356ad8897ea29066b3b484",
+   "tipo": "serie",
+   "fecha": "2026-12-30",
+   "titulo": "Soporte y Resistencia: Día 7 de Trading Desde Cero",
+   "gancho": "pregunta",
+   "hora": 15
+  },
+  {
+   "id": "6b36bf8e1ce30ac4b7adb5fc",
+   "tipo": "noticia",
+   "fecha": "2026-12-31",
+   "titulo": "El cobre se dispara tras arancel de 15%",
+   "gancho": "pregunta",
+   "hora": 16
+  },
+  {
+   "id": "6b385d3957624d7ef71460d8",
+   "tipo": "resumen",
+   "fecha": "2027-01-01",
+   "titulo": "Así cerró la semana el mercado tras nuevas tensiones",
+   "gancho": "error",
+   "hora": 21
+  }
+ ],
+ "ultimo_video": {
+  "url": "https://github.com/jeffersonrosariodeleon21-sudo/clipazos/releases/download/trading-resumen-20270101-2105/trading-resumen-20270101.mp4",
+  "titulo": "Así cerró la semana el mercado tras nuevas tensiones",
+  "tipo": "resumen",
+  "fecha": "2027-01-01",
+  "sale": "2027-01-01T21:28:12.915715-05:00",
+  "borrador": false
+ },
+ "serie_dia": 8,
+ "estilos_recientes": [
+  {
+   "pal": 0,
+   "graf": "linea",
+   "ang": 8,
+   "trans": "slide"
+  },
+  {
+   "pal": 1,
+   "graf": "velas",
+   "ang": 0,
+   "trans": "blur"
+  },
+  {
+   "pal": 2,
+   "graf": "area",
+   "ang": -8,
+   "trans": "fade"
+  },
+  {
+   "pal": 4,
+   "graf": "velas",
+   "ang": 15,
+   "trans": "blur"
+  }
+ ]
+}

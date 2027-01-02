@@ -1,0 +1,411 @@
+{
+ "vistos": {
+  "n13626394090": {
+   "nombre": "Tremols Professional Nail System",
+   "estado": "propuesto",
+   "fecha": "2026-12-18"
+  },
+  "n4552269187": {
+   "nombre": "Graceful Nail Spa 2",
+   "estado": "propuesto",
+   "fecha": "2026-12-18"
+  },
+  "n4773847415": {
+   "nombre": "Heaven Spa",
+   "estado": "propuesto",
+   "fecha": "2026-12-18"
+  },
+  "n13432928156": {
+   "nombre": "Franklin Towing",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n1749228798": {
+   "nombre": "Twin Towers Service Station",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n4305878191": {
+   "nombre": "Great Smiles of Elizabeth",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n5850086486": {
+   "nombre": "The Luchy's Style Beauty Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n5884713471": {
+   "nombre": "Dzemaludin Harba Family Dentistry",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n6192834712": {
+   "nombre": "Ecco Nails & Spa",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n6192834716": {
+   "nombre": "Family Hair Care",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n6778428357": {
+   "nombre": "Allendale Barber Shop",
+   "estado": "propuesto",
+   "fecha": "2026-12-21"
+  },
+  "n13307317237": {
+   "nombre": "NJC Global Service",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-22"
+  },
+  "n13918599231": {
+   "nombre": "Elite Smile",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-22"
+  },
+  "n14062296834": {
+   "nombre": "Kathleen Sauchelli, DMD",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-22"
+  },
+  "n14086301762": {
+   "nombre": "Onpoint Mobile Tech LLC",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-23"
+  },
+  "n14086301770": {
+   "nombre": "Gen To Rev Barbershop & Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14089002352": {
+   "nombre": "Thread & Lash Lounge",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14089093892": {
+   "nombre": "Hanna Nails",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "n14098050084": {
+   "nombre": "ERIC",
+   "estado": "propuesto",
+   "fecha": "2026-12-22"
+  },
+  "w400833688": {
+   "nombre": "Gargi's Beauty Clinic",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-23"
+  },
+  "n5838904576": {
+   "nombre": "Figueredo Auto Repair",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n6192834715": {
+   "nombre": "Emmy's Beauty Supplies",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-23"
+  },
+  "n6192834723": {
+   "nombre": "Tip Toe Nail & Spa",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n6192834738": {
+   "nombre": "Nail Symphony",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n7055567838": {
+   "nombre": "German Auto Tech",
+   "estado": "propuesto",
+   "fecha": "2026-12-23"
+  },
+  "n7100938565": {
+   "nombre": "Northeast Collision Inc.",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-24"
+  },
+  "n7703979021": {
+   "nombre": "Empire Repair Inc",
+   "estado": "propuesto",
+   "fecha": "2026-12-24"
+  },
+  "n8260705160": {
+   "nombre": "One Hudson Medical Associates",
+   "estado": "propuesto",
+   "fecha": "2026-12-24"
+  },
+  "n8272446750": {
+   "nombre": "New Visions Hair Studio",
+   "estado": "propuesto",
+   "fecha": "2026-12-24"
+  },
+  "n9374704230": {
+   "nombre": "Prestige Dental",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  },
+  "n9538728534": {
+   "nombre": "New Aurora's Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  },
+  "n9815281992": {
+   "nombre": "Top Barber Shop",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-25"
+  },
+  "n9823669397": {
+   "nombre": "Pink Nails",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-25"
+  },
+  "n9934396968": {
+   "nombre": "Brookside Family Dental",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  },
+  "n10078964008": {
+   "nombre": "Grove Medical Associates",
+   "estado": "dudoso",
+   "fecha": "2026-12-25"
+  },
+  "n10127620393": {
+   "nombre": "Budico Corp",
+   "estado": "propuesto",
+   "fecha": "2026-12-25"
+  },
+  "n10060094791": {
+   "nombre": "S Dental & Specialties",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-28"
+  },
+  "n10172379134": {
+   "nombre": "Mande Auto Repair",
+   "estado": "propuesto",
+   "fecha": "2026-12-28"
+  },
+  "n10245927797": {
+   "nombre": "Tequila Nails by Cristy",
+   "estado": "propuesto",
+   "fecha": "2026-12-28"
+  },
+  "n10245969542": {
+   "nombre": "Celly's Nail Place",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-28"
+  },
+  "n10245969548": {
+   "nombre": "Adry's Beauty Center",
+   "estado": "dudoso",
+   "fecha": "2026-12-28"
+  },
+  "n10248180181": {
+   "nombre": "El Patron",
+   "estado": "propuesto",
+   "fecha": "2026-12-28"
+  },
+  "n10248394353": {
+   "nombre": "The Factory",
+   "estado": "propuesto",
+   "fecha": "2026-12-28"
+  },
+  "n10942357956": {
+   "nombre": "SpaOne",
+   "estado": "propuesto",
+   "fecha": "2026-12-29"
+  },
+  "n11226020552": {
+   "nombre": "Alk Auto Services Center",
+   "estado": "propuesto",
+   "fecha": "2026-12-29"
+  },
+  "n11233103268": {
+   "nombre": "A&M Barbershop",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n11234760789": {
+   "nombre": "Paper Lantern",
+   "estado": "propuesto",
+   "fecha": "2026-12-29"
+  },
+  "n11244166473": {
+   "nombre": "Cedar Grove Transmission & Auto Repair",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n11513618963": {
+   "nombre": "Nails Plaza",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n11896877134": {
+   "nombre": "Salon valerie",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n11897139444": {
+   "nombre": "Le Petit Spa",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n11929312720": {
+   "nombre": "Golden Hour",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-29"
+  },
+  "n12363158589": {
+   "nombre": "Good Fellas Barbershop",
+   "estado": "propuesto",
+   "fecha": "2026-12-29"
+  },
+  "n12548896516": {
+   "nombre": "Don Julio Chifa Men-Wha",
+   "estado": "propuesto",
+   "fecha": "2026-12-30"
+  },
+  "n12618647772": {
+   "nombre": "Northern Lights Hair Studios",
+   "estado": "propuesto",
+   "fecha": "2026-12-30"
+  },
+  "n12618832510": {
+   "nombre": "Bloomfield Medical Office",
+   "estado": "propuesto",
+   "fecha": "2026-12-30"
+  },
+  "n12619246383": {
+   "nombre": "Annie's Art Nail",
+   "estado": "propuesto",
+   "fecha": "2026-12-30"
+  },
+  "n12918637336": {
+   "nombre": "Salon Shampoo",
+   "estado": "ya_tiene_web",
+   "fecha": "2026-12-31"
+  },
+  "n12918655530": {
+   "nombre": "Mint Nails",
+   "estado": "propuesto",
+   "fecha": "2026-12-31"
+  },
+  "n12918655535": {
+   "nombre": "James Edward Salon & Bridal",
+   "estado": "propuesto",
+   "fecha": "2026-12-31"
+  },
+  "n12918718608": {
+   "nombre": "Dr. Mufflers Auto Repair",
+   "estado": "dudoso",
+   "fecha": "2026-12-31"
+  },
+  "n12920015516": {
+   "nombre": "Felicity Hair Salon",
+   "estado": "propuesto",
+   "fecha": "2026-12-31"
+  },
+  "n12920015630": {
+   "nombre": "Art Nails",
+   "estado": "propuesto",
+   "fecha": "2026-12-31"
+  },
+  "n12920497850": {
+   "nombre": "Saddle Brook Medical Center",
+   "estado": "propuesto",
+   "fecha": "2027-01-01"
+  },
+  "n12947322588": {
+   "nombre": "J&J Tires & Wheels",
+   "estado": "dudoso",
+   "fecha": "2027-01-01"
+  },
+  "n13030752721": {
+   "nombre": "Happy Nails Saddle Brook",
+   "estado": "propuesto",
+   "fecha": "2027-01-01"
+  },
+  "n13100857699": {
+   "nombre": "Barbershop 22",
+   "estado": "ya_tiene_web",
+   "fecha": "2027-01-01"
+  },
+  "n13100867505": {
+   "nombre": "USA Professional Services",
+   "estado": "propuesto",
+   "fecha": "2027-01-01"
+  },
+  "n13128261223": {
+   "nombre": "SAI Medical Center: Srinivasa Eswarapu MD",
+   "estado": "ya_tiene_web",
+   "fecha": "2027-01-01"
+  },
+  "n13144410460": {
+   "nombre": "Belleville Barbershop",
+   "estado": "propuesto",
+   "fecha": "2027-01-01"
+  }
+ },
+ "dias": [
+  {
+   "fecha": "2026-12-18",
+   "propuestos": 3,
+   "posibles_restantes": 4086
+  },
+  {
+   "fecha": "2026-12-21",
+   "propuestos": 8,
+   "posibles_restantes": 4189
+  },
+  {
+   "fecha": "2026-12-22",
+   "propuestos": 8,
+   "posibles_restantes": 5094
+  },
+  {
+   "fecha": "2026-12-23",
+   "propuestos": 4,
+   "posibles_restantes": 5088
+  },
+  {
+   "fecha": "2026-12-24",
+   "propuestos": 3,
+   "posibles_restantes": 5083
+  },
+  {
+   "fecha": "2026-12-25",
+   "propuestos": 4,
+   "posibles_restantes": 5078
+  },
+  {
+   "fecha": "2026-12-28",
+   "propuestos": 4,
+   "posibles_restantes": 5070
+  },
+  {
+   "fecha": "2026-12-29",
+   "propuestos": 4,
+   "posibles_restantes": 5062
+  },
+  {
+   "fecha": "2026-12-30",
+   "propuestos": 4,
+   "posibles_restantes": 5052
+  },
+  {
+   "fecha": "2026-12-31",
+   "propuestos": 4,
+   "posibles_restantes": 5047
+  },
+  {
+   "fecha": "2027-01-01",
+   "propuestos": 4,
+   "posibles_restantes": 5047
+  }
+ ]
+}
